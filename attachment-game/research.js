@@ -1,4 +1,3 @@
-// Public-facing research notes. Copyright 2026 Fan Yang.
 const RESEARCH = [
   {
     "title": [
@@ -60,12 +59,12 @@ const RESEARCH = [
   },
   {
     "title": [
-      "依恋回避与伴侣帮助：为什么帮得多不一定更好？",
+      "依恋回避与恋人帮助：为什么帮得多不一定更好？",
       "Attachment avoidance and practical support: why more is not always better",
       "親密性回避と恋人の援助：多ければよいとは限らない理由"
     ],
     "text": [
-      "第 4 天和第 11 天，伴侣同意让你帮忙。研究发现，回避亲密的倾向较高的人得到的实际帮助从少量增至中等时，往往更苦恼，从中等增至充分时，苦恼反而减轻。这条曲线只用于分担任务，不能照搬到情感安慰上。",
+      "第 4 天和第 11 天，恋人同意让你帮忙。研究发现，回避亲密的倾向较高的人得到的实际帮助从少量增至中等时，往往更苦恼，从中等增至充分时，苦恼反而减轻。这条曲线只用于分担任务，不能照搬到情感安慰上。",
       "On days 4 and 11, your partner agrees to some help. Among people higher in avoidance, distress tended to rise as practical help increased from a little to a moderate amount, then fall as help became substantial. The game uses this pattern only for sharing tasks. It may not apply to emotional comfort.",
       "4日目と11日目は、相手の了承を得て作業を手伝います。親密性回避が高い人では、手助けが少しから中程度に増えると負担感が強まり、十分な量になると和らぐ傾向がありました。この曲線を使うのは作業の分担だけです。気持ちに寄り添う場面にも当てはまるとは限りません。"
     ],
@@ -135,14 +134,14 @@ const RESEARCH = [
       "寝る前に、一人で恋人と傘を分け合ったことを思い出したり、いつか一緒に朝日を見る場面を想像したりします。相手がそばにいなくても温かさを感じることがあります。"
     ],
     "explain": [
-      "研究测量的是进行回忆或想象的本人，而不是其恋人的心理状态。因此，在游戏中，这两项独自进行的活动会为下一次实际互动提供更多坦诚表达的机会，但不会直接改变恋人的四项指标。",
-      "The study measured the person doing the recalling or imagining, not their partner. Accordingly, private reflection in the game opens additional communication choices during the next real interaction but does not directly change the partner’s four scores.",
-      "測定されたのは回想・想像を行った本人であり、その恋人ではありません。そのため、ゲームでは一人での振り返りは次の交流で率直に話す選択肢を増やしますが、恋人の四つの指標を直接変化させません。"
+      "研究测量的是实际进行回忆或想象的本人，而不是其恋人的心理状态。在游戏中，玩家自己的反思不直接改变恋人的四项指标；只有恋人自愿完成练习，才可能短暂提升恋人的一时安心感。新版的坦诚表达选项不需要通过练习解锁。",
+      "The study measured the person doing the recalling or imagining, not their partner. In the game, the player's private reflection does not directly change the partner's scores; only the partner's own voluntary practice can briefly increase their felt security. Honest dialogue in the new version does not require an exercise.",
+      "測定されたのは回想・想像を行った本人であり、恋人ではありません。プレイヤー自身の振り返りは恋人の四指標を直接変えず、恋人自身が任意で行った場合のみ一時的な安心感が高まります。新版では率直な返答に事前のワークは必要ありません。"
     ],
     "caution": [
-      "没有显著差异并不表示两种方式完全等效；短期安心感的变化也不代表长期依恋改变。次日对白选项的设计是游戏机制，不是论文直接检验的结果。",
-      "A nonsignificant difference does not establish equivalence, and immediate security does not imply lasting attachment change. The additional next-day dialogue option is a game design choice, not a finding directly tested by the paper.",
-      "有意差がないことは二つの方法が完全に等価という意味ではなく、一時的な安心感の変化は長期的な愛着の変化を意味しません。翌日の会話の選択肢はゲーム上の工夫であり、論文が直接検証した結果ではありません。"
+      "没有显著差异并不表示两种方式完全等效；短期安心感的变化也不代表长期依恋改变。游戏中的接受概率、数值和旧版觉察解锁机制属于创作设定，并非论文直接检验的结果。",
+      "A nonsignificant difference does not establish equivalence, and immediate security does not imply lasting attachment change. Acceptance probabilities, score changes and the older version's dialogue unlock are fictional game rules, not direct findings.",
+      "有意差がないことは完全な等価性を意味せず、一時的な安心感の変化は長期的な愛着の変化を意味しません。参加確率、数値、旧版の選択肢解放はゲーム上の設定であり、論文が直接検証した結果ではありません。"
     ]
   },
   {
@@ -239,7 +238,7 @@ const RESEARCH = [
       "生活上の出来事と愛着の変化：長期的な影響はあるか"
     ],
     "text": [
-      "Fraley 等人追踪了 25 类生活事件。许多变化逐渐减弱，但有些影响持续更久。伴侣争吵与较持久的恋爱忧虑被弃的倾向、回避升高相关，离职与较持久的焦虑升高相关。当事人怎样理解经历也很重要。游戏选取其中一部分，把数月的变化压缩进 30 天。关键日的分支和安全感调节幅度属于游戏设计。",
+      "Fraley 等人追踪了 25 类生活事件。许多变化逐渐减弱，但有些影响持续更久。恋人争吵与较持久的恋爱忧虑被弃的倾向、回避升高相关，离职与较持久的焦虑升高相关。当事人怎样理解经历也很重要。游戏选取其中一部分，把数月的变化压缩进 30 天。关键日的分支和安全感调节幅度属于游戏设计。",
       "Fraley and colleagues followed 25 kinds of life events. Many changes faded. Arguments were associated with lasting increases in romantic anxiety and avoidance, and leaving a job with increased anxiety. How people interpreted events also mattered. The game compresses selected experiences into 30 days. The turning points and their security modifiers are fictional.",
       "25種類の出来事を追跡した研究では、多くの変化は次第に薄れました。一方、恋人とのけんかは恋愛での見捨てられ不安と回避、離職は不安の持続的な高まりと関連しました。本人の受け止め方も関わります。ゲームは一部の経験を30日間に凝縮し、節目の分岐と安心感による調整は独自に設定しました。"
     ],
