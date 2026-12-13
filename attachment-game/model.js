@@ -349,8 +349,9 @@ const scene=(s,d=s.day)=>{
   function ending(s) {
     const [u,a,v,t]=s.stats;
     if(s.cfg.rules>=8){
-      const recent=s.ledger.filter(e=>e.day>=21),conflict=s.ledger.filter(e=>e.delta.satisfaction<=-4).length;
-      const unresolved=recent.filter(e=>e.delta.satisfaction<=-4).length>=2;
+      const hurt=e=>e.delta.satisfaction<=-4||(e.mode===0&&["pressure","withdraw"].includes(scene(s,e.day).choices[e.i][0]))||([5,6].includes(e.mode)&&e.i===2);
+      const conflict=s.ledger.filter(hurt).length;
+      const unresolved=s.ledger.filter(e=>e.day>=21&&hurt(e)).length>=2;
       if(t<=45&&u<=50&&conflict>=4&&unresolved&&Math.max(a,v)>=80){
         const initial=s.initial.partner,avoid=v>a||(v===a&&(initial[2]>initial[1]||initial[2]===initial[1]&&roll(s,881)<.5));
         return avoid?5:4;
