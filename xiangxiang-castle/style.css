@@ -846,3 +846,57 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 @keyframes castle-reconcile{0%,100%{transform:rotate(0)}25%{transform:translateY(-3px) rotate(5deg)}55%{transform:rotate(-5deg)}80%{transform:translateY(-2px) rotate(2deg)}}
 @keyframes castle-celebrate{0%,100%{transform:translateY(0)}25%{transform:translateY(-13px) rotate(-6deg)}45%{transform:scale(1.05,.95)}65%{transform:translateY(-8px) rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){:is(.sprite.resident-sprite,.room-character)[data-motion="huff"] img,:is(.sprite.resident-sprite,.room-character)[data-motion="reconcile"] img,:is(.sprite.resident-sprite,.room-character)[data-motion="celebrate"] img{animation:none!important}}
+
+/* V4.58 · warm illustrated journal: colored-pencil marks and paper cut-outs.
+   Preserve the scene geometry, clickable controls, weather and all simulation logic. */
+:root{--paper:#fff9ee;--ink:#58433a;--muted:#826c60;--green:#6b8a66;--line:#dbc6aa;--rose:#d18c7e}
+body{background:var(--pencil-paper),radial-gradient(ellipse at 12% 0%,#ffecd9 0%,transparent 55%),radial-gradient(ellipse at 95% 8%,#e2e9d3 0%,transparent 45%),#f2e7d7;background-size:128px 128px,auto,auto,auto}
+.brand .stamp{background:#d69383;border:1.5px solid #b77764;border-radius:17px 21px 16px 20px;box-shadow:2px 3px 0 #e7c3a2,inset 0 0 0 3px #f8d9bd55}
+.world,.panel{background:var(--pencil-paper),#fffaee;border:1.5px solid #d9c5a8;border-radius:24px 29px 23px 27px;box-shadow:2px 4px 0 #c9ab8933,0 12px 30px #785c3d0d}
+.toolbar h2,.sectionhead h3{color:#645043;letter-spacing:.035em}
+.sectionhead h3{border-bottom:3px solid #dbe6c3;padding-bottom:2px;border-radius:0 0 9px 5px}
+.card{background:var(--pencil-paper),#fffdf5;border:1px solid #e0cdb4;border-radius:14px 17px 13px 16px;box-shadow:1px 2px 0 #b7a18b18}
+button:not(.place):not(.sprite):not(.room-object):not(.room-anchor):not(.map-shop-product):not(.shop-preview-button){border-radius:10px 13px 11px 12px}
+:is(.toolbar,.mapfooter,#tabs,#panel,#travelNav,dialog,.residents) button:not(.shop-preview-button):not(.room-object):not(.room-anchor):not(.place):not(.sprite){border-color:#d8c3a8;background-image:var(--pencil-paper);box-shadow:0 2px 0 #af997c28}
+:is(.toolbar,.mapfooter,#tabs,#panel,#travelNav,dialog) button.primary,:is(.toolbar,#tabs,#panel,#travelNav,dialog) button.active{background-color:#6b8a66;color:#fffdf3;border-color:#557552;box-shadow:0 2px 0 #4d6e4940,inset 0 0 0 1px #fff8e528}
+.resident.active{color:#58433a;background-color:#dce9ce;border-color:#a7b999}
+#tabs{border-bottom-style:dashed}
+#tabs button:not(.active){background-color:#fff4dd}
+#tabs button:not(.active):hover{background-color:#f8e6cd}
+button:focus-visible{outline:2px dashed #648a69;outline-offset:2px}
+dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-radius:21px 25px 19px 24px;box-shadow:0 8px 0 #6e564d25,0 12px 48px #59483f28}
+.meter{background:#ecdfc9;border:1px solid #dacbb3;height:8px}
+.meter i{background:linear-gradient(90deg,#8fab76,#b5cd89)}
+.tag{background:#f1e5cc;border:1px solid #e1d0b4}
+#map{border:1.5px solid #c7b59b;border-radius:18px 22px 19px 21px}
+#map .city-backdrop,#map .detail-backdrop,#map .kayo-room-art,#map .interior-backdrop{filter:saturate(1.12) contrast(1.015)}
+#map .place svg,#map .room-object svg{filter:drop-shadow(1px 2px 0 #92714e26) saturate(1.13);stroke-linejoin:round;stroke-linecap:round}
+#map .place:nth-of-type(3n+1)>svg{rotate:-.8deg}
+#map .place:nth-of-type(3n+2)>svg{rotate:.7deg}
+#map .place>span,#map .sprite>span,.room-sign,.room-presence,.detail-caption,.detail-presence{background-color:#fff8e9f2;border-color:#d0b99c;border-radius:7px 11px 8px 12px;box-shadow:1px 2px 0 #b7a18c25}
+#map .place.current>span{background-color:#789369;color:#fffdf1;border-color:#62825d}
+#map .storybook-road{opacity:.92}
+#map .ground-pencil{opacity:.78}
+#map .landscape-tree .tree-pencil{opacity:.75}
+#map .season-ground-washes{opacity:.95}
+#map[data-season="spring"] .season-ground-base{fill:#e1e9bf}
+#map[data-season="summer"] .season-ground-base{fill:#cfe1b3}
+#map[data-season="autumn"] .season-ground-base{fill:#ecd9ad}
+#map[data-season="winter"] .season-ground-base{fill:#e8e4d7}
+#map[data-season="winter"][data-weather$="snow"] .season-ground-base{fill:#f0f3ed}
+#map[data-season="autumn"] .doodle-petal,#map[data-season="autumn"] .ground-doodle-flower{fill:#d9a963}
+#map[data-season="winter"] .ground-doodle-flower{display:none}
+#map[data-weather$="snow"] .scenic-snow{stroke:#fffefa;stroke-width:9;stroke-linecap:round}
+#map[data-period="night"] .city-backdrop,#map[data-period="night"] .detail-backdrop,#map[data-period="night"].detail-outdoor .kayo-room-art{filter:brightness(.86) saturate(.99) contrast(1.015)}
+#map .sky-scene[data-sky-period="day"]{background:var(--pencil-paper),linear-gradient(172deg,#a2d0e4,#c8e5e3 49%,#fff0d4 84%,#dce8c4)}
+#map .sky-scene[data-sky-period="dawn"]{background:var(--pencil-paper),linear-gradient(170deg,#b7c5e0,#f0bec5 48%,#ffe7b8 82%,#dce7c5)}
+#map .sky-scene[data-sky-period="dusk"]{background:var(--pencil-paper),linear-gradient(170deg,#939cc8,#edafbf 47%,#ffd6ab 82%,#d5dfbc)}
+#map .sky-scene[data-sky-period="night"]{background:var(--pencil-paper),linear-gradient(170deg,#35466d,#6476a2 55%,#a3b1bf 87%,#a3b2a6)}
+#map .sky-scene[data-sky-wet="true"]{background:var(--pencil-paper),linear-gradient(170deg,#91afc7,#c1d6df 54%,#e0e9e1 85%,#d4dfc8)}
+#map .sky-scene[data-sky-period="night"][data-sky-wet="true"]{background:var(--pencil-paper),linear-gradient(170deg,#34465f,#607696 56%,#99aebd 86%,#a1b0a8)}
+#map .sky-cloud{color:#fffaf0;filter:drop-shadow(0 2px 0 #91a6aa30)}
+#map .sky-star.bright-star{filter:drop-shadow(0 0 3px #ffe2a88c)}
+/* Standalone accessory at the character's screen-left, with the face and right-side effects clear. */
+#map .sprite.resident-sprite > .character-umbrella{left:-33%;right:auto;top:22%;width:58%;transform:rotate(-13deg);transform-origin:48% 85%;z-index:5;overflow:visible}
+#map.kayo-world .resident-sprite[data-outdoors="true"] > .character-umbrella{left:-38%;right:auto;top:16%;width:66%;transform:rotate(-13deg)}
+@media(max-width:560px){.world,.panel{border-radius:17px 21px 18px 22px}.card{border-radius:12px 15px 11px 14px}#map .sprite.resident-sprite > .character-umbrella{left:-30%}#map.kayo-world .resident-sprite[data-outdoors="true"] > .character-umbrella{left:-34%}}
