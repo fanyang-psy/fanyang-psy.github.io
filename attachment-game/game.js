@@ -8,7 +8,7 @@ let l=languages.indexOf(params.get("lang")||get("language","zh"));
 if(l<0)l=0;
 const empty={name:"",pname:"",g:1,pg:1,p:1,q:2,style:1};
 let c={...empty},s=null,turns=[],music=false,pending="",savedStory=null,old=false;
-let intro=-1,savedIntro=-1;
+let intro=-1,savedIntro=-1,savedBeat=null;
 let relationshipMode="random",setupStep=0,beat=null,showTimers=[],sceneKey="",ritualDone=new Set();
 Object.assign(W,{
   title:["我谈恋爱啦！","We’re Dating!","恋人ができた！"],
@@ -104,7 +104,16 @@ Object.assign(W,{
  v25EndingGuide:["第7、14、21、28天触发关键关系事件；第30天结合心理指标、实际记忆、修复经历与双方未来意愿，进入十种结局之一。","Milestones fall on days 7, 14, 21 and 28. Day 30 leads to one of ten endings based on scores, actual memories, repair and future wishes.","7・14・21・28日目が関係の節目。30日目には指標、実際の記憶、修復の経験、未来への希望から10の結末のいずれかを迎えます。"],
  primingNote25:["安心感练习只在恋人本人参与时短暂改变恋人的状态安心感。新版的坦诚表达选项不再要求先做练习。人格、纪念物及结局标签是虚构叙事设定，并非经验证的测量指标。","Security exercises temporarily affect the partner's felt security only when the partner participates. Honest dialogue no longer requires an exercise. Personality, keepsakes and ending labels are fictional story devices, not validated measures.","安心感ワークは恋人自身が行った場合のみ一時的な安心感に影響します。率直な返答に事前のワークは不要です。性格、記念物、結末ラベルは架空の物語設定で、妥当性が検証された尺度ではありません。"]
 });
-let immersive=!!get("v25-immersive",false);
+let immersive=!!get("v25-immersive",true);
+Object.assign(W,{
+ quickDay:["今天就到这里 · 进入下一天","Finish today · Next day","今日はここまで・翌日へ"],
+ optionalOutings:["有空的话，去哪里走走？","Somewhere to go, if you feel like it?","時間があれば、どこかへ行こうか？"],
+ exploreTown:["逛逛小镇","Explore the town","町を散歩する"],chooseDate:["安排约会或旅行","Choose a date or trip","デートや旅行を考える"],
+ optionalBed:["更多睡前活动","More bedtime activities","ほかの夜の過ごし方"],
+ openBed:["睡前时光","Before bed","眠る前のひととき"],
+ flow26:["每天体验一段故事、作出回应。想继续相处时，可以逛小镇、约会或在睡前聊聊；也可以直接进入下一天。","Experience a story and choose a response each day. Explore, go on a date, or talk before bed if you wish; you can also go straight to the next day.","毎日一つの物語を体験し、返答を選びます。町の散歩、デート、寝る前の会話は自由です。そのまま翌日へ進むこともできます。"],
+ note26:["一时的安心感会随生活起伏；忧虑被弃和回避亲密的倾向通常随多次有意义的经历缓慢变化。所有数值都可随时查看。","Felt security fluctuates with daily life; attachment anxiety and avoidance usually change slowly through meaningful repeated experiences. You can view all scores at any time.","一時的な安心感は日々変動し、愛着不安と親密性回避は意味のある経験を重ねてゆっくり変化します。数値はいつでも確認できます。"]
+});
 const INTRO=[{"who":"narrator","chapter":"introPast","scene":"past","text":["你和{p}曾经是同学。那时候，你们常在下课后一起去图书馆，偶尔在回家的路上买杯奶茶。你记得对方爱喝什么，也记得那个人笑起来的样子。","You and {p} used to be classmates. After class, you often went to the library together, sometimes stopping for milk tea on the way home. You remember their favorite drink and the way they smile.","あなたと{p}はかつてのクラスメイト。授業のあとによく図書館へ行き、帰り道にミルクティーを買うこともあった。好きな飲み物も、笑った時の顔も覚えている。"]},{"who":"narrator","chapter":"introPast","scene":"past","text":["其实，你已经喜欢{p}很久了。后来各自有了新的生活，你们却始终保持联系。每次见面，你都想把那句藏在心里的话说出来，却又担心连朋友都做不成。","You've liked {p} for a long time. Even as your lives took different paths, you stayed in touch. Each time you met, you wanted to say how you felt, but worried you might lose the friendship.","実はずっと前から{p}が好きだった。それぞれの生活が始まっても連絡は続いた。会うたびに気持ちを伝えたかったけれど、友達でいられなくなるのが怖かった。"]},{"who":"narrator","chapter":"introConfession","scene":"sunset","text":["昨天傍晚，你们沿着河边散步。夕阳映在水面上。走到熟悉的长椅旁，你停下来，深吸一口气，终于决定不再把喜欢藏起来。","Yesterday evening, you walked together by the river. The setting sun reflected on the water. At a familiar bench, you stopped, took a deep breath, and decided not to hide your feelings anymore.","昨日の夕方、二人で川沿いを散歩した。夕日が水面に映る。見慣れたベンチのそばで立ち止まり、深呼吸して、もう気持ちを隠さないと決めた。"]},{"who":"player","chapter":"introConfession","scene":"sunset","text":["{p}，其实我喜欢你很久了。不只是朋友的那种喜欢。你愿意和我在一起吗？","{p}, I've liked you for a long time. More than as a friend. Would you like to be together?","{p}、実はずっと好きだったんだ。友達としてじゃなくて。付き合ってくれない？"]},{"who":"narrator","chapter":"introConfession","scene":"sunset","text":["{p}愣了一下，低头笑了笑。你紧张得连手都不知道该往哪里放，直到对方轻轻开口。","{p} pauses, then smiles shyly. You are so nervous that you hardly know what to do with your hands, until they finally speak.","{p}は一瞬驚いて、それから照れくさそうに笑った。手の置き場にも困るほど緊張していると、相手がそっと口を開いた。"]},{"who":"partner","chapter":"introTogether","scene":"warm","text":["……真的？其实，每次和你分开之后，我也会期待下一次见面。好啊，我们在一起吧。","…Really? Actually, every time we part, I look forward to seeing you again, too. Okay. Let's be together.","……本当に？ 実は会うたび、別れたあとも次に会うのを楽しみにしてた。うん、付き合おう。"]},{"who":"partner","chapter":"introTogether","scene":"warm","text":["{me}，从今天起，我们就是恋人了。以后可能会有不开心的时候，也会有很多很棒的回忆。希望我们能一直走下去。","{me}, from today on, we're a couple. There may be difficult days, and lots of wonderful memories too. I hope we can keep going together.","{me}、今日から恋人同士だね。うまくいかない日も、素敵な思い出もたくさんあると思う。これからも一緒に歩んでいけたらいいな。"]},{"who":"narrator","chapter":"introTogether","scene":"warm","text":["你们约好了今天的第一次正式约会。回到家，你躺在床上，想起刚才的对话，忍不住笑了起来。属于你们的第一个月，就要开始了。","You arrange your first official date for today. Back home, lying in bed, you can't help smiling at the conversation. Your first month together is about to begin.","今日、恋人として初めてのデートをする約束をした。家に帰り、ベッドの上でさっきの会話を思い出すと、自然と笑みがこぼれた。二人の最初の一か月が始まる。"]}];
 const coverPick=Math.floor(Math.random()*6);
 const previous=["classic.html","story-v2.html","novel.html"];
@@ -159,7 +168,7 @@ function credit(){
 }
 function faces(style){return [c.g,c.pg].map((n,i)=>portraitCanvas(style,n,i)).join("")}
 function cover(){
- if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 10 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=10?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
+ if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 10 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
  const gender=(k,title,f,i)=>'<div class="row"><label><span>'+t(f)+'</span><input autocomplete="off" maxlength="14" data-name="'+f+'" value="'+esc(names()[i])+'"></label><div class="gender"><span>'+t(title)+'</span><div class="genders">'+["woman","man","other"].map((key,j)=>toggle(k+":"+j,icon(key)+t(key),Number(c[k])===j)).join("")+'</div></div></div>';
  if(false){const art=[0,1,2].map(i=>toggle("style:"+i,'<div class="art">'+faces(i)+'</div><span>'+t("art"+i)+'</span>',c.style===i,"style opt"+i)).join("");return '<div class="setup"><div class="tag">01 / 02</div><h2>'+t("look")+'</h2><div class="styles">'+art+'</div>'+button("roles",t("roleNext")+icon("next"),"primary")+'</div>'}
  return '<div class="setup"><div class="tag">01 / 01</div><h2>'+t("setup")+'</h2>'+gender("g","you","name",0)+gender("pg","partner","pname",1)+'<div class="mode-cards">'+toggle("mode:random",'<b>'+t("randomMode")+'</b><small>'+t("randomHint")+'</small>',relationshipMode==="random","mode-card")+toggle("mode:custom",'<b>'+t("customMode")+'</b><small>'+t("customHint")+'</small>',relationshipMode==="custom","mode-card")+'</div>'+(relationshipMode==="custom"?button("edit",t("edit"),"primary mode-edit"):"")+button("start",t("start")+icon("next"),"primary")+button("roleback",t("back"),"text-link")+'</div>'
@@ -214,7 +223,7 @@ function left(){
   if(s.phase===2&&!beat&&s.cfg.rules>=8)return endingStage();
   let d=beat?beat.day:s.day,idx=[6,7,6,0,0,6,5,4,0,7,2,3,4,0,1,3,6,3,4,1,2,5,2,6,5,3,4,3,0,1][d]??0;
   let event=EVENTS[s.cfg.days[d]],isNews=beat?beat.mode===3:s.phase===3;
-  if(!isNews&&s.cfg.rules>=6&&DAILY[d])idx=({1:3,3:3,4:3,5:3,7:4,15:3,17:3,20:3,22:3,23:3,24:7})[d]??idx;
+  if(!isNews&&s.cfg.rules>=6&&s.cfg.rules<11&&DAILY[d])idx=({1:3,3:3,4:3,5:3,7:4,15:3,17:3,20:3,22:3,23:3,24:7})[d]??idx;
   if(isNews)idx=event?.kind==="weather"?5:2;
   let mood=beat?(beat.mood||"think"):s.phase===2?"warm":s.moments[d]?.route===0?"tense":s.moments[d]?.route===3?"warm":isNews&&event?.val<0?"tense":"think";
   if(beat?.mode===1||(!beat&&s.phase===1))idx=4;if(s.cfg.rules>=10&&d===29)idx=5;if(beat?.mode===4||beat?.mode===6||s.phase===6){const r=s.dates?.[d];if(r?.i>=0)idx=r.i>=8&&r.i<18?7:r.i>=18?4:[6,6,4,4,7,7,0,4][r.i]}if(beat?.mode===5||s.phase===5)idx=4;if(c.style===0&&idx>=4)idx=idx===6?0:idx===7?1:idx===5?3:2;
@@ -222,7 +231,7 @@ function left(){
   const propType=beat?.mode===1||d===0||!!s.moments[d]?"lantern":/消息|电话|等待|分别|迟到|来信|通知/.test(titleRaw)?"message":/礼物|署名|信|纸|画/.test(titleRaw)?"letter":/茶|饭|早餐|粥|糖/.test(titleRaw)?"steam":"";
   const propArt=s.cfg.rules>=10&&propType==="lantern"?Town25.fish(s.story.lamp,s.story.patched):propType==="message"?'<div class="phone-prop"><i></i><i></i><i></i></div>':propType==="letter"?'<div class="letter-prop">♡</div>':propType==="steam"?'<div class="cup-prop">♨</div>':fishArt();
   const src=idx>=4?"day":"places",bg='<div class="land"><div style="background-image:url(assets/'+src+'.webp);background-position:'+idx%2*100+'% '+Math.floor(idx%4/2)*100+'%"></div></div>';
-  return '<section class="stage cinematic safe-stage story-stage '+mood+((s.cfg.rules>=8&&s.moments[d]&&!isNews&&(beat?.mode===0||!beat&&s.phase===0))?" weekly-scene":"")+'">'+bg+weatherFx(event?.kind,mood)+actorCards(mood,!!(s.cfg.rules>=10&&(s.story.absent||d===29&&s.phase===0&&Game.scene(s,d)?.absent||beat?.record.town&&!beat.record.joined)||s.cfg.rules>=7&&(beat?.mode===1&&["recall","imagine","rest","recallShare","imagineShare"].includes(beat.action)||!beat&&s.phase===1&&s.day<29)))+'<div class="speech-layer" aria-live="polite"></div><div class="scene-light"></div><div class="prop '+(propType?"prop-show "+propType:"")+'">'+propArt+'</div><div class="shade"></div><div class="scene-caption">'+day(d)+' · '+(isNews?t("news"):beat?.mode===1&&beat.action!=="finish"||!beat&&s.phase===1&&s.day<29?t(s.cfg.rules>=10?"nightV25":"mindful"):beat?.mode===5||s.phase===5?t("episodeTitle"):beat?.mode===4||beat?.mode===6||s.phase===4||s.phase===6?t("inviteTitle"):txt(Game.scene(s,d).title))+'</div></section>';
+  return '<section class="stage cinematic safe-stage story-stage '+mood+((s.cfg.rules>=8&&s.moments[d]&&!isNews&&(beat?.mode===0||!beat&&s.phase===0))?" weekly-scene":"")+'">'+bg+weatherFx(event?.kind,mood)+actorCards(mood,!!(s.cfg.rules>=10&&(s.story.absent||d===29&&s.phase===0&&Game.scene(s,d)?.absent||s.cfg.rules>=11&&d===26&&(beat?.mode===0||!beat&&s.phase===0)&&Game.scene(s,d)?.remote||beat?.record.town&&!beat.record.joined)||s.cfg.rules>=7&&(beat?.mode===1&&["recall","imagine","rest","recallShare","imagineShare"].includes(beat.action)||!beat&&s.phase===1&&s.day<29)))+'<div class="speech-layer" aria-live="polite"></div><div class="scene-light"></div><div class="prop '+(propType?"prop-show "+propType:"")+'">'+propArt+'</div><div class="shade"></div><div class="scene-caption">'+day(d)+' · '+(isNews?t("news"):beat?.mode===1&&beat.action!=="finish"||!beat&&s.phase===1&&s.day<29?t(s.cfg.rules>=10?"nightV25":"mindful"):beat?.mode===5||s.phase===5?t("episodeTitle"):beat?.mode===4||beat?.mode===6||s.phase===4||s.phase===6?t("inviteTitle"):txt(Game.scene(s,d).title))+'</div></section>';
 }
 // Background and selected cast are independent. No baked-in people in the prologue.
 function introStage(){
@@ -237,7 +246,7 @@ function introStage(){
 }
 function onboardingContent(){
  const marks=["♡","☁","◇","♡"],inks=["#bd6077","#517ba8","#8765af","#a87624"];
- return '<p class="onboarding-flow">'+t("onboardingFlow")+'</p><p class="onboarding-score-intro">'+t("onboardingScores")+'</p><div class="onboarding-scores">'+marks.map((m,i)=>'<div class="onboarding-score" style="--metric:'+inks[i]+'"><span class="metric-icon" aria-hidden="true">'+m+'</span><div><b>'+t("stat"+i)+'</b><p>'+t("onboarding"+i)+'</p></div></div>').join("")+'</div><p class="onboarding-milestones">'+t(s?.cfg.rules>=10||!s?"v25EndingGuide":"onboardingMilestones")+'</p><p class="onboarding-note">'+t("onboardingNote")+'</p>'+(s?.cfg.rules>=10||!s?'<p class="onboarding-note">'+t("storyNoteV25")+'</p>':"");
+ return '<p class="onboarding-flow">'+t(s?.cfg.rules>=11||!s?"flow26":"onboardingFlow")+'</p><p class="onboarding-score-intro">'+t("onboardingScores")+'</p><div class="onboarding-scores">'+marks.map((m,i)=>'<div class="onboarding-score" style="--metric:'+inks[i]+'"><span class="metric-icon" aria-hidden="true">'+m+'</span><div><b>'+t("stat"+i)+'</b><p>'+t("onboarding"+i)+'</p></div></div>').join("")+'</div><p class="onboarding-milestones">'+t(s?.cfg.rules>=10||!s?"v25EndingGuide":"onboardingMilestones")+'</p><p class="onboarding-note">'+t("onboardingNote")+'</p>'+(s?.cfg.rules>=10||!s?'<p class="onboarding-note">'+t(s?.cfg.rules>=11||!s?"note26":"storyNoteV25")+'</p>':"");
 }
 function introPanel(){
  if(intro===INTRO.length)return '<section class="intro-panel onboarding-panel"><h2>'+t("onboardingTitle")+'</h2>'+onboardingContent()+'<div class="intro-nav">'+button("introPrev","‹ "+t("pageBack"),"text-link")+button("introBeginGame",t("introBegin")+" ›","primary")+'</div></section>';
@@ -264,6 +273,7 @@ function past(h){
 }
 function line(text){return `<p class="aside">${text}</p>`}
 function reason(d){
+  if(s.cfg.rules>=11)return "";
   const m=s.moments[d],a=s.life[d];
   if(m)return `<div class="turn"><b>${icon("heart")}${t("turn")}</b>
     <details><summary>${t("why")}</summary><p>${t("route"+m.route)}</p>
@@ -323,6 +333,7 @@ function outcome(d){
 function evening(){
   const d=s.day,last=d===29;
   if(last&&s.cfg.rules>=10)return '<div class="night-view"><h2>'+Town25.tr("鱼灯里的秘密","The lantern’s secret","魚灯の秘密")+'</h2>'+Town25.fish(s.story.lamp,s.story.patched)+'<p>'+Town25.tr("一个月前写下的那句话，今天终于可以读了。","The words written a month ago are finally ready to be read.","一か月前に書いた言葉を、ようやく読める。")+'</p>'+button("act:finish",icon("heart")+Town25.tr("揭晓秘密与结局","Reveal the secret and ending","秘密と結末を読む"),"primary")+'</div>';
+  if(s.cfg.rules>=11)return '<div class="night-view"><h2>'+t("nightV25")+'</h2><div class="v26-day-end">'+button("act:goodnight",t("goodnight"),"primary")+button("act:sleep",t("quickDay"),"pill")+'<details class="v26-optional"><summary>'+t("optionalBed")+'</summary><div class="evening">'+["chat","recallShare","imagineShare","journal"].map(k=>button("act:"+k,t(k),"action")).join("")+'</div></details></div></div>';
   const nightActions=s.cfg.rules>=10?["chat","goodnight","recallShare","imagineShare","journal","sleep",...(s.due?["promise"]:[])]:s.cfg.rules>=7?["recallShare","imagineShare",...(s.due?["promise"]:[])]:Game.actions.filter(key=>!["recallShare","imagineShare"].includes(key));
   const menu=nightActions.map(key=>{
     const caption=key==="promise"&&s.due?"keep":key;
@@ -362,6 +373,7 @@ function dateReaction(r,i){
 }
 function extraPage(){
  const p=s.phase;
+ if(p===4&&s.cfg.rules>=11)return '<div class="vn-event"><h2>'+t("optionalOutings")+'</h2><div class="v26-day-end">'+Town25.initiative()+button("quickDay",t("quickDay")+icon("next"),"primary")+button("invite:-1",t("openBed"),"pill")+'<details class="v26-optional"><summary>'+t("exploreTown")+'</summary>'+Town25.map()+'</details><details class="v26-optional"><summary>'+t("chooseDate")+'</summary>'+activityBoard()+'</details></div></div>';
  if(p===4)return '<div class="vn-event"><h2>'+t("inviteTitle")+'</h2>'+dialogue(esc(names()[0]),t("inviteLine"),"spoken")+reveal(s.cfg.rules>=10?'<div class="v25-outings">'+Town25.initiative()+Town25.map()+activityBoard()+'</div>':activityBoard(),650)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>';
  if(p===5){const e=Game.episode(s);return '<div class="vn-event"><div class="tag">'+t("episodeTitle")+'</div><h2>'+esc(e[1+l])+'</h2>'+dialogue(t("narrator"),txt(e.slice(4,7)),"narration")+reveal(dialogue(esc(names()[1]),txt(e.slice(7,10)),"spoken"),600)+reveal('<div class="answers">'+[0,1,2].map(i=>button("episode:"+i,episodeText(i),"option")).join("")+'</div>',1250)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'}
  const r=s.dates[s.day],d=Game.dates[r.i];return '<div class="vn-event"><h2>'+esc(d[l])+'</h2>'+(r.twist?dialogue(t("narrator"),txt(d.slice(6,9)),"narration"):"")+dialogue(esc(names()[1]),txt(datePack(r)[0]),"spoken")+reveal('<div class="answers">'+[0,1,2].map(i=>button("dateReply:"+i,dateChoice(r,i),"option")).join("")+'</div>',750)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
@@ -452,6 +464,7 @@ function paginateStory(){
    segments.push([n]);
  }
  Array.from(root.children).forEach(take);if(!segments.length)return;
+ if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0&&d!==29&&!s.moments[d]&&!root.querySelector(".v25-lamp-editor")){const merged=segments.flat();segments.length=0;segments.push(merged);}}
  const pages=segments.map((items,i)=>{const p=document.createElement("div");p.className="story-page";p.hidden=i!==0;for(const n of items)p.append(n);if(i===segments.length-1)for(const n of notes)p.append(n);return p});
  root.replaceChildren(...heading,...pages);
  const nav=document.createElement("div");nav.className="story-nav";
@@ -481,7 +494,7 @@ function game(){
   if(beat)return beatPage();
   if(s.phase===2){
     const index=Game.ending(s),ends=s.cfg.rules>=10?Narrative25.endings:s.cfg.rules>=8?NEW_ENDINGS:ENDINGS,[name,desc]=ends[index],found=s.cfg.rules>=10?v25Unlocked:s.cfg.rules>=8?newUnlocked:unlocked;
-    return `<div class="final"><div class="tag">${t("end")} · 0${index+1}</div>
+    return `<div class="final"><div class="tag">${t("end")} · ${String(index+1).padStart(2,"0")}</div>
       <h2>${txt(name)}</h2>${icon("heart")}
       <p class="prose">${txt(desc)}</p>${s.cfg.rules>=10?Town25.fish(s.story.lamp,s.story.patched)+'<blockquote class="v25-secret">“'+txt(Narrative25.secret)+'”</blockquote>':""}
       <p>${t("collected")} ${found.size} / ${ends.length}</p>
@@ -497,7 +510,7 @@ function game(){
 function render(scroll=false){
   document.documentElement.lang=["zh-CN","en","ja"][l];
   document.title=t("title")+" · "+t("subtitle");
-  stopShow();document.body.className=s?(intro>=0?(intro===INTRO.length?"playing prologue onboarding":"playing prologue"):s.phase===2&&!beat?"playing end":s.phase===1?"playing dusk":"playing"):"landing";
+  stopShow();document.body.className=s?(intro>=0?(intro===INTRO.length?"playing prologue onboarding":"playing prologue"):s.phase===2&&!beat?"playing end":s.phase===1?"playing dusk":"playing"):"landing";if(s?.cfg.rules>=11)document.body.classList.add("v26");
   app.innerHTML=header()+`<main class="${s?"vn-main":setupStep===0?"cover-main":"setup-main"}">${left()}<section class="paper" aria-live="polite"><div class="tape"></div>${s?game():cover()}</section></main>
     <footer><div class="links">${s?button("diary",icon("diary")+t("diary"),"pill"):""}${button("book",icon("book")+t("book"),"pill")}${button("stamps",icon("diary")+t("stampBook"),"pill")}${old&&!s?button("archive",t("older"),"pill"):""}</div>${credit()}</footer>
     ${saved?"":'<div class="storage">'+t("nostore")+"</div>"}`;
@@ -582,8 +595,8 @@ function collect(){
 }
 function sync(){
   savedStory=s;
-  savedIntro=intro;
-  put("save",{cfg:s.cfg,turns,intro});collect();
+  savedIntro=intro;savedBeat=beat;
+  put("save",{cfg:s.cfg,turns,intro,pendingBeat:!!beat});collect();
   if(s.phase===2&&s.cfg.rules<8){unlocked.add(Game.ending(s));put("endings",[...unlocked])}
 }
 function play(turn){
@@ -595,11 +608,12 @@ function play(turn){
   const k=sc?.choices[i]?.[0]||i;
   const record=Game.apply(s,turn);
   if(!record)return;
-  turns.push(turn);sync();
-  if(s.cfg.rules>=10&&s.phase===2&&mode===1){beat=null;Music.play("end");render(true);return}
+  turns.push(turn);
+  if(s.cfg.rules>=10&&s.phase===2&&mode===1){beat=null;sync();Music.play("end");render(true);return}
+  if(s.cfg.rules>=11&&(mode===4&&i===-1&&!m||mode===1&&i==="sleep")){beat=null;sync();Music.play("next");render(true);return}
   const ds=[...record.delta.partner.map(n=>n??0),record.delta.satisfaction];
   beat={day:d,mode,i,action:i,record,reaction:mode===0?s.history[d].reaction:"",mood:["pressure","withdraw","hide"].includes(k)||ds[3]<0?"tense":["safe","date","growth","repair","depend","full","celebrate","team","finish","esteem","reliable"].includes(k)||ds[3]>0?"warm":"think"};
-  Music.play(s.phase===2?"end":mode===1?"next":"choice");
+  sync();Music.play(s.phase===2?"end":mode===1?"next":"choice");
   render(true);
 }
 function handle(e){
@@ -615,12 +629,13 @@ function handle(e){
    if(k==="lamp"){const [a,n]=x.split("-");s.story.lamp=Narrative25.cleanLamp({...s.story.lamp,[a]:+n});s.cfg.fishLamp={...s.story.lamp};sync();const el=app.querySelector(".v25-lamp-editor");if(el)el.outerHTML=Town25.lampEditor();return}
    s.cfg.fishReady=true;s.cfg.fishLamp={...s.story.lamp};sync();const i=pageState?.index??0;render();if(pageState)selectStoryPage(Math.min(i,pageState.pages.length-1));return;
   }
+  if(k==="quickDay"){if(!s||s.cfg.rules<11||s.phase!==4||beat)return;const turn=[4,-1,null,231],record=Game.apply(s,turn);if(!record)return;turns.push(turn);return play([1,"sleep"]);}
   if(k==="town"||k==="initiative"){if(s?.cfg.rules>=10&&s.phase===4)return play([4,-1,k+":"+x]);return}
   if(k==="travel"||k==="travelBack"){if(!s||s.phase!==4||!pageState)return;const node=pageState.pages[pageState.index].querySelector(".place-choices");if(node)node.outerHTML=k==="travel"?travelBoard():activityBoard();return}
   if(k==="cue"){advanceReveal();return}
   if(k==="pagePrev"){if(pageState)selectStoryPage(Math.max(0,pageState.index-1));return}
   if(k==="pageInfo"||k==="pageReturn"){const page=pageState?.pages[pageState.index],detail=page?.querySelector(".score-page"),outcome=page?.querySelector(".outcome-page");if(detail&&outcome){detail.hidden=k==="pageReturn";outcome.hidden=k==="pageInfo";app.querySelector("main.vn-main")?.classList.toggle("result-detail",k==="pageInfo");focusSpeaker();const p=app.querySelector(".vn-main .paper");if(p)p.scrollTop=0}return}
-  if(k==="beatnext"){beat=null;render(true);return}
+  if(k==="beatnext"){beat=null;if(s)sync();render(true);return}
   if(k==="spark"||k==="ritualskip"){const task=b.closest(".lantern-task");if(k==="spark"){b.disabled=true;b.classList.add("lit");task.querySelector(".lantern-image").classList.add("lit");task.dataset.progress=String(task.querySelectorAll(".spark:disabled").length);Music.play("tap")}if(k==="ritualskip"||task.querySelectorAll(".spark:disabled").length===task.querySelectorAll(".spark").length){ritualDone.add(s.day+":"+s.phase);task.querySelector("p").textContent=t(task.dataset.done||"ritualDone");task.classList.add("complete");task.querySelectorAll("button").forEach(x=>x.hidden=true);if(pageState){pageState.next.hidden=false;pageState.next.textContent=t("pageRitual")+" ›"}else if(task.nextElementSibling){task.nextElementSibling.hidden=false;task.nextElementSibling.classList.add("shown")}}return}
   if(k==="mode"){relationshipMode=x;if(x==="custom")return modal("edit");render(true);return}
   if(k==="setup"||k==="roles"||k==="roleback"){c.style=1;setupStep=k==="roleback"?0:2;render(true);return}
@@ -648,8 +663,8 @@ function handle(e){
   if(["style","g","pg"].includes(k))c[k]=+x;
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
-  if(k==="resume"){s=savedStory;intro=savedIntro;beat=null;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:10});c={...s.cfg};sync()}
+  if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
@@ -663,7 +678,7 @@ app.addEventListener("focusin",e=>{if(e.target.dataset.name)e.target.select()});
 try{
   old=previous.some((_,i)=>!!localStorage.getItem("attachment-game-v"+(i+1)));
   const data=get("save");
-  if(data){savedStory=Game.replay(data.cfg,data.turns);turns=data.turns;savedIntro=turns.length===0&&Number.isInteger(data.intro)&&data.intro>=0&&data.intro<=INTRO.length?data.intro:-1;c={...savedStory.cfg};delete c.days;delete c.luck}
+  if(data){savedStory=Game.replay(data.cfg,data.turns);turns=data.turns;if(data.pendingBeat&&turns.length&&savedStory.phase!==2){const record=savedStory.ledger.at(-1),[mode,i]=turns.at(-1);savedBeat={day:record.day,mode,i,action:i,record,reaction:mode===0?savedStory.history[record.day]?.reaction:"",mood:record.delta.satisfaction<0?"tense":record.delta.satisfaction>0?"warm":"think"}}savedIntro=turns.length===0&&Number.isInteger(data.intro)&&data.intro>=0&&data.intro<=INTRO.length?data.intro:-1;c={...savedStory.cfg};delete c.days;delete c.luck}
 }catch{}
 
 // Select acting from the actual event, dialogue page, selected response, and partner state.
