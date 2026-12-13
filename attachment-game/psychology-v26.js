@@ -27,6 +27,13 @@ const Psychology26=(()=>{
   });
  }
  function changeStability(s,n){s.psych26.stability=clamp(s.psych26.stability+n,10,90);}
+ // Narrative-only proxy for confidence in partner responsiveness; distinct from
+ // stability, felt security, and attachment dimensions; not a validated score.
+ function careTrust(s){
+  const p=s.psych26,[a,v]=p.initial;
+  const prior=Object.entries(p.daily).filter(([d])=>Number(d)<s.day).reduce((n,[,x])=>n+x[1][0]-x[1][1],0);
+  return clamp(74-.35*(a+v-45)+2*prior,40,85);
+ }
  function calendar(luck){
   // Ten distinct bulletins, with at least one of each of the six topics.
   // Each three-day window contains one bulletin, avoiding episode days and milestones.
@@ -200,6 +207,8 @@ const Psychology26=(()=>{
   const news=s.ledger.filter(e=>e.mode===3).length;
   const rows=[];
   const push=(priority,head,body,ref)=>rows.push({priority,head,body,ref});
+  const care=eps.find(e=>e.id==="daycare");
+  if(care)push(10,L("一句普通的问候也能传递关心","A simple question can convey care","何気ない質問も気遣いになる"),L(care.i===0?"你主动问起恋人的一天，为对方留下了自由分享的空间。研究发现，信任相对较低的人尤其能从这种低威胁的关心中感受到被在意。持续真诚地倾听，比追求一次问候的效果更重要。":care.i===1?"你分享了自己的日常，这也是一种连接方式。下次不妨也主动问问恋人的经历：对信任相对较低的人，这样的低威胁邀请尤其可能传递关心。":"你要求恋人汇报昨天的行踪。主动问候与要求交代不同：让对方决定分享多少，才更接近研究中的低威胁关心。",care.i===0?"You asked about your partner's day and left room for voluntary sharing. Studies suggest this subtle signal of care is especially meaningful for relatively lower-trust people. Keep listening sincerely rather than expecting one question to change the relationship.":care.i===1?"Sharing your own day is a way to connect. Try also asking about your partner's experiences: this low-threat invitation may convey care especially to relatively lower-trust people.":"You asked your partner to report their whereabouts. A caring question differs from a demand: let your partner decide how much to share.",care.i===0?"恋人の一日を尋ね、自由に話せる余地を残しました。比較的信頼が低い人には、このさりげない気遣いが特に伝わりやすいことが示されています。一度の質問より、誠実に耳を傾け続けることが大切です。":care.i===1?"自分の日常を話すこともつながりです。恋人の経験も尋ねてみましょう。比較的信頼が低い人には、負担の少ない問いかけが特に気遣いを伝えやすいかもしれません。":"恋人に昨日の行動を報告するよう求めました。気遣いの質問と報告の要求は違います。何をどこまで話すかは相手に委ねましょう。"),"Cortes & Wood (2019)");
   const wallpaper=eps.find(e=>e.id==="wallpaper");
   if(wallpaper)push(9,L("日常里的关系象征","Everyday symbols of connection","日常のつながりの象徴"),L(wallpaper.i===2?"你曾要求恋人也用你的照片来证明爱。锁屏可以是亲密的象征，却不必成为考验。研究发现添加照片并未提高依恋安全感；已有照片被移除时才观察到下降。":"你们聊起了手机锁屏上的照片。日常的小象征可以承载珍惜，但不必变成证明爱情的任务。研究发现添加照片并未提高依恋安全感；已有照片被移除时才观察到下降。",wallpaper.i===2?"You asked for a matching lock screen as proof of love. A photo can symbolize closeness without becoming a test. Research found no security gain from adding photos, but declines after removing existing ones.":"You shared a moment about a lock-screen photo. Small reminders can carry affection without becoming a test of love. Research found no security gain from adding photos, but declines after removing existing ones.",wallpaper.i===2?"同じ壁紙を愛情の証明として求めました。写真は親密さの象徴であっても、試しにする必要はありません。研究では写真の追加で安心感は高まらず、既存の写真の削除で低下しました。":"ロック画面の写真について話しました。日常の象徴は愛情を伝えられますが、証明の課題にする必要はありません。研究では写真の追加で安心感は高まらず、既存の写真の削除で低下しました。"),"Conroy & Fraley (2026)");
   if(press>0)push(10+Math.min(press,6),L("别让担心变成指责","When worry becomes blame","不安を非難に変えない"),L("这个月你有 "+press+" 次选择了施压、责问或否定式回应。担心被忽略很正常，但反复质问可能让对方更防御，也更难得到真正的安慰。试着说清自己的感受与具体请求，例如：‘我有点失落，下次能提前告诉我吗？’","You chose a pressuring, blaming or dismissive response "+press+" time(s). Worry about being overlooked is understandable, but repeated accusations can make a partner defensive. Try describing your feelings and a concrete request instead.","今月、責めたり圧力をかけたり、気持ちを否定する返答を"+press+"回選びました。不安は自然な感情ですが、繰り返し責めると相手は防御的になりやすくなります。気持ちと具体的な希望を伝えてみましょう。"),"Arriaga et al. (2018)");
@@ -215,5 +224,5 @@ const Psychology26=(()=>{
   push(3,L("一个月不是一生","One month is not a lifetime","一か月は一生ではない"),L("一次好或坏的经历可能改变当下安全感，但不少变化会逐渐回落；只有部分经历与持久变化有关。无论结局如何，都不说明你或恋人注定是什么依恋类型。现实关系是否继续，也不由依恋分数决定。","One good or bad experience may shift felt security, but many changes fade; some are associated with lasting change. Your ending does not establish anyone's attachment style or determine whether a real relationship should continue.","一度の良い・悪い経験はその時の安心感に影響しても、多くの変化は次第に戻ります。持続する変化もありますが、結末で誰かの愛着タイプや現実の関係の継続を判断することはできません。"),"Fraley et al. (2021)");
   return rows.sort((a,b)=>b.priority-a.priority).slice(0,3);
  }
- return {init,evidence,settle,calendar,episodeDay,morningLoad,decorate,choose,bulletin,observe,ending,threat,feedback};
+ return {init,evidence,settle,calendar,episodeDay,morningLoad,decorate,choose,bulletin,observe,ending,threat,feedback,careTrust};
 })();
