@@ -601,3 +601,51 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 #map .sky-scene[data-sky-period="night"] .sky-cloud{color:#b3c1cc;opacity:.24}
 #map .sky-scene[data-sky-period="night"][data-sky-wet="true"] .sky-cloud{color:#a7b5c0;opacity:.64}
 @media(prefers-reduced-motion:reduce){#map svg.sky-star{animation:none!important}}
+
+/* V4.37: coordinated colored-pencil worlds and visiting animals. */
+#map .city-backdrop,#map .detail-backdrop,#map .kayo-room-art,#map .interior-backdrop{filter:saturate(.96) contrast(.97)}
+#map .place svg{filter:drop-shadow(1px 2px 0 #8e7a5c20) saturate(.96);transform-origin:50% 80%}
+#map .place:hover svg{transform:rotate(-1.8deg)}
+#map .storybook-road{opacity:.94}
+#map .ground-pencil{opacity:.58}
+#map[data-period="night"] .city-backdrop,#map[data-period="night"] .detail-backdrop,#map[data-period="night"].detail-outdoor .kayo-room-art{filter:brightness(.82) saturate(.87)}
+#map .sky-scene[data-moon-festival="true"] .sky-moon{width:clamp(58px,14%,130px);filter:drop-shadow(0 0 12px #f4e6b95c)}
+#map .moon-festival-label{color:#f9eac5;border-color:#e1cda87d;background:#4b5367c2}
+.visitor-status{position:absolute;left:2%;top:2%;z-index:24;max-width:75%;background:#fff9e9ed;border:1px solid #d2bea2;border-radius:9px 13px 10px 12px;padding:3px 8px;color:#785c46;font-weight:600;font-size:clamp(10px,1.2vw,12px);pointer-events:none}
+.visitor-party{position:absolute;z-index:12;transform:translate(-50%,-85%);width:clamp(72px,20%,170px);text-align:center;pointer-events:none;transition:left 1s ease-in-out,top 1s ease-in-out}
+.visitor-party>span{display:inline-block;background:#fff9e9e8;border:1px solid #d8c5ab;border-radius:9px;padding:1px 6px;font-size:clamp(9px,1.15vw,12px);white-space:nowrap;color:#735b45}
+.visitor-animals{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:0}
+.visitor-animal{width:clamp(24px,39%,58px);height:auto;overflow:visible;margin:0 -2px;transform-origin:center 85%;animation:visitor-breathe 2.9s ease-in-out infinite var(--animal-delay)}
+.visitor-party[data-animal="butterfly"] .visitor-animal{width:27%;animation:visitor-fly 3.6s ease-in-out infinite var(--animal-delay)}
+.visitor-party[data-animal="butterfly"] .visitor-wing{transform-box:fill-box;transform-origin:100% 50%;animation:visitor-wing .44s ease-in-out infinite alternate}
+.visitor-party[data-animal="butterfly"] .right-wing{transform-origin:0 50%}
+.visitor-party[data-animal="dog"] .visitor-tail,.visitor-party[data-animal="monkey"] .visitor-tail{transform-box:fill-box;transform-origin:10% 80%;animation:visitor-tail .62s ease-in-out infinite alternate}
+.visitor-party[data-animal="monkey"] .visitor-arm{transform-box:fill-box;transform-origin:90% 90%;animation:visitor-wave .9s ease-in-out infinite alternate}
+.visitor-party[data-animal="panda"] .visitor-bamboo{transform-box:fill-box;transform-origin:50% 90%;animation:visitor-nibble 1.4s ease-in-out infinite}
+.visitor-party[data-animal="elephant"] .visitor-trunk{transform-box:fill-box;transform-origin:10% 10%;animation:visitor-wave 1.7s ease-in-out infinite alternate}
+.visitor-party[data-animal="dragon"] .visitor-animal{animation:visitor-dragon 3.8s ease-in-out infinite var(--animal-delay)}
+.visitor-party[data-animal="penguin"] .visitor-animal,.visitor-party[data-animal="duck"] .visitor-animal{animation:visitor-waddle .85s ease-in-out infinite var(--animal-delay)}
+.visitor-party[data-animal="rabbit"] .visitor-animal,.visitor-party[data-animal="dog"][data-interacting="true"] .visitor-animal{animation:visitor-hop 1.3s ease-in-out infinite var(--animal-delay)}
+.visitor-effect{position:absolute;width:40%;height:auto;right:-24%;top:19%;pointer-events:none;z-index:5;animation:visitor-effect-wave 1.4s ease-in-out infinite}
+.visitor-effect[data-effect="ball"]{animation:visitor-ball 1.8s ease-in-out infinite}
+.visitor-effect[data-effect="splash"]{animation:visitor-splash 1.3s ease-out infinite}
+.visitor-effect[data-effect="flutter"]{animation:visitor-fly 1.7s ease-in-out infinite}
+.visitor-effect[data-effect="spiral"]{animation:visitor-dragon 2s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="wave"] img{animation:visitor-waddle .9s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="waddle"] img{animation:visitor-waddle .85s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="hop"] img,#map .resident-sprite:not(.walking)[data-visitor-effect="ball"] img{animation:visitor-hop 1.3s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="spiral"] img{animation:visitor-dragon 2s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="flutter"] img,#map .resident-sprite:not(.walking)[data-visitor-effect="splash"] img,#map .resident-sprite:not(.walking)[data-visitor-effect="bamboo"] img{animation:visitor-breathe 1.7s ease-in-out infinite}
+@keyframes visitor-breathe{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes visitor-fly{0%,100%{transform:translate(-3px,-7px) rotate(-7deg)}50%{transform:translate(4px,-20px) rotate(8deg)}}
+@keyframes visitor-wing{from{transform:scaleX(.43)}to{transform:scaleX(1)}}
+@keyframes visitor-tail{from{transform:rotate(-12deg)}to{transform:rotate(17deg)}}
+@keyframes visitor-wave{from{transform:rotate(-11deg)}to{transform:rotate(18deg)}}
+@keyframes visitor-nibble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(9deg)}}
+@keyframes visitor-dragon{0%,100%{transform:translate(-5px,0) rotate(-7deg)}25%{transform:translate(0,-10px) rotate(5deg)}50%{transform:translate(8px,-4px) rotate(9deg)}75%{transform:translate(0,2px) rotate(-3deg)}}
+@keyframes visitor-waddle{0%,100%{transform:rotate(-7deg) translateX(-2px)}50%{transform:rotate(7deg) translateX(2px)}}
+@keyframes visitor-hop{0%,65%,100%{transform:translateY(0)}25%{transform:translateY(-8px)}45%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes visitor-effect-wave{0%,100%{transform:rotate(-8deg);opacity:.7}50%{transform:translateY(-5px) rotate(8deg);opacity:1}}
+@keyframes visitor-ball{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(17px,-21px) rotate(160deg)}}
+@keyframes visitor-splash{0%{transform:translateY(4px) scale(.6);opacity:.25}45%{transform:translate(8px,-11px) scale(1.15);opacity:.95}100%{transform:translate(13px,5px) scale(.9);opacity:.15}}
+@media(prefers-reduced-motion:reduce){.visitor-party,.visitor-party *,.visitor-effect,#map .resident-sprite[data-visitor-effect]:not([data-visitor-effect=""]) img{animation:none!important;transition:none!important}}
