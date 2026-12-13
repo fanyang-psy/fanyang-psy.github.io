@@ -73,3 +73,5 @@
 @keyframes world-fall{from{transform:translate(0,-10px) rotate(0)}to{transform:translate(var(--drift),420px) rotate(90deg)}}
 .map.interior[data-period="dawn"] .room-sky{fill:#f0cba6}.map.interior[data-period="dusk"] .room-sky{fill:#e7b7ac}.map.interior[data-period="night"] .room-sky{fill:#779bc9}.map.interior[data-season="autumn"] .room-hills{fill:#c9a46c}.map.interior[data-season="winter"] .room-hills{fill:#e6eee7}.map.interior[data-weather="rain"] .room-sky{fill:#b1c7d5}.map.interior[data-weather="snow"] .room-sky{fill:#dbe7ea}
 @media(prefers-reduced-motion:reduce){.weather-particle{animation:none;display:none}}
+
+.castle-relation{margin:10px 0;padding:9px 10px;background:#f8ede3;border:1px solid #e8d2c1;border-radius:10px}.castle-relation>div:first-child{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:12px;color:#936c66}.castle-relation .meter{margin-top:5px}.castle-relation .meter i{background:#ce948f}
