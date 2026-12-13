@@ -949,3 +949,10 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 @keyframes personal-focus{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg) translateY(1px)}}
 @keyframes personal-bounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px) rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){#map .personal-prop,#map [data-motion^="personal-"] img{animation:none!important}}
+
+/* V4.63: different functional interiors retain the same warm pencil texture. */
+#map .functional-interior{filter:saturate(1.03);opacity:1}
+#map .interior-doodles{filter:saturate(1.08);pointer-events:none}
+#map .detail-props{stroke-linejoin:round;stroke-linecap:round}
+#map.detail-indoor .detail-resident{filter:drop-shadow(0 1px 1px #89674d26)}
+#map .kayo-room-art{stroke-linejoin:round;stroke-linecap:round}
