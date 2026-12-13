@@ -1017,14 +1017,14 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 @keyframes santa-takeoff-bob{from{transform:translateY(1px) rotate(-8deg)}to{transform:translateY(-4px) rotate(-12deg)}}
 .santa-flight-trail{display:none;position:absolute;top:53%;right:78%;width:68%;height:32%;pointer-events:none;transform:scaleX(var(--santa-facing,1))}
 #map .visitor-party[data-animal="santa"][data-santa-phase="parade"] .santa-flight-trail,#map .visitor-party[data-animal="santa"][data-santa-phase="depart"] .santa-flight-trail{display:block}
-.santa-flight-trail i{position:absolute;left:calc(var(--trail-i)*9%);top:calc(mod(var(--trail-i),3)*25%);width:14%;animation:santa-trail 1s ease-in-out infinite;animation-delay:calc(var(--trail-i)*-.13s)}
+.santa-flight-trail i{position:absolute;left:calc(var(--trail-i)*9%);top:25%;width:14%;animation:santa-trail 1s ease-in-out infinite;animation-delay:calc(var(--trail-i)*-.13s)}
 .santa-flight-trail svg{display:block;width:100%;height:auto}
 @keyframes santa-trail{0%,100%{opacity:.25;transform:translate(-12px,4px) scale(.55) rotate(12deg)}50%{opacity:1;transform:translate(0,-3px) scale(1) rotate(55deg)}}
 /* Temporary Santa presents are separate decorative layers, never replacing furnishings. */
 .santa-room-decor{position:absolute;inset:0;pointer-events:none;z-index:9}
 .santa-gift-decoration{pointer-events:none;box-sizing:border-box}
 .santa-gift-decoration svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #8b66542a)}
-.santa-room-decor .gift-room{position:absolute;width:clamp(33px,10%,90px);left:calc(8% + mod(var(--gift-i),7)*13%);top:calc(27% + mod(var(--gift-i),2)*9%);transform:translateX(-50%)}
+.santa-room-decor .gift-room{position:absolute;width:clamp(33px,10%,90px);left:var(--gift-x);top:var(--gift-y);transform:translateX(-50%)}
 .santa-building-gifts{position:absolute;inset:5% 1% 18%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;pointer-events:none;z-index:4}
 .santa-building-gifts .gift-building{width:36%;max-width:58px}
 .santa-building-detail{position:absolute;top:14%;left:20%;right:20%;display:flex;gap:5px;justify-content:center;pointer-events:none;z-index:8}
