@@ -2,7 +2,7 @@
  * No network calls. Existing game supplies translations, escaping and buttons.
  */
 const Town25=(()=>{
-const tr=(a,b,c)=>[a,b,c][l],N=()=>Narrative25;
+const tr=(a,b,c)=>Story15.copy([a,b,c][l],l,s?.cfg||{short15:true}),N=()=>Narrative25;
 const text=(x)=>esc(x??"");
 const motifs=[
  '<path d="M0-18 5-5 19-5 8 4 12 18 0 10-12 18-8 4-19-5-5-5Z"/>',
