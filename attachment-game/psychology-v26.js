@@ -12,7 +12,7 @@ const Psychology26=(()=>{
  function evidence(s,self,trust,d=s.day){
   const p=s.psych26;if(!p||d>=29)return;
   const day=p.daily[d]||(p.daily[d]=[[0,0],[0,0]]);
-  [self,trust].forEach((v,j)=>{if(v>0)day[j][0]=1;if(v<0)day[j][1]=1;});
+  [self,trust].forEach((v,j)=>{const weight=s.cfg.traits269?Math.min(2,Math.abs(v)):1;if(v>0)day[j][0]=Math.max(day[j][0],weight);if(v<0)day[j][1]=Math.max(day[j][1],weight);});
  }
  function settle(s,d=s.day){
   const p=s.psych26;if(!p||p.settled.includes(d))return;p.settled.push(d);
@@ -20,9 +20,10 @@ const Psychology26=(()=>{
   daily.forEach(([good,bad],j)=>{
     if(good&&!bad)(j===0?p.growthEvidence:p.trustEvidence).push(d);
     p.credit[j]+=good-bad;
-    if(Math.abs(p.credit[j])>=4){
-      const sign=Math.sign(p.credit[j]);p.credit[j]-=sign*4;
-      s.stats[j+1]=clamp(s.stats[j+1]-sign*2,Math.max(0,p.initial[j]-14),Math.min(100,p.initial[j]+14));
+    const threshold=s.cfg.traits269?3:4,limit=s.cfg.traits269?18:14;
+    if(Math.abs(p.credit[j])>=threshold){
+      const sign=Math.sign(p.credit[j]);p.credit[j]-=sign*threshold;
+      s.stats[j+1]=clamp(s.stats[j+1]-sign*2,Math.max(0,p.initial[j]-limit),Math.min(100,p.initial[j]+limit));
     }
   });
  }
@@ -117,6 +118,21 @@ const Psychology26=(()=>{
     if(sat>0&&t>85)sat=Math.max(0,sat-1);
     if(sat<0&&t<15)sat=Math.min(0,sat+1);
     s.stats[0]=clamp(u+sec);s.stats[3]=clamp(t+sat);s.load=clamp(stress+work);
+    if(s.cfg.traits269){
+      // ASEM: only experiences with clear self-model or other-model relevance.
+      if(harmful(key)){if([11,17,26].includes(d)||s.moments[d]){self=2*-1;trust=2*-1;}}
+      else {
+        if([8,10,14,18,23,25].includes(d)&&["esteem","growth"].includes(key))self=Math.max(self,d===18?2:1);
+        if(d===5&&key==="depend")trust=Math.max(trust,1);
+        if(d===7&&key==="full")trust=2;
+        if(d===13&&["depend","repair"].includes(key))trust=2;
+        if(d===20&&["growth","esteem"].includes(key))self=2;
+        if(d===20&&key==="depend")trust=1;
+        if(d===21&&key==="growth")trust=Math.max(trust,1);
+        if(d===26&&key==="repair"&&!sc.remote)trust=Math.max(trust,1);
+        if(d===27&&["repair","safe"].includes(key))trust=Math.max(trust,1);
+      }
+    }
     evidence(s,self,trust,d);
   }
   s.history.push({i,extra:"",prev,load:stress,delta:s.stats.map((n,j)=>n-prev[j]),after:s.stats.slice(),pair:[s.stats[1],s.stats[2],...s.partner,s.stats[3]]});
@@ -163,13 +179,14 @@ const Psychology26=(()=>{
   if(ctx.mode===0){
     const k=ctx.sc.choices[ctx.i][0];
     if(harmful(k))changeStability(s,-3);
-    if(d===7&&st.choices[1]===0)changeStability(s,2);
-    if(d===15&&st.choices[1]===0&&ctx.i===0)changeStability(s,3);
+    if(d===7&&st.choices[1]===0){changeStability(s,2);if(s.cfg.traits269)evidence(s,0,1,d);}
+    if(d===15&&st.choices[1]===0&&ctx.i===0){changeStability(s,3);if(s.cfg.traits269)evidence(s,0,1,d);}
     if(st.repaired.length>(ctx.repairedBefore??st.repaired.length)){changeStability(s,3);evidence(s,0,1,d);}
     if(d===13&&["repair","depend","date"].includes(k))changeStability(s,2);
     if(d===26&&ctx.sc.remote){changeStability(s,-6);if(!st.unresolved.includes(d))st.unresolved.push(d);}
   }
   if(ctx.mode===6&&ctx.i===2)changeStability(s,-2);
+  if(s.cfg.traits269&&ctx.mode===6&&ctx.i===0){const date=s.dates[d];if(date?.twist&&[3,18].includes(date.i))evidence(s,1,0,d);if(date?.twist&&[0,2,4,7].includes(date.i))evidence(s,0,1,d);}
   if(ctx.mode===5&&ctx.i===2)changeStability(s,-1);
   if(ctx.mode===4&&entry.initiative===3)changeStability(s,1); // clear scheduling information, not rejection penalty
  }
