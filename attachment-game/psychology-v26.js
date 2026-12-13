@@ -79,7 +79,7 @@ const Psychology26=(()=>{
     }
   }
   // Two-stage threat detection and resource-dependent disengagement, depicted rather than diagnosed.
-  if(!remote&&d!==15&&d!==29&&threat(s,d)&&s.stats[2]>=48&&s.cfg.luck[d]<Math.min(60,s.stats[2]-20)){
+  if(!remote&&d!==15&&d!==29&&[1,6,11,13,17,20,27].includes(d)&&threat(s,d)&&s.stats[2]>=48&&s.cfg.luck[d]<Math.min(60,s.stats[2]-20)){
     const strain=s.load>=48;
     body=join(body,strain?L("恋人飞快地看了你一眼，想装作没事，低头忙自己的事情。可今天已经忙得焦头烂额，过了一会儿又忍不住问：“你刚刚……是不是有点生我的气？”","Your partner glances at you and tries to focus on something else. Already overwhelmed today, they look back and ask, “Were you… a little upset with me just now?”","恋人は一瞬あなたを見て、何でもないふりで手元に集中しようとする。でも今日は余裕がなく、また顔を上げて尋ねる。「さっき……少し怒ってた？」"):L("恋人飞快地看了一眼你的表情，手上的动作顿了一下，随即低头继续做自己的事。“没事，我自己缓一会儿就好。”","Your partner glances at your expression, pauses, then looks down and returns to what they were doing. “It's fine. I'll take a moment on my own.”","恋人は一瞬あなたの表情を見て手を止め、すぐに手元の作業に戻る。「大丈夫。少し一人で落ち着くね」"));
   }
