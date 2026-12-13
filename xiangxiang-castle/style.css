@@ -447,3 +447,11 @@ dialog{max-width:min(580px,calc(100vw - 24px));width:100%;max-height:calc(100dvh
 .map.kayo-interior .detail-presence{z-index:7;top:1%;right:2%}
 .kayo-dialogue{position:absolute;top:8%;left:25%;right:25%;z-index:8;padding:4px 7px;border-radius:8px;background:#fffae9ef;color:#53634f;font-size:clamp(10px,1.3vw,13px);line-height:1.2;text-align:center;pointer-events:none}
 @media(max-width:480px){.map.kayo-world .place{height:20%;width:37%}.map.kayo-world .resident-sprite{width:clamp(30px,10%,52px)}.map.kayo-interior .detail-resident{width:clamp(25px,10%,44px)}.map.kayo-interior .detail-resident .sprite-bubble{max-width:57px;font-size:9px}.kayo-dialogue{left:16%;right:16%;font-size:10px}.map.kayo-interior .detail-resident span{font-size:10px}}
+
+/* Keep the Kayo crowd readable without letting large speech bubbles cover neighbors. */
+#map.kayo-world:not(.place-detail) .sprite.resident-sprite{width:clamp(25px,7%,52px)}
+#map.kayo-interior.place-detail .detail-resident{width:clamp(27px,8%,65px)}
+#map.kayo-world[data-kayo-crowd="true"] .sprite-bubble,#map.kayo-interior[data-kayo-crowd="true"] .sprite-bubble{display:none}
+#map.kayo-world[data-kayo-crowd="true"] .sprite.selected .sprite-bubble,#map.kayo-interior[data-kayo-crowd="true"] .sprite.selected .sprite-bubble{display:block}
+#map.kayo-world .sprite span,#map.kayo-interior .sprite span{font-size:clamp(9px,1.2vw,11px);padding:0 3px}
+@media(max-width:480px){#map.kayo-world:not(.place-detail) .sprite.resident-sprite{width:clamp(23px,7.5%,37px)}#map.kayo-interior.place-detail .detail-resident{width:clamp(23px,8%,42px)}}
