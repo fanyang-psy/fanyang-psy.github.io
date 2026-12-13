@@ -192,6 +192,16 @@ const Psychology26=(()=>{
  }
  function ending(s){
   const st=s.story,p=s.psych26,[u,a,v,t]=s.stats,z=p.stability,recent=st.unresolved.filter(d=>d>=15).length;
+  if(s.cfg.finale270){
+   if(st.absent)return 5;
+   if(st.future===3)return 1;
+   const conflictChance=Math.max(.08,Math.min(.85,.30+(a-35)*.009+(40-t)*.008+(40-z)*.006));
+   if(st.hurt>=4&&recent>=2&&t<45&&z<48&&(s.cfg.luck[29]+100)/201<conflictChance)return 4;
+   if(t<28&&z<45)return 1;
+   if(st.future===2||t<48||z<42||u<30||st.unresolved.length>=3&&z<54)return 3;
+   if(st.future===1&&t>=75&&u>=60&&z>=56&&st.unresolved.length<=1&&st.growth>=1&&(a+v<=105||t>=88))return 2;
+   return 0;
+  }
   if(st.absent)return 9;
   if(st.future===3)return 6;
   if(st.hurt>=5&&recent>=3&&t<39&&z<42)return 8;
@@ -226,6 +236,8 @@ const Psychology26=(()=>{
   const push=(priority,head,body,ref)=>rows.push({priority,head,body,ref});
   const care=eps.find(e=>e.id==="daycare");
   if(care)push(10,L("一句普通的问候也能传递关心","A simple question can convey care","何気ない質問も気遣いになる"),L(care.i===0?"你主动问起恋人的一天，为对方留下了自由分享的空间。研究发现，信任相对较低的人尤其能从这种低威胁的关心中感受到被在意。持续真诚地倾听，比追求一次问候的效果更重要。":care.i===1?"你分享了自己的日常，这也是一种连接方式。下次不妨也主动问问恋人的经历：对信任相对较低的人，这样的低威胁邀请尤其可能传递关心。":"你要求恋人汇报昨天的行踪。主动问候与要求交代不同：让对方决定分享多少，才更接近研究中的低威胁关心。",care.i===0?"You asked about your partner's day and left room for voluntary sharing. Studies suggest this subtle signal of care is especially meaningful for relatively lower-trust people. Keep listening sincerely rather than expecting one question to change the relationship.":care.i===1?"Sharing your own day is a way to connect. Try also asking about your partner's experiences: this low-threat invitation may convey care especially to relatively lower-trust people.":"You asked your partner to report their whereabouts. A caring question differs from a demand: let your partner decide how much to share.",care.i===0?"恋人の一日を尋ね、自由に話せる余地を残しました。比較的信頼が低い人には、このさりげない気遣いが特に伝わりやすいことが示されています。一度の質問より、誠実に耳を傾け続けることが大切です。":care.i===1?"自分の日常を話すこともつながりです。恋人の経験も尋ねてみましょう。比較的信頼が低い人には、負担の少ない問いかけが特に気遣いを伝えやすいかもしれません。":"恋人に昨日の行動を報告するよう求めました。気遣いの質問と報告の要求は違います。何をどこまで話すかは相手に委ねましょう。"),"Cortes & Wood (2019)");
+  const jealousy=eps.find(e=>e.id==="jealousy");
+  if(jealousy)push(11,L("事实和猜测之间","Between facts and assumptions","事実と推測の間"),L(jealousy.i===2?"你曾把一条暧昧消息理解为背叛，并要求查看手机。感到不安可以理解，但线索并不等于证据。表达担忧、协商边界，比强迫证明清白更有助于沟通。":jealousy.i===1?"你先给自己一点时间平复情绪。暂时停下来可以帮助调节情绪，但之后仍需要回到真正让你不安的问题。":"你表达了自己的不安，也给恋人解释的空间。依恋安全并非盲目信任，而是能够区分事实与推测，诚实讨论彼此的边界。",jealousy.i===2?"You treated an ambiguous message as proof of betrayal and demanded to see the phone. Unease is understandable, but a cue is not proof. Discuss concerns and boundaries rather than demand proof of innocence.":jealousy.i===1?"You took time to settle your feelings. A pause may help regulate emotion, but it matters to return to the concern later.":"You expressed your unease while allowing your partner to explain. Security is not blind trust; distinguish facts from assumptions and discuss boundaries honestly.",jealousy.i===2?"曖昧な通知を裏切りの証拠と捉え、スマホを見せるよう求めました。不安は自然でも、手がかりは証拠とは限りません。潔白の証明を求めるより、心配や境界線を話し合いましょう。":jealousy.i===1?"気持ちを落ち着かせる時間を取りました。一時停止は感情調整に役立ち得ますが、あとで心配事に戻ることも大切です。":"不安を伝え、相手が説明できる余地を残しました。安心感は盲目的な信頼ではなく、事実と推測を区別し、境界線を話し合うことにも関わります。"),"Arriaga et al. (2018); Chun et al. (2015)");
   const wallpaper=eps.find(e=>e.id==="wallpaper");
   if(wallpaper)push(9,L("日常里的关系象征","Everyday symbols of connection","日常のつながりの象徴"),L(wallpaper.i===2?"你曾要求恋人也用你的照片来证明爱。锁屏可以是亲密的象征，却不必成为考验。研究发现添加照片并未提高依恋安全感；已有照片被移除时才观察到下降。":"你们聊起了手机锁屏上的照片。日常的小象征可以承载珍惜，但不必变成证明爱情的任务。研究发现添加照片并未提高依恋安全感；已有照片被移除时才观察到下降。",wallpaper.i===2?"You asked for a matching lock screen as proof of love. A photo can symbolize closeness without becoming a test. Research found no security gain from adding photos, but declines after removing existing ones.":"You shared a moment about a lock-screen photo. Small reminders can carry affection without becoming a test of love. Research found no security gain from adding photos, but declines after removing existing ones.",wallpaper.i===2?"同じ壁紙を愛情の証明として求めました。写真は親密さの象徴であっても、試しにする必要はありません。研究では写真の追加で安心感は高まらず、既存の写真の削除で低下しました。":"ロック画面の写真について話しました。日常の象徴は愛情を伝えられますが、証明の課題にする必要はありません。研究では写真の追加で安心感は高まらず、既存の写真の削除で低下しました。"),"Conroy & Fraley (2026)");
   if(press>0)push(10+Math.min(press,6),L("别让担心变成指责","When worry becomes blame","不安を非難に変えない"),L("这个月你有 "+press+" 次选择了施压、责问或否定式回应。担心被忽略很正常，但反复质问可能让对方更防御，也更难得到真正的安慰。试着说清自己的感受与具体请求，例如：‘我有点失落，下次能提前告诉我吗？’","You chose a pressuring, blaming or dismissive response "+press+" time(s). Worry about being overlooked is understandable, but repeated accusations can make a partner defensive. Try describing your feelings and a concrete request instead.","今月、責めたり圧力をかけたり、気持ちを否定する返答を"+press+"回選びました。不安は自然な感情ですが、繰り返し責めると相手は防御的になりやすくなります。気持ちと具体的な希望を伝えてみましょう。"),"Arriaga et al. (2018)");
