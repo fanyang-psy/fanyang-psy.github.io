@@ -971,3 +971,7 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 .morph-choice img{width:min(100%,82px);aspect-ratio:1;object-fit:contain}
 .morph-choice small{font-size:11px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){#map .morph-aura{animation:none!important;opacity:.25}}
+
+/* V4.65: original + three transformation designs. */
+.morph-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:420px){.morph-gallery{gap:4px}.morph-choice{padding:3px}.morph-choice small{font-size:10px}}
