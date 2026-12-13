@@ -28,12 +28,16 @@ const Psychology26=(()=>{
  }
  function changeStability(s,n){s.psych26.stability=clamp(s.psych26.stability+n,10,90);}
  function calendar(luck){
-  // One incident per week; all topics remain available across seeds.
-  const days=Array(30).fill(-1),pool=[0,1,2,3,4,5];
-  [2,8,16,23].forEach((start,i)=>{const v=luck[i+3]+100,k=v%pool.length;const topic=pool.splice(k,1)[0];days[start+(luck[12+i]+100)%3]=topic*2+(luck[20+i]+100)%2;});
+  // Ten distinct bulletins, with at least one of each of the six topics.
+  // Each three-day window contains one bulletin, avoiding episode days and milestones.
+  const days=Array(30).fill(-1),chosen=[],remaining=[];
+  for(let k=0;k<6;k++){const variant=(luck[k]+100)%2;chosen.push(2*k+variant);remaining.push(2*k+1-variant);}
+  const shuffle=(arr,offset)=>{for(let i=arr.length-1;i>0;i--){const j=(luck[(i+offset)%30]+100)%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+  chosen.push(...shuffle(remaining,9).slice(0,4));shuffle(chosen,17);
+  for(let i=0;i<10;i++){let candidates=[3*i,3*i+1].filter(d=>d!==0&&![6,13,20,27].includes(d));days[candidates[(luck[20+i]+100)%candidates.length]]=chosen[i];}
   return days;
  }
- function episodeDay(s,d=s.day){return [3+(s.cfg.luck[6]+100)%2,9+(s.cfg.luck[7]+100)%2,16+(s.cfg.luck[8]+100)%2,24+(s.cfg.luck[9]+100)%2].includes(d);}
+ function episodeDay(s,d=s.day){return (d+1)%3===0;}
  function morningLoad(s){return clamp(s.load*.64+10+(s.cfg.luck[s.day]+100)*.07+(s.day===13?10:0));}
  function decorate(s,d,base){
   if(!base||s.history[d]?.narrativeScene)return base;
@@ -83,7 +87,6 @@ const Psychology26=(()=>{
       if(key==="soft")work=0;
       if((d===7&&key==="growth")||(d===10&&key==="esteem")||(d===13&&key==="growth")||(d===16&&key==="growth")||([18,20].includes(d)&&["esteem","growth"].includes(key)))self=1;
       if(d===13&&["depend","repair","date"].includes(key))trust=1;
-      if(d===27&&key==="repair"&&s.story.unresolved.length)trust=1;
       if(d===1&&key==="repair")sat=1; // a promise is not yet a fulfilled promise
       // Personal space and clear boundaries may be beneficial without trait credit.
       if(d===11&&key==="soft"){sec=2+Math.round(v*.02);sat=1;}
@@ -118,11 +121,10 @@ const Psychology26=(()=>{
     const k=ctx.sc.choices[ctx.i][0];
     if(harmful(k))changeStability(s,-3);
     if(d===7&&st.choices[1]===0)changeStability(s,2);
-    if(d===15&&st.choices[1]===0&&ctx.i===0){changeStability(s,3);evidence(s,0,1,d);}
-    if(d===6&&st.repaired.includes(1)&&k==="repair")changeStability(s,3);
+    if(d===15&&st.choices[1]===0&&ctx.i===0)changeStability(s,3);
+    if(st.repaired.length>(ctx.repairedBefore??st.repaired.length)){changeStability(s,3);evidence(s,0,1,d);}
     if(d===13&&["repair","depend","date"].includes(k))changeStability(s,2);
-    if(d===27&&k==="repair"&&st.repaired.length)changeStability(s,3);
-    if(d===26&&ctx.sc.remote){changeStability(s,-6);}
+    if(d===26&&ctx.sc.remote){changeStability(s,-6);if(!st.unresolved.includes(d))st.unresolved.push(d);}
   }
   if(ctx.mode===6&&ctx.i===2)changeStability(s,-2);
   if(ctx.mode===5&&ctx.i===2)changeStability(s,-1);
