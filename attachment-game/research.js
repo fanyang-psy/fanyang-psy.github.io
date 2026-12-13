@@ -1,10 +1,10 @@
-// Public-facing research notes in Chinese, English and Japanese. Original references retained.
+// Public-facing research notes. Copyright 2026 Fan Yang.
 const RESEARCH = [
   {
     "title": [
-      "一句安心的话，和许多次的陪伴",
-      "One kind word, many small moments",
-      "ひとことの安心と、日々の積み重ね"
+      "依恋安全感如何改变？自尊、信任与恋人的回应",
+      "How attachment security changes: self-worth, trust and partner responses",
+      "愛着の安心感はどう変わる？ 自尊感情・信頼・恋人の応答"
     ],
     "text": [
       "一句“我在”就可能让人暂时安心。依恋安全感增强模型（ASEM）还提出，反复获得有利于自我价值和信任他人的经验，可能逐渐改变依恋中的不安全感。",
@@ -31,9 +31,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "那一眼，怎么忘不掉？",
-      "Why does that look linger?",
-      "あの表情が頭から離れない"
+      "依恋回避与威胁线索：为什么有人会沉默或转移注意？",
+      "Attachment avoidance and threat cues: silence and shifting attention",
+      "親密性回避と脅威の手がかり：沈黙と注意の回避"
     ],
     "text": [
       "Chun 等人的实验发现，回避亲密倾向较高的人会迅速注意到轻蔑表情，随后尝试移开注意力；同时需要记住较多信息时，更难完成这一过程。这是关于威胁警觉与努力性注意脱离的研究。",
@@ -60,9 +60,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "帮多少，刚刚好？",
-      "How much help feels right?",
-      "どこまで手伝う？"
+      "依恋回避与伴侣帮助：为什么帮得多不一定更好？",
+      "Attachment avoidance and practical support: why more is not always better",
+      "親密性回避と恋人の援助：多ければよいとは限らない理由"
     ],
     "text": [
       "第 4 天和第 11 天，伴侣同意让你帮忙。研究发现，回避亲密的倾向较高的人得到的实际帮助从少量增至中等时，往往更苦恼，从中等增至充分时，苦恼反而减轻。这条曲线只用于分担任务，不能照搬到情感安慰上。",
@@ -89,9 +89,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "我刚才想说什么？",
-      "What was I trying to say?",
-      "本当は、何を伝えたい？"
+      "依恋安全感、正念与自我概念清晰性：安心如何帮助我们理解自己？",
+      "Attachment security, mindfulness and self-concept clarity",
+      "愛着の安心感・マインドフルネス・自己概念の明確性"
     ],
     "text": [
       "实验中，唤起安全感的人比唤起忧虑被弃的倾向的人更清楚自己是怎样的人。留意自己当下在做什么，可能部分解释了这项自评差异。游戏把这个发现写进了对话。练习觉察后，有些场景会多出一句表达心里话的选项。",
@@ -118,9 +118,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "还没发生的温暖",
-      "A warm moment yet to come",
-      "これから出会うぬくもり"
+      "回忆过去与想象未来：如何唤起一时的安心感？",
+      "Remembering the past and imagining the future to activate felt security",
+      "過去の回想と未来の想像：一時的な安心感の喚起"
     ],
     "text": [
       "和回忆独自购物相比，回想曾被支持的时刻，或想象未来与亲近的人共度的美好时光，都让参与者在当下感到更安心。研究没有发现两种方式有显著差异。游戏里，回忆和想象都能暂时提升安全感，不会直接改变焦虑或回避。",
@@ -147,9 +147,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "明天，你还会来吗？",
-      "Will you be here tomorrow?",
-      "明日も来てくれる？"
+      "同性恋爱与依恋：对关系未来稳定性的期待为何重要？",
+      "Attachment in same-sex relationships: perceived relationship stability",
+      "同性間の恋愛と愛着：関係の安定性についての認知"
     ],
     "text": [
       "在上海男同性恋者和男异性恋者的调查中，越觉得关系能稳定持续的人，忧虑被弃的倾向和回避往往越低。调查无法确定因果。游戏里，守约、反复失约，以及随机出现的同性婚姻制度或舆论变化，都会影响对关系的信心，进而影响焦虑和回避。任何性别组合都不会因此受到额外惩罚。",
@@ -176,9 +176,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "小镇上的风雨",
-      "When the town faces trouble",
-      "町に変化が訪れたら"
+      "社会环境与依恋：跨42个国家和地区的研究",
+      "Socioecological correlates of attachment across 42 countries and regions",
+      "社会環境と愛着：42の国・地域を対象とした研究"
     ],
     "text": [
       "在 42 个国家和地区，某些传染病越流行，平均忧虑被弃的倾向越高，长期气候越严苛，平均忧虑被弃的倾向反而越低。考虑社会逆境后，两项关联都减弱了。回避没有一致规律。跨国结果无法预测个人反应。游戏中，疫情或短期极端天气影响安全感、累积焦虑压力，属于剧情创作。",
@@ -205,9 +205,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "陪我坐坐，还是搭把手？",
-      "Sit with me or lend a hand?",
-      "そばにいてほしい？　手伝ってほしい？"
+      "成人依恋的社会生态学：环境压力如何影响支持需求？",
+      "The socioecology of adult attachment: environmental demands and support",
+      "成人愛着の社会生態学：環境の負担と支援のニーズ"
     ],
     "text": [
       "成人依恋的社会生态模型认为，生活环境可能影响人们对支持方式的期待。情感支持是倾听、理解和陪伴；实际支持是帮忙处理具体问题。游戏中鱼灯破损的场景，让恋人根据忙碌程度出现不同的需求。",
@@ -234,9 +234,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "一件事，会影响多久？",
-      "How long does a change last?",
-      "出来事の影響はいつまで？"
+      "生活事件与依恋变化：一次经历会产生长期影响吗？",
+      "Life events and attachment change: can experiences have lasting effects?",
+      "生活上の出来事と愛着の変化：長期的な影響はあるか"
     ],
     "text": [
       "Fraley 等人追踪了 25 类生活事件。许多变化逐渐减弱，但有些影响持续更久。伴侣争吵与较持久的恋爱忧虑被弃的倾向、回避升高相关，离职与较持久的焦虑升高相关。当事人怎样理解经历也很重要。游戏选取其中一部分，把数月的变化压缩进 30 天。关键日的分支和安全感调节幅度属于游戏设计。",
@@ -263,9 +263,9 @@ const RESEARCH = [
   },
   {
     "title": [
-      "为什么每天的心情不一样？",
-      "Why does each day feel different?",
-      "日によって気分が変わるのは？"
+      "依恋与正念的时间变化：每周日记研究告诉了我们什么？",
+      "Attachment and mindfulness over time: findings from a weekly diary study",
+      "愛着とマインドフルネスの時間的変化：週次日誌研究の知見"
     ],
     "text": [
       "Yang、Ren 与 Oshio 的周记研究考察对亲密朋友的依恋与每周正念。忧虑被弃或回避亲密的倾向越高，有觉知地行动的起点越低，随后上升得越快。研究没有直接测量每日恋爱安全感。",
