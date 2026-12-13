@@ -873,7 +873,10 @@ function normalizeDoctorateMemory(){
 
 const destinationEngravings={"维也纳":{"hall":"M9 43 50 17 91 43H9ZM18 47v32m21-32v32m22-32v32m21-32v32M9 82h82M34 13h32","poster":"M18 15h64v59H18ZM26 26h48M26 36h20v25H26Zm29 0h18m-18 9h18m-18 9h18M31 74l-8 16m46-16 8 16","cafe":"M18 34h54v25q0 23-27 23T18 59ZM72 39h8q16 0 9 14-5 10-17 10M10 86h80M32 27q-7-8 0-17m15 17q-7-8 0-17m15 17q-7-8 0-17","palace":"M6 43h88v38H6ZM7 43l12-15h18l13-14 13 14h18l13 15M24 50v16m13-16v16m26-16v16m13-16v16M44 81V59h12v22","park":"M7 77q22-9 43 0t43 0M50 72V38M50 38Q20 25 38 10q14-7 22 9 20 3 16 20-7 15-26-1M13 58h21v11H13Zm3 11v10m15-10v10","inn":"M14 39 50 13 86 39V82H14ZM9 40h82M23 49h18v17H23Zm36 0h18v17H59ZM43 82V60h14v22"},"上海":{"nanjing":"M13 27h74v55H13ZM8 27h84M15 42h70M15 53h70M22 53v29m28-29v29m28-29v29M30 13h40v14H30M39 19h22","yuyuan":"M8 50 50 16 92 50 50 39ZM19 47v25m62-25v25M28 72q22-33 44 0M10 83q20-8 40 0t40 0","bund":"M13 78V45h21v33M9 45 24 32 38 45M45 78V28h13v50M51 28V10M51 22a8 8 0 1 0 0 16a8 8 0 1 0 0-16M51 48a12 12 0 1 0 0 24a12 12 0 1 0 0-24M71 78V37h14v41M5 87q23-6 45 0t45 0","wukang":"M9 83 20 41 50 15 80 41 91 83ZM20 41h60M30 42v41m20-57v57m20-41v41M17 56h66M13 70h74","food":"M12 52h76q-8 29-38 29T12 52ZM22 49q-5-12 7-16 9-15 21-5 16-10 23 4 11 4 6 17M31 17l10 13m13-18-1 14m13-7-5 11M19 87h62","inn":"M17 29h66v55H17ZM11 29h78M30 12h40v17H30ZM28 40h14v13H28Zm30 0h14v13H58ZM28 62h14v13H28Zm30 0h14v13H58Z"},"苏州":{"garden":"M10 54 46 25 82 54 46 43ZM25 50v26m42-26v26M7 85q18-7 35 0t40 0M10 71Q33 48 56 71M75 20q12-10 16 3M83 15v37","pingjiang":"M8 43 27 25 46 43H8Zm46 0 19-18 19 18H54ZM13 43v28h27V43m20 0v28h27V43M48 46l-8 39m12-39 8 39M6 85h88","museum":"M7 43 25 22 42 43 62 17 92 43V79H7ZM14 47h73M20 56h18v15H20Zm42 0h18v15H62ZM43 79V55h14v24","hills":"M21 86h59M38 83l7-56h18l5 56M30 69l26-15 23 15H30Zm5-17 21-14 19 14H35Zm5-17 16-12 14 12H40ZM55 23V9","shantang":"M9 42 27 24 45 42 27 34ZM55 42 73 24 91 42 73 34ZM14 43v23h26V43m20 0v23h26V43M9 78q41-45 82 0M9 85h82M47 24v17m-4-10h8","inn":"M12 41 50 15 88 41 50 32ZM19 41v41h62V41M43 82V57h14v25M30 43v14m40-14v14M25 54h10m30 0h10"},"南浔":{"baijian":"M8 43 22 28 36 43 50 28 64 43 78 28 92 43V69H8ZM18 48v21m19-21v21m27-21v21m19-21v21M4 79q23-6 46 0t46 0M4 89q23-6 46 0t46 0","xiaolian":"M16 78q3-29 29-32 24-5 38 24M49 46V21m0 17Q25 9 19 29q13 18 30 9M49 36q12-24 31-16-2 24-31 16M31 78q14-23 30 0","library":"M12 39 50 13 88 39 50 31ZM18 39v45h64V39M28 49h13v27H28Zm31 0h13v27H59ZM43 49h14v35M31 54v17m35-17v17","river":"M7 70Q50 10 93 70L93 83H75Q50 46 25 83H7ZM11 62Q50 7 89 62M5 91q22-5 45 0t45 0","digang":"M9 77V43l19-15 19 15v34m6 0V33l20-16 20 16v44M22 55h12v22H22Zm45-13h12v16H67ZM6 85q24-8 44 0t44 0","inn":"M12 38 50 16 88 38 50 31ZM18 38v43h64V38M28 50h16v13H28Zm28 0h16v13H56ZM44 81V61h12v20M21 40v16m58-16v16"},"杭州":{"westlake":"M6 67q22-9 44 0t44 0M6 83q22-9 44 0t44 0M18 52q32-39 64 0M21 52h58M35 67l15-19v19ZM29 68h35l-6 7H36","street":"M8 35 50 13 92 35 50 28ZM14 35v49h72V35M22 45h56v13H22ZM30 62v22m20-22v22m20-22v22M12 89h76","hubin":"M10 70q20-7 40 0t40 0M10 83q20-7 40 0t40 0M50 66V12M50 12q12 15 0 30-12-15 0-30ZM24 23q20 8 26 21m26-21q-20 8-26 21","hupao":"M9 75Q31 35 50 75 71 36 91 75M8 88q21-9 42 0t42 0M50 10q-19 26 0 35 19-9 0-35ZM16 45V23m68 22V23","longjing":"M8 82q21-15 42 0t42 0M8 67q21-15 42 0t42 0M8 52q21-15 42 0t42 0M50 52V18M50 35Q17 35 24 12 49 14 50 35ZM50 31Q58 8 80 13 82 35 50 31Z","inn":"M13 43 50 18 87 43 50 35ZM20 43v39h60V43M31 54h14v14H31Zm24 0h14v14H55ZM43 82V62h14v20"},"丽江":{"oldtown":"M10 40 50 12 90 40 50 31ZM19 40v43h62V40M26 48h48M31 53h14v17H31Zm24 0h14v17H55ZM45 83V67h10v16","shuhe":"M7 77q43-57 86 0M7 83h86M18 68Q50 32 82 68M11 30l16-13 16 13H11Zm3 0v20h26V30m35-15v33m-12-20 12-16 12 16","baisha":"M15 81V30Q50 6 85 30v51ZM22 33q28-20 56 0v41H22ZM39 42a11 11 0 1 0 22 0a11 11 0 1 0-22 0M32 70l18-19 18 19","snow":"M5 85 35 33 47 53 70 10 95 85ZM57 35l13-25 15 31-15-7-7 7ZM24 50l11-17 12 20-12-6-7 5","market":"M13 29h74l9 18H4ZM13 47v36h74V47M24 47v36m52-36v36M22 66h56M38 58q12-13 24 0v8H38ZM24 29l-5 18m20-18-2 18m24-18 2 18m16-18 5 18","inn":"M11 38 50 14 89 38 50 30ZM18 38v45h64V38M30 49h14v13H30Zm26 0h14v13H56ZM40 83V67h20v16M18 43h64"},"大理":{"oldtown":"M10 43 50 12 90 43 50 35ZM18 43h64v41H18ZM30 84V63q20-23 40 0v21M26 49h48","erhai":"M5 65q22-8 45 0t45 0M5 83q22-8 45 0t45 0M22 59l30-33v33ZM55 37l17 22H55M18 60h61l-9 12H30ZM13 31l12-12 11 12","xizhou":"M10 36 50 14 90 36 50 29ZM18 37v47h64V37M23 45h54M29 52h15v18H29Zm27 0h15v18H56ZM44 84V63h12v21","shuanglang":"M8 78q20-8 42 0t42 0M13 45 37 22 61 45 37 36ZM19 45v24h36V45M65 66l12-20v20h-12M60 68h28l-6 7H67","cangshan":"M5 83 27 35 42 57 61 20 95 83ZM17 54l10-19 15 22-15-7-6 8M51 39l10-19 15 28-15-8-6 6M5 90h90","inn":"M12 40 50 12 88 40 50 33ZM18 40v44h64V40M25 46h50M25 51h50M31 60h14v13H31Zm24 0h14v13H55ZM44 84V65h12v19"},"昆明":{"cuihu":"M7 69q21-9 43 0t43 0M7 87q21-9 43 0t43 0M18 51q32-34 64 0M21 51h58M23 33q-9-18-17-7m55 0q10-13 18-3m-2 16q11-12 17-3","village":"M6 45 24 17 42 45H6Zm45 0 21-28 22 28H51ZM12 45v38h24V45m21 0v38h30V45M22 61v22m49-22v22","dianchi":"M7 66q21-8 43 0t43 0M7 82q21-8 43 0t43 0M5 50 26 27 48 50M48 50l20-30 27 30M30 13q10-8 20 0m15-4q8-6 15 0","oldstreet":"M7 30h86v55H7ZM10 46h80M14 55v30m22-30v30m28-30v30m22-30v30M25 15h50v15H25ZM33 21h34","food":"M13 56h74q-9 26-37 26T13 56ZM22 52q13-20 28 0 16-20 28 0M38 14l13 36m16-36-8 36M10 88h80","inn":"M12 36 50 14 88 36H12ZM18 36v47h64V36M27 46h17v16H27Zm29 0h17v16H56ZM40 83V66h20v17"}};
 
-function destinationStamp(city,id,name,kind,i){let line=destinationEngravings[city]?.[id];return line?{icon:'<path d="'+line+'"/>',ink:cityInk[city]||'#9a8064',shape:(i+Object.keys(destinationEngravings).indexOf(city))%6}:awardSketch({title:name+' · '+city})}
+function destinationStamp(city,id,name,kind,i){
+ let line=sealOverrides[city+':'+id]||destinationEngravings[city]?.[id],d=sealStyles[city]?.[id];
+ return line&&d?{...sealProfile(d),icon:'<path d="'+line+'"/>'}:enhancedAward({title:name+' · '+city})
+}
 function stampFrame(shape){return [
  '<circle cx="60" cy="60" r="51"/><circle cx="60" cy="60" r="45" stroke-width="1.2"/>',
  '<ellipse cx="60" cy="60" rx="54" ry="47"/><ellipse cx="60" cy="60" rx="48" ry="41" stroke-width="1.2"/>',
@@ -883,21 +886,135 @@ function stampFrame(shape){return [
  '<path d="M60 8 105 34v52l-45 26L15 86V34ZM60 15 99 37v46L60 105 21 83V37Z"/>'
  ][shape%6||0]}
 
+
+/* Individual engraved badges: a motif, silhouette, and layout selected for the subject. */
+const sealPalette=['#a35461','#82613f','#426f76','#826796','#558069','#ad7042','#516c98','#946759','#65713f','#a05279','#346d8c','#936a46'];
+const sealStyles={
+ '维也纳':{hall:[3,0,1,'ISSID'],poster:[7,6,2,'POSTER'],cafe:[1,1,3,'KAFFEE'],palace:[10,5,0,'SCHÖNBRUNN'],park:[8,4,1,'WIEN'],inn:[6,3,2,'HOTEL']},
+ '上海':{nanjing:[6,5,2,'南京路'],yuyuan:[10,8,0,'豫园'],bund:[9,2,3,'外滩'],wukang:[5,7,1,'武康路'],food:[0,0,0,'沪上点心'],inn:[11,6,2,'上海 · 宿']},
+ '苏州':{garden:[10,4,1,'拙政园'],pingjiang:[9,10,0,'平江路'],museum:[7,1,2,'苏博'],hills:[2,5,3,'虎丘'],shantang:[1,0,1,'山塘街'],inn:[6,8,2,'姑苏 · 宿']},
+ '南浔':{baijian:[9,6,2,'百间楼'],xiaolian:[8,9,0,'小莲庄'],library:[7,7,3,'嘉业藏书'],river:[1,2,1,'水巷'],digang:[5,5,0,'荻港'],inn:[11,1,3,'水乡 · 宿']},
+ '杭州':{westlake:[10,2,0,'西湖'],street:[6,0,3,'南宋御街'],hubin:[9,3,1,'湖滨'],hupao:[3,10,2,'虎跑'],longjing:[8,8,3,'龙井'],inn:[4,7,0,'杭州 · 宿']},
+ '丽江':{oldtown:[5,5,2,'丽江古城'],shuhe:[9,2,1,'束河'],baisha:[7,1,0,'白沙古镇'],snow:[3,6,3,'玉龙雪山'],market:[6,0,0,'丽江集市'],inn:[11,4,1,'丽江 · 宿']},
+ '大理':{oldtown:[2,7,1,'大理古城'],erhai:[10,10,3,'洱海'],xizhou:[5,8,0,'喜洲'],shuanglang:[9,3,2,'双廊'],cangshan:[3,4,0,'苍山'],inn:[6,9,1,'大理 · 宿']},
+ '昆明':{cuihu:[8,10,1,'翠湖'],village:[5,0,3,'民族村'],dianchi:[10,6,2,'滇池'],oldstreet:[7,7,0,'昆明老街'],food:[1,5,2,'滇味'],inn:[11,8,0,'昆明 · 宿']}
+};
+// Replace similar architecture, water and lodging motifs with individually recognizable subjects.
+const sealOverrides={
+ '维也纳:hall':'M12 71h76M19 65h62V40L50 15 19 40ZM30 41v24m20-24v24m20-24v24M29 34h42M43 15v-7h14v7M12 82h76',
+ '维也纳:poster':'M13 12h74v64H13ZM22 22h56M23 34h23v29H23ZM56 59V39m9 20V32m9 27V46M23 76l-8 14m62-14 8 14M50 76v14',
+ '维也纳:inn':'M23 21q0-8 8-8h38q8 0 8 8v53H23ZM31 13V8h38v5M36 35h28m-28 9h28m-27 30v10m26-10v10M19 84h62',
+ '上海:nanjing':'M13 16h74v16H13ZM20 32v53m60-53v53M31 38v42m38-42v42M38 45h24v17H38ZM45 50v7m10-7v7M9 86h82',
+ '上海:wukang':'M8 86 26 38 57 12 87 38 94 86ZM26 38h61M57 12v74M20 53h70M14 70h78M32 45v8m-4 11v6m42-24v7m10 11v6',
+ '上海:food':'M12 73q38 13 76 0M18 66q-4-17 8-24l12-17 12 12 12-12 12 17q12 7 8 24-32 17-64 0ZM38 44l12-7 12 7M38 51q12 9 24 0M14 85h72',
+ '上海:inn':'M11 25h78v58H11ZM11 25l39-12 39 12M22 38h20v20H22Zm36 0h20v20H58ZM41 83V66h18v17M49 71h1',
+ '苏州:pingjiang':'M8 32h25v39H8ZM67 32h25v39H67ZM3 32 20 17 38 32M62 32 80 17 97 32M35 53q15-23 30 0M37 56h26M40 67 50 54 60 67M8 82q21-7 42 0t42 0',
+ '苏州:inn':'M14 27h72v49H14ZM22 48h56v19H22ZM22 48v-8h25v8M14 76v9m72-9v9M69 18h9m-12-5h15',
+ '南浔:river':'M9 62h82l-14 17H23ZM22 61q28-42 56 0M25 62v-8m50 8v-8M82 41 93 14M7 86q21-5 43 0t43 0',
+ '南浔:inn':'M16 36 50 13 84 36M24 36v47h52V36M36 49h28v23H36ZM50 49v23M8 90q21-6 42 0t42 0',
+ '杭州:hubin':'M9 65h82M16 65V28h68v37M16 28l34-14 34 14M27 35h19v18H27Zm27 0h19v18H54ZM9 79q20-7 41 0t41 0M22 85h56',
+ '杭州:hupao':'M15 77q4-26 26-30l7-20 9 20q25 8 28 30M22 77h56M36 61q14 12 28 0M50 7q-16 21 0 32 16-11 0-32ZM12 87q19-7 38 0t38 0',
+ '杭州:inn':'M27 15h46v51H27ZM35 23h30v35H35ZM50 23v35M35 41h30M19 70h62v13H19ZM23 83v6m54-6v6',
+ '丽江:baisha':'M15 21h70v58H15ZM10 20 50 8 90 20M29 28h42v44H29ZM38 46q12-24 24 0M35 64q15-24 30 0M12 85h76',
+ '丽江:market':'M9 35h82L82 18H18ZM15 35v44m70-44v44M13 51h74M24 51v22m52-22v22M30 62h40l-5 17H35ZM28 18l-5 17m20-17-2 17m16-17 2 17m13-17 5 17',
+ '丽江:inn':'M30 13h40v46H30ZM25 16h50M24 59h52M50 13V7M50 59v16m-7 0h14M38 22v28m12-28v28m12-28v28M20 84h60',
+ '大理:shuanglang':'M8 70q20-8 42 0t42 0M8 83q20-8 42 0t42 0M15 45h41v23H15ZM10 45 35 23 61 45M29 68V51h12v17M64 56l13-22v22H64ZM64 60h27l-6 7H70',
+ '大理:inn':'M16 44h68v39H16ZM12 44 50 16 88 44M28 51h17v15H28Zm27 0h17v15H55ZM44 83V70h12v13M35 30l15-10 15 10',
+ '昆明:cuihu':'M7 78q22-9 43 0t43 0M16 59q12-23 25-5 6-15 16-5 11-18 27-5M26 52V17m0 10Q5 10 9 31q8 12 17-4M26 30q23-21 26-2-6 18-26 2M69 17q8-8 15 0',
+ '昆明:dianchi':'M8 73q22-8 42 0t42 0M8 85q22-8 42 0t42 0M12 32q12-18 25-3 12-15 25 3M50 47q10-12 20 0 10-12 20 0M15 65l9-19 9 19',
+ '昆明:food':'M11 59h78q-9 28-39 28T11 59ZM22 53q4-16 16-14 8-16 20-4 17-4 21 18M27 13 60 51M39 9 71 49M18 88h64',
+ '昆明:inn':'M24 34h52v49H24ZM19 34h62M35 14h30v20H35ZM35 46h30v12H35ZM35 68h30M43 72v11m14-11v11'
+};
+const lifeSealDesigns=[
+ [/^温柔的哄哄/,[8,0,1,'安慰', 'M20 66q-7-15 7-21 11-4 23 10 12-14 23-10 14 6 7 21L50 88ZM25 34q12-18 25-5 13-13 25 5M18 26l-7-7m71 7 7-7']],
+ [/^重新靠近/,[11,2,2,'靠近','M13 68h28m18 0h28M41 68l9-10 9 10M15 40l18 12m52-12L67 52M16 29a9 9 0 1 0 18 0 9 9 0 1 0-18 0M66 29a9 9 0 1 0 18 0 9 9 0 1 0-18 0']],
+ [/^双向奔赴/,[3,9,3,'双向','M17 39q-8-13 5-20 10-4 17 8 8-12 17-8 13 7 5 20L39 60ZM39 59q-8-13 5-20 10-4 17 8 8-12 17-8 13 7 5 20L61 80ZM13 74h25m-8-8 8 8-8 8M87 26H62m8-8-8 8 8 8']],
+ [/^温暖的一餐/,[0,5,0,'共餐','M10 48h80q-5 27-40 27T10 48ZM17 76h66M27 41q-7-8 0-17m23 17q-7-8 0-17m23 17q-7-8 0-17M9 85h82']],
+ [/^小小料理时光/,[4,7,2,'下厨','M16 39h68v37H16ZM7 48h9m68 0h9M16 39q34-20 68 0M42 20h16v8H42ZM32 10q-7 8 0 14m36-14q-7 8 0 14']],
+ [/^悠闲的散步/,[10,4,1,'散步','M9 85Q45 33 91 65M10 74Q45 23 91 54M22 27q10-17 20-3 8-19 21-5M72 40V10m0 18Q48 9 55 32t17-4M72 24q17-20 21-3-3 18-21 3']],
+ [/^咖啡馆的午后/,[1,1,3,'午后',null,'cup']],
+ [/^购物小记/,[6,8,2,'购物',null,'shopping']],
+ [/^电影之夜/,[7,6,0,'电影',null,'cinema']],
+ [/^充实的1天/,[7,2,3,'研究','M13 14h55v71H13ZM23 25h35M23 34h25M23 44h35M22 72V57m10 15V48m10 24V61m10 11V53M70 70l17-46 7 3-16 47-10 7Z']],
+ [/^快乐的陪伴/,[8,9,1,'陪伴','M33 57q-15-7-19 5-6 15 11 15h16q19 0 10-15-6-11-18-5ZM20 36a7 9 0 1 0 14 0 7 9 0 1 0-14 0M40 34a7 9 0 1 0 14 0 7 9 0 1 0-14 0M56 47a7 9 0 1 0 14 0 7 9 0 1 0-14 0M67 17l16 16m0-16L67 33']],
+ [/^温暖的相聚/,[11,0,2,'相聚','M12 64h76M19 64V49q0-10 10-10h42q10 0 10 10v15M25 24a9 9 0 1 0 18 0 9 9 0 1 0-18 0M57 24a9 9 0 1 0 18 0 9 9 0 1 0-18 0M22 64v19m56-19v19M42 50h16']],
+ [/^城堡小管家/,[2,8,3,'小管家','M10 44 50 12 90 44M20 38v46h60V38M34 53l-3-10 12 6h14l12-6-3 10q12 15-5 24H39Q22 68 34 53ZM43 59h1m12 0h1M47 65h6']],
+ [/^新的家/,[2,7,0,'新家',null,'home']],
+ [/^生活小惊喜/,[5,5,3,'惊喜',null,'gift']],
+ [/^学术交流纪念章/,[3,0,2,'ISSID','M11 29h78v50H11ZM20 38h32v27H20ZM59 62V44m10 18V36m10 26V52M40 14l10-5 10 5M50 9v20']],
+ [/^沪上相聚/,[6,5,1,'上海','M14 82V41h15v41M38 82V25h12v57M44 25V8M44 38a9 9 0 1 0 0 18a9 9 0 1 0 0-18M65 82V50h20v32M8 87h84']],
+ [/^姑苏园林记忆/,[10,4,2,'姑苏','M10 43 50 14 90 43 50 34ZM25 43v29m50-29v29M15 79q35-40 70 0M8 88h84']],
+ [/^江南水乡相册/,[9,6,0,'江南','M9 42 30 23 51 42H9Zm40 0 21-19 21 19H49ZM15 42v24h30V42m10 0v24h30V42M8 79q42-34 84 0M8 88h84']],
+ [/^西湖四季记忆/,[8,10,3,'西湖四季','M50 18a10 10 0 1 0 0 20a10 10 0 1 0 0-20M50 8v5m0 30v5M30 28h5m30 0h5M9 64q20-8 41 0t41 0M9 82q20-8 41 0t41 0M35 62l15-17 15 17']],
+ [/^彩云之南21日/,[5,3,0,'云南21日','M5 75 32 30 45 53 65 12 95 75ZM56 30l9-18 13 25-13-7-9 6M10 86h80M16 16q8-8 17 0']],
+ [/^丽江旅行纪念/,[2,5,1,'丽江七日','M12 41 50 13 88 41 50 33ZM18 41v39h64V41M26 49h48M38 80V61h24v19M12 88h76']],
+ [/^大理旅行纪念/,[10,2,2,'大理七日','M8 56 26 24 45 56 67 15 92 56M8 72q22-8 42 0t42 0M8 87q22-8 42 0t42 0M33 66l13-14v14h-13Z']],
+ [/^昆明旅行纪念/,[8,4,0,'昆明七日','M50 83V37M50 48Q21 56 20 26 38 17 50 48ZM50 38Q58 8 80 16 86 36 50 38ZM33 80h34M15 12q8-8 16 0m45-3q8-8 16 0']]
+];
+function sealHash(t){return Array.from(t).reduce((n,ch)=>(Math.imul(n,31)+ch.codePointAt(0))>>>0,2166136261)}
+function sealProfile(d){return {shape:d[0],ink:sealPalette[d[1]],layout:d[2],sealLabel:d[3],...(d[4]?{icon:'<path d="'+d[4]+'"/>'}:d[5]?{icon:stampSketches[d[5]]}:{})}}
+function enhancedAward(a){
+ let t=a.title||'',base=awardSketch(a),exact=lifeSealDesigns.find(r=>r[0].test(t));
+ if(exact)return {...base,...sealProfile(exact[1]),art:undefined};
+ let hash=sealHash(t);
+ if(t.startsWith('最熟悉的')){
+  let name=t.slice('最熟悉的'.length);return {...base,shape:hash%12,ink:sealPalette[hash%12],layout:hash%4,sealLabel:name};
+ }
+ let target=t.split(' · ').slice(1).join(' · '),person=S.characters.find(p=>p.name===target);
+ if(/^心有灵犀|^特别的相遇|^同行的相遇/.test(t)){
+  let scene=/同行的相遇/.test(t)?'同行':/^心有灵犀/.test(t)?'知己':'相遇';
+  let glyph=person?'<g transform="translate(0 0) scale(.625)">'+(faceTemplates[person.kind]||faceTemplates.other).replace(/^<svg[^>]*>|<\/svg>$/g,'').replace(/#[0-9a-f]{3,8}/gi,'currentColor')+'</g>':null;
+  return {...base,shape:(hash+(scene==='知己'?8:scene==='同行'?3:6))%12,ink:sealPalette[hash%12],layout:(hash>>>6)%4,sealLabel:target||scene,...(glyph?{icon:glyph}: {})};
+ }
+ return {...base,shape:hash%12,ink:sealPalette[(hash>>>3)%12],layout:(hash>>>6)%4,sealLabel:target||t,accent:hash%5}
+}
+function memorySeal(key,m){
+ let designs={doctorate:[3,0,2,'博士学位'],dabai:[11,5,1,'大白'],mural:[7,1,0,'白沙壁画'],game:[5,2,3,'剑网三'],qin:[9,3,2,'古琴']};
+ return {...sealProfile(designs[key]||[0,0,0,m[0]]),icon:m[4]}
+}
+function sealOutline(shape){
+ let s=shape%12||0;
+ if(s<6)return stampFrame(s);
+ return [
+ '<path d="M12 25h96v23q-15 12 0 24v23H12V72q15-12 0-24ZM22 34h76m-76 52h76"/><path d="M32 30v60" stroke-dasharray="2 4" stroke-width="1.1"/>',
+ '<rect x="15" y="12" width="90" height="96" rx="3" stroke-dasharray="2.5 3.5" stroke-width="3"/><rect x="22" y="19" width="76" height="82" rx="1" stroke-width="1.2"/>',
+ '<path d="M41 109Q8 92 11 54Q13 22 43 10M79 109Q112 92 109 54Q107 22 77 10M60 9v8M60 100v9"/>'+Array.from({length:5},(_,i)=>'<g transform="rotate('+(-55+i*24)+' 60 60)"><path d="M16 57q-12-9-8-17 13 1 13 14M104 57q12-9 8-17-13 1-13 14" stroke-width="1.7"/></g>').join(''),
+ '<path d="M9 45q4-28 51-28t51 28l-11 55H20ZM19 47q5-22 41-22t41 22l-8 45H27Z"/><path d="M34 105h52" stroke-width="1.4"/>',
+ '<path d="M9 43Q14 10 60 10t51 33L60 112Z M17 44Q23 18 60 18t43 26L60 101Z"/>',
+ '<path d="M22 18h76v26q-3 13 0 24v34H22V68q3-11 0-24ZM28 24h64v72H28Z"/><path d="M15 34h7m-7 16h7m-7 16h7m-7 16h7M98 34h7m-7 16h7m-7 16h7m-7 16h7" stroke-width="1.5"/>'
+ ][s-6]
+}
+function sealAccent(layout,accent=0){
+ return [
+ '<path d="M18 94h12m60 0h12" stroke-width="1.5"/>',
+ '<path d="M15 60h7m76 0h7M60 14v6M60 100v6" stroke-width="1.4"/><circle cx="22" cy="78" r="1.7"/><circle cx="98" cy="78" r="1.7"/>',
+ '<path d="M18 22l8 8m76-8-8 8M19 98l7-7m75 7-7-7" stroke-width="1.4"/>',
+ '<path d="M14 76q12-7 24 0m44 0q12-7 24 0M33 17l4 5m46-5-4 5" stroke-width="1.5"/>'
+ ][layout%4||0]+(accent===1?'<circle cx="60" cy="14" r="2"/>':accent===2?'<path d="M53 14h14"/>':accent===3?'<path d="M57 15l3-4 3 4"/>':'')
+}
+function sealCaption(s){
+ let name=String(s.sealLabel||s.name||'').trim(),chars=Array.from(name),short=chars.length>12?chars.slice(0,11).join('')+'…':name;
+ return '<text x="60" y="'+(s.shape===10?78:s.shape===6?83:99)+'" font-size="'+(short.length>8?7.2:9.2)+'" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" letter-spacing=".45">'+esc(short)+'</text>'
+}
+
 function bookChapters(){
  normalizeDoctorateMemory();
- let pages=[{key:'memories',title:'生活里的小故事',subtitle:'把日子过成故事',items:Object.entries(memoryStamps).map(([key,m],i)=>({key:'memory:'+key,name:m[0],ink:m[1],shape:key==='qin'?4:i%6,icon:m[4],unlocked:!!memories()[key],record:memories()[key],caption:m[2]}))}];
+ let pages=[{key:'memories',title:'生活里的小故事',subtitle:'把日子过成故事',items:Object.entries(memoryStamps).map(([key,m],i)=>({key:'memory:'+key,name:m[0],...memorySeal(key,m),unlocked:!!memories()[key],record:memories()[key],caption:m[2]}))}];
  for(let e of S.events.filter(e=>e.kind==='travel').slice().reverse())for(let city of travelCities(e)){
  let items=archiveSpots(city).filter(s=>s[0]!=='inn'||hasStamp(e,city,s[0])).map((s,i)=>({key:'trip:'+e.id+':'+city+':'+s[0],name:s[1],...destinationStamp(city,s[0],s[1],s[4],i),unlocked:hasStamp(e,city,s[0]),record:{minute:e.stampTimes?.[city+':'+s[0]]??null,participants:e.participants||[e.person]},caption:'在'+city+'的旅途中到访'+s[1]+'，收藏了这段旅行回忆。'}));
  pages.push({key:e.id+':'+city,title:city+' · 旅行小记',subtitle:e.title,event:e,city,items})}
  let grouped=new Map();
  for(let a of S.awards.slice().reverse()){if(isMemoryTitle(a.title))continue;let old=grouped.get(a.title);if(old){if(!old.record.participants.includes(a.person))old.record.participants.push(a.person);continue}
- grouped.set(a.title,{key:'award:'+a.title,name:a.title,...awardSketch(a),unlocked:true,record:{minute:a.minute,participants:[a.person]},caption:a.desc})}
+ grouped.set(a.title,{key:'award:'+a.title,name:a.title,...enhancedAward(a),unlocked:true,record:{minute:a.minute,participants:[a.person]},caption:a.desc})}
  let all=[...grouped.values()];for(let i=0;i<all.length;i+=6)pages.push({key:'ordinary:'+i,title:'日常收藏',subtitle:'生活中的小小积累',items:all.slice(i,i+6)});return pages
 }
 function stampArt(s){
- let frame=stampFrame(s.shape||0);
- if(!s.unlocked)return '<div class="book-seal empty-seal"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4">'+frame+'</g><text x="60" y="75" text-anchor="middle" font-size="36" fill="currentColor">?</text></svg></div>';
- return '<div class="book-seal ink-seal" style="--stamp-ink:'+s.ink+'"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+frame+(s.icon?'<g transform="translate(24 20) scale(.72)" stroke-width="3.2">'+s.icon+'</g>':'')+'</g><g fill="currentColor" opacity=".85"><circle cx="23" cy="30" r="1.1"/><circle cx="97" cy="89" r="1.2"/><text x="60" y="103" font-size="7" font-weight="700" text-anchor="middle" letter-spacing="1">'+(s.art?'HOME':'MEMORY')+'</text></g></svg>'+(s.art?'<div class="seal-landmark">'+s.art+'</div>':'')+'</div>'
+ let frame=sealOutline(s.shape||0),layout=s.layout||0;
+ if(!s.unlocked)return '<div class="book-seal empty-seal" data-seal-shape="'+(s.shape||0)+'"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4">'+frame+'</g><text x="60" y="71" text-anchor="middle" font-size="32" fill="currentColor">?</text></svg></div>';
+ let tr=s.shape===10?'translate(38 22) scale(.44)':s.shape===6?'translate(40 29) scale(.57)':[
+ 'translate(24 17) scale(.72)','translate(23 15) scale(.74)','translate(28 22) scale(.64)','translate(19 12) scale(.80)'
+ ][layout%4],stroke=[2.9,3.5,2.5,2.8][layout%4],art=s.art?'<svg x="'+(s.shape===10?36:25)+'" y="20" width="'+(s.shape===10?48:70)+'" height="'+(s.shape===10?47:65)+'" viewBox="0 0 100 92" class="seal-furniture-art">'+s.art.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>':'';
+ return '<div class="book-seal ink-seal" data-seal-shape="'+(s.shape||0)+'" data-seal-layout="'+layout+'" style="--stamp-ink:'+s.ink+'"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="'+(layout===1?3.1:2.3)+'" stroke-linejoin="round" stroke-linecap="round">'+frame+sealAccent(layout,s.accent)+(s.icon?'<g transform="'+tr+'" stroke-width="'+stroke+'">'+s.icon+'</g>':'')+'</g>'+art+sealCaption(s)+'</svg></div>'
 }
 function bookSlot(s,i){return s.unlocked?'<button class="book-stamp unlocked" data-stamp="'+esc(s.key)+'" style="--tilt:'+([-5,3,-2,5,-3,2][i%6])+'deg" aria-label="'+esc(s.name)+'，查看回忆">'+stampArt(s)+'<b>'+esc(s.name)+'</b><small>已收藏</small></button>':'<div class="book-stamp locked" aria-label="未解锁印章">'+stampArt(s)+'<b>？？？</b><small>待解锁</small></div>'}
 function renderBook(){

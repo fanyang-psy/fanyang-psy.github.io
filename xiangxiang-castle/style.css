@@ -185,3 +185,14 @@ body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-rati
 .map.place-detail .detail-resident{width:clamp(58px,15%,130px);z-index:5;transition:none}.detail-outdoor .world-environment{z-index:1}.detail-outdoor .world-sky-icon{top:17%;right:4%}
 .map.place-detail.detail-outdoor[data-period="night"] .detail-backdrop{filter:brightness(.94) saturate(.9)}
 @media(max-width:480px){.map.place-detail,.map.place-detail.detail-indoor{aspect-ratio:1.05}.map.place-detail .detail-resident{width:clamp(48px,16%,86px)}.detail-caption,.detail-presence{padding:3px 5px}.detail-caption small{font-size:9px}.detail-presence{font-size:9px}}
+
+/* Stamp book: enlarged, individual travel-print and souvenir compositions. */
+.book-seal.ink-seal,.book-seal.empty-seal{width:min(100%,142px)}
+.book-seal[data-seal-shape="6"],.book-seal[data-seal-shape="9"]{width:min(100%,152px)}
+.book-seal[data-seal-layout="1"] svg{filter:drop-shadow(.3px .3px 0 currentColor)}
+.book-seal[data-seal-layout="2"] svg{opacity:.94}
+.book-seal .seal-furniture-art [fill]:not([fill="none"]){fill:currentColor;fill-opacity:.11}
+.book-seal .seal-furniture-art [stroke]:not([stroke="none"]){stroke:currentColor}
+.book-seal .seal-furniture-art path,.book-seal .seal-furniture-art rect,.book-seal .seal-furniture-art circle,.book-seal .seal-furniture-art ellipse,.book-seal .seal-furniture-art polygon{stroke:currentColor;stroke-linejoin:round}
+.stamp-detail .book-seal.ink-seal{width:min(190px,70vw)}
+.book-stamp.unlocked{padding-bottom:7px}
