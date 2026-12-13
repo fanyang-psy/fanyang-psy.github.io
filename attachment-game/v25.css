@@ -102,7 +102,7 @@ body.playing main.vn-main .paper .v25-town,body.playing main.vn-main .paper .v25
 /* V27.2: persistent context on all playable story phases. */
 .c27-context{margin:7px 0 12px;padding:9px 12px;border-left:3px solid #c78c9c;background:#f8eae5;border-radius:0 9px 9px 0;overflow-wrap:anywhere;flex-shrink:0}.c27-context-label{font-size:12px;letter-spacing:.03em;color:#98617a;font-weight:700;line-height:1.4}.c27-context p{font-size:13px;line-height:1.6;color:#6b5156;margin:5px 0 0}.c27-context+.vn-event h2,.c27-context+.night-view h2{margin-top:4px!important}@media(max-width:480px){.c27-context{padding:7px 9px;margin:5px 0 8px}.c27-context p{font-size:12px;line-height:1.5}}
 
-/* A daylight title illustration. Portraits enter with the prologue. */
+/* A daylight title illustration. Portraits appear only in character selection and gameplay. */
 body.landing main .stage.quiet-cover{isolation:isolate;position:relative;overflow:hidden;background:#d0eff6;container-type:size}
 .quiet-cover .home-landscape,.quiet-cover .daylight-title{position:absolute;inset:0;overflow:hidden}
 .quiet-cover .home-landscape{width:100%;height:100%;object-fit:cover}
@@ -131,8 +131,8 @@ body.landing #app .cover-main .home-books .cover-book{min-width:110px;padding:12
 body.landing #app .cover-main .home-books .cover-book b{font-size:15px}
 body.landing #app .cover-main .daylight-title{padding:0;flex-direction:column;inset:3% 0 40%}
 body.landing #app .cover-main .daylight-title p{font-size:clamp(16px,1.6vw,22px);font-weight:bold;letter-spacing:.11em;color:#7b3656;text-shadow:0 0 5px #fff9eb,0 0 10px #fff,0 0 15px white;margin:18px 0 0}
-body.landing #app .setup-main .daylight-title{right:48%}
-body.landing #app .setup-main .daylight-title h1{font-size:min(7vw,92px)}
+
+
 body.landing #app .cover-main+footer .links:empty{display:none}
 @media(max-width:850px){
  body.landing #app main.cover-main{grid-template:minmax(515px,calc(100svh - 168px))/minmax(0,1fr)!important}
@@ -142,8 +142,8 @@ body.landing #app .cover-main+footer .links:empty{display:none}
  body.landing #app .cover-main .home-books{left:50%!important;transform:translateX(-50%);bottom:calc(19% + 78px)!important;justify-content:space-between;width:min(70vw,300px)}
  body.landing #app .cover-main .home-books .cover-book{padding:8px 9px!important;min-width:min(31vw,110px)}
  body.landing #app .cover-main .home-books .cover-book b{font-size:13px}
- body.landing #app .setup-main .daylight-title{right:0}
- body.landing #app .setup-main .daylight-title h1{font-size:min(12vw,60px)}
+
+
 }
 
 #app .outcome-page .note-jump{align-self:center;color:#7a364f;background:#fff1e8;border:1px solid #edb6b6;margin:12px auto 2px;display:flex;gap:.6em;align-items:center;line-height:1.55;padding:9px 14px;font-size:14px;max-width:100%;border-radius:12px;white-space:normal}
@@ -155,3 +155,22 @@ body.landing #app .cover-main+footer .links:empty{display:none}
 body.landing #app .cover-main .paper{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.landing #app .cover-main .paper .welcome .continue{border-radius:22px!important;width:100%;padding:8px 12px;justify-content:center;align-items:center;gap:8px;line-height:1.45}
 @media(max-width:360px){body.landing #app .cover-main .home-books{bottom:196px!important}}
+
+/* The two previews use the same role and artwork as the prologue. */
+body.landing .setup-main .selection-pair{position:absolute;z-index:4;inset:6% max(46%,calc(540px + 5vw)) 8% 2.5%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.selection-pair .choice-person{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:end;gap:0;width:50%;height:auto;max-height:100%;aspect-ratio:.7;margin:0;min-width:0;isolation:isolate}
+.selection-pair .choice-person .manga-portrait{width:100%!important;height:100%!important;max-height:none!important;position:relative!important;display:block!important;aspect-ratio:auto!important;min-height:0;overflow:visible!important}
+.selection-pair .choice-person img.manga-sprite{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;display:block!important;transform:none!important;filter:drop-shadow(0 6px 10px #59253e38)}
+.selection-pair figcaption{position:relative;max-width:96%;display:flex;align-items:center;justify-content:center;gap:.6em;padding:7px 16px;border-radius:24px;border:1.5px solid #fff8f2;box-shadow:0 4px 11px #72284236;color:#6c3349;background:#fffaf2f7;transform:translateY(-38%);font-size:clamp(15px,1.3vw,20px)}
+.selection-pair figcaption b{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selection-pair figcaption span{font-size:.79em;font-weight:600;line-height:1.15;flex:none;color:#90405f;padding-right:.65em;border-right:1px solid #d4a0b3}
+.selection-pair figcaption .preview-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ .selection-pair .choice-person .manga-portrait{animation:showPerson .26s ease-out both!important;transform-origin:center bottom}
+ @keyframes showPerson{from{opacity:.5;transform:translateY(7px) scale(.965)}to{opacity:1;transform:none}}
+}
+@media(max-width:900px){
+ body.landing .setup-main .selection-pair{inset:1% 3% 5%}
+ .selection-pair .choice-person{height:100%;max-width:260px;aspect-ratio:auto}
+ .selection-pair figcaption{padding:5px 10px;font-size:14px;gap:.4em}
+}

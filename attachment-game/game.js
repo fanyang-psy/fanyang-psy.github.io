@@ -335,12 +335,28 @@ function actorCards(mood,solo=false){
  }).join("")+'</div>'
 }
 function fishArt(){return '<svg viewBox="0 0 180 105" aria-hidden="true"><path d="M22 52Q68 2 124 52Q68 103 22 52L2 25V79Z" fill="#ffb85e" stroke="#c87b44" stroke-width="3"/><path d="M25 52H113M58 25Q80 52 58 80M84 25Q105 52 84 80" fill="none" stroke="#ffe8aa" stroke-width="3"/><circle cx="105" cy="43" r="4" fill="#65473a"/><path d="M122 52H158" stroke="#c87b44" stroke-width="3"/><circle cx="164" cy="52" r="4" fill="#f6d98f"/></svg>'}
+function previewPerson(role){
+ const gender=Number(role?c.pg:c.g);
+ const label=role?["恋人","Partner","恋人"][l]:["你","You","あなた"][l];
+ const genderLabel=t(["woman","man","other"][gender]);
+ return '<figure class="choice-person" data-person="'+role+'">'+portraitCanvas(c.style,gender,role,"happy")+
+  '<figcaption><span>'+label+'</span><b dir="auto">'+esc(names()[role])+'</b><span class="preview-accessible">'+genderLabel+'</span></figcaption></figure>';
+}
+function updatePreview(button,key,value){
+ const role=key==="pg"?1:0;
+ const target=app.querySelector('.selection-pair [data-person="'+role+'"]');
+ if(!target||![0,1,2].includes(value))return;
+ c[key]=value;
+ for(const option of button.closest(".genders").querySelectorAll("button"))option.setAttribute("aria-pressed",String(option===button));
+ target.outerHTML=previewPerson(role);
+}
 function left(){
   if(s&&intro>=0)return introStage();
   if(!s){
  const scene=coverArt()+'<img class="home-landscape" src="assets/cover-scene.svg" alt="" onerror="this.hidden=true">'+weatherFx("","warm")+'<div class="home-veil"></div>';
- const books=setupStep===0?'<div class="home-books">'+button("book",'<span class="cover-book-art">'+icon("book")+'</span><b>'+t("book")+'</b>',"cover-book research-book")+button("stamps",'<span class="cover-book-art">♡</span><b>'+t("stampBook")+'</b>',"cover-book stamp-book")+'</div>':"";
- const sub=setupStep===0?'<p>'+t("subtitle")+'</p>':"";
+ if(setupStep!==0)return '<section class="stage title-stage scrapbook-cover quiet-cover">'+scene+'<div class="selection-pair" aria-live="polite">'+previewPerson(0)+previewPerson(1)+'</div></section>';
+ const books='<div class="home-books">'+button("book",'<span class="cover-book-art">'+icon("book")+'</span><b>'+t("book")+'</b>',"cover-book research-book")+button("stamps",'<span class="cover-book-art">♡</span><b>'+t("stampBook")+'</b>', "cover-book stamp-book")+'</div>';
+ const sub='<p>'+t("subtitle")+'</p>';
  return '<section class="stage title-stage scrapbook-cover quiet-cover">'+scene+'<div class="daylight-title"><h1>'+t("title")+'</h1>'+sub+'</div>'+books+'</section>';
  }
   if(s.phase===2&&!beat&&s.cfg.rules>=8)return endingStage();
@@ -904,7 +920,8 @@ function handle(e){
   if(sheet.open)sheet.close();
   if(k==="plan")return play([1,pending,x==="yes"]);
   if(k==="lang"){l=+x;put("language",languages[l]);history.replaceState(null,"",location.pathname+"?lang="+languages[l])}
-  if(["style","g","pg"].includes(k))c[k]=+x;
+  if(!s&&setupStep!==0&&(k==="g"||k==="pg"))return updatePreview(b,k,+x);
+  if(k==="style")c.style=+x;
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.traits274From)){s.cfg.traits274From=turns.length===0?0:s.day+1;sync();}if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.newsRelevanceFrom)){s.cfg.newsRelevanceFrom=turns.length===0?0:s.day+1;sync();}c={...s.cfg}}
@@ -917,7 +934,14 @@ function handle(e){
 }
 sheet.addEventListener("click",e=>{if(e.target===sheet&&e.clientX<sheet.getBoundingClientRect().left)sheet.close()});
 document.addEventListener("click",handle);
-app.addEventListener("input",e=>{if(e.target.dataset.name)c[e.target.dataset.name]=e.target.value.trim()});
+app.addEventListener("input",e=>{
+ const f=e.target.dataset.name;
+ if(f!=="name"&&f!=="pname")return;
+ c[f]=e.target.value.trim();
+ const role=f==="name"?0:1;
+ const label=app.querySelector('.selection-pair [data-person="'+role+'"] figcaption b');
+ if(label)label.textContent=names()[role];
+});
 app.addEventListener("focusin",e=>{if(e.target.dataset.name)e.target.select()});
 try{
   old=previous.some((_,i)=>!!localStorage.getItem("attachment-game-v"+(i+1)));
