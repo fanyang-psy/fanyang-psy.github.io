@@ -74,3 +74,146 @@ body.landing #app main.setup-main>.paper{grid-area:1/2!important}
 }
 @media(max-width:480px){body.playing #app main.vn-main{padding:8px!important;gap:10px!important}body.playing #app main.vn-main>.stage.safe-stage{--portrait-height:clamp(175px,29svh,250px);padding:8px 8px 0!important}body.playing #app main.vn-main>.paper{padding:15px!important;border-radius:15px!important}body.playing #app main.vn-main>.stage{border-radius:15px!important}body.playing #app .vn-main .paper .vn-dialog{padding:10px 12px!important}body.playing #app .vn-main .paper .option{font-size:15px!important}body.landing #app main.cover-main{width:calc(100% - 16px)!important}body.landing #app main.cover-main>.stage.quiet-cover{height:clamp(250px,42svh,340px)!important}}
 @media(prefers-reduced-motion:reduce){body #app *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* V30.1: actual viewport layout. This is the final layout authority, after
+   the legacy inline rules. No fixed document height or overlapping panels. */
+html{height:auto!important;min-height:100%;overflow-y:auto!important}
+body.landing,body.playing{height:auto!important;min-height:100svh!important;max-height:none!important;overflow-y:visible!important;margin:0!important}
+body #app{width:100%!important;height:auto!important;max-height:none!important;min-height:100svh!important;padding:0!important;display:flex!important;flex-direction:column!important;background:transparent!important;overflow:visible!important}
+body #app>header,body #app>footer{width:100%!important;max-width:1300px!important;margin:0 auto!important;min-width:0!important;flex:0 0 auto!important}
+body #app>header{min-height:0!important;justify-content:flex-end!important;padding:7px max(10px,env(safe-area-inset-right)) 7px max(10px,env(safe-area-inset-left))!important;gap:5px!important}
+body #app>header .lang{margin:0!important;gap:2px!important;min-width:0}
+body #app>header .lang button{padding:0 6px!important;min-height:40px!important}
+body #app>header .round{width:40px!important;min-width:40px!important;height:40px!important;padding:0!important}
+body #app>header .pill{min-width:0!important;min-height:40px!important;padding:5px 8px!important;white-space:normal!important}
+body #app>header [data-go=back]{margin-right:auto!important}
+body #app>header .v25-immersive{font-size:12px!important;line-height:1.25!important;max-width:130px}
+body #app>main{flex:0 0 auto!important;margin-block:0!important;min-width:0!important;max-height:none!important;overflow:visible!important}
+body #app>footer{margin-top:auto!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+body.playing #app main.vn-main{grid-template-rows:auto auto!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"scene" "controls"!important;align-content:start!important;justify-content:stretch!important;min-height:0!important;height:auto!important;padding:10px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left))!important;gap:10px!important}
+body.playing #app main.vn-main>.stage{grid-area:scene!important;position:relative!important;inset:auto!important;min-height:0!important;height:auto!important;max-height:none!important;align-self:start!important;justify-self:stretch!important}
+body.playing #app main.vn-main>.stage.safe-stage{--portrait-height:clamp(140px,25svh,235px);grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,auto)!important;grid-template-areas:"caption" "portrait"!important;min-height:0!important;padding:8px 10px 0!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person,body.playing #app main.vn-main.result-view>.stage.safe-stage>.actors.first-person{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;place-items:end center!important;height:var(--portrait-height)!important;max-height:var(--portrait-height)!important;min-height:0!important;margin:0!important;padding:0!important;inset:auto!important;position:relative!important;overflow:hidden!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person>.actor{display:block!important;position:relative!important;inset:auto!important;min-width:0!important;min-height:0!important;width:min(100%,390px)!important;height:100%!important;max-height:100%!important;flex:none!important;transform:none!important;margin:0!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person>.actor>.actor-frame,body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person>.actor>.actor-frame>.manga-portrait{position:relative!important;inset:auto!important;height:100%!important;width:100%!important;min-height:0!important;max-height:100%!important;aspect-ratio:auto!important;overflow:hidden!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person .manga-sprite{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+body.playing #app main.vn-main>.stage.safe-stage>.scene-caption{max-width:100%!important;font-size:12px!important;line-height:1.35!important;padding:5px 9px!important;z-index:6!important}
+body.playing #app main.vn-main>.stage.safe-stage>.prop{bottom:8px!important;right:8px!important;max-width:44px!important;max-height:44px!important}
+body.playing #app main.vn-main>.stage.safe-stage.finale{grid-template-areas:"portrait" "speech"!important;grid-template-rows:auto auto!important;padding:10px!important}
+body.playing #app main.vn-main>.stage.safe-stage.finale>.finale-empty{height:var(--portrait-height)!important}
+body.playing #app main.vn-main>.stage.intro-clean{height:clamp(170px,31svh,290px)!important;min-height:0!important}
+body.playing #app main.vn-main>.stage.intro-clean .intro-cast{inset:22% 3% 3%!important}
+body.playing #app main.vn-main>.stage.intro-clean .intro-chapter{max-width:94%!important;top:6px!important;left:6px!important;padding:5px 8px!important;font-size:12px!important}
+body.playing.onboarding #app main.vn-main>.stage.onboarding-stage{grid-area:scene!important;width:100%!important;margin:0!important;height:auto!important}
+body.playing #app main.vn-main>.paper,body.playing #app main.vn-main.result-view>.paper,body.playing #app main.vn-main.result-detail>.paper,body.playing.prologue #app main.vn-main>.paper,body.playing #app main.vn-main>.paper:has(.place-board:not([hidden])){position:relative!important;inset:auto!important;grid-area:controls!important;align-self:start!important;justify-self:stretch!important;min-width:0!important;width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:14px!important;border-radius:14px!important;margin:0!important}
+body.playing #app main.vn-main>.paper .vn-event,body.playing #app main.vn-main>.paper .vn-response,body.playing #app main.vn-main>.paper .night-view,body.playing #app main.vn-main>.paper .story-page,body.playing #app main.vn-main>.paper .intro-panel,body.playing #app main.vn-main>.paper .final{min-width:0!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:visible!important}
+body.playing #app main.vn-main>.paper h2{font-size:clamp(20px,4.5vw,27px)!important;margin:7px 0 12px!important;line-height:1.35!important}
+body.playing #app main.vn-main>.paper .vn-dialog,body.playing #app main.vn-main>.paper .vn-dialog.on-stage{margin:0 0 9px!important;padding:10px 12px!important}
+body.playing #app main.vn-main>.paper .vn-dialog p,body.playing #app main.vn-main>.paper .story-tail{font-size:16px!important;line-height:1.7!important;overflow-wrap:anywhere!important}
+body.playing #app main.vn-main>.paper .vn-speaker{font-size:12px!important}
+body.playing #app main.vn-main>.paper .answers,body.playing #app main.vn-main>.paper .evening{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+body.playing #app main.vn-main>.paper .option,body.playing #app main.vn-main>.paper .action{min-height:48px!important;width:100%!important;padding:10px 12px!important;font-size:15px!important;line-height:1.6!important;justify-content:flex-start!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important}
+body.playing #app main.vn-main>.paper .option>span{min-width:0;flex:1}
+body.playing #app main.vn-main>.paper .option>.ic{flex:none}
+body.playing #app main.vn-main>.paper .tracker{gap:6px!important;font-size:13px!important;flex-wrap:wrap!important}
+body.playing #app main.vn-main>.paper .track{gap:3px!important;margin:6px 0 11px!important}
+body.playing #app main.vn-main>.paper .story-nav{display:grid!important;grid-template-columns:minmax(60px,1fr) auto minmax(92px,1fr)!important;min-height:0!important;gap:6px!important;margin:12px 0 0!important;align-items:center!important}
+body.playing #app main.vn-main>.paper .story-nav [data-go=pagePrev]{grid-column:1;min-height:44px!important;justify-self:start;white-space:normal!important;text-align:left!important}
+body.playing #app main.vn-main>.paper .story-nav .page-count{grid-column:2;font-size:12px!important;white-space:nowrap!important}
+body.playing #app main.vn-main>.paper .story-nav [data-go=cue]{grid-column:3;min-height:44px!important;width:100%!important;min-width:0!important;padding:7px 10px!important}
+body.playing #app main.vn-main>.paper .story-nav:has([data-go=pagePrev][hidden]):has([data-go=cue][hidden]){display:none!important}
+body.playing #app main.vn-main>.paper .result-controls{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+body.playing #app main.vn-main>.paper .result-controls button{min-height:44px!important;white-space:normal!important;max-width:100%!important}
+body.playing #app main.vn-main>.paper .afterglow.outcome-page{padding:12px!important;min-width:0!important}
+body.playing #app main.vn-main>.paper .ink-result-row{grid-template-columns:minmax(0,1fr) 44px!important;gap:5px 8px!important;padding:9px 0!important;min-width:0!important}
+body.playing #app main.vn-main>.paper .ink-label{grid-column:1!important;grid-row:1!important;min-width:0!important;white-space:normal!important}
+body.playing #app main.vn-main>.paper .ink-label strong{white-space:normal!important;overflow-wrap:anywhere!important}
+body.playing #app main.vn-main>.paper .ink-values{grid-column:1!important;grid-row:2!important;min-width:0!important}
+body.playing #app main.vn-main>.paper .ink-change{grid-column:2!important;grid-row:1 / span 2!important;min-width:0!important;font-size:17px!important}
+body.playing #app main.vn-main>.paper .stats.partner-only{position:relative!important;inset:auto!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:0!important}
+body.playing #app main.vn-main>.paper .place-board,body.playing #app main.vn-main>.paper .place-board:not(.travel-board){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%!important;min-width:0!important}
+body.playing #app main.vn-main>.paper .place-card{min-width:0!important;min-height:66px!important;padding:7px!important}
+body.playing #app main.vn-main>.paper .v25-map{max-width:100%!important}
+body.playing #app main.vn-main>.paper .v25-place-list{display:flex!important}
+body.playing #app main.vn-main>.paper .v25-mini{min-height:44px!important}
+body.landing #app main.cover-main,body.landing #app main.setup-main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;min-height:0!important;max-height:none!important;height:auto!important;align-content:start!important;justify-items:stretch!important}
+body.landing #app main.cover-main{width:calc(100% - 20px)!important;margin:10px auto!important;padding:0!important}
+body.landing #app main.cover-main>.stage.quiet-cover{height:clamp(220px,35svh,340px)!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+body.landing #app main.cover-main>.paper{grid-area:2/1!important;max-width:460px!important;width:100%!important;min-width:0!important;max-height:none!important;margin:0!important;padding:14px!important;overflow:visible!important;justify-self:center!important}
+body.landing #app .cover-main .daylight-title{inset:4% 3% 29%!important}
+body.landing #app .cover-main .daylight-title h1{font-size:clamp(30px,9vw,60px)!important;line-height:1.2!important;max-width:100%!important;overflow-wrap:anywhere!important}
+body.landing #app .cover-main .daylight-title p{font-size:clamp(14px,3.5vw,19px)!important;letter-spacing:.03em!important;margin:8px 0 0!important;text-align:center!important}
+body.landing #app .cover-main .home-books{bottom:5%!important}
+body.landing #app .cover-main .home-books .cover-book{min-height:44px!important}
+body.landing #app main.setup-main{width:100%!important;padding:10px!important;gap:10px!important}
+body.landing #app main.setup-main>.stage.quiet-cover{height:clamp(170px,29svh,270px)!important;min-height:0!important;max-height:none!important;grid-area:1/1!important}
+body.landing #app main.setup-main>.stage .selection-pair{inset:3% 4% 3%!important;gap:4px!important}
+body.landing #app main.setup-main>.stage .selection-pair .choice-person{min-width:0!important;height:100%!important;width:50%!important;max-width:220px!important}
+body.landing #app main.setup-main>.stage .selection-pair figcaption{font-size:12px!important;padding:4px 8px!important;max-width:100%!important}
+body.landing #app main.setup-main>.paper{grid-area:2/1!important;padding:14px!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important}
+body.landing #app .setup .row{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:0 0 14px!important}
+body.landing #app .setup .row input{width:100%!important;font-size:16px!important;min-height:44px!important}
+body.landing #app .setup .genders{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+body.landing #app .setup .genders button{min-width:0!important;min-height:44px!important;white-space:normal!important;font-size:12px!important;padding:3px!important}
+body.landing #app .setup .mode-cards{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+body.landing #app .setup .mode-card{min-height:55px!important;white-space:normal!important}
+#sheet{width:min(calc(100% - 20px),720px)!important;max-width:calc(100% - 20px)!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:18px!important;overflow:auto!important;overscroll-behavior:contain!important}
+#sheet input,#sheet textarea,#sheet select{font-size:16px!important;max-width:100%!important}
+#app .c27-overlay{height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;align-items:start!important;padding:12px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+#app .c27-overlay .c27-inner{width:min(100%,680px)!important;min-width:0!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:auto!important;padding:14px!important}
+#app .c27-overlay .c27-art{max-height:30svh!important;min-height:0!important}
+#app .c27-overlay .c27-art svg{max-height:30svh!important;width:100%!important}
+#app .c27-overlay .c27-actions{flex-wrap:wrap!important}
+#app .c27-overlay .c27-actions button{min-height:44px!important}
+@media(max-width:480px){
+body #app>header{justify-content:flex-end!important;gap:3px!important;padding-block:4px!important}
+body #app>header .lang button{padding-inline:4px!important;font-size:12px!important}
+body #app>header .round{width:36px!important;min-width:36px!important}
+body #app>header .v25-immersive{max-width:88px!important;font-size:11px!important;padding-inline:4px!important}
+body #app>header [data-go=back] span{display:none!important}
+body.playing #app main.vn-main{padding-inline:8px!important}
+body.playing #app main.vn-main>.paper{padding:12px!important}
+body.playing #app main.vn-main>.stage{border-radius:14px!important}
+body.playing #app main.vn-main>.paper .story-nav{grid-template-columns:minmax(54px,1fr) auto minmax(84px,1fr)!important}
+body #app>footer .credit{font-size:11px!important}
+}
+/* Wide and tall displays: an illustrated left column with a reading column. */
+@media(min-width:1000px) and (min-height:561px){
+body.playing:not(.onboarding) #app main.vn-main{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;grid-template-rows:auto!important;grid-template-areas:"scene controls"!important;gap:22px!important;padding:20px!important}
+body.playing:not(.onboarding) #app main.vn-main>.stage{position:sticky!important;top:12px!important;align-self:start!important}
+body.playing #app main.vn-main>.stage.safe-stage{--portrait-height:clamp(340px,60svh,660px);padding:14px 14px 0!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person>.actor{width:min(100%,550px)!important}
+body.playing #app main.vn-main>.stage.intro-clean{height:clamp(410px,68svh,690px)!important}
+body.playing #app main.vn-main>.paper{padding:26px!important;border-radius:18px!important}
+body.playing #app main.vn-main>.paper .vn-dialog p,body.playing #app main.vn-main>.paper .story-tail{font-size:18px!important;line-height:1.8!important}
+body.playing #app main.vn-main>.paper .option,body.playing #app main.vn-main>.paper .action{font-size:16px!important;min-height:52px!important}
+body.playing #app main.vn-main>.paper .ink-result-row{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 44px!important;gap:10px!important}
+body.playing #app main.vn-main>.paper .ink-label{grid-column:1!important;grid-row:1!important}
+body.playing #app main.vn-main>.paper .ink-values{grid-column:2!important;grid-row:1!important}
+body.playing #app main.vn-main>.paper .ink-change{grid-column:3!important;grid-row:1!important}
+body.playing #app main.vn-main>.paper .place-board,body.playing #app main.vn-main>.paper .place-board:not(.travel-board){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.landing #app main.cover-main>.stage.quiet-cover{height:clamp(350px,55svh,560px)!important}
+body.landing #app .cover-main .daylight-title h1{font-size:clamp(60px,7vw,92px)!important}
+body.landing #app main.setup-main{max-width:1150px!important;margin:0 auto!important;padding:20px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:20px!important}
+body.landing #app main.setup-main>.stage.quiet-cover{height:clamp(420px,65svh,660px)!important;position:sticky!important;top:12px!important}
+body.landing #app main.setup-main>.stage .selection-pair .choice-person{max-width:300px!important}
+body.landing #app main.setup-main>.paper{grid-area:1/2!important;padding:24px!important}
+}
+/* Phone landscape and short laptop windows: compact two columns, document scroll. */
+@media(orientation:landscape) and (min-width:600px) and (max-height:560px){
+body.playing:not(.onboarding) #app main.vn-main{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;grid-template-rows:auto!important;grid-template-areas:"scene controls"!important;gap:10px!important}
+body.playing:not(.onboarding) #app main.vn-main>.stage{position:sticky!important;top:5px!important}
+body.playing #app main.vn-main>.stage.safe-stage{--portrait-height:clamp(145px,60svh,300px)}
+body.playing #app main.vn-main>.stage.intro-clean{height:clamp(150px,73svh,350px)!important}
+body.playing #app main.vn-main>.paper{padding:12px!important}
+body.landing #app main.cover-main{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important}
+body.landing #app main.cover-main>.stage.quiet-cover{grid-area:1/1!important;height:clamp(230px,76svh,400px)!important}
+body.landing #app main.cover-main>.paper{grid-area:1/2!important}
+body.landing #app .cover-main .daylight-title h1{font-size:clamp(30px,5vw,55px)!important}
+body.landing #app main.setup-main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-rows:auto!important}
+body.landing #app main.setup-main>.stage.quiet-cover{height:clamp(180px,75svh,360px)!important;position:sticky!important;top:5px!important}
+body.landing #app main.setup-main>.paper{grid-area:1/2!important}
+#app .c27-overlay .c27-art,#app .c27-overlay .c27-art svg{max-height:23svh!important}
+}
+/* Hidden controls must remain hidden even against legacy !important display rules. */
+body #app [hidden],body #sheet [hidden]{display:none!important}
