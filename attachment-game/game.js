@@ -101,7 +101,7 @@ Object.assign(W,{
  nightV25:["睡前时光","Before bed","眠る前のひととき"],
  quietV25:["一天结束了。今晚你想怎样度过？","The day is over. How would you like to spend tonight?","一日が終わった。今夜はどう過ごそう？"],
  storyNoteV25:["你的选择会留下当局的共同记忆。小镇散步和纪念物本身不改变心理分数。夜间可聊天、休息或自愿邀请恋人练习安心感；不必每天练习。","Choices leave memories in this playthrough. Town strolls and keepsakes do not change scores. At night, talk, rest or invite your partner to a voluntary security exercise; daily practice is not required.","選択は今月の記憶として残ります。町の散歩や記念物で数値は変わりません。夜は会話、休息、任意の安心感ワークを選べます。毎日の練習は必要ありません。"],
- v25EndingGuide:["第7、14、21、28天触发关键关系事件；第30天结合心理指标、实际记忆、修复经历与双方未来意愿，进入十种结局之一。","Milestones fall on days 7, 14, 21 and 28. Day 30 leads to one of ten endings based on scores, actual memories, repair and future wishes.","7・14・21・28日目が関係の節目。30日目には指標、実際の記憶、修復の経験、未来への希望から10の結末のいずれかを迎えます。"],
+ v25EndingGuide:["第7、14、21、28天触发关键关系事件；第30天结合心理指标、实际记忆、修复经历与双方未来意愿，进入与本局版本相应的结局。","Milestones fall on days 7, 14, 21 and 28. Day 30 leads to an ending based on scores, actual memories, repair and future wishes.","7・14・21・28日目が関係の節目。30日目には指標、実際の記憶、修復の経験、未来への希望から結末を迎えます。"],
  primingNote25:["安心感练习只在恋人本人参与时短暂改变恋人的状态安心感。新版的坦诚表达选项不再要求先做练习。人格、纪念物及结局标签是虚构叙事设定，并非经验证的测量指标。","Security exercises temporarily affect the partner's felt security only when the partner participates. Honest dialogue no longer requires an exercise. Personality, keepsakes and ending labels are fictional story devices, not validated measures.","安心感ワークは恋人自身が行った場合のみ一時的な安心感に影響します。率直な返答に事前のワークは不要です。性格、記念物、結末ラベルは架空の物語設定で、妥当性が検証された尺度ではありません。"]
 });
 let immersive=!!get("v25-immersive",false);
@@ -168,7 +168,7 @@ function credit(){
 }
 function faces(style){return [c.g,c.pg].map((n,i)=>portraitCanvas(style,n,i)).join("")}
 function cover(){
- if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 10 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
+ if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 6 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
  const gender=(k,title,f,i)=>'<div class="row"><label><span>'+t(f)+'</span><input autocomplete="off" maxlength="14" data-name="'+f+'" value="'+esc(names()[i])+'"></label><div class="gender"><span>'+t(title)+'</span><div class="genders">'+["woman","man","other"].map((key,j)=>toggle(k+":"+j,icon(key)+t(key),Number(c[k])===j)).join("")+'</div></div></div>';
  if(false){const art=[0,1,2].map(i=>toggle("style:"+i,'<div class="art">'+faces(i)+'</div><span>'+t("art"+i)+'</span>',c.style===i,"style opt"+i)).join("");return '<div class="setup"><div class="tag">01 / 02</div><h2>'+t("look")+'</h2><div class="styles">'+art+'</div>'+button("roles",t("roleNext")+icon("next"),"primary")+'</div>'}
  return '<div class="setup"><div class="tag">01 / 01</div><h2>'+t("setup")+'</h2>'+gender("g","you","name",0)+gender("pg","partner","pname",1)+'<div class="mode-cards">'+toggle("mode:random",'<b>'+t("randomMode")+'</b><small>'+t("randomHint")+'</small>',relationshipMode==="random","mode-card")+toggle("mode:custom",'<b>'+t("customMode")+'</b><small>'+t("customHint")+'</small>',relationshipMode==="custom","mode-card")+'</div>'+(relationshipMode==="custom"?button("edit",t("edit"),"primary mode-edit"):"")+button("start",t("start")+icon("next"),"primary")+button("roleback",t("back"),"text-link")+'</div>'
@@ -238,7 +238,7 @@ function left(){
 }
 // Background and selected cast are independent. No baked-in people in the prologue.
 function introStage(){
- if(intro>=INTRO.length)return '<section class="stage onboarding-stage" aria-hidden="true"><div class="onboarding-banner"><span>30 DAYS · '+(s.cfg.rules>=10?10:6)+' ENDINGS</span><b>♡</b></div></section>';
+ if(intro>=INTRO.length)return '<section class="stage onboarding-stage" aria-hidden="true"><div class="onboarding-banner"><span>30 DAYS · '+(s.cfg.rules>=10&&!s.cfg.finale270?10:6)+' ENDINGS</span><b>♡</b></div></section>';
  const q=INTRO[intro],past=q.scene==="past",warm=q.scene==="warm",ns=names();
  // day.webp is a verified people-free 2x2 atlas, 1536 x 1024.
  // Past: campus (top left). Confession: riverside bridge (bottom right).
@@ -263,7 +263,7 @@ const GUIDE_PAGES=[
   ["睡前可以写手账，也可邀请恋人回忆或想象安心的关系情境。恋人自愿参与时，可能短暂提升其安心感。","At night, journal or invite your partner to recall or imagine a secure relationship experience. Their voluntary participation may briefly boost felt security.","夜は手帳を書いたり、安心できる関係の記憶や未来を思い描くよう恋人を誘えます。本人が参加すると一時的な安心感が高まることがあります。"]
  ],note:["不需要每天练习，也不用强迫对方参与。","There is no need to practice daily or pressure your partner to join.","毎日行う必要も、参加を強いる必要もありません。"]},
  {icon:"♡",title:["写下属于你们的结局","Write your own ending","ふたりらしい結末へ"],lines:[
-  ["30天后，你们将迎来10种结局之一，并获得3条根据本局选择生成的依恋理论回顾。","After 30 days, discover one of 10 endings and three attachment-theory reflections based on your choices.","30日後、10種類の結末の一つと、選択に応じた愛着理論の振り返り3件が表示されます。"],
+  ["30天后，你们将迎来六种结局之一，并获得5条根据本局选择生成的心理学建议。","After 30 days, discover one of six endings and five personalized psychology reflections.","30日後、6種類の結末の一つと、選択に応じた心理学の振り返り5件が表示されます。"],
   ["没有唯一正确的选择。亲密与自主可以并存，分开也不一定意味着失败。","There is no single correct choice. Closeness and autonomy can coexist; parting is not necessarily failure.","唯一の正解はありません。親密さと自律は両立し、別れも必ずしも失敗ではありません。"]
  ],note:["本游戏基于依恋理论及相关研究创作。数值与30天内的变化属于虚构模拟，不是心理测验、诊断或现实关系预测。","Inspired by attachment theory and research. Scores and changes across 30 days are fictional simulations, not tests, diagnoses or real-life predictions.","愛着理論と関連研究に基づく創作です。数値と30日間の変化は架空のシミュレーションであり、心理検査・診断・現実の予測ではありません。"]}
 ];
@@ -300,6 +300,7 @@ function introPanel(){
  return '<section class="intro-panel"><div class="intro-meta"><span>'+t("introTitle")+'</span><span>'+(intro+1)+' / '+INTRO.length+'</span></div>'+dialogue(who,txt(q.text),q.who==="narrator"?"narration":"spoken")+'<div class="intro-nav">'+(intro>0?button("introPrev","‹ "+t("pageBack"),"text-link"):button("introSkip",t("introSkip"),"text-link"))+button("introNext",t(last?"onboardingNext":"pageNext")+" ›","primary")+'</div>'+(intro>0&&!last?button("introSkip",t("introSkip"),"intro-skip text-link"):"")+'</section>';
 }
 function endingStage(){
+ if(s.cfg.finale270)return Cinematic27.finale(Game.ending(s));
  const i=Game.ending(s),modern=s.cfg.rules>=10,e=modern?Narrative25.endings[i]:NEW_ENDINGS[i],happy=modern?i<=4:i===0||i===2,mood=happy?"warm":(modern?i===8:i===4)?"tense":"think";
  const marks=Array.from({length:15},(_,n)=>'<i style="--n:'+n+';--x:'+(n*37%100)+'%;--y:'+(n*23%90)+'%">'+(i===2?"✧":happy?"♡":i===5?"·":"❋")+'</i>').join("");
  return '<section class="stage cinematic safe-stage finale finale-'+i+' '+mood+'"><div class="finale-sky"></div><div class="finale-particles">'+marks+'</div>'+actorCards(mood,modern?i===9:i===5)+'<div class="finale-title"><small>30 DAYS · EPILOGUE</small><h2>'+txt(e[0])+'</h2></div></section>'
@@ -541,17 +542,17 @@ function startShow(){stopShow();paginateStory()}
 function endingFeedback(){
  if(s.cfg.rules<11||!s.psych26||typeof Psychology26.feedback!=="function")return "";
  const rows=Psychology26.feedback(s);
- return '<section class="v26-feedback" aria-label="'+esc(Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り"))+'"><h3>'+Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り")+'</h3><p class="v26-feedback-note">'+Town25.tr("以下根据你本局的选择和互动生成，是依恋理论科普，不是人格测验或心理诊断。30天中的长期变化是压缩模拟，不代表现实中会以同样速度发生。","Based on your choices in this playthrough. Educational reflections, not a personality test or diagnosis. Long-term changes are compressed into 30 fictional days.","今回の選択に基づく愛着理論の解説です。性格検査や心理診断ではありません。長期的な変化を架空の30日間に圧縮しています。")+'</p>'+rows.map((r,i)=>'<article class="v26-feedback-item"><h4><span>'+String(i+1).padStart(2,"0")+'</span> '+txt(r.head)+'</h4><p>'+txt(r.body)+'</p><small>'+esc(r.ref)+'</small></article>').join("")+'</section>';
+ return '<section class="v26-feedback" aria-label="'+esc(Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り"))+'"><h3>'+Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り")+'</h3><p class="v26-feedback-note">'+Town25.tr("以下根据你本局的选择和互动生成，是依恋理论科普，不是人格测验或心理诊断。30天中的长期变化是压缩模拟，不代表现实中会以同样速度发生。","Based on your choices in this playthrough. Educational reflections, not a personality test or diagnosis. Long-term changes are compressed into 30 fictional days.","今回の選択に基づく愛着理論の解説です。性格検査や心理診断ではありません。長期的な変化を架空の30日間に圧縮しています。")+'</p>'+rows.map((r,i)=>'<article class="v26-feedback-item'+(r.head[0].startsWith("值得肯定")?' v27-strength':'')+'"><h4><span>'+String(i+1).padStart(2,"0")+'</span> '+txt(r.head)+'</h4><p>'+txt(r.body)+'</p><small>'+esc(r.ref)+'</small></article>').join("")+'</section>';
 }
 function game(){
   if(intro>=0)return introPanel();
   if(beat)return beatPage();
   if(s.phase===2){
-    const index=Game.ending(s),ends=s.cfg.rules>=10?Narrative25.endings:s.cfg.rules>=8?NEW_ENDINGS:ENDINGS,[name,desc]=ends[index],found=s.cfg.rules>=10?v25Unlocked:s.cfg.rules>=8?newUnlocked:unlocked;
+    const index=Game.ending(s),ends=s.cfg.finale270?Narrative25.sixEndings:s.cfg.rules>=10?Narrative25.endings:s.cfg.rules>=8?NEW_ENDINGS:ENDINGS,[name,desc]=ends[index],found=s.cfg.finale270?sixUnlocked:s.cfg.rules>=10?v25Unlocked:s.cfg.rules>=8?newUnlocked:unlocked;
     return `<div class="final"><div class="tag">${t("end")} · ${String(index+1).padStart(2,"0")}</div>
       <h2>${txt(name)}</h2>${icon("heart")}
       <p class="prose">${txt(desc)}</p>${s.cfg.rules>=10?Town25.fish(s.story.lamp,s.story.patched)+'<blockquote class="v25-secret">“'+txt(Narrative25.secret)+'”</blockquote>':""}
-      ${endingFeedback()}<p>${t("collected")} ${found.size} / ${ends.length}</p>
+      ${s.cfg.finale270?button("replayFinale",Town25.tr("重看结局动画","Replay ending animation","結末の演出をもう一度"),"text-link"):""}${endingFeedback()}<p>${t("collected")} ${found.size} / ${ends.length}</p>
       <div class="marks">${ends.map((a,i)=>`<span class="${found.has(i)?"found":""}" title="${found.has(i)?txt(a[0]):"？？？"}">${found.has(i)?stampSymbols[i%stampSymbols.length]:"?"}</span>`).join("")}</div>
       ${button("stamps",icon("diary")+t("stampBook"),"text-link")}${button("diary",icon("diary")+t("curve"),"text-link")}
       ${button("back",t("again")+icon("next"),"primary")}</div>`;
@@ -568,7 +569,7 @@ function render(scroll=false){
   app.innerHTML=header()+`<main class="${s?"vn-main":setupStep===0?"cover-main":"setup-main"}">${left()}<section class="paper" aria-live="polite"><div class="tape"></div>${s?game():cover()}</section></main>
     <footer><div class="links">${s?button("diary",icon("diary")+t("diary"),"pill"):""}${button("book",icon("book")+t("book"),"pill")}${button("stamps",icon("diary")+t("stampBook"),"pill")}${old&&!s?button("archive",t("older"),"pill"):""}</div>${credit()}</footer>
     ${saved?"":'<div class="storage">'+t("nostore")+"</div>"}`;
-  startShow();mountPortraits();if(s&&intro<0)focusSpeaker();if(scroll)window.scrollTo(0,0);
+  startShow();mountPortraits();if(s&&intro<0)focusSpeaker();const overlay=Cinematic27.overlay();if(overlay){app.insertAdjacentHTML("beforeend",overlay);app.querySelector("main")?.setAttribute("inert","");app.querySelector(".c27-actions .primary")?.focus({preventScroll:true});}if(scroll)window.scrollTo(0,0);
 }
 function drawChart(){
  const arr=[s.initial,...s.ledger.filter(r=>r.mode===1).map(r=>r.after)],last=Game.snapshot(s);
@@ -620,6 +621,7 @@ const existing=get("endings",[]);
 const unlocked=new Set(Array.isArray(existing)?existing.filter(x=>Number.isInteger(x)&&ENDINGS[x]):[]);
 const stamps=new Set(Array.isArray(get("stamps-v8",[]))?get("stamps-v8",[]):[]);
 const v25Unlocked=new Set((Array.isArray(get("endings-v25",[]))?get("endings-v25",[]):[]).filter(i=>Number.isInteger(i)&&i>=0&&i<10));
+const sixUnlocked=new Set((Array.isArray(get("endings-v270",[]))?get("endings-v270",[]):[]).filter(i=>Number.isInteger(i)&&i>=0&&i<6));
 const v25Stamps=new Set(Array.isArray(get("stamps-v25",[]))?get("stamps-v25",[]):[]);
 const newUnlocked=new Set(Array.isArray(get("endings-v8",[]))?get("endings-v8",[]).filter(i=>Number.isInteger(i)&&NEW_ENDINGS[i]):[]);
 const stampSymbols=["♡","✿","✧","☾","✉","☀","❋","♢","☆","·"];
@@ -632,8 +634,9 @@ function stampBook(){
  if(!s||s.cfg.rules>=10){
   const week=V25_WEEKLY.map((x,i)=>stampTile(v25Stamps.has("w"+i),txt(x.title),i)).join("");
   const daily=Object.entries(V25_DAILY).map(([d,x])=>stampTile(v25Stamps.has("d"+d),txt(x.title),+d)).join("");
-  const end=Narrative25.endings.map((x,i)=>stampTile(v25Unlocked.has(i),txt(x[0]),i,true)).join("");
-  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' '+v25Stamps.size+'/42</h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' '+v25Unlocked.size+'/10</h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
+  const six=!s||s.cfg.finale270,ends=six?Narrative25.sixEndings:Narrative25.endings,found=six?sixUnlocked:v25Unlocked;
+  const end=ends.map((x,i)=>six?Cinematic27.stamp(found.has(i),txt(x[0]),i):stampTile(found.has(i),txt(x[0]),i,true)).join("");
+  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' '+v25Stamps.size+'/42</h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' '+found.size+'/'+ends.length+'</h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
  }
  const week=WEEKLY.map((x,i)=>stampTile(stamps.has("w"+i),txt(x.title),i)).join("");
  const daily=Array.from({length:30},(_,d)=>d).filter(d=>![6,13,20,27].includes(d)).map(d=>{const x=WEEKLY_FILL[d]||DAILY[d]||Month.ordinary[d];return stampTile(stamps.has("d"+d),x?txt(x.title):"",d)}).join("");
@@ -641,7 +644,7 @@ function stampBook(){
  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' <small>'+stamps.size+'/42</small></h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' <small>'+newUnlocked.size+'/6</small></h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
 }
 function collect(){
- if(s.cfg.rules>=10){for(let d=0;d<s.history.length;d++)if(!s.history[d]?.skipped)v25Stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);put("stamps-v25",[...v25Stamps]);if(s.phase===2){v25Unlocked.add(Game.ending(s));put("endings-v25",[...v25Unlocked])}return}
+ if(s.cfg.rules>=10){for(let d=0;d<s.history.length;d++)if(!s.history[d]?.skipped)v25Stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);put("stamps-v25",[...v25Stamps]);if(s.phase===2){const found=s.cfg.finale270?sixUnlocked:v25Unlocked;found.add(Game.ending(s));put(s.cfg.finale270?"endings-v270":"endings-v25",[...found])}return}
  if(s.cfg.rules<8)return;
  for(let d=0;d<s.history.length;d++)stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);
  put("stamps-v8",[...stamps]);
@@ -676,6 +679,8 @@ function handle(e){
   const b=e.target.closest("button[data-go]");
   if(!b||b.disabled)return;
   const [k,x]=b.dataset.go.split(":");
+  if(k==="cutNext"||k==="cutSkip")return Cinematic27.advance(k==="cutSkip");
+  if(k==="replayFinale"){render(true);return;}
   if(["introNext","introPrev","introSkip","introBeginGame"].includes(k)){if(!s||intro<0)return;intro=k==="introBeginGame"?-1:k==="introSkip"?INTRO.length:Math.max(0,Math.min(guideLast(),intro+(k==="introNext"?1:-1)));sync();Music.play("tap");render(true);return}
   if(k==="journalSave"){const v=sheet.querySelector("#v25-journal-text")?.value?.slice(0,180)||"";sheet.close();return play([1,"journal",v]);}
   if(k==="immersive"){immersive=!immersive;put("v25-immersive",immersive);const i=pageState?.index;render();if(Number.isInteger(i)&&pageState)selectStoryPage(Math.min(i,pageState.pages.length-1));return}
@@ -721,7 +726,7 @@ function handle(e){
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,finale270:true,cutSeen270:[]});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
@@ -771,7 +776,7 @@ function updatePortraitMotion(){
   else if(ds?.satisfaction>0){mood="gentle";pose="lean";}
   else{mood="thinking";pose="lean";}
  }else if(s&&s.phase===2){
-  const n=Game.ending(s);mood=(s.cfg.rules>=10?["happy","gentle","shy","relieved","gentle","thinking","sad","tired","angry","sad"]:["happy","sad","shy","thinking","angry","sad"])[n]||"calm";pose=(s.cfg.rules>=10?["open","relax","bashful","relax","lean","lean","slouch","retreat","retreat","slouch"]:["open","slouch","bashful","lean","retreat","slouch"])[n]||"neutral";
+  const n=Game.ending(s);mood=(s.cfg.finale270?["happy","sad","shy","thinking","angry","sad"]:s.cfg.rules>=10?["happy","gentle","shy","relieved","gentle","thinking","sad","tired","angry","sad"]:["happy","sad","shy","thinking","angry","sad"])[n]||"calm";pose=(s.cfg.finale270?["open","slouch","bashful","lean","retreat","slouch"]:s.cfg.rules>=10?["open","relax","bashful","relax","lean","lean","slouch","retreat","retreat","slouch"]:["open","slouch","bashful","lean","retreat","slouch"])[n]||"neutral";
  }else if(s){
   if(s.phase===1){mood="thinking";pose="relax";}
   else if(s.phase===6){mood="worried";pose="retreat";}
