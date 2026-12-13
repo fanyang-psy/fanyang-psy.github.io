@@ -913,10 +913,10 @@ function renderSnowmen(m,e,indoor,mapKey=''){
  let day=Math.floor(S.minute/1440),detail=m.classList.contains('sky-detail'),id=mapKey||e.region||'community',seed=Array.from(id).reduce((n,ch)=>(Math.imul(n,31)+ch.codePointAt(0))>>>0,71),key=[day,id,detail,e.weather].join(':');
  if(old?.dataset.key===key)return;if(old)old.remove();
  let occupied=Array.from(m.querySelectorAll('.place')).map(p=>[parseFloat(p.style.left),parseFloat(p.style.top)]).filter(p=>p.every(Number.isFinite));
- let candidates=detail?[[8,89],[92,87],[10,70],[90,67]]:[[7,91],[93,91],[8,72],[92,73],[18,95],[82,95],[33,93],[67,93],[7,57],[93,57],[50,95],[24,80],[76,80],[48,76]];
+ let candidates=detail?[[12,89],[88,87],[13,69],[87,67]]:[[10,91],[90,91],[11,73],[89,73],[20,95],[80,95],[33,93],[67,93],[10,57],[90,57],[50,95],[24,80],[76,80],[48,76]];
  let roll=s=>worldRoll(day+seed,s),ordered=candidates.map((p,i)=>({p,r:roll(211+i)})).sort((a,b)=>a.r-b.r).map(a=>a.p),chosen=[],wanted=Math.min(detail?2:3,1+roll(209)%(e.weather==='heavy-snow'?3:2)),kinds=[0,1,2,3,4,5].sort((a,b)=>roll(303+a)-roll(303+b));
- for(let [x,y] of ordered){if(chosen.length>=wanted)break;if(occupied.some(([a,b])=>Math.abs(x-a)<14&&y>b-15&&y<b+8)||chosen.some(([a,b])=>Math.abs(x-a)<14&&Math.abs(y-b)<15))continue;chosen.push([x,y])}
- if(!chosen.length)chosen.push([roll(221)%2?5:95,94]);
+ for(let [x,y] of ordered){if(chosen.length>=wanted)break;if(occupied.some(([a,b])=>Math.abs(x-a)<17&&y>b-18&&y<b+13)||chosen.some(([a,b])=>Math.abs(x-a)<19&&Math.abs(y-b)<20))continue;chosen.push([x,y])}
+ if(!chosen.length)chosen.push([roll(221)%2?10:90,94]);
  let html='<div class="snowmen-layer" aria-hidden="true">'+chosen.map(([x,y],i)=>'<span class="snowman-decoration" style="left:'+x+'%;top:'+y+'%;--snow-size:'+(88+roll(401+i)%20)+'%">'+snowmanArt(kinds[i],roll(411+i))+'</span>').join('')+'</div>';m.insertAdjacentHTML('beforeend',html);m.querySelector('.snowmen-layer').dataset.key=key
 }
 function applyEnvironment(m,e,indoor=false,mapKey=''){

@@ -752,3 +752,8 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 #map .festival-decor svg{filter:saturate(1.28) contrast(1.04) drop-shadow(0 1px 2px #916c4730)}
 #map .visitor-animal{filter:saturate(1.18) contrast(1.045)}
 #map .plant-festive{filter:saturate(1.26) contrast(1.04)}
+
+/* V4.45: larger seasonal discoveries, still noninteractive and below map controls. */
+.map .snowman-decoration{width:clamp(32px,10%,84px)}
+.map.sky-detail .snowman-decoration{width:clamp(40px,13%,106px)}
+@media(max-width:560px){.map .snowman-decoration{width:clamp(30px,11%,60px)}.map.sky-detail .snowman-decoration{width:clamp(38px,14%,76px)}}
