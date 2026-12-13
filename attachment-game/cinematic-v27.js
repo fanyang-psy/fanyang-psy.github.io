@@ -24,7 +24,7 @@ function frames(){
  if(d===20&&has(11)&&st.unresolved.includes(11))past(11,"letter",L("关于独处时间，你们还有些没谈完的话。","Your conversation about time apart remains unfinished.","一人の時間について、まだ話し終えていない。"));
  if(d===26&&has(25))past(25,"phone",sc.remote?L("昨天约好今天见面。现在约定时间过去了，恋人还没出现。","You agreed to meet today. The meeting time has passed, and your partner has not arrived.","今日会う約束をした。時間を過ぎても恋人はまだ来ない。"):L("昨天约好今天见面。今天也许能说出还没说的话。","You agreed to meet today. Perhaps you can talk about things left unsaid.","今日会う約束をした。言えなかったことを話せるかもしれない。"));
  if([6,13,20,27].includes(d)){
- if(d===27&&st.unresolved.length){const k=st.unresolved.at(-1),old=s.history[k]?.narrativeScene;if(old)past(k,"letter",L("《"+old.title[0]+"》那天的分歧还没有解决。","A disagreement from “"+old.title[1]+"” remains unresolved.","「"+old.title[2]+"」の日のすれ違いはまだ解決していない。"));}
+ if(d===27&&st.unresolved.length){const k=st.unresolved.at(-1),old=s.history[k]?.narrativeScene;if(s.episodes[k]?.id==="jealousy"&&s.episodes[k].i===2)past(k,"phone",L("那天在咖啡馆，你们因为一条通知起了争执，还没有说清楚。","The café notification led to an argument that has not been resolved.","カフェでの通知をめぐるすれ違いは、まだ解決していない。"));else if(old)past(k,"letter",L("《"+old.title[0]+"》那天的分歧还没有解决。","A disagreement from “"+old.title[1]+"” remains unresolved.","「"+old.title[2]+"」の日のすれ違いはまだ解決していない。"));}
  now(d===13?"fish":"letter",L("又一个星期过去了。此前的相处经历会影响今天的谈话。","Another week has passed. Your experiences together shape today's conversation.","また一週間が過ぎた。これまでの経験が今日の話につながる。"));
  }
  if(d===29){
@@ -69,7 +69,7 @@ function context(){
   body=d===29?L("今天的选择已经作出，准备迎接这个月的结局。","Today's choice has been made. The month is coming to its conclusion.","今日の選択を終え、一か月の結末を迎える。"):L("白天的活动已经结束。现在可以联系对方，也可以独自安静下来。","Daytime activities are over. You can contact your partner or settle down on your own.","日中の活動は終わり。連絡を取り合っても、一人で落ち着いてもいい。");
  }
  if(!label)return "";
- return '<div class="c27-context"><div class="c27-context-label">'+txt(label)+'</div>'+(!beat&&body?'<p>'+txt(body)+'</p>':"")+'</div>';
+ return '<div class="c27-context"><div class="c27-context-label">'+(beat?day(d)+' · ':"")+txt(label)+'</div>'+(!beat&&body?'<p>'+txt(body)+'</p>':"")+'</div>';
 }
 
 function art(type){
