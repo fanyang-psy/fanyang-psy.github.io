@@ -134,14 +134,14 @@ const RESEARCH = [
       "寝る前に、一人で恋人と傘を分け合ったことを思い出したり、いつか一緒に朝日を見る場面を想像したりします。相手がそばにいなくても温かさを感じることがあります。"
     ],
     "explain": [
-      "研究测量的是实际进行回忆或想象的本人，而不是其恋人的心理状态。在游戏中，玩家自己的反思不直接改变恋人的四项指标；只有恋人自愿完成练习，才可能短暂提升恋人的一时安心感。新版的坦诚表达选项不需要通过练习解锁。",
-      "The study measured the person doing the recalling or imagining, not their partner. In the game, the player's private reflection does not directly change the partner's scores; only the partner's own voluntary practice can briefly increase their felt security. Honest dialogue in the new version does not require an exercise.",
-      "測定されたのは回想・想像を行った本人であり、恋人ではありません。プレイヤー自身の振り返りは恋人の四指標を直接変えず、恋人自身が任意で行った場合のみ一時的な安心感が高まります。新版では率直な返答に事前のワークは必要ありません。"
+      "安心感不仅来自当下的互动，也可能由记忆和对未来的想象唤起。研究中的变化发生在完成回忆或想象的参与者本人身上。",
+      "Felt security may arise not only from present interactions but also from memories and images of the future. The changes observed in the study concerned the people who completed the recall or imagery task.",
+      "安心感は今の交流だけでなく、記憶や未来の想像によっても喚起されることがあります。研究で観察された変化は、回想や想像を行った参加者本人のものです。"
     ],
     "caution": [
-      "没有显著差异并不表示两种方式完全等效；短期安心感的变化也不代表长期依恋改变。游戏中的接受概率、数值和旧版觉察解锁机制属于创作设定，并非论文直接检验的结果。",
-      "A nonsignificant difference does not establish equivalence, and immediate security does not imply lasting attachment change. Acceptance probabilities, score changes and the older version's dialogue unlock are fictional game rules, not direct findings.",
-      "有意差がないことは完全な等価性を意味せず、一時的な安心感の変化は長期的な愛着の変化を意味しません。参加確率、数値、旧版の選択肢解放はゲーム上の設定であり、論文が直接検証した結果ではありません。"
+      "两种方法之间没有显著差异，并不意味着它们完全等效。一时的安心感提升也不代表长期依恋倾向已经改变。",
+      "A nonsignificant difference does not establish equivalence. An immediate increase in felt security does not imply lasting changes in attachment tendencies.",
+      "二つの方法の間に有意差がないことは、完全に等価であることを意味しません。一時的な安心感の上昇は、長期的な愛着傾向の変化を意味するわけではありません。"
     ]
   },
   {
