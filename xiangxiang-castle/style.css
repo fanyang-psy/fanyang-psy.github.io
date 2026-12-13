@@ -1092,3 +1092,16 @@ footer .footer-creator{display:inline-block;font-weight:600;color:#806d59;margin
 #map .pengpeng-furniture small{display:block;text-align:center}
 #map.interior .room-object{cursor:pointer}
 #map.interior .room-character{cursor:default}
+
+/* Pengpeng runs inside the wheel: only the rotor turns; the base is fixed. */
+#map [data-running="true"] .peng-wheel-art{animation:none!important;transform:none!important}
+#map [data-running="true"] .peng-wheel-rotor{transform-origin:49px 42px;transform-box:view-box;animation:peng-rotor .85s linear infinite}
+#map [data-running="true"] .peng-runner{transform-origin:49px 63px;transform-box:view-box;animation:peng-runner-bob .22s ease-in-out infinite alternate}
+#map [data-running="true"] .peng-paw-a,#map [data-running="true"] .peng-paw-b{transform-box:fill-box;transform-origin:50% 0;animation:peng-paw .22s ease-in-out infinite alternate}
+#map [data-running="true"] .peng-paw-b{animation-delay:-.22s}
+#map [data-running="true"] .peng-run-dashes{animation:peng-run-dashes .44s ease-in-out infinite alternate}
+@keyframes peng-rotor{to{transform:rotate(360deg)}}
+@keyframes peng-runner-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
+@keyframes peng-paw{from{transform:translateX(-3px) rotate(-18deg)}to{transform:translateX(3px) rotate(20deg)}}
+@keyframes peng-run-dashes{from{opacity:.25}to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){#map [data-running="true"] .peng-wheel-rotor,#map [data-running="true"] .peng-runner,#map [data-running="true"] .peng-paw-a,#map [data-running="true"] .peng-paw-b,#map [data-running="true"] .peng-run-dashes{animation:none!important}}
