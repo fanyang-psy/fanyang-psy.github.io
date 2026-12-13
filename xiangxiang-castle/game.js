@@ -1070,7 +1070,7 @@ function renderFestival(m,e,indoor){let old=m.querySelector('.festival-layer'),k
 
 function celestialTick(){let day=Math.floor(S.minute/1440),cal=skyCalendar(S.minute);if(cal.moon&&S.lastMoonDay!==day){S.lastMoonDay=day;log('今晚是赏月日，圆圆的月亮照亮了香香城堡。')}if(cal.meteor&&S.lastMeteorDay!==day){S.lastMeteorDay=day;log('今晚出现了流星雨，大家一起仰望星空。')}}
 function environment(m,region='community'){
- let day=Math.floor(m/1440),month=gameDate(day).getUTCMonth(),seasonIndex=Math.floor(((month+10)%12)/3),season=['spring','summer','autumn','winter'][seasonIndex],hour=m%1440/60,period=hour<5||hour>=20?'night':hour<8?'dawn':hour>=17?'dusk':'day';
+ let day=Math.floor(m/1440),seasonIndex=Math.floor(day/10)%4,season=['spring','summer','autumn','winter'][seasonIndex],hour=m%1440/60,period=hour<5||hour>=20?'night':hour<8?'dawn':hour>=17?'dusk':'day';
  // Deterministic weather per region and six-hour block; reloading never rerolls the sky.
  let area=/^(waseda|toyo|community|东京)$/.test(region)?'东京':region==='nagoyaCampus'?'名古屋':region;
  let seed=Array.from(area).reduce((n,s)=>(Math.imul(n,31)+s.codePointAt(0))>>>0,17);
@@ -1876,7 +1876,7 @@ document.addEventListener('click',ev=>{
 });
 $('#immersive').onclick=()=>{let active=document.body.classList.toggle('immersive');$('#immersive').textContent=active?'退出大地图':'大地图';$('#immersive').setAttribute('aria-pressed',String(active));if(active)$('#map').scrollIntoView({block:'nearest'})};
 $('#home').onclick=()=>{if(placeView){returnPlace();return}if(roomReturn&&tab==='room'){let prev=roomReturn;roomReturn=null;view=prev.view;S.selected=prev.selected;tab=prev.tab;moving=false;save();render();return}if(tab==='awards')tab='life';view='home';if(cityResident(sel())||isKayoResident(sel()))S.selected=S.characters.find(isFamily).id;if(tab==='room'){tab='life';moving=false}render()};$('#step').onclick=()=>step(3);
-const introPages=[["欢迎来到香香城堡","看着大家过自己的小日子。","这是一款放置观察游戏。角色会自己工作、学习、吃饭、交朋友和休息。没有输赢，也不用每天打卡。","observe"],["时间与日历","自己决定生活节奏。","1× 速度下现实6分钟相当于1个游戏日，白天和夜晚各3分钟。可选择0.5×慢速、2×快速、暂停或手动推进30分钟。离开后最多补算1个游戏日。","time"],["逛地图和跟随角色","点击地点，进入近景或室内。","从地图导航切换社区、大学、好友居住城市和火曜交流会。点击居民头像可跟随角色，点击返回可回到地图。","map"],["一起学习和烧烤","火曜好友也有自己的日常。","点击学术交流 Zoom 召集好友讨论随机论文；点击户外烧烤区邀请大家聚餐。两类召集分别冷却3个游戏日。","map"],["发现世界的小惊喜","看月亮、流星雨和动物访客。","每月15日晚赏月，每两个月随机一晚有流星雨。每3个游戏日随机出现动物访客，在不同地图旅行1～2天，遇到好友时会互动。圣诞老人全年都有机会惊喜到访，登场时会有全城通知和彩带。万圣节、圣诞节、元旦、除夕与春节也有特别装饰和惊喜。动物和节日访客登场时会有提醒，并记录在生活日历的重要时刻中。","observe"],["城堡币和装饰","工作学习结束会获得少量城堡币。","商店每7个游戏日更新商品。点击地图商店的货架商品或菜单栏商店的商品，即可查看详情并购买。选择购买者与收礼者，添置家具，或安排聚餐、旅行。居民也会自行消费。","shop"],["收藏与保存","把平凡生活留在回忆里。","查看生活日历、纪念章和表情图鉴。存档自动保存在当前浏览器，建议在设置中导出备份，也可重新查看说明。","save"]];
+const introPages=[["欢迎来到香香城堡","看着大家过自己的小日子。","这是一款放置观察游戏。角色会自己工作、学习、吃饭、交朋友和休息。没有输赢，也不用每天打卡。","observe"],["时间与日历","自己决定生活节奏。","1× 速度下现实6分钟相当于1个游戏日，白天和夜晚各3分钟。每10个游戏日轮换一次季节，40天经历完整四季。可选择0.5×慢速、2×快速、暂停或手动推进30分钟。离开后最多补算1个游戏日。","time"],["逛地图和跟随角色","点击地点，进入近景或室内。","从地图导航切换社区、大学、好友居住城市和火曜交流会。点击居民头像可跟随角色，点击返回可回到地图。","map"],["一起学习和烧烤","火曜好友也有自己的日常。","点击学术交流 Zoom 召集好友讨论随机论文；点击户外烧烤区邀请大家聚餐。两类召集分别冷却3个游戏日。","map"],["发现世界的小惊喜","看月亮、流星雨和动物访客。","每月15日晚赏月，每两个月随机一晚有流星雨。每3个游戏日随机出现动物访客，在不同地图旅行1～2天，遇到好友时会互动。圣诞老人全年都有机会惊喜到访，登场时会有全城通知和彩带。万圣节、圣诞节、元旦、除夕与春节也有特别装饰和惊喜。动物和节日访客登场时会有提醒，并记录在生活日历的重要时刻中。","observe"],["城堡币和装饰","工作学习结束会获得少量城堡币。","商店每7个游戏日更新商品。点击地图商店的货架商品或菜单栏商店的商品，即可查看详情并购买。选择购买者与收礼者，添置家具，或安排聚餐、旅行。居民也会自行消费。","shop"],["收藏与保存","把平凡生活留在回忆里。","查看生活日历、纪念章和表情图鉴。存档自动保存在当前浏览器，建议在设置中导出备份，也可重新查看说明。","save"]];
 let introPage=0;
 function renderIntroPage(){
  let p=introPages[introPage],last=introPage===introPages.length-1;
