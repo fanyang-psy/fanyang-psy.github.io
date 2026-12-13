@@ -6,7 +6,7 @@ const params=new URLSearchParams(location.search);
 const languages=["zh","en","ja"];
 let l=languages.indexOf(params.get("lang")||get("language","zh"));
 if(l<0)l=0;
-const empty={name:"",pname:"",g:1,pg:1,gender:1,partnerGender:1,p:1,q:2,style:1};
+const empty={name:"",pname:"",g:1,pg:1,p:1,q:2,style:1};
 let c={...empty},s=null,turns=[],music=false,pending="",savedStory=null,old=false;
 let intro=-1,savedIntro=-1;
 let relationshipMode="random",setupStep=0,beat=null,showTimers=[],sceneKey="",ritualDone=new Set();
@@ -159,8 +159,8 @@ function credit(){
 }
 function faces(style){return [c.g,c.pg].map((n,i)=>portraitCanvas(style,n,i)).join("")}
 function cover(){
- if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 10 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=9?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
- const gender=(k,title,f,i)=>{const identity=i?"partnerGender":"gender",selected=Number.isInteger(c[identity])?c[identity]:Number(c[k]);return '<div class="row v25-role"><label><span>'+t(f)+'</span><input autocomplete="off" maxlength="14" data-name="'+f+'" value="'+esc(names()[i])+'"></label><div class="gender"><span>'+t(title)+'</span><div class="genders">'+["woman","man","other"].map((key,j)=>toggle(identity+":"+j,icon(key)+t(key),selected===j)).join("")+'</div></div><div class="gender"><span>'+t("lookChoice")+'</span><div class="v25-looks">'+[0,1,2].map(j=>toggle(k+":"+j,'<img src="assets/modern-'+j+'-'+i+'.webp?v=14" alt="" draggable="false">',Number(c[k])===j,"v25-look",'aria-label="'+t("lookChoice")+' '+(j+1)+'"')).join("")+'</div></div></div>'};
+ if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 10 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=10?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
+ const gender=(k,title,f,i)=>'<div class="row"><label><span>'+t(f)+'</span><input autocomplete="off" maxlength="14" data-name="'+f+'" value="'+esc(names()[i])+'"></label><div class="gender"><span>'+t(title)+'</span><div class="genders">'+["woman","man","other"].map((key,j)=>toggle(k+":"+j,icon(key)+t(key),Number(c[k])===j)).join("")+'</div></div></div>';
  if(false){const art=[0,1,2].map(i=>toggle("style:"+i,'<div class="art">'+faces(i)+'</div><span>'+t("art"+i)+'</span>',c.style===i,"style opt"+i)).join("");return '<div class="setup"><div class="tag">01 / 02</div><h2>'+t("look")+'</h2><div class="styles">'+art+'</div>'+button("roles",t("roleNext")+icon("next"),"primary")+'</div>'}
  return '<div class="setup"><div class="tag">01 / 01</div><h2>'+t("setup")+'</h2>'+gender("g","you","name",0)+gender("pg","partner","pname",1)+'<div class="mode-cards">'+toggle("mode:random",'<b>'+t("randomMode")+'</b><small>'+t("randomHint")+'</small>',relationshipMode==="random","mode-card")+toggle("mode:custom",'<b>'+t("customMode")+'</b><small>'+t("customHint")+'</small>',relationshipMode==="custom","mode-card")+'</div>'+(relationshipMode==="custom"?button("edit",t("edit"),"primary mode-edit"):"")+button("start",t("start")+icon("next"),"primary")+button("roleback",t("back"),"text-link")+'</div>'
 }
@@ -649,11 +649,10 @@ function handle(e){
   if(k==="plan")return play([1,pending,x==="yes"]);
   if(k==="lang"){l=+x;put("language",languages[l]);history.replaceState(null,"",location.pathname+"?lang="+languages[l])}
   if(["style","g","pg"].includes(k))c[k]=+x;
-  if(["gender","partnerGender"].includes(k)&&[0,1,2].includes(+x))c[k]=+x;
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=null;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number.isInteger(c.gender)?c.gender:Number(c.g),partnerGender:Number.isInteger(c.partnerGender)?c.partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:10});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:10});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
