@@ -3,9 +3,9 @@ const RESEARCH = [
   {
     title: ["一句安心的话，和许多次的陪伴", "One kind word, many small moments", "ひとことの安心と、日々の積み重ね"],
     text: [
-      "一句“我在”就可能让人安心。依恋安全感增强模型还提出，自信心的增长可能缓解依恋焦虑，依靠伴侣的良好体验可能减少依恋回避。游戏里，安全感随当下的回应起伏，焦虑和回避则要靠一次次经历才会改变。",
-      "A simple “I’m here” can be reassuring. The Attachment Security Enhancement Model proposes that growing confidence in yourself may ease attachment anxiety, while good experiences of relying on a partner may ease avoidance. In the game, security can shift in a moment. Anxiety and avoidance change as experiences add up.",
-      "「そばにいるよ」のひとことで、ほっとすることがあります。愛着の安定性を高めるモデルでは、自信がつくと愛着不安が、相手を頼ってよかったと思えると愛着回避が和らぐと考えます。ゲームでも安心感はその場で変わり、不安と回避は経験を重ねるうちに変わります。"
+      "一句“我在”就可能让人安心。依恋安全感增强模型还提出，自信心的增长可能缓解依恋焦虑，依靠伴侣的良好体验可能减少依恋回避。游戏里，安全感随当下的回应起伏。双方的自我价值与能力获得肯定时，积累降低焦虑的经验；当可靠承诺真正兑现、实际支持得到接受时，积累降低回避的经验。即时安抚不等于长期依恋变化。",
+      "A simple “I’m here” can be reassuring. The Attachment Security Enhancement Model proposes that growing confidence in yourself may ease attachment anxiety, while good experiences of relying on a partner may ease avoidance. In the game, felt security can shift in a moment. Recognition of either person’s competence or self-worth builds evidence against anxiety; fulfilled commitments and accepted dependable support build evidence against avoidance. Immediate reassurance is not a lasting trait change.",
+      "「そばにいるよ」のひとことで、ほっとすることがあります。愛着の安定性を高めるモデルでは、自信がつくと愛着不安が、相手を頼ってよかったと思えると愛着回避が和らぐと考えます。ゲームでも安心感はその場で変化します。双方の自尊感情や能力を肯定する経験は不安、約束の履行や信頼できる援助は回避を和らげる経験として蓄積します。即時の安心と長期の変化は別です。"
     ],
     ref: "Arriaga, X. B., Kumashiro, M., Simpson, J. A., &amp; Overall, N. C. (2018). Revising working models across time: Relationship situations that enhance attachment security. <i>Personality and Social Psychology Review, 22</i>(1), 71–96.",
     doi: "10.1177/1088868317705257"
@@ -13,9 +13,9 @@ const RESEARCH = [
   {
     title: ["那一眼，怎么忘不掉？", "Why does that look linger?", "あの表情が頭から離れない"],
     text: [
-      "实验中，依恋回避较高的人很快就会注意到轻蔑的表情。脑子里要同时记住的东西多了，他们就更难把注意力移开。第 5 天和第 13 天，如果你的角色回避较高，留意一下忙碌时那个像在嘲笑你的表情会停留多久。",
-      "In experiments, people higher in attachment avoidance quickly noticed faces showing contempt. Holding more information in mind made it harder to shift attention away. On days 5 and 13, if your character is high in avoidance, notice how long a seemingly mocking smile lingers when there’s a lot on their mind.",
-      "実験では、愛着回避が高い人は、見下すような表情にすぐに気づきました。同時に覚えておくことが多いと、そこから注意をそらしにくくなりました。主人公の回避が高いときは、5日目と13日目、頭がいっぱいだと相手の苦笑いがどれくらい気になるかに注目してみてください。"
+      "实验中，依恋回避较高的人很快就会注意到轻蔑的表情。脑子里要同时记住的东西多了，他们就更难把注意力移开。第 5 天和第 13 天，如果你的角色回避较高，留意一下忙碌时那个像在嘲笑你的表情会停留多久。游戏也根据一般依恋理论，让较高焦虑放大威胁事件的负面冲击，并让高回避伴侣在部分情境表现出沉默或防御性独立。这些数值和对白是设计推演，不是 Chun 等实验直接检验的结果。",
+      "In experiments, people higher in attachment avoidance quickly noticed faces showing contempt. Holding more information in mind made it harder to shift attention away. On days 5 and 13, if your character is high in avoidance, notice how long a seemingly mocking smile lingers when there’s a lot on their mind. More general attachment theory also inspires stronger threat impacts with higher anxiety, and guarded or self-reliant responses with higher avoidance. Those dialogue and numerical rules are fictional extrapolations, not direct findings of Chun et al.",
+      "実験では、愛着回避が高い人は、見下すような表情にすぐに気づきました。同時に覚えておくことが多いと、そこから注意をそらしにくくなりました。主人公の回避が高いときは、5日目と13日目、頭がいっぱいだと相手の苦笑いがどれくらい気になるかに注目してみてください。一般的な愛着理論も参考に、不安が高い場合の脅威への敏感さと、回避が高い場合の沈黙や防衛的な自立を一部の場面で表現します。これらの台詞や数値はChunらの実験で直接検証されたものではなく、ゲーム上の設定です。"
     ],
     ref: "Chun, D. S., Shaver, P. R., Gillath, O., Mathews, A., &amp; Jorgensen, T. D. (2015). Testing a dual-process model of avoidant defenses. <i>Journal of Research in Personality, 55</i>, 75–83.",
     doi: "10.1016/j.jrp.2015.02.002"
