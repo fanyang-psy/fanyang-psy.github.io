@@ -50,6 +50,20 @@ function scene(s,d=s.day){
  if(d===2)choices[2][2]=join(choices[2][2],quote(L("恋人说，自己很喜欢%s。","Your partner says they especially like %s.","恋人は「%s」が特に好きだと話す。"),traits[4][st.traits[4]]));
  if(d===4)choices[1][2]=join(choices[1][2],quote(L("“我最近特别喜欢%s。”","“Lately I've really enjoyed %s.”","「最近は%sが特に好き」"),traits[1][st.traits[1]]));
  if(d===5)body=join(body,rain[st.traits[0]]);
+ if(d===7){
+  body=join(body,L("竹条和纸需要一起搬到桌上。{p}点点头：“你愿意搭把手吗？”","The bamboo and paper need moving. {p} nods. “Would you lend a hand?”","竹ひごと紙を机に運ぶ必要がある。{p}がうなずく。「少し手伝ってくれる？」"));
+  choices=[
+   ["little",L("我先递材料，你来做。","I'll pass the materials; you do the work.","材料を渡すね。作業は任せる。"),L("{p}接过材料，继续量尺寸。","{p} takes the materials and keeps measuring.","材料を受け取り、寸法を測り続ける。")],
+   ["medium",L("我们各做一半，试试看。","Let's each do half.","半分ずつやってみよう。"),L("你们各拿一段竹条，对了几次位置。","You each take a bamboo strip and align them a few times.","竹ひごを一本ずつ持ち、何度か位置を合わせる。")],
+   ["full",L("如果你愿意，我负责搬材料，你专心制作。","If you like, I'll move the materials while you make it.","よければ材料は運ぶよ。制作に集中して。"),L("{p}点头，把需要搬的材料指给你看。","{p} agrees and shows you which materials to move.","うなずき、運ぶ材料を指さす。")],
+   ["growth",L("你教我怎么量尺寸吧。","Show me how to measure it.","測り方を教えて。"),L("{p}拿起尺子，慢慢示范。","{p} picks up the ruler and demonstrates.","定規を手に取り、ゆっくり教える。")]
+  ];
+ }
+ if(d===22){
+  const birthday=st.traits[2]===5?0:s.load>=75&&seed(s,544)%3===0?2:seed(s,544)%3;
+  if(birthday===0)body=L("今天是你的生日。{p}提着一小袋点心出现：“我记得呢。想一起吃，还是留着明天？”","It's your birthday. {p} arrives with treats. “I remembered. Share them now or save them for tomorrow?”","誕生日。{p}がお菓子を持ってくる。「覚えてたよ。今食べる？明日にする？」");
+  if(birthday===2){body=L("到了傍晚，{p}才想起今天是你的生日，发来一条消息：“对不起，今天过得太乱了。你愿意告诉我想怎么过吗？”","By evening, {p} remembers your birthday and texts. “Sorry, today got chaotic. How would you like to celebrate?”","夕方になって誕生日を思い出し、連絡が来る。「ごめん、今日はばたばたしてた。どう過ごしたいか聞いてもいい？」");choices[0]=["repair",L("我有些失落，不过现在一起吃顿饭也好。","I'm disappointed, but dinner together would still be nice.","少し寂しかったけど、今からご飯でもいいよ。"),L("{p}认真道歉，问你想吃什么。","{p} apologizes and asks what you'd like to eat.","きちんと謝り、何を食べたいか聞く。")];}
+ }
  if(d===6&&st.unresolved.includes(1))body=join(body,L("“那天迟到的事，我想再讲讲。”","“I'd like to talk again about the day I was late.”","「遅刻した日のこと、もう一度話したい」"));
  if(d===20&&st.unresolved.includes(11))body=join(body,L("“上次独处时间的事，我们也没谈完。”","“We didn't finish talking about time apart either.”","「この前の一人の時間の話も、まだ途中だったね」"));
  if(d===25)choices=choices.map(x=>[x[0],x[1],join(x[2],L("临走时，恋人问明天下午能否在长椅见面。你们约好了时间。","Before leaving, your partner asks about meeting at the bench tomorrow afternoon. You agree on a time.","帰り際、明日の午後にベンチで会おうと誘われ、時間を決めた。"))]);
@@ -71,6 +85,7 @@ function scene(s,d=s.day){
   choices=choices.map(x=>[x[0],x[1],L("你写下这句话，把鱼灯收好。","You write it down and pack the lantern safely.","その言葉を書き、魚灯をしまう。")]);
   choices.push(["soft",L("我不想再等了，决定结束这段关系。","I won't wait any longer. I want to end this relationship.","もう待たない。恋人としては終わりにしたい。"),L("你把纸收进手账，起身离开。","You put the note in your journal and leave.","紙を手帳にしまい、立ち上がった。")]);return {title:base.title,body,choices,absent:true};
  }
+ if(d===28)body=join(body,L("你们约好明天在最初告白的长椅见。","You agree to meet at the original confession bench tomorrow.","明日、最初に告白したベンチで会う約束をした。"));
  if(d===29){choices.push(["soft",L("我想结束恋爱，认真道别。","I'd like to end the relationship and say goodbye properly.","恋人としては終わりにして、きちんと別れたい。"),L("你把这份决定写下来，没有替恋人决定感受。","You write down your decision without deciding your partner's feelings for them.","自分の決断を書き、相手の気持ちまで決めつけない。")]);}
  return {title:base.title,body,choices};
 }
@@ -92,7 +107,7 @@ function after(s,ctx,entry){
   if(d===0)add(st.collections,"lamp");
   if(d===1&&i===0){st.promises++;add(st.mem,"early-message");}
   if(d===2){if(i===2)known(st,4);if(i===0)add(st.collections,"handhold")}
-  if(d===3){st.food=i;add(st.mem,"food")}
+  if(d===3){st.food=i===0?null:i;if(i!==0)add(st.mem,"food")}
   if(d===4&&i===1)known(st,1);
   if(d===5)known(st,0);
   if(d===7&&st.choices[1]===0)add(st.recalls,"early-message");
@@ -169,6 +184,7 @@ function ending(s){const st=s.story,[u,a,v,t]=s.stats;
  const trend=t-s.initial.satisfaction,partnerReady=t>=73&&u>=48&&st.unresolved.length<=1&&(a+v<=120||trend>=20);
  if(st.future===1&&partnerReady&&st.growth>=1)return 2;
  if(st.repaired.length>=1&&st.patched&&t>=52&&trend>=0)return 3;
+ if(st.space>=3&&t>=58)return 4;
  if(st.growth>=3&&t>=58)return 1;
  if(st.space>=2&&t>=58)return 4;
  return 0;
