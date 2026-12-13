@@ -318,4 +318,33 @@ const RESEARCH = [
     "写真の追加で愛着の安心感が高まることは示されず、写っている恋人が写真に気づいた際の反応も直接検討されていません。削除の結果は壁紙の変更が必ず関係を損なうことを意味しません。会話と数値は理論に基づく創作であり、実験効果の推定値ではありません。"
   ]
 }
+  ,{
+  "title": [
+    "昨天过得怎么样？不易引发防御的关心",
+    "How was your day? Care that flies under the radar",
+    "昨日はどうだった？ 防衛を招きにくい気遣い"
+  ],
+  "text": [
+    "Cortes 与 Wood（2019）通过五项研究发现，主动询问恋人的日常经历是一种低威胁的关心信号。研究1、2发现询问与较高关系满意度相关，尤其是信任相对较低的人；研究3显示主动询问比不询问更能传递关心，即使对方原本有机会主动分享。研究4、5的实验发现，信任相对较低的人在被询问时感到更受关心；研究5中他们的回信也更长。",
+    "Across five studies, Cortes and Wood (2019) found that asking about a partner's experiences conveys care with little threat. Studies 1–2 linked asking to satisfaction, particularly among people lower in trust. Study 3 found that asking conveyed more care even when the recipient could otherwise volunteer their experiences. Experiments 4–5 found greater perceived care for relatively lower-trust people, and Study 5 found longer replies.",
+    "CortesとWood（2019）は5研究を通じ、恋人の日常を尋ねることが負担の少ない気遣いのサインになると示しました。研究1・2では、特に比較的信頼が低い人で質問と関係満足度が関連しました。研究3では自発的に話す機会がある場合でも、尋ねる方が気遣いを伝えました。研究4・5では比較的信頼が低い人の気遣われている感覚が高まり、研究5では返信も長くなりました。"
+  ],
+  "ref": "Cortes, K., &amp; Wood, J. V. (2019). How was your day? Conveying care, but under the radar, for people lower in trust. <i>Journal of Experimental Social Psychology, 83</i>, 11–22.",
+  "doi": "10.1016/j.jesp.2019.03.003",
+  "example": [
+    "随机插曲《昨天过得怎么样？》中，昨晚两人没来得及聊天。你可以自然询问对方的经历、温暖地分享自己的日常，或者要求对方交代行踪。信任相对较低的恋人在自然询问后可能更愿意回复。",
+    "In the random episode “How was your day?”, you missed a chance to chat last night. You can ask about your partner's day, warmly share your own, or demand an account of their whereabouts. A relatively lower-trust partner may respond more readily to an open invitation.",
+    "ランダムイベント「昨日はどうだった？」では、昨夜話す時間がありませんでした。相手の日常を尋ねる、自分の日常を温かく話す、行動の報告を求める、という選択があります。比較的信頼が低い恋人は自然な問いかけに応じやすくなることがあります。"
+  ],
+  "explain": [
+    "低威胁的询问让人知道对方愿意倾听，同时保留选择分享内容和程度的权利。游戏根据初始依恋倾向及此前可靠支持经验构建独立的、隐藏的叙事信任近似值；信任相对较低时，主动询问带来的当下安心感增益较大。一次问候不直接改变依恋倾向或整体关系满意度。",
+    "A low-threat question signals readiness to listen while allowing the recipient to choose what and how much to share. The game uses a hidden fictional trust proxy based on initial attachment tendencies and prior dependable-support experiences; asking offers a larger immediate felt-security gain when that proxy is lower. One question does not directly change attachment tendencies or overall satisfaction.",
+    "負担の少ない質問は聞く姿勢を伝え、何をどこまで話すかを相手に委ねます。ゲームは初期の愛着傾向と過去の信頼できる支援経験から、非表示の架空の信頼近似値を設定します。比較的低い場合、質問による一時的な安心感の増加が大きくなります。一度の質問は愛着傾向や全体的な満足度を直接変えません。"
+  ],
+  "caution": [
+    "信任不等同于依恋焦虑或依恋回避，论文没有验证长期依恋改变，也未证明极低信任者一定受益。研究5回信更长并不证明披露内容更深。追问行踪的负面效果及所有分数属于游戏创作；敷衍的问候也未必有效。",
+    "Trust is not attachment anxiety or avoidance. The paper did not establish lasting attachment changes or benefits for extremely low trust. Longer replies in Study 5 do not establish deeper disclosure. The effects of demanding an account and all numerical scores are fictional; a distracted or perfunctory question may not help.",
+    "信頼は愛着不安・回避と同じではありません。長期的な愛着変化や極端に信頼が低い人への効果は検証されていません。研究5の長い返信は深い自己開示を証明しません。報告要求の影響と点数は創作です。上の空の質問も有効とは限りません。"
+  ]
+}
 ];
