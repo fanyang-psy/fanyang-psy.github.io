@@ -104,12 +104,12 @@ Object.assign(W,{
  v25EndingGuide:["第7、14、21、28天触发关键关系事件；第30天结合心理指标、实际记忆、修复经历与双方未来意愿，进入十种结局之一。","Milestones fall on days 7, 14, 21 and 28. Day 30 leads to one of ten endings based on scores, actual memories, repair and future wishes.","7・14・21・28日目が関係の節目。30日目には指標、実際の記憶、修復の経験、未来への希望から10の結末のいずれかを迎えます。"],
  primingNote25:["安心感练习只在恋人本人参与时短暂改变恋人的状态安心感。新版的坦诚表达选项不再要求先做练习。人格、纪念物及结局标签是虚构叙事设定，并非经验证的测量指标。","Security exercises temporarily affect the partner's felt security only when the partner participates. Honest dialogue no longer requires an exercise. Personality, keepsakes and ending labels are fictional story devices, not validated measures.","安心感ワークは恋人自身が行った場合のみ一時的な安心感に影響します。率直な返答に事前のワークは不要です。性格、記念物、結末ラベルは架空の物語設定で、妥当性が検証された尺度ではありません。"]
 });
-let immersive=!!get("v25-immersive",true);
+let immersive=!!get("v25-immersive",false);
 Object.assign(W,{
  quickDay:["今天就到这里 · 进入下一天","Finish today · Next day","今日はここまで・翌日へ"],
  optionalOutings:["有空的话，去哪里走走？","Somewhere to go, if you feel like it?","時間があれば、どこかへ行こうか？"],
  exploreTown:["逛逛小镇","Explore the town","町を散歩する"],chooseDate:["安排约会或旅行","Choose a date or trip","デートや旅行を考える"],
- optionalBed:["更多睡前活动","More bedtime activities","ほかの夜の過ごし方"],
+ optionalBed:["正念时刻","Mindful moment","マインドフルネスのひととき"],
  openBed:["睡前时光","Before bed","眠る前のひととき"],
  flow26:["每天体验一段故事、作出回应。想继续相处时，可以逛小镇、约会或在睡前聊聊；也可以直接进入下一天。","Experience a story and choose a response each day. Explore, go on a date, or talk before bed if you wish; you can also go straight to the next day.","毎日一つの物語を体験し、返答を選びます。町の散歩、デート、寝る前の会話は自由です。そのまま翌日へ進むこともできます。"],
  note26:["一时的安心感会随生活起伏；忧虑被弃和回避亲密的倾向通常随多次有意义的经历缓慢变化。所有数值都可随时查看。","Felt security fluctuates with daily life; attachment anxiety and avoidance usually change slowly through meaningful repeated experiences. You can view all scores at any time.","一時的な安心感は日々変動し、愛着不安と親密性回避は意味のある経験を重ねてゆっくり変化します。数値はいつでも確認できます。"]
@@ -466,7 +466,7 @@ function paginateStory(){
    segments.push([n]);
  }
  Array.from(root.children).forEach(take);if(!segments.length)return;
- if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0&&d!==29&&!s.moments[d]&&!root.querySelector(".v25-lamp-editor")){const merged=segments.flat();segments.length=0;segments.push(merged);}}
+ if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0&&d!==29&&!s.moments[d]&&!root.querySelector(".v25-lamp-editor")){const reading=[],results=[];for(const part of segments){if(part.some(n=>n.classList.contains("outcome-page")||n.classList.contains("score-page")))results.push(part);else reading.push(...part);}segments.length=0;if(reading.length)segments.push(reading);segments.push(...results);}}
  const pages=segments.map((items,i)=>{const p=document.createElement("div");p.className="story-page";p.hidden=i!==0;for(const n of items)p.append(n);if(i===segments.length-1)for(const n of notes)p.append(n);return p});
  root.replaceChildren(...heading,...pages);
  const nav=document.createElement("div");nav.className="story-nav";
