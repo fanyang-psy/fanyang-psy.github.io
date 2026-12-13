@@ -247,7 +247,7 @@ const scene=(s,d=s.day)=>{
     s.history.push(entry);
     if(key==="clear"||s.cfg.rules>=7)s.aware=false;
     if(active(s)&&!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+security*.42);
-    s.phase=active(s)?4:1;
+    s.phase=s.cfg.rules>=10&&s.day===29?1:active(s)?4:1;
   }
   function lifeEpisode(s,i){
     if(s.phase!==5||![0,1,2].includes(i))return;
