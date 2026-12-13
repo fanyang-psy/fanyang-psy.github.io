@@ -247,3 +247,6 @@ body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-rati
 .detail-regional-art.outdoor-regional{opacity:.82;z-index:1}
 .map.community-world .city-backdrop{z-index:-1}
 .map[data-period="night"] .city-backdrop,.map[data-period="night"] .detail-backdrop{filter:brightness(.8) saturate(.86)}
+
+/* Keep the guide forward action green on every page. */
+#intro #intro-next,#intro #intro-next:hover,#intro #intro-next:active,#intro #intro-next:focus,#intro #intro-next:focus-visible{background:var(--green);border-color:var(--green);color:#fff;opacity:1}#intro #intro-next:focus-visible{outline:2px solid var(--green);outline-offset:3px}
