@@ -718,7 +718,8 @@ function environment(m,region='community'){
  else if(season==='summer')weather=v<53?'sunny':v<70?'drizzle':v<85?'downpour':'thunderstorm';
  else weather=v<68?'sunny':v<88?'drizzle':v<95?'downpour':'thunderstorm';
  let weatherName={sunny:'晴天',drizzle:'微雨',downpour:'暴雨',thunderstorm:'雷阵雨','light-snow':'小雪','heavy-snow':'大雪'}[weather],seasonName=['春天','夏天','秋天','冬天'][seasonIndex];
- return {season,period,weather,weatherName,seasonName,label:seasonName+' · '+weatherName+' · '+({dawn:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'}[period])}
+ let nightHash=(Math.imul((day+13)^seed,0x27d4eb2d)>>>0);nightHash=(nightHash^(nightHash>>>16))>>>0;let meteor=period==='night'&&weather==='sunny'&&hour>=21&&hour<24&&nightHash%12===0;
+ return {season,period,weather,weatherName,seasonName,meteor,label:seasonName+' · '+weatherName+' · '+({dawn:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'}[period])}
 }
 function wetWeather(e){return e.weather!=='sunny'}
 function severeWeather(e){return ['downpour','thunderstorm','heavy-snow'].includes(e.weather)}
@@ -726,6 +727,16 @@ function weatherChoices(spots,region,outdoor=['park','garden']){let e=environmen
 function weatherGround(e){
  if(!wetWeather(e))return '';let snow=e.weather.includes('snow'),coords=[[12,15],[36,37],[64,49],[87,58],[18,80],[53,88],[91,12],[33,65],[75,90],[7,52],[48,14],[60,76]];
  return '<svg class="weather-ground" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">'+coords.slice(0,severeWeather(e)?12:7).map(([x,y],i)=>snow?'<path d="M'+(x*8-30)+' '+(y*6)+'q8-15 24-8 11-12 30 0 19-2 24 12-29 9-64 0Z" fill="#fffdf6" opacity=".85"/>':'<g transform="translate('+x*8+' '+y*6+')"><ellipse rx="'+(19+i%3*8)+'" ry="'+(5+i%4*2)+'" fill="#8faebc" opacity=".56"/><ellipse rx="13" ry="3" fill="none" stroke="#e1eff0" stroke-width="1.6"/></g>').join('')+'</svg>'}
+const SKY_FRACTION=32;
+function groundY(y){return SKY_FRACTION+(100-SKY_FRACTION)*y/100}
+function skyArt(e){
+ let night=e.period==='night',wet=wetWeather(e),dawn=e.period==='dawn',dusk=e.period==='dusk',cloudCount=wet?5:3;
+ let stars=night&&!wet?Array.from({length:38},(_,i)=>'<i class="sky-star '+(i%9===0?'bright-star':'')+'" style="left:'+((i*37+9)%96+2)+'%;top:'+((i*29+12)%84+5)+'%;--star-size:'+(i%9===0?5:2+i%3)+'px;--star-delay:-'+((i*.73)%5)+'s"></i>').join(''):'';
+ let body=!wet?(night?'<div class="sky-moon" aria-hidden="true"><i></i><i></i><i></i></div>':'<div class="sky-sun" aria-hidden="true"></div>'):'';
+ let clouds=Array.from({length:cloudCount},(_,i)=>'<svg class="sky-cloud" style="left:'+([6,37,72,20,57][i])+'%;top:'+([25,49,16,7,61][i])+'%;width:'+([25,33,23,30,32][i])+'%;--cloud-delay:-'+(i*11)+'s" viewBox="0 0 150 52" aria-hidden="true"><path d="M14 43Q0 42 5 31Q8 20 24 23Q26 5 45 7Q59-4 76 12Q94 1 108 18Q128 12 133 28Q150 27 145 41Q143 47 129 47H20Q14 47 14 43Z" fill="currentColor"/></svg>').join('');
+ let meteors=e.meteor?'<div class="sky-meteors">'+Array.from({length:5},(_,i)=>'<i style="left:'+([22,71,54,88,42][i])+'%;top:'+([5,12,32,4,18][i])+'%;--meteor-delay:'+([.4,2.7,5.1,8.4,11.2][i])+'s"></i>').join('')+'</div><div class="sky-event-label">流星雨</div>':'';
+ return '<div class="sky-scene" data-sky-period="'+e.period+'" data-sky-wet="'+wet+'" aria-hidden="true">'+stars+body+clouds+meteors+'</div>'
+}
 function environmentLayer(e,indoor=false){
  let w=e.weather,rain=['drizzle','downpour','thunderstorm'].includes(w),snow=w.includes('snow'),n=({drizzle:42,downpour:88,thunderstorm:96,'light-snow':40,'heavy-snow':85})[w]||(['spring','autumn'].includes(e.season)?16:0);
  let particles=count=>Array.from({length:count},(_,i)=>'<i class="weather-particle '+(rain?'rain-drop':snow?'snow-flake':'season-leaf')+'" style="--px:'+((i*37+11)%100)+'%;--py:'+((i*23+7)%100)+'%;--delay:-'+((i*.37)%8)+'s;--drift:'+((i%5-2)*22)+'px;--flake-size:'+(3+i%5)+'px"></i>').join('');
@@ -734,7 +745,7 @@ function environmentLayer(e,indoor=false){
  return '<div class="world-environment climate-overlay" aria-hidden="true"><div class="world-light"></div>'+weatherGround(e)+'<div class="weather-foreground">'+particles(n)+(w==='thunderstorm'?'<div class="world-lightning"></div>':'')+'</div><div class="climate-label"><span>'+icon+'</span><b>'+e.weatherName+'</b><small>'+e.seasonName+'</small></div></div>'
 }
 function applyEnvironment(m,e,indoor=false){
- m.dataset.season=e.season;m.dataset.period=e.period;m.dataset.weather=e.weather;let old=m.querySelector('.world-environment'),key=[e.season,e.period,e.weather,indoor].join('-');if(old&&old.dataset.key===key)return;if(old)old.remove();
+ m.dataset.season=e.season;m.dataset.period=e.period;m.dataset.weather=e.weather;let old=m.querySelector('.world-environment'),sky=m.querySelector('.sky-scene'),key=[e.season,e.period,e.weather,indoor,e.meteor].join('-');if(old&&old.dataset.key===key&&((indoor&&!sky)||(!indoor&&sky&&sky.dataset.key===key)))return;if(old)old.remove();if(sky)sky.remove();if(!indoor){m.insertAdjacentHTML('afterbegin',skyArt(e));m.querySelector('.sky-scene').dataset.key=key}
  let layer=environmentLayer(e,indoor);if(layer){m.insertAdjacentHTML('beforeend',layer);m.querySelector('.world-environment').dataset.key=key}
 }
 function umbrellaArt(p,e){
@@ -749,7 +760,7 @@ const movingSprites=new Map();
 function walkingRoute(from,to,community){
  let points=[from];
  // Walk down/up to the central path for longer horizontal moves in the community.
- if(community&&Math.abs(to.x-from.x)>15){let roadY=51;points.push({x:from.x,y:roadY},{x:to.x,y:roadY})}
+ if(community&&Math.abs(to.x-from.x)>15){let roadY=groundY(51);points.push({x:from.x,y:roadY},{x:to.x,y:roadY})}
  points.push(to);
  return points.filter((p,i)=>!i||Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y)>.1)
 }
@@ -813,14 +824,14 @@ function outdoorDetail(profile){
  else if(profile==='gate')art+='<path d="M110 360V150H165V360M635 360V150H690V360M96 153H179M621 153H704M165 212Q400 20 635 212" stroke="#9d856c" stroke-width="13" fill="none"/><rect x="315" y="110" width="170" height="44" rx="6" fill="#b68a7f"/>'+tree(60,230)+tree(740,230);
  else art+=Array.from({length:4},(_,i)=>'<g transform="translate('+(15+i*195)+' 95)"><path d="M0 70 90 12 180 70Z" fill="'+['#aa8778','#8c9d96','#b18c71','#9a8880'][i]+'"/><rect x="10" y="70" width="160" height="180" fill="#f2dabc" stroke="#b39a80" stroke-width="3"/><rect x="30" y="95" width="120" height="25" rx="4" fill="#a5b4a1"/><rect x="32" y="139" width="48" height="60" fill="#b6d5d4" stroke="#a9937c" stroke-width="3"/><rect x="103" y="139" width="45" height="110" fill="#a68b73"/></g>').join('');
  }
- return '<svg class="detail-backdrop" viewBox="0 0 800 570" preserveAspectRatio="none" aria-hidden="true"><rect width="800" height="570" fill="#c6e3e6"/><circle cx="655" cy="65" r="33" fill="#fff1be"/><path d="M95 75q20-28 45 0 30-15 52 9H70q8-9 25-9" fill="#f9f7e8"/>'+art+'</svg>'
+ return '<svg class="detail-backdrop" viewBox="0 '+(profile==='mountain'?'0 800 570':'100 800 470')+'" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'
 }
 function detailArt(sc,spot){let profile=placeProfile(sc,spot),out=detailProfiles[profile][1]?outdoorDetail(profile)+'<svg class="detail-regional-art outdoor-regional" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">'+regionDecor(sc.campus||sc.city||'community')+'</svg>':regionalInterior(sc,spot,profile,indoorDetail(profile));if(sc.travel&&sc.city)out+='<div class="detail-landmark">'+landmark(sc.city,spot[0],spot[4])+'</div>';return out}
 function observedPeople(pv){if(pv.historical)return [];let sc=pv.sc;if(sc.travel){let e=S.events.find(e=>e.id===sc.e.id);if(!e||e.status!=='active'||(sc.city&&eventCity(e)!==sc.city))return [];sc={...sc,e}}return scenePeople(sc).filter(p=>sceneLocation(sc,p)===pv.spot[0]&&(!sc.travel||eventOf(p)?.id===sc.e.id))}
 function returnPlace(){if(!placeView)return;let p=placeView;placeView=null;clearMapSprites();render();if(p.historical)showArchive(p.sc.e.id,p.sc.city)}
 function renderPlaceScene(){
  let pv=placeView,sc=pv.sc,spot=pv.spot,m=$('#map'),profile=placeProfile(sc,spot),outdoor=detailProfiles[profile][1],people=observedPeople(pv),key='detail:'+pv.key;
- $('#sceneTitle').textContent=spot[1]+' · '+(outdoor?'近景':'内部');m.className='map place-detail '+(outdoor?'detail-outdoor':'detail-indoor interior')+(S.minute%1440/60<6||S.minute%1440/60>=20?' night':'');
+ $('#sceneTitle').textContent=spot[1]+' · '+(outdoor?'近景':'内部');m.className='map place-detail '+(outdoor?'detail-outdoor sky-detail':'detail-indoor interior')+(S.minute%1440/60<6||S.minute%1440/60>=20?' night':'');
  if(renderedMapKey!==key||!m.querySelector('.detail-caption')){clearMapSprites();renderedMapKey=key;m.innerHTML=detailArt(sc,spot)+'<div class="detail-caption"><b>'+esc(spot[1])+'</b><small>'+esc(detailProfiles[profile][0])+'</small></div><div class="detail-presence" aria-live="polite"></div>'}
  let visible=new Set(people.map(p=>p.id));for(let [id,n] of movingSprites)if(!visible.has(id)){n.remove();movingSprites.delete(id)}
  people.forEach((p,i)=>{let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.type='button';node.className='sprite resident-sprite detail-resident';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
@@ -838,19 +849,19 @@ function renderMap(){
  if(tab==='awards'){renderBook();return}
  if(tab==='room'){clearMapSprites();renderInterior();return}
  let sc=scene(),c=sel(),m=$('#map'),hour=S.minute%1440/60,key=sc.travel?'event:'+sc.e.id+':'+eventCity(sc.e):sc.campus?'campus:'+sc.campus:sc.residential?'home:'+sc.city:'community';
- $('#sceneTitle').textContent=sc.title;m.className='map'+(!sc.travel&&!sc.campus&&!sc.residential?' community-world':'')+(sc.travel?' travel':'')+(sc.campus?' city-world campus-world campus-'+sc.campus:'')+(sc.residential?' residential':'')+(cityWorlds[sc.city]?' city-world city-'+cityWorlds[sc.city].id:'')+(hour<6||hour>=20?' night':'');
+ $('#sceneTitle').textContent=sc.title;m.className='map landscape-world'+(!sc.travel&&!sc.campus&&!sc.residential?' community-world':'')+(sc.travel?' travel':'')+(sc.campus?' city-world campus-world campus-'+sc.campus:'')+(sc.residential?' residential':'')+(cityWorlds[sc.city]?' city-world city-'+cityWorlds[sc.city].id:'')+(hour<6||hour>=20?' night':'');
  if(renderedMapKey!==key||!m.querySelector('.road.h,.city-backdrop')){
  clearMapSprites();renderedMapKey=key;
  let out=sc.campus?campusBackdrop(sc.campus):mapBackdrop(sc.city,sc.travel,sc.residential);
- for(let [id,name,x,y,k] of sc.spots)out+='<button class="place" data-place="'+id+'" style="left:'+x+'%;top:'+y+'%">'+(sc.campus?campusBuilding(sc.campus,id,k):sc.residential?building(k):landmark(sc.city,id,k))+'<span>'+esc(name)+'</span></button>';
- if(sc.travel)sc.spots.forEach((sp,i)=>{out+='<button class="sprite npc" data-npc="'+i+'" style="left:'+Math.min(94,sp[2]+11)+'%;top:'+Math.max(10,sp[3]-3)+'%"><img alt="" src="assets/other.svg"><span>？</span></button>'});
+ for(let [id,name,x,y,k] of sc.spots)out+='<button class="place" data-place="'+id+'" style="left:'+x+'%;top:'+groundY(y)+'%">'+(sc.campus?campusBuilding(sc.campus,id,k):sc.residential?building(k):landmark(sc.city,id,k))+'<span>'+esc(name)+'</span></button>';
+ if(sc.travel)sc.spots.forEach((sp,i)=>{out+='<button class="sprite npc" data-npc="'+i+'" style="left:'+Math.min(94,sp[2]+11)+'%;top:'+groundY(Math.max(10,sp[3]-3))+'%"><img alt="" src="assets/other.svg"><span>？</span></button>'});
  m.innerHTML=out
  }
  let people=scenePeople(sc);for(let n of m.querySelectorAll('[data-place]'))n.classList.toggle('current',people.some(p=>p.id===c.id&&sceneLocation(sc,p)===n.dataset.place));
  let visible=new Set(people.map(p=>p.id));
  for(let [id,node] of movingSprites){if(!visible.has(id)){if(node._walk)node._walk.cancel();node.remove();movingSprites.delete(id)}}
  people.forEach(p=>{
- let i=S.characters.indexOf(p),loc=sceneLocation(sc,p),sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0],to={x:Math.max(7,Math.min(93,sp[2]+(i%3-1)*6)),y:Math.min(94,sp[3]+11+(i%2)*4)};
+ let i=S.characters.indexOf(p),loc=sceneLocation(sc,p),sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0],to={x:Math.max(7,Math.min(93,sp[2]+(i%3-1)*6)),y:groundY(Math.min(94,sp[3]+11+(i%2)*4))};
  let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.className='sprite resident-sprite';node.type='button';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
  node.classList.toggle('selected',p.id===c.id);
  node.dataset.outdoors=String(spotOutdoors(sc,sp));let content='<div class="sprite-bubble" aria-hidden="true">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+characterPicture(p)+umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community'))+'<span>'+esc(p.name)+'</span>';
@@ -1182,7 +1193,7 @@ function renderBook(){
 }
 function showStamp(key){let s=bookChapters().flatMap(p=>p.items).find(s=>s.key===key&&s.unlocked);if(!s)return;let names=(s.record?.participants||[]).map(id=>S.characters.find(c=>c.id===id)?.name).filter(Boolean),celebrants=(s.record?.celebrants||[]).map(id=>S.characters.find(c=>c.id===id)?.name).filter(Boolean),who=s.key==='memory:doctorate'?'<p>学位获得者：'+esc(names[0]||'香香猪')+'</p>'+(celebrants.length?'<p class="muted">陪伴庆祝：'+esc(celebrants.join('、'))+'</p>':''):names.length?'<p class="muted">参与角色：'+esc(names.join('、'))+'</p>':'';openDialog('<div class="stamp-detail">'+stampArt(s)+'<h2>'+esc(s.name)+'</h2><p>'+esc(s.caption)+'</p><p class="muted">'+(s.record?.minute!=null?'游戏记录：'+time(s.record.minute):'旧回忆 · 具体时间未记录')+'</p>'+who+'</div><button id="closeStamp">合上回忆</button>');$('#closeStamp').onclick=()=>$('#dialog').close()}
 function awards(){let pages=bookChapters(),total=pages.reduce((n,p)=>n+p.items.filter(s=>s.unlocked).length,0),max=pages.reduce((n,p)=>n+p.items.length,0);return head('回忆盖章册','<span class="tag">'+total+' / '+max+'</span>')+'<div class="card book-summary"><b>香香城堡的回忆</b><p class="muted">点击上方已盖印章查看回忆。特殊故事只收藏1次；普通家具使用、重复日常活动累计66次才获得印章。</p></div>'+head('章节目录')+pages.map((p,i)=>'<div class="card book-index"><button data-book-page="'+i+'" class="'+(i===bookPage?'active':'')+'"><b>'+esc(p.title)+'</b><small>'+p.items.filter(s=>s.unlocked).length+' / '+p.items.length+' 枚</small></button>'+(p.event?'<button data-archive="'+esc(p.event.id)+'" data-city="'+esc(p.city)+'">旅行地图</button>':'')+'</div>').join('')}
-function showArchive(id,city){let e=S.events.find(x=>x.id===id&&x.kind==='travel');if(!e||!travelCities(e).includes(city))return;let spots=archiveSpots(city);let map='<div class="map archive-map'+(cityWorlds[city]?' city-world city-'+cityWorlds[city].id:'')+'">'+mapBackdrop(city,true)+spots.map(([id,name,x,y,k])=>'<button class="place archive-place '+(hasStamp(e,city,id)?'archived-visited':'')+'" data-archive-place="'+esc(id)+'" data-archive-event="'+esc(e.id)+'" data-archive-city="'+esc(city)+'" style="left:'+x+'%;top:'+y+'%">'+landmark(city,id,k)+'<span>'+esc(name)+(hasStamp(e,city,id)?' ✓':'')+'</span></button>').join('')+'</div>';openDialog('<h2>'+esc(city)+' · 旅行地图</h2><p class="muted">纪念地图 · ✓ 表示已经盖章。仅查看，不改变居民位置。</p>'+map+'<div class="actions">'+(e.status==='active'&&eventCity(e)===city?'<button class="primary" data-travel-view="'+esc(e.id)+'">查看实时旅行</button>':'')+'<button id="archiveClose">关闭</button></div>');$('#archiveClose').onclick=()=>$('#dialog').close()}
+function showArchive(id,city){let e=S.events.find(x=>x.id===id&&x.kind==='travel');if(!e||!travelCities(e).includes(city))return;let spots=archiveSpots(city);let map='<div class="map archive-map landscape-world'+(cityWorlds[city]?' city-world city-'+cityWorlds[city].id:'')+'">'+mapBackdrop(city,true)+spots.map(([id,name,x,y,k])=>'<button class="place archive-place '+(hasStamp(e,city,id)?'archived-visited':'')+'" data-archive-place="'+esc(id)+'" data-archive-event="'+esc(e.id)+'" data-archive-city="'+esc(city)+'" style="left:'+x+'%;top:'+groundY(y)+'%">'+landmark(city,id,k)+'<span>'+esc(name)+(hasStamp(e,city,id)?' ✓':'')+'</span></button>').join('')+'</div>';openDialog('<h2>'+esc(city)+' · 旅行地图</h2><p class="muted">纪念地图 · ✓ 表示已经盖章。仅查看，不改变居民位置。</p>'+map+'<div class="actions">'+(e.status==='active'&&eventCity(e)===city?'<button class="primary" data-travel-view="'+esc(e.id)+'">查看实时旅行</button>':'')+'<button id="archiveClose">关闭</button></div>');applyEnvironment($('#dialogBody .archive-map'),environment(S.minute,city));$('#archiveClose').onclick=()=>$('#dialog').close()}
 function viewTrip(id){placeView=null;roomReturn=null;let e=S.events.find(x=>x.id===id&&x.status==='active');let p=e&&eventMembers(e)[0];if(!p)return notify('这段旅行已经结束，请在盖章册查看。');if($('#dialog').open)$('#dialog').close();tab='life';view='follow';S.selected=p.id;moving=false;save();render()}
 function travelNav(){let active=S.events.filter(e=>e.status==='active'&&e.kind==='travel'),root=$('#travelNav'),sc=scene();if(!root)return;root.innerHTML='<button data-view-home="1" class="'+(tab!=='room'&&!sc.residential&&!sc.campus&&!sc.travel?'active':'')+'">社区地图</button>'+Object.keys(CAMPUSES).map(k=>'<button data-view-campus="'+k+'" class="'+(tab!=='room'&&sc.campus===k?'active':'')+'">'+CAMPUSES[k].name+'</button>').join('')+Object.keys(HOME_CITIES).map(city=>'<button data-view-city="'+city+'" class="'+(tab!=='room'&&sc.residential&&sc.city===city?'active':'')+'">'+city+'生活地图</button>').join('')+active.map(e=>'<button class="'+(view==='follow'&&eventOf(sel())===e&&tab!=='room'?'active':'')+'" data-travel-view="'+esc(e.id)+'">'+esc(eventCity(e))+' · 第'+(e.stage+1)+'天</button>').join('')+'<button data-tab="awards">盖章册 '+bookChapters().reduce((n,p)=>n+p.items.filter(s=>s.unlocked).length,0)+'</button>'}
 
