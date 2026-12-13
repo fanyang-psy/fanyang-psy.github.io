@@ -757,3 +757,26 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 .map .snowman-decoration{width:clamp(32px,10%,84px)}
 .map.sky-detail .snowman-decoration{width:clamp(40px,13%,106px)}
 @media(max-width:560px){.map .snowman-decoration{width:clamp(30px,11%,60px)}.map.sky-detail .snowman-decoration{width:clamp(38px,14%,76px)}}
+
+/* V4.46: independent transparent umbrella accessory, never a name or speech label. */
+#map .sprite.resident-sprite > .character-umbrella {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none;
+  overflow: visible;
+  font-style: normal;
+  pointer-events: none;
+}
+#map .sprite.resident-sprite > .character-umbrella svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
