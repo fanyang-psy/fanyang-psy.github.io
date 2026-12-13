@@ -42,6 +42,13 @@ const habitLines=[
  L("“我习惯先看一下日历，不然心里没底。”","“I like checking the calendar first.”","「先にカレンダーを見るのが習慣なんだ」"),
  L("“出门总有一种忘了东西的感觉。”","“I always feel like I've forgotten something.”","「出かける時、いつも何か忘れた気がする」")
 ];
+function missesMeeting(s){
+ const st=s.story;if(st.choices[25]===undefined||st.unresolved.length<3)return false;
+ if(!s.cfg.finale270)return seed(s,991)%3===0;
+ const [u,a,v,t]=s.stats,z=s.psych26.stability;
+ const chance=Math.max(.08,Math.min(.70,.12+(v-35)*.009+(45-t)*.005+(45-z)*.004));
+ return t<65&&(seed(s,991)%1000)/1000<chance;
+}
 function scene(s,d=s.day){
  const st=s.story;if(!st)return null;
  if(s.history[d]?.narrativeScene)return s.history[d].narrativeScene;
@@ -67,7 +74,7 @@ function scene(s,d=s.day){
  if(d===6&&st.unresolved.includes(1))body=join(body,L("“那天迟到的事，我想再讲讲。”","“I'd like to talk again about the day I was late.”","「遅刻した日のこと、もう一度話したい」"));
  if(d===20&&st.unresolved.includes(11))body=join(body,L("“上次独处时间的事，我们也没谈完。”","“We didn't finish talking about time apart either.”","「この前の一人の時間の話も、まだ途中だったね」"));
  if(d===25)choices=choices.map(x=>[x[0],x[1],join(x[2],L("临走时，恋人问明天下午能否在长椅见面。你们约好了时间。","Before leaving, your partner asks about meeting at the bench tomorrow afternoon. You agree on a time.","帰り際、明日の午後にベンチで会おうと誘われ、時間を決めた。"))]);
- if(d===7&&st.choices[1]===0)body=join(body,L("来工坊前收到消息：公交车堵了，可能晚十分钟。这次提前告诉你啦。","Before the workshop, a text: traffic again, ten minutes late. Telling you early this time!","工房に来る前に連絡が来た。渋滞で十分遅れる。今回は早めに伝えるね。"));
+ if(d===7&&st.choices[1]===0&&!s.cfg.finale270)body=join(body,L("来工坊前收到消息：公交车堵了，可能晚十分钟。这次提前告诉你啦。","Before the workshop, a text: traffic again, ten minutes late. Telling you early this time!","工房に来る前に連絡が来た。渋滞で十分遅れる。今回は早めに伝えるね。"));
  if(d===15&&st.choices[1]===0)body=join(body,L("“上次答应过你，有变化要早点说。”","“I promised to tell you early if things change.”","「変更があったら早く言うって約束したもんね」"));
  if(d===15&&st.choices[1]===2)body=join(body,L("“你先别生气，我确认了就告诉你。”","“Please don't be angry. I'll tell you once I know.”","「怒らないで。分かったら伝えるね」"));
  if(d===9&&st.food!==null)body=join(body,st.food===2?L("“你上次说更喜欢热汤，我就记住了。”","“You said you preferred soup. I remembered.”","「スープのほうが好きって言ってたから覚えてた」"):L("袋子里还放着一小盒草莓。","A small box of strawberries is in the bag too.","袋には小さないちごのパックも入っていた。"));
@@ -77,15 +84,16 @@ function scene(s,d=s.day){
  if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
  if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
  if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
- if(d===26&&st.choices[25]!==undefined&&st.unresolved.length>=3&&seed(s,991)%3===0){body=join(body,L("昨天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。后来手机上终于出现一条未说完的消息。","The meeting time you agreed yesterday passes without {p} arriving or replying. Later an unfinished message finally appears.","昨日決めた待ち合わせに{p}は現れず、連絡もなかった。あとになって言いかけのメッセージが届く。"));}
+ if(d===26&&missesMeeting(s)){body=join(body,L("昨天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。后来手机上终于出现一条未说完的消息。","The meeting time you agreed yesterday passes without {p} arriving or replying. Later an unfinished message finally appears.","昨日決めた待ち合わせに{p}は現れず、連絡もなかった。あとになって言いかけのメッセージが届く。"));}
  if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
  if(d===23&&st.food===1)body=join(body,L("纸袋旁还放着一小盒草莓。","A little box of strawberries sits beside the bag.","紙袋の隣に小さないちごの箱もある。"));
- if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&seed(s,992)%2===0){
+ if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&(!s.cfg.finale270?seed(s,992)%2===0:(seed(s,992)%1000)/1000<Math.max(.08,Math.min(.75,.20+(s.stats[2]-35)*.009+(45-s.psych26.stability)*.004)))){
   body=L("你带着鱼灯来到告白的长椅。约定的时间过去了，手机仍然没有新消息。你决定先写下自己的想法，不再替对方猜测。","You bring the lantern to the confession bench. The agreed time passes without a message. You decide to write down what you want, rather than guess for them.","魚灯を持って告白のベンチへ。約束の時間を過ぎても連絡はない。相手の気持ちを推測せず、自分の希望を書くことにした。");
   choices=choices.map(x=>[x[0],x[1],L("你写下这句话，把鱼灯收好。","You write it down and pack the lantern safely.","その言葉を書き、魚灯をしまう。")]);
   choices.push(["soft",L("我不想再等了，决定结束这段关系。","I won't wait any longer. I want to end this relationship.","もう待たない。恋人としては終わりにしたい。"),L("你把纸收进手账，起身离开。","You put the note in your journal and leave.","紙を手帳にしまい、立ち上がった。")]);return {title:base.title,body,choices,absent:true};
  }
  if(d===28)body=join(body,L("你们约好明天在最初告白的长椅见。","You agree to meet at the original confession bench tomorrow.","明日、最初に告白したベンチで会う約束をした。"));
+ if(d===29&&s.cfg.finale270){choices[1]=["growth",L("我想和你认真谈谈结婚的可能，你愿意吗？","I'd like to talk seriously about marriage. Would you?","結婚のことを真剣に話してみたい。どう思う？"),L("你说出自己的愿望，等待恋人的回答。","You share your wish and wait for your partner's answer.","自分の希望を伝え、恋人の答えを待つ。")];}
  if(d===29){choices.push(["soft",L("我想结束恋爱，认真道别。","I'd like to end the relationship and say goodbye properly.","恋人としては終わりにして、きちんと別れたい。"),L("你把这份决定写下来，没有替恋人决定感受。","You write down your decision without deciding your partner's feelings for them.","自分の決断を書き、相手の気持ちまで決めつけない。")]);}
  return {title:base.title,body,choices};
 }
@@ -120,12 +128,13 @@ function after(s,ctx,entry){
   if(d===18)known(st,3);
   if(d===19)known(st,2);
   if(d===24)add(st.collections,"route17");
-  if(d===26&&st.choices[25]!==undefined&&beforeUnresolved.length>=3&&seed(s,991)%3===0)st.missed++;
+  if(d===26&&(s.cfg.finale270?!!ctx.sc.remote:st.choices[25]!==undefined&&beforeUnresolved.length>=3&&seed(s,991)%3===0))st.missed++;
   if(d===29){st.future=i;st.absent=!!ctx.sc.absent;}
  }
  if(mode===4&&i>=0&&s.dates[d]?.accepted){if(i>=8&&i<18)add(st.plans,i);else add(st.collections,"date-"+i);}
  if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("town:")){const id=aux.slice(5);if(validVisit(s,id,d)){const joined=(s.load<50&&seed(s,810+d)%3===0&&["cafe","bridge","bench","park","art","book","souvenir","noodle"].includes(id));st.visits.push({day:d,id,joined});entry.town=id;entry.joined=joined;if(id==="souvenir"){const items=["pig1","pig2","cat"];const item=items.find(x=>!st.collections.includes(x));if(item){add(st.collections,item);entry.souvenir=item;}}}}
  if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("initiative:")){let n=+aux.slice(11);if([0,1,2,3].includes(n)&&initiativeDay(d)){st.initiative.push({day:d,i:n});entry.initiative=n;if(n===0||n===2)add(st.collections,"initiative");if(n===1||n===3)st.space++;entry.initiativeTone=s.stats[1]>=65&&n!==0?"uncertain":s.load>=55&&n!==0?"relieved":"ordinary";}}
+ if(mode===5&&s.cfg.finale270&&s.episodes[d]?.id==="jealousy"&&i===2){st.hurt++;add(st.unresolved,d);}
  if(mode===6&&i===2){st.hurt++;add(st.unresolved,d);}
  if(mode===6&&i===0&&st.unresolved.length&&s.dates[d]?.twist){/* a date-specific reply does not resolve an unrelated argument */}
  if(mode===1&&["chat","goodnight","journal","sleep"].includes(i)){entry.night=i;if(i==="journal"&&typeof aux==="string"&&aux.trim())st.journal.push({day:d,text:aux.slice(0,180)});}
@@ -204,6 +213,7 @@ const endings=[
  [L("没能说完的那句话","Words left unfinished","言い切れなかった言葉"),L("那些反复出现、始终没谈完的事情终于让两个人停下脚步。你们决定不再继续这段关系。","The repeated unresolved problems finally make you stop. You decide not to continue the relationship.","何度も繰り返し、話し終えられなかったことに足を止めた。関係を続けないことにした。")],
  [L("那天，你没有来","The day you didn't come","来なかった日"),L("恋人没有出现，也没有回信。你在工坊取回自己的鱼灯，决定不再等下去。","Your partner never arrives or replies. You collect your lantern from the workshop and decide not to keep waiting.","恋人は来ず、返信もない。工房で自分の魚灯を受け取り、もう待たないことにした。")]
 ];
+const sixEndings=[[["感情升温","Closer together","深まる絆"],["恋人笑着说：“这个月有很多事还想继续和你一起做。”你们提起鱼灯，沿河走向下一段日子。","Your partner smiles. “There's so much I still want to do with you.” You lift the lantern and walk along the river into another month.","恋人が笑う。「これからも一緒にしたいことがたくさんある」魚灯を手に川辺を歩き出す。"]],[["温柔的告别","A gentle goodbye","穏やかな別れ"],["你们终于说清楚了各自的想法。即使不再是恋人，也不必否定曾经的喜欢。恋人挥挥手，你们各自踏上回家的路。","You tell each other how you feel. Ending the relationship does not erase what once mattered. Your partner waves as you head home separately.","お互いの気持ちを伝え合った。恋人でなくなることは、かつての好きを否定することではない。手を振り、それぞれの帰り道へ。"]],[["下一个三十年 · 闪婚","The next thirty years · marriage","次の三十年・結婚"],["恋人认真听完你的愿望，笑着说：“我也想和你一起走下去。我们结婚吧。”你们共同作出承诺，并约好商量实际生活与手续。","Your partner listens and smiles. “I want that future too. Let's get married.” You make a mutual commitment and agree to plan your shared life and the practical steps.","恋人は真剣に聞いて微笑む。「私も一緒に歩んでいきたい。結婚しよう」ふたりで決め、暮らしや手続きを相談することにした。"]],[["再给彼此一点时间","A little more time","もう少し時間を"],["恋人把鱼灯放在桌上：“喜欢是真的，但我还没想好我们适不适合继续做恋人。”你们决定先给彼此一点空间，再商量是否回到朋友关系。","Your partner sets the lantern down. “My feelings are real, but I'm not sure we should keep dating.” You agree to take some space and discuss whether to return to friendship.","恋人は魚灯を置く。「好きな気持ちは本当。でも恋人を続けられるか、まだ分からない」少し距離を置き、友達に戻るか話し合うことにした。"]],[["没能说完的那句话","Words left unfinished","言い切れなかった言葉"],["谈话又回到那些一直没解决的矛盾。情绪终于超过两个人此刻能够承受的程度。争执过后，你们决定不再继续这段关系。","The conversation returns to problems that were never resolved. Emotions overwhelm what you can manage in the moment. After the argument, you decide not to continue the relationship.","話は解決できなかった問題に戻った。感情が今のふたりには抱えきれなくなり、口論のあと、関係を続けないことにした。"]],[["那天，你没有来","The day you didn't come","来なかった日"],["约好的时间过去了，恋人没有出现，也没有回复。你收好鱼灯，决定不再无限期等待。没有得到解释，并不代表你必须继续猜测。","The meeting time passes. Your partner never arrives or replies. You collect the lantern and decide not to wait indefinitely. You don't have to keep guessing without an explanation.","約束の時間を過ぎても恋人は現れず、返信もない。魚灯をしまい、いつまでも待つことをやめた。説明がないからといって推測し続ける必要はない。"]]];
 function ending(s){const st=s.story,[u,a,v,t]=s.stats;
  if(st.absent)return 9;
  if(st.future===3)return 6;
@@ -219,5 +229,5 @@ function ending(s){const st=s.story,[u,a,v,t]=s.stats;
  if(st.space>=2&&t>=58)return 4;
  return 0;
 }
-return {traits,labels,secret,colors,motifs,motifNames,tails,defaultLamp,cleanLamp,init,scene,before,after,places,validVisit,initiativeDay,initiativeText,initiativeChoices,initiativeReplies,initiativeLine,initiativeResponse,nightMessages,bedtime,endings,ending};
+return {traits,labels,secret,colors,motifs,motifNames,tails,defaultLamp,cleanLamp,init,scene,before,after,places,validVisit,initiativeDay,initiativeText,initiativeChoices,initiativeReplies,initiativeLine,initiativeResponse,nightMessages,bedtime,endings,sixEndings,ending};
 })();
