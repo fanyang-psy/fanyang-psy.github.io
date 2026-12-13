@@ -7,9 +7,9 @@ const V25_DAILY={
       "最初の魚灯"
     ],
     "body": [
-      "在告白的河畔附近，鱼灯工坊开着门。{p}扶住纸鱼，趁你找颜料，在内侧写了几个字。你凑过去，灯立即转了个方向。“现在不许看。满一个月再告诉你。”",
-      "Near the riverside where you confessed, the lantern workshop is open. {p} writes inside the paper fish while you find paint, then turns it away. “No peeking. After one month.”",
-      "告白した川辺の工房で、絵の具を探す間に{p}が魚灯の内側に何かを書いた。のぞくと灯りを回す。「まだだめ。一か月たったらね」"
+      "交往第一天，你们来到告白地点附近的鱼灯工坊，想做一盏纪念鱼灯。趁你找颜料，{p}在纸鱼内侧写了一句话，赶紧把那一面转了过去。“我写了个秘密。等满一个月的时候再一起看，好不好？”",
+      "On your first day as a couple, you visit a lantern workshop near where you confessed to make a keepsake. While you look for paint, {p} writes a note inside the paper fish and turns it away. “I've written a secret. Shall we read it together in a month?”",
+      "付き合って初日、告白した場所の近くの魚灯工房で記念の灯りを作ることにした。絵の具を探す間に、{p}は紙の魚の内側に一言書いて隠した。「秘密を書いたよ。一か月たったら一緒に読まない？」"
     ],
     "choices": [
       [
@@ -219,9 +219,9 @@ const V25_DAILY={
       "古い本の名前"
     ],
     "body": [
-      "书店的旧课本让你想起学生时代。{p}说：“每次你说只待一会儿，最后都是我陪你等图书馆关门。”",
-      "Old textbooks bring back school days. “You always said just a minute, and I stayed until the library closed.”",
-      "古い教科書で学生時代を思い出す。「少しだけって言って、いつも閉館まで付き合ったよね」"
+      "你们在旧书店闲逛，看到一本以前上课用过的教材，想起还是同学的时候。{p}笑着说：“以前你总说在图书馆只待一会儿，结果我每次都陪你待到关门。现在想起来还挺好玩的。”",
+      "Browsing a secondhand bookshop, you spot a textbook from your school days. {p} laughs. “You always said you'd only be at the library a little longer, and I always stayed until closing. It's funny looking back.”",
+      "古本屋で昔授業で使った教科書を見つけ、同級生だった頃を思い出す。{p}が笑う。「図書館であと少しって言うたびに、結局閉館まで付き合ってたね。今思うと面白いな」"
     ],
     "choices": [
       [
@@ -378,9 +378,9 @@ const V25_DAILY={
       "見てはいけない裏側"
     ],
     "body": [
-      "你翻过鱼灯想涂颜色，{p}用纸挡住内侧。“还有二十一天呢。”",
-      "You turn the lantern to paint; {p} covers the inside. “Twenty-one days to go.”",
-      "色を塗ろうと裏返すと紙で隠す。「あと二十一日」"
+      "今天回到工坊给鱼灯上色。你拿起画笔，差点把鱼灯翻到写着秘密的那一面。{p}赶紧拿张纸遮住。“等等，里面那句话还没到公开的时候呢。”",
+      "You return to the workshop to paint the lantern. As you pick up a brush, you nearly turn the lantern over to its hidden message. {p} quickly covers it. “Wait, it's not time to reveal that note yet.”",
+      "工房に戻って魚灯に色を塗る。筆を取って裏返しかけると、{p}は急いで紙で隠した。「待って、中の言葉はまだ秘密だよ」"
     ],
     "choices": [
       [
@@ -484,9 +484,9 @@ const V25_DAILY={
       "今日は太陽"
     ],
     "body": [
-      "{p}端出两份煎蛋，一个圆圆的，一个破了。“你吃太阳，我吃云。”",
-      "Two fried eggs arrive, one round and one broken. “You eat the sun, I'll eat the cloud.”",
-      "目玉焼きが二つ。丸いのと崩れたの。「太陽はあなた、雲は私」"
+      "早上，你们一起准备早餐。{p}把两份煎蛋端到桌上，一份煎得圆圆的，另一份蛋黄弄破了。“你吃太阳，我吃云。看起来还挺像的吧？”",
+      "You make breakfast together. {p} brings two fried eggs to the table: one round, the other with a broken yolk. “You get the sun; I'll have the cloud. Looks about right, doesn't it?”",
+      "朝、一緒に朝食を準備する。{p}が目玉焼きを二つ運んだ。一つは丸く、もう一つは黄身が崩れている。「太陽はそっち、雲はこっちね。似てるでしょ？」"
     ],
     "choices": [
       [
@@ -590,9 +590,9 @@ const V25_DAILY={
       "変なツーショット"
     ],
     "body": [
-      "手机倒计时三、二、一。{p}最后一秒做了鬼脸。",
-      "Three, two, one. {p} makes a face at the last second.",
-      "三、二、一。最後の瞬間に変顔。"
+      "散步时，你们发现河边的光线很好，决定把手机放在栏杆上拍张合照。倒计时快结束时，{p}突然做了个鬼脸。看到照片后，{p}忍不住笑：“要重拍吗？还是这张也留着？”",
+      "The light by the river is lovely, so you set your phone on the railing for a picture together. At the last second, {p} pulls a funny face. Looking at the photo, {p} laughs. “Retake it, or keep this one too?”",
+      "川辺の光がきれいなので、柵にスマホを置いて二人で写真を撮る。タイマーが終わる寸前、{p}が変顔をした。写真を見て笑う。「撮り直す？ これも残す？」"
     ],
     "choices": [
       [
@@ -624,14 +624,14 @@ const V25_DAILY={
       [
         "growth",
         [
-          "下次我想专门去拍照。",
-          "I'd love a photography outing next time.",
-          "今度は写真を撮りに出かけたい。"
+          "这张也留着吧，下次找个好看的地方认真拍一组。",
+          "Keep this one too. Next time let's find a pretty spot for some proper photos.",
+          "これも残そう。今度きれいな場所でちゃんと撮ろうよ。"
         ],
         [
-          "{p}记在手机备忘录里。",
-          "{p} adds it to a phone note.",
-          "スマホのメモに書く。"
+          "{p}把照片存好，顺手记下了下次拍照的计划。",
+          "{p} saves the photo and makes a note to take more next time.",
+          "{p}は写真を保存し、次の撮影もメモした。"
         ]
       ]
     ]
@@ -696,9 +696,9 @@ const V25_DAILY={
       "早めの連絡"
     ],
     "body": [
-      "下午手机震了一下。{p}说今天的安排可能要变，晚些才能确认。",
-      "Your phone buzzes. {p} says today's plans may change and will confirm later.",
-      "スマホが震える。「今日の予定が変わるかも。あとで確かめるね」"
+      "下午，你收到{p}的消息。原本约好晚些时候见面，但临时有件事需要处理，结束时间还不确定。“可能要晚一点才能见你，我先跟你说一声。等确定时间再联系，可以吗？”",
+      "In the afternoon, {p} texts. You had planned to meet later, but something unexpected needs attention and the timing is uncertain. “I might be late. I wanted to tell you now. Can I message again when I know the time?”",
+      "午後、{p}から連絡が来た。あとで会う約束だったが、急な用事で終わる時間が分からない。「少し遅くなりそう。先に伝えておくね。時間が分かったらまた連絡していい？」"
     ],
     "choices": [
       [
@@ -908,9 +908,9 @@ const V25_DAILY={
       "週末のチケット"
     ],
     "body": [
-      "{p}把周末的空档留了出来。“出去玩，还是留一整天什么都不做？”",
-      "{p} has kept the weekend free. “Go somewhere, or do absolutely nothing?”",
-      "週末の予定を空けてくれた。「出かける？何もしない日にする？」"
+      "吃完饭，你们聊起即将到来的周末，发现都有一整天的空闲。{p}打开手机日历：“要不要出去玩？或者就在家好好休息一天？你比较想做什么？”",
+      "After dinner, you realize you both have a free day this weekend. {p} opens the calendar. “Want to go out, or just spend the day resting? What sounds good to you?”",
+      "食事のあと、週末は二人とも一日空いていることに気づく。{p}がカレンダーを開く。「出かける？ それとも一日ゆっくり休む？ 何がしたい？」"
     ],
     "choices": [
       [
@@ -961,9 +961,9 @@ const V25_DAILY={
       "二枚の切符"
     ],
     "body": [
-      "车站旁的旅行店贴着海报。{p}指着地图：“下次假期想去哪儿？”",
-      "Travel posters hang near the station. “Where next holiday?”",
-      "駅前に旅行のポスター。「次の休み、どこへ行きたい？」"
+      "路过车站旁的旅行店时，你们看到几张假期旅行的海报。{p}停下来指着地图：“等下次有长一点的假期，我们要不要找个地方旅行？你有没有特别想去的地方？”",
+      "Passing a travel shop near the station, you see holiday posters. {p} stops and points at a map. “When we have a longer break, shall we take a trip? Anywhere you particularly want to go?”",
+      "駅前の旅行店を通ると、休暇の旅行ポスターが目に入った。{p}が地図を指す。「次に長めの休みが取れたら旅行しない？ 特に行きたい場所ある？」"
     ],
     "choices": [
       [
@@ -982,14 +982,14 @@ const V25_DAILY={
       [
         "growth",
         [
-          "你查住处，我查交通。",
-          "You find lodging; I'll check trains.",
-          "宿を探して。交通は調べるね。"
+          "好啊，先各找几个想去的地方，确定目的地后你查住处，我查交通。",
+          "Sure. Let's each find a few places, then you can check lodging and I'll check transport once we choose.",
+          "いいね。まず行きたい場所をいくつか出して、決まったら宿は任せて、交通は私が調べるよ。"
         ],
         [
-          "两人的清单慢慢拼起来。",
-          "Your lists begin to fit together.",
-          "二人のリストがつながっていく。"
+          "你们约好回家后各找几个候选地，下次见面再商量。",
+          "You agree to look up a few ideas at home and discuss them next time.",
+          "帰ったらそれぞれ候補を探し、次に会った時に相談することにした。"
         ]
       ],
       [
@@ -1067,9 +1067,9 @@ const V25_DAILY={
       "小さな紙袋"
     ],
     "body": [
-      "{p}递来一个小纸袋。“路过的时候看到了，想送给你。”鱼灯内侧的秘密还藏着。",
-      "{p} hands you a little bag. “Saw it on my way.” The lantern's secret remains hidden.",
-      "小さな紙袋を渡す。「通りがかりに見つけた」魚灯の秘密はまだ隠れている。"
+      "见面时，{p}从包里拿出一个小纸袋，递到你手里。“昨天路过一家店，看到这个就想起你了。拆开看看？”",
+      "When you meet, {p} takes a small paper bag from their bag. “I passed a shop yesterday and this made me think of you. Want to open it?”",
+      "会った時、{p}がバッグから小さな紙袋を取り出した。「昨日お店の前を通った時、これを見て思い出したんだ。開けてみる？」"
     ],
     "choices": [
       [
@@ -1120,22 +1120,22 @@ const V25_DAILY={
       "地図の十七か所"
     ],
     "body": [
-      "{p}看着你的旅行清单：“你不是说轻松一点吗？为什么标了十七个地方？”",
-      "{p} looks at the travel list. “Wasn't this meant to be relaxed? Why seventeen stops?”",
-      "旅のリストを見る。「のんびりって言ったのに、なぜ十七か所？」"
+      "你把假期想去的地方都标在地图上，打算和{p}商量行程。{p}数了数标记，吃惊地问：“十七个地方？要是都去的话，会不会有点太赶了？”",
+      "You've marked all the places you'd like to visit for the holiday. {p} counts the pins. “Seventeen places? Won't that be a bit rushed if we visit them all?”",
+      "休暇に行きたい場所を地図に印をつけて、{p}と旅程を相談する。印を数えた{p}が驚く。「十七か所？ 全部回ったら、ちょっと忙しすぎない？」"
     ],
     "choices": [
       [
         "date",
         [
-          "这些都是顺路的。",
-          "They're all on the way.",
-          "全部ついでだよ。"
+          "我看地图觉得挺顺路的，不过也可以看看实际要走多久。",
+          "They looked close on the map, but let's check how long it actually takes.",
+          "地図では近そうだけど、実際どのくらいかかるか見てみよう。"
         ],
         [
-          "“你对顺路是不是有特别的理解？”",
-          "“Do you have a special definition of 'on the way'?”",
-          "「ついでの意味、ちょっと違わない？」"
+          "{p}打开地图算了算步行时间：“光走路就要好几个小时呢，还是删一点吧。”",
+          "{p} checks the walking times. “That's hours of walking alone. Let's cut a few.”",
+          "{p}が徒歩時間を調べる。「歩くだけで何時間もかかるよ。少し減らそう」"
         ]
       ],
       [
@@ -1226,22 +1226,22 @@ const V25_DAILY={
       "送らなかったメッセージ"
     ],
     "body": [
-      "{p}拿起手机又放下。“最近有件事想说，不过还没想好怎么开口。”",
-      "{p} picks up the phone, then puts it down. “There's something I want to say, but I don't know how yet.”",
-      "スマホを手に取り、また置く。「話したいことがあるけど、どう言おうか迷ってる」"
+      "你们坐在河边长椅上休息。{p}拿起手机，又放回口袋，像是有话想说。“最近有件事挺在意的，可我怕自己说得不好，让你误会。能听我慢慢讲吗？”",
+      "You rest on a riverside bench. {p} picks up their phone, then puts it away, as if wanting to speak. “Something's been on my mind. I'm afraid I'll say it badly and you'll misunderstand. Can you hear me out?”",
+      "川辺のベンチで休んでいると、{p}はスマホを手に取ってまたしまった。「最近気になることがあるんだ。うまく言えなくて誤解されたらと思って。ゆっくり聞いてくれる？」"
     ],
     "choices": [
       [
         "repair",
         [
-          "想好了再说，我也可以先讲讲自己。",
-          "Take your time. I can start with my own feelings.",
-          "考えがまとまってからでいい。私から話してもいいよ。"
+          "可以啊，你慢慢说。我先听，哪里不清楚我们再问。",
+          "Of course. Take your time. I'll listen, and we can ask about anything unclear.",
+          "いいよ、ゆっくり話して。まず聞くね。分からないところはあとで聞こう。"
         ],
         [
-          "{p}坐近了一点。",
-          "{p} sits a little closer.",
-          "少し近くに座る。"
+          "{p}松了一口气：“其实是想商量以后有分歧时怎么跟对方说。我有时怕说错就一直不说。”你们开始认真聊起来。",
+          "{p} exhales. “I wanted to talk about how we handle disagreements. Sometimes I'm afraid of saying the wrong thing, so I say nothing.” You start talking it through.",
+          "{p}はほっとした。「意見が違う時、どう伝えたらいいか相談したかった。間違ったことを言いそうで黙ってしまうことがあるんだ」二人で話し始めた。"
         ]
       ],
       [
