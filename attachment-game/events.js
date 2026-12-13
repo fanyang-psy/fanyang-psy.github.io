@@ -201,7 +201,7 @@ const EVENTS = [
     choices: [
       ["talk",
         ["悄悄问{p}听了心里怎么样", "Quietly ask {p} how that felt.", "そっと{p}に「今の、どう感じた？」と聞く"],
-        ["“明明只是牵个手。”你们聊起了第一次想牵对方的手，却没敢伸手的那一天。", "“They were just holding hands.” You talk about the first time you each wanted to reach out but felt too shy.", "「ただ手をつないでただけなのにね」初めて手をつなぎたくて、でも勇気が出なかった日のことを話し合った。"]
+        ["{p}轻声说：“明明只是牵个手，为什么要被议论呢？”你们聊了聊，怎样才能让每一对情侣都自在地相处。", "{p} says quietly, “They were just holding hands. Why should anyone judge them for that?” You talk about how every couple could feel comfortable being together.", "{p}がそっと言った。「ただ手をつないでいるだけなのに、どうして噂されなきゃいけないんだろう」どのカップルも自然に過ごせるにはどうしたらいいか、二人で話した。"]
       ],
       ["hide",
         ["明明想聊，却把话咽了回去", "You want to talk but swallow the words.", "話したいけれど、言葉をのみ込む"],
