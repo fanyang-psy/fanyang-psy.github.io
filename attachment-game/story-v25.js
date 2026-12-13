@@ -7,30 +7,30 @@ const V25_DAILY={
       "ふたりの魚灯"
     ],
     "body": [
-      "昨天，你在河边的长椅旁向{p}告白。今天第一次正式约会，你们走进附近的工坊，打算为小镇灯会做一盏鱼灯。趁你挑颜料，{p}在灯纸背面写了一行字，飞快地把纸翻了过来。“先别看！等我们交往满一个月，再一起读，好不好？”",
-      "Yesterday you told {p} how you felt by the riverside bench. Today, on your first date, you stop at a workshop to make a fish lantern for the town festival. While you pick out paints, {p} writes a line on the back of the paper and flips it over. “No peeking! Can we read it together when we’ve been dating for a month?”",
-      "昨日、川沿いのベンチで{p}に告白した。初デートの今日は、近くの工房で町のお祭りに飾る魚灯を作ることに。絵の具を選んでいる間に、{p}は紙の裏に一行書き、さっと紙を裏返した。「まだ見ちゃだめだよ。付き合って一か月たったら、一緒に読もうよ」"
+      "昨天在河边告白以后，你回到家还忍不住笑。今天是你们第一次正式约会。路过小镇工坊时，{p}被橱窗里一盏歪尾巴的鱼灯逗笑了，拉着你进去。挑颜料的时候，{p}偷偷在灯纸背面写下一行字，又赶紧翻过来。“不许偷看！等到纪念日，我们再一起打开，好不好？”",
+      "You were still smiling when you got home after yesterday's confession by the river. Today is your first official date. At the workshop window, a crooked-tailed fish lantern makes {p} laugh, and you go inside together. While you choose paints, {p} scribbles something on the paper and quickly turns it over. “No peeking! Let's open it together on our anniversary, okay?”",
+      "昨日、川辺で告白してから、家に帰ってもつい笑顔になった。今日は初めての正式なデート。工房の窓に並ぶしっぽの曲がった魚灯を見て、{p}が笑い、ふたりで中に入った。絵の具を選ぶ間に、{p}は紙の裏に何か書いて、さっと裏返した。「まだ見ちゃだめ。記念日に一緒に開けようよ」"
     ],
     "choices": [
       [
         "growth",
         [
-          "好！你帮我扶住纸，咱们从鱼鳞开始画吧。",
-          "Deal! Hold the paper for me? Let’s start with the scales.",
-          "うん！ 紙を押さえてくれる？ うろこから描こうよ。"
+          "好啊！不过你得负责扶纸，我画的鱼可能会游歪。",
+          "Deal! Hold the paper for me. My fish might swim a little crooked.",
+          "いいよ！ 紙を押さえてね。私の魚、曲がって泳ぐかも。"
         ],
         [
-          "{p}按住纸角，笑着把笔递给你。“要是画歪了，就怪我没扶稳。”",
-          "{p} pins down the corners and hands you the brush with a grin. “If the lines come out crooked, blame me.”",
-          "{p}が紙の端を押さえ、笑いながら筆を渡してくれた。「曲がったら、押さえ方のせいにしていいよ」"
+          "{p}认真扶住纸角。第一片鱼鳞果然画歪了，你们看了一眼对方，同时笑出声。",
+          "{p} holds the corners carefully. The very first scale comes out crooked. You exchange a glance and burst out laughing.",
+          "{p}が紙の端をしっかり押さえる。最初のうろこはやっぱり曲がった。顔を見合わせて、ふたりで笑った。"
         ]
       ],
       [
         "date",
         [
-          "说好了，我不偷看。拉钩。",
-          "Pinky promise. I won’t peek.",
-          "のぞかないって約束する。指切りしよう。"
+          "那拉钩！不过你也不许提前告诉我。",
+          "Pinky promise! You're not allowed to tell me early, either.",
+          "指切りね！ そっちも先に教えちゃだめだよ。"
         ],
         [
           "你们勾住小指。松开时，{p}的小指上也沾了一点你手上的颜料。",
@@ -94,14 +94,14 @@ const V25_DAILY={
       [
         "pressure",
         [
-          "发条消息能花多久？我的时间就这么不值钱吗？",
-          "How long does it take to text? Is my time worth that little to you?",
-          "一言送るくらいすぐでしょ？ こっちの時間はどうでもいいの？"
+          "我一直在等，你至少可以告诉我一声吧？",
+          "I've been waiting. Couldn't you at least have let me know?",
+          "ずっと待ってたんだよ。せめて一言くらい連絡できなかった？"
         ],
         [
-          "{p}刚拉开椅子，手就停住了。隔着桌子，你们谁也没再开口。",
-          "{p} stops halfway through pulling out a chair. Neither of you knows what to say next.",
-          "椅子を引きかけた{p}の手が止まった。テーブルを挟んで、二人とも黙り込んだ。"
+          "{p}把还没来得及脱下的外套搭在椅背上。“对不起……我不是故意让你等的。”你还没有消气，{p}也没再解释。",
+          "{p} hangs their coat on the chair. “I'm sorry... I didn't mean to keep you waiting.” You're still upset, and {p} doesn't try to explain further.",
+          "{p}が上着を椅子に掛けた。「ごめん……待たせるつもりじゃなかったんだ」あなたの気持ちはまだ落ち着かず、{p}もそれ以上は説明しなかった。"
         ]
       ]
     ]
@@ -147,9 +147,9 @@ const V25_DAILY={
       [
         "growth",
         [
-          "牵手的事慢慢来吧。我想听听，你还喜欢我们一起做什么？",
-          "Let’s take it slow. What else makes you feel close to me?",
-          "手をつなぐのはもう少し先にしよう。ほかにどんなときに二人の距離が縮まったって感じる？"
+          "我还没准备好牵手，不过跟你这样散步就已经很开心了。你呢？",
+          "I'm not quite ready to hold hands, but I'm really enjoying walking with you. How about you?",
+          "手をつなぐのはまだ少し照れるけど、こうして散歩するだけでも楽しいよ。そっちは？"
         ],
         [
           "你说，像现在这样沿河散步，你就觉得很亲近。{p}也认真想了想。",
@@ -545,9 +545,9 @@ const V25_DAILY={
       [
         "soft",
         [
-          "好呀，我也想去附近随便逛逛。",
-          "Sure. I’d like to explore the neighborhood anyway.",
-          "いいよ。私もこの辺りを歩いてみたかったんだ。"
+          "好呀。我正好想去看看那家杂货店，晚饭再交换今天的见闻。",
+          "Sure! I wanted to check out that little shop anyway. Let's swap stories over dinner.",
+          "いいよ。あの雑貨屋さんを見に行きたかったんだ。夜ご飯の時にお互いの話をしよう。"
         ],
         [
           "{p}挑了个靠窗的位置坐下。你走到街对面，回头一看，{p}已经读得入了迷。",
@@ -558,9 +558,9 @@ const V25_DAILY={
       [
         "repair",
         [
-          "我会有点想你。咱们先约好晚饭几点见吧？",
-          "I’ll miss you a little. Can we pick a time for dinner first?",
-          "ちょっと寂しいな。先に夕飯の時間を決めておかない？"
+          "其实我还想和你多待一会儿。那先约好晚饭的时间，好吗？",
+          "I was hoping to spend a little more time together. Can we decide when to meet for dinner first?",
+          "本当はもう少し一緒にいたかったな。夜ご飯の時間だけ先に決めてもいい？"
         ],
         [
           "你们约好六点在面馆门口见。{p}把书翻到第一页，又抬头喊住你。“记得留点肚子，我想和你分一份煎饺。”",
@@ -717,9 +717,9 @@ const V25_DAILY={
       [
         "soft",
         [
-          "要是忙到太晚，我们就改天见吧。",
-          "If it gets late, we can always meet another day.",
-          "遅くなりそうなら、別の日でもいいよ。"
+          "好，你先处理。要是太晚就改天见，别为了赶时间把自己弄得更累。",
+          "Okay, take care of it first. If it's too late, let's meet another day. Don't wear yourself out rushing.",
+          "うん、先に用事を済ませて。遅くなったら別の日にしよう。急いで疲れないでね。"
         ],
         [
           "“那先不让你等了。等我忙完，咱们再挑个时间。”你把钥匙挂回门边。",
@@ -1194,9 +1194,9 @@ const V25_DAILY={
       [
         "esteem",
         [
-          "连这个都注意到了？你可真细心。",
-          "You noticed? That’s so thoughtful.",
-          "気づいてたの？ よく見てくれてるね。"
+          "你怎么连我手机剩多少电都记得？那我负责找一家好吃的店报答你。",
+          "How did you even notice my battery? I'll repay you by finding somewhere good to eat.",
+          "電池の残りまで見てたの？ じゃあ、お礼においしいお店を探すね。"
         ],
         [
           "{p}笑着从包里又摸出一根线。“上次只带了充电宝，忘了带线。这回我可记住了。”",
@@ -1300,9 +1300,9 @@ const V25_DAILY={
       [
         "repair",
         [
-          "找个能慢慢说话的地方吧。我也有些心里话想告诉你。",
-          "Somewhere we can take our time. I’ve got things to tell you, too.",
-          "ゆっくり話せる場所がいいな。私も伝えたいことがあるんだ。"
+          "找个安静的地方吧。我想慢慢听完你的秘密，也想告诉你一些事。",
+          "Let's find somewhere quiet. I want to hear your secret properly, and I have a few things to tell you too.",
+          "静かな場所にしよう。秘密をゆっくり聞きたいし、私からも話したいことがあるんだ。"
         ],
         [
           "{p}合上盒盖。“好，明天我也想听听你的想法。”",
@@ -1340,9 +1340,9 @@ const V25_DAILY={
       [
         "date",
         [
-          "我想继续和你在一起。明天也来这儿散步，好吗？",
-          "I want to keep seeing you. Another walk here tomorrow?",
-          "これからも付き合っていきたい。明日もここを一緒に歩かない？"
+          "我想继续跟你在一起。不只过纪念日，也想和你一起过那些没什么特别的日子。",
+          "I want to stay with you. Not just for anniversaries, but for all the ordinary days too.",
+          "これからも一緒にいたい。記念日だけじゃなく、何でもない日も一緒に過ごしたいな。"
         ],
         [
           "你在纸上画了张小小的长椅，把写好的邀请递给{p}。",
