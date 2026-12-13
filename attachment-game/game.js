@@ -237,7 +237,7 @@ function left(){
 }
 // Background and selected cast are independent. No baked-in people in the prologue.
 function introStage(){
- if(intro===INTRO.length)return '<section class="stage onboarding-stage" aria-hidden="true"><div class="onboarding-banner"><span>30 DAYS · '+(s.cfg.rules>=10?10:6)+' ENDINGS</span><b>♡</b></div></section>';
+ if(intro>=INTRO.length)return '<section class="stage onboarding-stage" aria-hidden="true"><div class="onboarding-banner"><span>30 DAYS · '+(s.cfg.rules>=10?10:6)+' ENDINGS</span><b>♡</b></div></section>';
  const q=INTRO[intro],past=q.scene==="past",warm=q.scene==="warm",ns=names();
  // day.webp is a verified people-free 2x2 atlas, 1536 x 1024.
  // Past: campus (top left). Confession: riverside bridge (bottom right).
@@ -246,11 +246,54 @@ function introStage(){
  const cast='<div class="intro-cast">'+(intro===INTRO.length-1?[[s.cfg.g,0]]:[[s.cfg.g,0],[s.cfg.pg,1]]).map(([gender,role])=>'<figure class="intro-person intro-person-'+role+'" data-role="'+role+'" data-gender="'+gender+'">'+portraitCanvas(1,gender,role,warm?"happy":"calm")+'<figcaption>'+esc(ns[role])+'</figcaption></figure>').join("")+'</div>';
  return '<section class="stage cinematic intro-stage intro-clean intro-'+q.scene+'">'+coverArt()+landscape+'<div class="intro-tint"></div>'+cast+weatherFx("",warm?"warm":"think")+'<div class="intro-chapter"><small>PROLOGUE</small><b>'+t(q.chapter)+'</b></div></section>';
 }
+
+const GUIDE_PAGES=[
+ {icon:"♡",title:["你们的第一个月","Your first month together","ふたりの最初の一か月"],lines:[
+  ["每天读一段故事，选择你想说的话或想做的事。","Read a story each day and choose what to say or do.","毎日、物語を読んで、言葉や行動を選びます。"],
+  ["有空就约会、逛小镇；累了也可以直接休息，进入下一天。","Go on dates or explore town if you like. Or rest and move on to tomorrow.","デートや町の散歩は自由です。疲れたら休んで翌日へ。"]
+ ],steps:[["日常剧情","Daily story","日々の物語"],["自由活动","Free time","自由時間"],["睡前时光","Before bed","眠る前"],["下一天","Next day","翌日"]]},
+ {icon:"✧",title:["读懂恋人的四项指标","Understand your partner's four scores","恋人の4つの指標"],lead:["所有指标均为恋人的游戏数值（0–100）。","All scores describe your partner in the game (0–100).","すべて恋人のゲーム上の指標（0～100）です。"],metrics:true},
+ {icon:"☀",title:["每一天都可能不一样","Every day can be different","毎日が少しずつ違う"],lines:[
+  ["每局有10则小镇消息和10次生活插曲，生活中的意外也会影响恋人的心情。","Each playthrough has 10 town news events and 10 life episodes. Unexpected events can affect your partner's feelings.","毎回、町のニュース10件と生活の出来事10回。思いがけないことも恋人の気持ちに影響します。"],
+  ["第7、14、21、28天是关系转折点，剧情会随此前的相处经历而变化。","Days 7, 14, 21 and 28 are turning points shaped by your experiences together.","7・14・21・28日目は関係の節目。これまでの経験で展開が変わります。"]
+ ],note:["恋人也有自己的安排、喜好和情绪，拒绝邀约不一定代表不喜欢你。","Your partner has plans, preferences and feelings of their own. Declining an invitation need not mean rejection.","恋人にも予定や好み、気持ちがあります。誘いを断ることは、嫌いという意味とは限りません。"]},
+ {icon:"☾",title:["安全感，慢慢建立","Security grows over time","安心感は少しずつ育つ"],lines:[
+  ["一时的安心感会起伏，依恋焦虑和依恋回避通常需要多次有意义的经历才会慢慢改变。","Felt security fluctuates. Attachment anxiety and avoidance usually change slowly through repeated meaningful experiences.","一時的な安心感は変動します。愛着不安と回避は意味のある経験を重ねてゆっくり変化します。"],
+  ["睡前可以写手账，也可邀请恋人回忆或想象安心的关系情境。恋人自愿参与时，可能短暂提升其安心感。","At night, journal or invite your partner to recall or imagine a secure relationship experience. Their voluntary participation may briefly boost felt security.","夜は手帳を書いたり、安心できる関係の記憶や未来を思い描くよう恋人を誘えます。本人が参加すると一時的な安心感が高まることがあります。"]
+ ],note:["不需要每天练习，也不用强迫对方参与。","There is no need to practice daily or pressure your partner to join.","毎日行う必要も、参加を強いる必要もありません。"]},
+ {icon:"♡",title:["写下属于你们的结局","Write your own ending","ふたりらしい結末へ"],lines:[
+  ["30天后，你们将迎来10种结局之一，并获得3条根据本局选择生成的依恋理论回顾。","After 30 days, discover one of 10 endings and three attachment-theory reflections based on your choices.","30日後、10種類の結末の一つと、選択に応じた愛着理論の振り返り3件が表示されます。"],
+  ["没有唯一正确的选择。亲密与自主可以并存，分开也不一定意味着失败。","There is no single correct choice. Closeness and autonomy can coexist; parting is not necessarily failure.","唯一の正解はありません。親密さと自律は両立し、別れも必ずしも失敗ではありません。"]
+ ],note:["本游戏基于依恋理论及相关研究创作。数值与30天内的变化属于虚构模拟，不是心理测验、诊断或现实关系预测。","Inspired by attachment theory and research. Scores and changes across 30 days are fictional simulations, not tests, diagnoses or real-life predictions.","愛着理論と関連研究に基づく創作です。数値と30日間の変化は架空のシミュレーションであり、心理検査・診断・現実の予測ではありません。"]}
+];
+const GUIDE_METRICS=[
+ ["此刻有多安心、被理解和支持。","How safe, understood and supported they feel now.","今、どれほど安心し、理解され支えられていると感じるか。"],
+ ["依恋焦虑：有多担心被拒绝或抛弃。","Attachment anxiety: fear of rejection or abandonment.","愛着不安：拒絶や見捨てられることへの不安。"],
+ ["依恋回避：有多不自在于亲密或依赖他人。","Attachment avoidance: discomfort with intimacy or depending on others.","愛着回避：親密さや人に頼ることへの抵抗感。"],
+ ["对当前恋爱关系有多满意。","How satisfied they are with the current relationship.","今の恋愛関係にどれほど満足しているか。"]
+];
+const guideCount=()=>s?.cfg.rules>=11||!s?GUIDE_PAGES.length:1;
+const guideLast=()=>INTRO.length+guideCount()-1;
+function guidePageContent(i){
+ const q=GUIDE_PAGES[i],inks=["#bd6077","#517ba8","#8765af","#a87624"],marks=["♡","☁","◇","✧"];
+ return '<div class="guide-page-content"><div class="guide-emblem" aria-hidden="true">'+q.icon+'</div><h2>'+txt(q.title)+'</h2>'+
+ (q.lead?'<p class="guide-lead">'+txt(q.lead)+'</p>':"")+
+ (q.metrics?'<div class="onboarding-scores guide-metrics">'+GUIDE_METRICS.map((v,j)=>'<div class="onboarding-score" style="--metric:'+inks[j]+'"><span class="metric-icon" aria-hidden="true">'+marks[j]+'</span><div><b>'+t("stat"+j)+'</b><p>'+txt(v)+'</p></div></div>').join("")+'</div>':"")+
+ (q.steps?'<div class="guide-steps">'+q.steps.map((v,j)=>'<div><small>'+String(j+1).padStart(2,"0")+'</small><b>'+txt(v)+'</b></div>').join("")+'</div>':"")+
+ (q.lines||[]).map(v=>'<p class="guide-line">'+txt(v)+'</p>').join("")+
+ (q.note?'<p class="guide-note">'+txt(q.note)+'</p>':"")+'</div>';
+}
+function onboardingPages(){
+ const i=intro-INTRO.length,last=intro===guideLast();
+ return '<section class="intro-panel onboarding-panel guide-paged"><div class="intro-meta"><span>'+t("onboardingTitle")+'</span><span>'+String(i+1).padStart(2,"0")+' / '+String(guideCount()).padStart(2,"0")+'</span></div><div class="guide-progress" aria-hidden="true">'+GUIDE_PAGES.map((_,j)=>'<i class="'+(j<=i?"on":"")+'"></i>').join("")+'</div>'+guidePageContent(i)+'<div class="intro-nav">'+button("introPrev","‹ "+t("pageBack"),"text-link")+button(last?"introBeginGame":"introNext",t(last?"introBegin":"pageNext")+" ›","primary")+'</div></section>';
+}
+
 function onboardingContent(){
  const marks=["♡","☁","◇","♡"],inks=["#bd6077","#517ba8","#8765af","#a87624"];
  return '<p class="onboarding-flow">'+t(s?.cfg.rules>=11||!s?"flow26":"onboardingFlow")+'</p><p class="onboarding-score-intro">'+t("onboardingScores")+'</p><div class="onboarding-scores">'+marks.map((m,i)=>'<div class="onboarding-score" style="--metric:'+inks[i]+'"><span class="metric-icon" aria-hidden="true">'+m+'</span><div><b>'+t("stat"+i)+'</b><p>'+t("onboarding"+i)+'</p></div></div>').join("")+'</div><p class="onboarding-milestones">'+t(s?.cfg.rules>=10||!s?"v25EndingGuide":"onboardingMilestones")+'</p><p class="onboarding-note">'+t("onboardingNote")+'</p>'+(s?.cfg.rules>=10||!s?'<p class="onboarding-note">'+t(s?.cfg.rules>=11||!s?"note26":"storyNoteV25")+'</p>':"");
 }
 function introPanel(){
+ if(intro>=INTRO.length&&s.cfg.rules>=11)return onboardingPages();
  if(intro===INTRO.length)return '<section class="intro-panel onboarding-panel"><h2>'+t("onboardingTitle")+'</h2>'+onboardingContent()+'<div class="intro-nav">'+button("introPrev","‹ "+t("pageBack"),"text-link")+button("introBeginGame",t("introBegin")+" ›","primary")+'</div></section>';
  const q=INTRO[intro],last=intro===INTRO.length-1,who=q.who==="partner"?esc(names()[1]):q.who==="player"?esc(names()[0]):t("narrator");
  return '<section class="intro-panel"><div class="intro-meta"><span>'+t("introTitle")+'</span><span>'+(intro+1)+' / '+INTRO.length+'</span></div>'+dialogue(who,txt(q.text),q.who==="narrator"?"narration":"spoken")+'<div class="intro-nav">'+(intro>0?button("introPrev","‹ "+t("pageBack"),"text-link"):button("introSkip",t("introSkip"),"text-link"))+button("introNext",t(last?"onboardingNext":"pageNext")+" ›","primary")+'</div>'+(intro>0&&!last?button("introSkip",t("introSkip"),"intro-skip text-link"):"")+'</section>';
@@ -520,7 +563,7 @@ function game(){
 function render(scroll=false){
   document.documentElement.lang=["zh-CN","en","ja"][l];
   document.title=t("title")+" · "+t("subtitle");
-  stopShow();document.body.className=s?(intro>=0?(intro===INTRO.length?"playing prologue onboarding":"playing prologue"):s.phase===2&&!beat?"playing end":s.phase===1?"playing dusk":"playing"):"landing";if(s?.cfg.rules>=11)document.body.classList.add("v26");
+  stopShow();document.body.className=s?(intro>=0?(intro>=INTRO.length?"playing prologue onboarding":"playing prologue"):s.phase===2&&!beat?"playing end":s.phase===1?"playing dusk":"playing"):"landing";if(s?.cfg.rules>=11)document.body.classList.add("v26");
   app.innerHTML=header()+`<main class="${s?"vn-main":setupStep===0?"cover-main":"setup-main"}">${left()}<section class="paper" aria-live="polite"><div class="tape"></div>${s?game():cover()}</section></main>
     <footer><div class="links">${s?button("diary",icon("diary")+t("diary"),"pill"):""}${button("book",icon("book")+t("book"),"pill")}${button("stamps",icon("diary")+t("stampBook"),"pill")}${old&&!s?button("archive",t("older"),"pill"):""}</div>${credit()}</footer>
     ${saved?"":'<div class="storage">'+t("nostore")+"</div>"}`;
@@ -560,7 +603,7 @@ function modal(key,focus){
     case "diary":body=diary();break;
     case "book":body=researchBook();break;
     case "stamps":body=stampBook();break;
-    case "guide":body=heading(t("guide"))+(s?.cfg.rules>=5||!s?onboardingContent():["how1","how2","turnHelp","endingHelp","how3","fiction","note","storage"].map(x=>`<p>${t(x)}</p>`).join(""))+button("book",icon("book")+t("book"),"text-link")+button("credits",t("credits"),"text-link");break;
+    case "guide":body=heading(t("guide"))+(!s||s.cfg.rules>=11?'<div class="guide-reference">'+GUIDE_PAGES.map((_,i)=>guidePageContent(i)).join("")+'</div>':s.cfg.rules>=5?onboardingContent():["how1","how2","turnHelp","endingHelp","how3","fiction","note","storage"].map(x=>`<p>${t(x)}</p>`).join(""))+button("book",icon("book")+t("book"),"text-link")+button("credits",t("credits"),"text-link");break;
     case "credits":body=heading(t("credits"))+credit()+["about","note","storage"].map(x=>`<p>${t(x)}</p>`).join("")+line(t("researchCredit"))+button("archive",t("archives"),"text-link");break;
     case "archive":body=heading(t("archives"))+archive();break;
     case "due":body=heading(t("remind"))+button("plan:yes",t("tell"),"primary")+button("plan:no",t("silent"),"text-link");break;
@@ -632,7 +675,7 @@ function handle(e){
   const b=e.target.closest("button[data-go]");
   if(!b||b.disabled)return;
   const [k,x]=b.dataset.go.split(":");
-  if(["introNext","introPrev","introSkip","introBeginGame"].includes(k)){if(!s||intro<0)return;intro=k==="introBeginGame"?-1:k==="introSkip"?INTRO.length:Math.max(0,Math.min(INTRO.length,intro+(k==="introNext"?1:-1)));sync();Music.play("tap");render(true);return}
+  if(["introNext","introPrev","introSkip","introBeginGame"].includes(k)){if(!s||intro<0)return;intro=k==="introBeginGame"?-1:k==="introSkip"?INTRO.length:Math.max(0,Math.min(guideLast(),intro+(k==="introNext"?1:-1)));sync();Music.play("tap");render(true);return}
   if(k==="journalSave"){const v=sheet.querySelector("#v25-journal-text")?.value?.slice(0,180)||"";sheet.close();return play([1,"journal",v]);}
   if(k==="immersive"){immersive=!immersive;put("v25-immersive",immersive);const i=pageState?.index;render();if(Number.isInteger(i)&&pageState)selectStoryPage(Math.min(i,pageState.pages.length-1));return}
   if(k==="lamp"||k==="lampDone"){
@@ -691,7 +734,7 @@ app.addEventListener("focusin",e=>{if(e.target.dataset.name)e.target.select()});
 try{
   old=previous.some((_,i)=>!!localStorage.getItem("attachment-game-v"+(i+1)));
   const data=get("save");
-  if(data){savedStory=Game.replay(data.cfg,data.turns);turns=data.turns;if(data.pendingBeat&&turns.length&&savedStory.phase!==2){const record=savedStory.ledger.at(-1),[mode,i]=turns.at(-1);savedBeat={day:record.day,mode,i,action:i,record,reaction:mode===0?savedStory.history[record.day]?.reaction:"",mood:record.delta.satisfaction<0?"tense":record.delta.satisfaction>0?"warm":"think"}}savedIntro=turns.length===0&&Number.isInteger(data.intro)&&data.intro>=0&&data.intro<=INTRO.length?data.intro:-1;c={...savedStory.cfg};delete c.days;delete c.luck}
+  if(data){savedStory=Game.replay(data.cfg,data.turns);turns=data.turns;if(data.pendingBeat&&turns.length&&savedStory.phase!==2){const record=savedStory.ledger.at(-1),[mode,i]=turns.at(-1);savedBeat={day:record.day,mode,i,action:i,record,reaction:mode===0?savedStory.history[record.day]?.reaction:"",mood:record.delta.satisfaction<0?"tense":record.delta.satisfaction>0?"warm":"think"}}savedIntro=turns.length===0&&Number.isInteger(data.intro)&&data.intro>=0&&data.intro<=INTRO.length+(savedStory.cfg.rules>=11?GUIDE_PAGES.length:1)-1?data.intro:-1;c={...savedStory.cfg};delete c.days;delete c.luck}
 }catch{}
 
 // Select acting from the actual event, dialogue page, selected response, and partner state.
