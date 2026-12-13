@@ -123,26 +123,26 @@ const RESEARCH = [
       "過去の回想と未来の想像：一時的な安心感の喚起"
     ],
     "text": [
-      "和回忆独自购物相比，回想曾被支持的时刻，或想象未来与亲近的人共度的美好时光，都让参与者在当下感到更安心。研究没有发现两种方式有显著差异。游戏里，回忆和想象都能暂时提升安全感，不会直接改变焦虑或回避。",
-      "People felt more secure after recalling a time they felt safe with someone or imagining a happy moment together in the future than after recalling a solo shopping trip. The two relationship tasks did not differ significantly. In the game, either activity briefly boosts security without directly changing anxiety or avoidance.",
-      "一人で買い物をした経験を思い出すより、誰かといて安心した過去を振り返ったり、親しい人と楽しく過ごす未来を想像したりしたほうが、直後の安心感は高くなりました。回想と想像の間に有意な差はみられませんでした。ゲームではどちらを選んでも一時的に安心感が高まり、不安や回避は直接変わりません。"
+      "和回忆独自购物相比，独自回想曾经感到安心的互动，或独自想象未来与亲近的人共度的美好时光，都让参与者在当下感到更安心。研究未发现两种方式之间有显著差异。",
+      "Compared with recalling a solo shopping trip, privately recalling a secure interaction or imagining a positive future with someone close increased participants’ immediate felt security. The two relationship tasks did not differ significantly.",
+      "一人で買い物をした経験を思い出すより、安心した過去の交流を一人で振り返ったり、親しい人と過ごす未来を一人で想像したりしたほうが、直後の安心感は高くなりました。二つの課題に有意差はありませんでした。"
     ],
     "ref": "Yang, F., &amp; Xie, K. (2026). Imagining the future or recalling the past: Effects on state attachment security through episodic priming. <i>International Journal of Psychology, 61</i>(5), Article e70252.",
     "doi": "10.1002/ijop.70252",
     "example": [
-      "睡前你们聊起今天在雨中共撑一把伞的经历，或者想象下次旅行时一起看日出。即使此刻没有见面，也能想起彼此的温暖。",
-      "Before bed, you recall sharing an umbrella in the rain or imagine watching sunrise on a future trip. Even while apart, you can recall a sense of closeness.",
-      "寝る前に、雨の日に一本の傘を分け合ったことや、次の旅行で一緒に朝日を見る場面を話します。離れていても温かさを思い出せます。"
+      "睡前，你独自回想最近与恋人在雨中共撑一把伞的经历，或者想象未来和恋人一起看日出。即使对方不在身旁，你也可能感受到温暖。",
+      "Before bed, alone, you recall sharing an umbrella with your partner or imagine watching sunrise together in the future. Even in their absence, you may feel a sense of warmth.",
+      "寝る前に、一人で恋人と傘を分け合ったことを思い出したり、いつか一緒に朝日を見る場面を想像したりします。相手がそばにいなくても温かさを感じることがあります。"
     ],
     "explain": [
-      "研究提示，安全感不仅可以来自已经发生的经历，也可以来自对未来亲密互动的想象。游戏将共同回忆和共同想象设计为恋人的短期安心体验，次日会部分消退。",
-      "The research suggests that security can be activated through remembered experiences or imagined future closeness. The game uses shared remembering and imagining as temporary sources of your partner's security that partly fade overnight.",
-      "安心感は過去の経験を思い出すことだけでなく、将来の親しい交流を想像することでも喚起され得ます。ゲームでは一緒に思い出したり想像したりすることで恋人の安心感が一時的に変化し、翌朝には一部が薄れる設定です。"
+      "研究测量的是进行回忆或想象的本人，而不是其恋人的心理状态。因此，在游戏中，这两项独自进行的活动会为下一次实际互动提供更多坦诚表达的机会，但不会直接改变恋人的四项指标。",
+      "The study measured the person doing the recalling or imagining, not their partner. Accordingly, private reflection in the game opens additional communication choices during the next real interaction but does not directly change the partner’s four scores.",
+      "測定されたのは回想・想像を行った本人であり、その恋人ではありません。そのため、ゲームでは一人での振り返りは次の交流で率直に話す選択肢を増やしますが、恋人の四つの指標を直接変化させません。"
     ],
     "caution": [
-      "没有显著差异不等于两种方式在所有情况下完全相同。研究测量的是当下的感受，不能据此断言长期依恋发生改变。",
-      "No significant difference does not establish that the methods are identical in every context. The measured outcome was immediate security, not lasting attachment change.",
-      "有意差がないことは、どんな場合にも二つの方法が同じという意味ではありません。測定対象はその場の安心感で、長期的な愛着の変化ではありません。"
+      "没有显著差异并不表示两种方式完全等效；短期安心感的变化也不代表长期依恋改变。次日对白选项的设计是游戏机制，不是论文直接检验的结果。",
+      "A nonsignificant difference does not establish equivalence, and immediate security does not imply lasting attachment change. The additional next-day dialogue option is a game design choice, not a finding directly tested by the paper.",
+      "有意差がないことは二つの方法が完全に等価という意味ではなく、一時的な安心感の変化は長期的な愛着の変化を意味しません。翌日の会話の選択肢はゲーム上の工夫であり、論文が直接検証した結果ではありません。"
     ]
   },
   {
