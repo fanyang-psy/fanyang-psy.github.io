@@ -719,7 +719,7 @@ function environment(m,region='community'){
  else weather=v<68?'sunny':v<88?'drizzle':v<95?'downpour':'thunderstorm';
  let weatherName={sunny:'晴天',drizzle:'微雨',downpour:'暴雨',thunderstorm:'雷阵雨','light-snow':'小雪','heavy-snow':'大雪'}[weather],seasonName=['春天','夏天','秋天','冬天'][seasonIndex];
  let nightHash=(Math.imul((day+13)^seed,0x27d4eb2d)>>>0);nightHash=(nightHash^(nightHash>>>16))>>>0;let meteor=period==='night'&&weather==='sunny'&&hour>=21&&hour<24&&nightHash%12===0;
- return {season,period,weather,weatherName,seasonName,meteor,label:seasonName+' · '+weatherName+' · '+({dawn:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'}[period])}
+ return {region,season,period,weather,weatherName,seasonName,meteor,label:seasonName+' · '+weatherName+' · '+({dawn:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'}[period])}
 }
 function wetWeather(e){return e.weather!=='sunny'}
 function severeWeather(e){return ['downpour','thunderstorm','heavy-snow'].includes(e.weather)}
@@ -729,6 +729,32 @@ function weatherGround(e){
  return '<svg class="weather-ground" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">'+coords.slice(0,severeWeather(e)?12:7).map(([x,y],i)=>snow?'<path d="M'+(x*8-30)+' '+(y*6)+'q8-15 24-8 11-12 30 0 19-2 24 12-29 9-64 0Z" fill="#fffdf6" opacity=".85"/>':'<g transform="translate('+x*8+' '+y*6+')"><ellipse rx="'+(19+i%3*8)+'" ry="'+(5+i%4*2)+'" fill="#8faebc" opacity=".56"/><ellipse rx="13" ry="3" fill="none" stroke="#e1eff0" stroke-width="1.6"/></g>').join('')+'</svg>'}
 const SKY_FRACTION=32;
 function groundY(y){return SKY_FRACTION+(100-SKY_FRACTION)*y/100}
+
+/* Rounded, layered storybook horizons: celestial sky and local landscape share one composition. */
+function horizonArt(e){
+ let region=e.region||'community',night=e.period==='night',wet=wetWeather(e),snow=e.weather.includes('snow');
+ let palettes=night?['#788ba3','#697f8d','#789184']:e.period==='dusk'?['#c4acb4','#b0b4a1','#bac6a0']:e.period==='dawn'?['#c4c6ce','#adc3ad','#bed0a6']:wet?['#b0c2c9','#9aafaa','#b4c7b5']:['#bfd5cf','#a9c5ab','#bed3a3'];
+ if(snow)palettes=night?['#8196ae','#a2b4bc','#c1cfd1']:['#d3e1e7','#c3d5d9','#e0e8dd'];
+ let [far,mid,near]=palettes,style=/^(东京|上海|waseda|toyo|维也纳|名古屋)$/.test(region)?'city':/丽江|大理/.test(region)?'mountains':/苏州|南浔|杭州|昆明/.test(region)?'water':'woods';
+ let farShape=style==='mountains'?'M0 150 90 87 155 105 255 33 310 89 408 19 469 80 542 52 650 102 718 58 800 145V240H0Z': 'M0 130Q66 113 120 128Q214 62 300 104Q400 49 495 99Q592 79 665 115Q742 96 800 133V240H0Z';
+ let art='<path d="'+farShape+'" fill="'+far+'"/>';
+ if(style==='city'){
+  let buildings=region==='waseda'?[[44,44,45],[105,51,59],[210,41,67],[367,64,77],[462,38,45],[650,59,65],[728,48,53]]:region==='toyo'?[[36,48,56],[116,35,77],[248,68,42],[374,42,88],[493,62,56],[636,43,68],[718,37,83]]:region==='上海'?[[40,42,72],[114,32,55],[210,41,70],[342,51,90],[499,48,55],[600,45,81],[704,56,58]]:region==='维也纳'?[[45,62,54],[146,44,70],[254,59,60],[365,47,82],[491,53,65],[615,62,54],[716,53,70]]:[[32,44,52],[108,38,67],[221,51,55],[353,39,80],[478,56,55],[596,48,68],[704,48,61]];
+  art+=buildings.map(([x,w,h],i)=>{let y=161-h;return '<g fill="'+mid+'" opacity=".87"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(h+29)+'" rx="2"/>'+(region==='waseda'||region==='维也纳'||region==='名古屋'?'<path d="M'+(x-5)+' '+y+'l'+(w/2+5)+' -17 '+(w/2+5)+' 17Z"/>':'')+(night&&!wet?Array.from({length:3},(_,k)=>'<rect x="'+(x+7+k*(w-12)/3)+'" y="'+(y+13+(k%2)*15)+'" width="4" height="6" rx="1" fill="#f5d8a0" opacity=".65"/>').join(''):'')+'</g>'}).join('');
+  if(region==='上海')art+='<path d="M420 151V51M420 51V21" stroke="'+mid+'" stroke-width="7"/><circle cx="420" cy="80" r="15" fill="'+mid+'"/><circle cx="420" cy="117" r="19" fill="'+mid+'"/>';
+  if(region==='waseda')art+='<path d="M385 151V68H415V151M381 68 400 40 419 68Z" fill="'+mid+'"/><circle cx="400" cy="82" r="7" fill="'+far+'"/>';
+ }else if(style==='water'){
+  art+=Array.from({length:6},(_,i)=>{let x=18+i*150,y=145-(i%3)*7;return '<g fill="'+mid+'" opacity=".85"><path d="M'+x+' '+y+'l29 -19 29 19h-7v32h-44v-32Z"/><rect x="'+(x+19)+'" y="'+(y+8)+'" width="10" height="24" fill="'+far+'"/></g>'}).join('');
+ }else if(style==='mountains'&&region==='丽江'){
+  art+='<path d="M255 33 222 65 249 57 269 72 282 61ZM408 19 374 59 398 50 418 65 432 51Z" fill="'+(night?'#c4d0db':'#f6f6ec')+'" opacity=".86"/>';
+ }
+ art+='<path d="M0 169Q75 150 145 160Q256 127 342 151Q433 119 529 151Q660 133 800 169V240H0Z" fill="'+mid+'"/>';
+ let trees=style==='city'?[12,180,315,565,790]:style==='water'?[22,122,338,590,771]:[20,76,175,275,430,543,675,772];
+ art+=trees.map((x,i)=>{let y=162-(i%3)*8,r=12+(i%4)*3;return '<g fill="'+mid+'" opacity=".9"><path d="M'+(x-2)+' '+(y-12)+'h4v36h-4Z"/><circle cx="'+x+'" cy="'+(y-14)+'" r="'+r+'"/><circle cx="'+(x-9)+'" cy="'+(y-6)+'" r="'+(r*.68)+'"/><circle cx="'+(x+9)+'" cy="'+(y-5)+'" r="'+(r*.76)+'"/></g>'}).join('');
+ art+='<path d="M0 192Q115 168 220 184Q375 147 520 177Q665 166 800 192V240H0Z" fill="'+near+'"/>';
+ return '<svg class="story-horizon" data-horizon-style="'+style+'" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'
+}
+
 function skyArt(e){
  let night=e.period==='night',wet=wetWeather(e),dawn=e.period==='dawn',dusk=e.period==='dusk',cloudCount=wet?5:3;
  let stars=night&&!wet?Array.from({length:38},(_,i)=>'<i class="sky-star '+(i%9===0?'bright-star':'')+'" style="left:'+((i*37+9)%96+2)+'%;top:'+((i*29+12)%84+5)+'%;--star-size:'+(i%9===0?5:2+i%3)+'px;--star-delay:-'+((i*.73)%5)+'s"></i>').join(''):'';
@@ -745,7 +771,7 @@ function environmentLayer(e,indoor=false){
  return '<div class="world-environment climate-overlay" aria-hidden="true"><div class="world-light"></div>'+weatherGround(e)+'<div class="weather-foreground">'+particles(n)+(w==='thunderstorm'?'<div class="world-lightning"></div>':'')+'</div><div class="climate-label"><span>'+icon+'</span><b>'+e.weatherName+'</b><small>'+e.seasonName+'</small></div></div>'
 }
 function applyEnvironment(m,e,indoor=false){
- m.dataset.season=e.season;m.dataset.period=e.period;m.dataset.weather=e.weather;let old=m.querySelector('.world-environment'),sky=m.querySelector('.sky-scene'),key=[e.season,e.period,e.weather,indoor,e.meteor].join('-');if(old&&old.dataset.key===key&&((indoor&&!sky)||(!indoor&&sky&&sky.dataset.key===key)))return;if(old)old.remove();if(sky)sky.remove();if(!indoor){m.insertAdjacentHTML('afterbegin',skyArt(e));m.querySelector('.sky-scene').dataset.key=key}
+ m.dataset.season=e.season;m.dataset.period=e.period;m.dataset.weather=e.weather;let old=m.querySelector('.world-environment'),sky=m.querySelector('.sky-scene'),horizon=m.querySelector('.story-horizon'),key=[e.region,e.season,e.period,e.weather,indoor,e.meteor].join('-');if(old&&old.dataset.key===key&&((indoor&&!sky)||(!indoor&&sky&&sky.dataset.key===key)))return;if(old)old.remove();if(sky)sky.remove();if(horizon)horizon.remove();if(!indoor){m.insertAdjacentHTML('afterbegin',skyArt(e)+horizonArt(e));m.querySelector('.sky-scene').dataset.key=key}
  let layer=environmentLayer(e,indoor);if(layer){m.insertAdjacentHTML('beforeend',layer);m.querySelector('.world-environment').dataset.key=key}
 }
 function umbrellaArt(p,e){

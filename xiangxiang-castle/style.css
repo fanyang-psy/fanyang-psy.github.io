@@ -303,3 +303,25 @@ body.immersive .map.landscape-world.community-world:not(.interior):not(.memory-b
 @media(max-width:1000px){.map.landscape-world:not(.interior):not(.memory-book){aspect-ratio:.88}.map.landscape-world.community-world:not(.interior):not(.memory-book){aspect-ratio:.79}}
 @media(max-width:480px){.map.landscape-world:not(.interior):not(.memory-book){aspect-ratio:.76}.map.landscape-world.community-world:not(.interior):not(.memory-book){aspect-ratio:.70}body.immersive .map.landscape-world:not(.interior):not(.memory-book){aspect-ratio:.69}.map.sky-detail{aspect-ratio:.9}.map.landscape-world .place{height:16%}.map.landscape-world.city-world .place{height:16%}.sky-cloud{opacity:.85}}
 @media(prefers-reduced-motion:reduce){.sky-cloud,.sky-star,.sky-meteors i{animation:none!important}.sky-star{opacity:.8}.sky-meteors i:first-child{opacity:.8;transform:rotate(148deg)}}
+
+/* Sky dome and gently curved horizon, with atmospheric perspective instead of a horizontal seam. */
+.map.landscape-world,.map.sky-detail{--horizon-blend:linear-gradient(to bottom,transparent 0%,#000 16%)}
+.map.landscape-world .sky-scene,.map.sky-detail .sky-scene{height:44%;overflow:hidden;background:linear-gradient(180deg,#8ac3dc 0%,#c4e0e8 54%,#e3ece0 86%,#d9e4c5 100%);border-radius:0;z-index:-3}
+.map .sky-scene[data-sky-period="dawn"]{background:linear-gradient(180deg,#9bb6d1,#e7bfc0 52%,#f8dfb9 82%,#d7dec0)}
+.map .sky-scene[data-sky-period="dusk"]{background:linear-gradient(180deg,#8b95bd,#dcaaa9 49%,#f3caa6 82%,#c7cdb0)}
+.map .sky-scene[data-sky-period="night"]{background:linear-gradient(180deg,#243958,#405778 54%,#8195ab 84%,#84969a)}
+.map .sky-scene[data-sky-wet="true"]{background:linear-gradient(180deg,#8299af,#a9bdcc 56%,#d6e1e1 85%,#c4d2c7)}
+.map .sky-scene[data-sky-period="night"][data-sky-wet="true"]{background:linear-gradient(180deg,#283951,#4f627e 56%,#8194a4 85%,#85979b)}
+.map.landscape-world .sky-scene:after,.map.sky-detail .sky-scene:after{content:"";position:absolute;inset:-90% -17% 12%;border-radius:0 0 50% 50%;background:radial-gradient(ellipse at 50% 18%,#ffffff08 25%,transparent 58%,#ffffff0b 75%,transparent 82%);pointer-events:none}
+.map .story-horizon{position:absolute;left:0;top:19%;width:100%;height:26%;z-index:-2;pointer-events:none;mask-image:linear-gradient(to bottom,#000 0%,#000 66%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,transparent 100%)}
+.map.landscape-world .city-backdrop{top:32%;height:68%;mask-image:var(--horizon-blend);-webkit-mask-image:var(--horizon-blend);z-index:-1}
+.map.sky-detail .story-horizon{top:20%;height:29%;z-index:-2}
+.map.sky-detail .detail-backdrop{mask-image:linear-gradient(to bottom,transparent 0%,#000 13%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%)}
+.map.sky-detail .detail-regional-art.outdoor-regional{mask-image:linear-gradient(to bottom,transparent,#000 16%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%)}
+.map .sky-cloud{scale:.92;transform-origin:center top;max-width:31%}
+.map .sky-sun,.map .sky-moon{top:10%}
+.map .sky-scene[data-sky-period="dusk"] .sky-sun,.map .sky-scene[data-sky-period="dawn"] .sky-sun{top:39%}
+.map .sky-event-label{bottom:35%}
+.map .sky-meteors{bottom:25%}
+.map[data-weather="heavy-snow"] .story-horizon{opacity:.93}
+@media(max-width:480px){.map .sky-cloud{scale:.86}.map .story-horizon{top:20%;height:25%}}
