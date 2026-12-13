@@ -64,9 +64,9 @@ const RESEARCH = [
       "親密性回避と恋人の援助：多ければよいとは限らない理由"
     ],
     "text": [
-      "第 4 天和第 11 天，恋人同意让你帮忙。研究发现，回避亲密的倾向较高的人得到的实际帮助从少量增至中等时，往往更苦恼，从中等增至充分时，苦恼反而减轻。这条曲线只用于分担任务，不能照搬到情感安慰上。",
-      "On days 4 and 11, your partner agrees to some help. Among people higher in avoidance, distress tended to rise as practical help increased from a little to a moderate amount, then fall as help became substantial. The game uses this pattern only for sharing tasks. It may not apply to emotional comfort.",
-      "4日目と11日目は、相手の了承を得て作業を手伝います。親密性回避が高い人では、手助けが少しから中程度に増えると負担感が強まり、十分な量になると和らぐ傾向がありました。この曲線を使うのは作業の分担だけです。気持ちに寄り添う場面にも当てはまるとは限りません。"
+      "研究发现，回避亲密倾向较高的人得到的实际帮助从少量增至中等时，往往更苦恼，从中等增至充分时，苦恼反而减轻。这一结果针对具体的任务协助，并不适用于所有情感支持。",
+      "Among people higher in attachment avoidance, distress tended to increase as practical help rose from a little to a moderate amount, then decrease as help became substantial. This finding concerns practical assistance, not all forms of emotional support.",
+      "親密性回避が高い人では、実際の援助が少量から中程度になると苦痛が強まり、中程度から十分な量になると逆に弱まる傾向がみられました。これは具体的な課題への援助に関する結果で、情緒的支援全般に当てはまるわけではありません。"
     ],
     "ref": "Girme, Y. U., Overall, N. C., Simpson, J. A., &amp; Fletcher, G. J. O. (2015). “All or nothing”: Attachment avoidance and the curvilinear effects of partner support. <i>Journal of Personality and Social Psychology, 108</i>(3), 450–475.",
     "doi": "10.1037/a0038866",
@@ -81,9 +81,9 @@ const RESEARCH = [
       "十分な援助とは無断で相手の課題を取り上げることではありません。最適な量を決めつけず、希望を聞いて断る意思を尊重することが大切です。"
     ],
     "explain": [
-      "研究关注的是实际的任务协助，而不是所有支持行为。对希望独立完成任务的人，帮助的方式与程度可能比单纯增加帮助更重要。游戏在指定的任务事件中安排少量、中等与充分帮助的不同反应。",
-      "The research concerns practical task support, not every form of support. For someone who values independence, how help is given may matter as much as its amount. Selected task scenes depict different reactions to small, moderate and fuller assistance.",
-      "研究の対象は課題への実際的な援助であり、あらゆる支援ではありません。自立を重視する人には量だけでなく援助の仕方も重要です。ゲームでは特定の課題場面で援助量による反応の違いを描きます。"
+      "对希望独立完成任务的人而言，帮助的方式与程度可能比单纯增加帮助更重要。",
+      "For people who prefer to handle tasks independently, the form and extent of assistance may matter more than simply offering more help.",
+      "自分で課題に取り組みたい人にとっては、援助の量を増やすだけでなく、その方法や程度も重要かもしれません。"
     ]
   },
   {
@@ -93,9 +93,9 @@ const RESEARCH = [
       "愛着の安心感・マインドフルネス・自己概念の明確性"
     ],
     "text": [
-      "实验中，唤起安全感的人比唤起忧虑被弃的倾向的人更清楚自己是怎样的人。留意自己当下在做什么，可能部分解释了这项自评差异。游戏把这个发现写进了对话。练习觉察后，有些场景会多出一句表达心里话的选项。",
-      "After a security prompt, people reported a clearer sense of who they were than after an attachment anxiety prompt. Awareness of their own actions helped explain this difference in self-reports. In the game, practicing awareness can unlock a new way to say what you really need.",
-      "実験では、見捨てられ不安を呼び起こした人よりも、安心感を呼び起こした人のほうが、自分がどんな人間かはっきりわかると答えました。今の自分の行動に意識を向けることが、この差に関わっていました。ゲームでは、気づきの練習をすると、本音を伝える選択肢が増えることがあります。"
+      "实验中，唤起安全感的人比唤起依恋焦虑的人报告了更高的自我概念清晰性。对自己当下行为的觉察可能部分解释这一差异。",
+      "In an experiment, people prompted to feel secure reported greater self-concept clarity than those prompted to feel attachment anxiety. Awareness of their current actions may partly explain this difference.",
+      "実験では、安心感を喚起した人は愛着不安を喚起した人よりも自己概念の明確性が高いと報告しました。現在の行動への気づきが、この差を部分的に説明する可能性があります。"
     ],
     "ref": "Yang, F., &amp; Oshio, A. (2024). A secure mind is a clear mind: The relationship between attachment security, mindfulness, and self-concept clarity. <i>Current Psychology, 43</i>(12), 11276–11287.",
     "doi": "10.1007/s12144-023-05250-4",
@@ -105,14 +105,14 @@ const RESEARCH = [
       "すれ違いの後、一人になりたいのか、傷つくのが怖いのか、自分でも分からないことがあります。すぐ答えを求めず、落ち着いて話すことが役立つ場合があります。"
     ],
     "explain": [
-      "自我概念清晰性指对“自己是谁、重视什么”有较明确且一致的理解。研究中的安全感唤起与这一自评指标相关，觉察当下行为可能参与其中。游戏把它转化为留意当下和坦诚表达的机会。",
-      "Self-concept clarity means having a relatively clear and coherent understanding of who you are and what matters to you. The experiment links activated security to this self-report measure; awareness of current behavior may help explain it. The game adapts this into opportunities for reflection and honest conversation.",
-      "自己概念の明確性とは、自分がどんな人で何を大切にするかについて比較的一貫した理解を持つことです。実験での安心感の喚起はこの自己評定と関連し、今の行動への気づきが関与する可能性があります。ゲームでは振り返りや率直な会話の機会に置き換えています。"
+      "自我概念清晰性指对自己是谁、重视什么有较明确且一致的理解。当一个人感到安心时，或许也更容易留意自己的感受和需要。",
+      "Self-concept clarity refers to having a relatively clear and consistent understanding of who one is and what matters. Feeling secure may help people attend to their own feelings and needs.",
+      "自己概念の明確性とは、自分がどのような人で何を大切にしているかを比較的明確かつ一貫して理解することです。安心できると、自分の気持ちや必要としていることにも気づきやすくなるかもしれません。"
     ],
     "caution": [
-      "实验与中介分析不能证明所有人都会因一次谈话而更了解自己。游戏的额外对白不是临床干预。",
-      "An experiment and mediation analysis do not guarantee that one conversation improves self-understanding for everyone. The extra dialogue is not clinical treatment.",
-      "実験や媒介分析は、一度の会話で誰もが自己理解を深めることを保証しません。追加の台詞は臨床的介入ではありません。"
+      "实验与中介分析不能证明每个人都会因为一次互动而更了解自己。",
+      "Experimental and mediation findings do not establish that every person will understand themselves better after a single interaction.",
+      "実験や媒介分析から、誰もが一度の交流で自己理解を深めるとはいえません。"
     ]
   },
   {
