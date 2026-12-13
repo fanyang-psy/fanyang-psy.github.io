@@ -151,9 +151,9 @@ const RESEARCH = [
       "同性間の恋愛と愛着：関係の安定性についての認知"
     ],
     "text": [
-      "在上海男同性恋者和男异性恋者的调查中，越觉得关系能稳定持续的人，忧虑被弃的倾向和回避往往越低。调查无法确定因果。游戏里，守约、反复失约，以及随机出现的同性婚姻制度或舆论变化，都会影响对关系的信心，进而影响焦虑和回避。任何性别组合都不会因此受到额外惩罚。",
-      "In a Shanghai survey of gay and heterosexual men, perceived relationship stability correlated with lower anxiety and avoidance. Causality remains unclear. In the game, promises kept or broken and fictional shifts in marriage equality or public opinion shape confidence in a future together, indirectly affecting anxiety and avoidance. No gender pairing faces extra penalties.",
-      "上海のゲイ男性と異性愛男性の調査では、関係が続くと感じる人ほど見捨てられ不安と回避が低い傾向がありました。因果関係はわかりません。ゲームでは、約束を守るかどうかや、同性婚をめぐる制度や世論の変化が、ふたりの将来への自信を通じて不安や回避に響きます。性別の組み合わせで不利になることはありません。"
+      "以上海青年男性为对象的研究发现，男同性恋者与男异性恋者的依恋焦虑及回避差异，在统计上由知觉到的恋爱关系稳定性中介，而不是恋爱经历。该研究采用横断面调查，无法确定因果关系。",
+      "A study of young men in Shanghai found that perceived romantic relationship stability, rather than relationship experience, statistically mediated the differences in attachment anxiety and avoidance between gay and heterosexual men. The cross-sectional design cannot establish causality.",
+      "上海の若年男性を対象とした研究では、ゲイ男性と異性愛男性の愛着不安および回避の差は、恋愛経験ではなく、恋愛関係の安定性についての認知によって統計的に媒介されました。横断調査のため因果関係は特定できません。"
     ],
     "ref": "Yang, F., &amp; Zhai, Z. (2026). Are gay men more insecurely attached than heterosexual men in romantic relationships? Perceived relationship stability, rather than relationship history, matters. <i>BMC Psychology</i>. Advance online publication.",
     "doi": "10.1186/s40359-026-05621-z",
@@ -163,9 +163,9 @@ const RESEARCH = [
       "恋人はあなたを大切に思っていても、家族に受け入れられるか、将来一緒に暮らせるか不安かもしれません。信頼できる約束や社会の受容が、その見通しに関わり得ます。"
     ],
     "explain": [
-      "关系的可持续性感知是对关系能否在未来稳定延续的主观判断，不等同于客观婚姻状态。游戏让可靠承诺和社会事件影响关系中的安全感，而不把性别组合本身设为风险因素。",
-      "Perceived relationship sustainability is a subjective expectation that a relationship can continue, not the same as legal marital status. The game uses reliable commitments and social events to shape security without treating any gender pairing as a risk in itself.",
-      "関係の持続可能性の認知は、関係が将来続くという主観的な見通しであり、法的婚姻状態そのものとは異なります。ゲームでは約束や社会的出来事を扱い、性別の組み合わせ自体をリスクにしません。"
+      "知觉到的恋爱关系稳定性是对关系能否在未来稳定延续的主观期待，与当下的关系满意度或法律上的婚姻状态并不相同。",
+      "Perceived romantic relationship stability is a subjective expectation that a relationship can endure; it is distinct from current relationship satisfaction or legal marital status.",
+      "恋愛関係の安定性についての認知とは、関係が将来も安定して続くという主観的な見通しであり、現在の関係満足度や法的な婚姻状態とは異なります。"
     ],
     "caution": [
       "调查中的关联不代表因果，样本也不代表所有国家、年龄和性别群体。社会环境不应成为给个人贴标签的理由。",
@@ -180,9 +180,9 @@ const RESEARCH = [
       "社会環境と愛着：42の国・地域を対象とした研究"
     ],
     "text": [
-      "在 42 个国家和地区，某些传染病越流行，平均忧虑被弃的倾向越高，长期气候越严苛，平均忧虑被弃的倾向反而越低。考虑社会逆境后，两项关联都减弱了。回避没有一致规律。跨国结果无法预测个人反应。游戏中，疫情或短期极端天气影响安全感、累积焦虑压力，属于剧情创作。",
-      "Across 42 countries and regions, attachment anxiety tracked higher prevalence of certain infections and milder climates. Both links weakened after accounting for societal adversity. Avoidance showed no consistent pattern. These comparisons can’t predict individual reactions. Outbreaks and brief spells of extreme weather affecting security and anxiety are fictional scenarios.",
-      "42の国と地域では、一部の感染症の流行と見捨てられ不安の高さに関連があり、長期的な気候の厳しさは逆に不安の低さと関連していました。社会状況の厳しさを考慮すると両方の関連が弱まりました。回避に一貫した傾向はなく、国ごとの結果から個人の反応は予測できません。流行や一時的な異常気象が安心感や不安に響くのは物語上の設定です。"
+      "在42个国家和地区的研究中，非人畜共患病原体流行程度、社会逆境与较高的平均依恋焦虑相关，个人主义和气候需求与较低的平均依恋焦虑相关。部分关联在同时考虑社会逆境后减弱，国家层面的指标与依恋回避未发现一致的关联。",
+      "Across 42 countries and regions, higher prevalence of nonzoonotic pathogens and societal adversity were associated with higher average attachment anxiety, while individualism and climatic demands were associated with lower average anxiety. Some associations weakened after accounting for societal adversity. Country-level indicators showed no consistent association with attachment avoidance.",
+      "42の国・地域の研究では、非人獣共通感染性病原体の流行度と社会的逆境は平均的な愛着不安の高さに、個人主義と気候的要求度はその低さに関連していました。社会的逆境を考慮すると一部の関連が弱まり、国レベルの指標と愛着回避との一貫した関連は認められませんでした。"
     ],
     "ref": "Yang, F., Deng, X., &amp; Zheng, W. (2027). Socioecological correlates of attachment anxiety and avoidance across 42 countries and regions. <i>International Journal of Psychology, 62</i>(1), Article e70287.",
     "doi": "10.1002/ijop.70287",
@@ -197,9 +197,9 @@ const RESEARCH = [
       "地域の平均から個人の愛着を推測したり、長期の気候との関連から短期の天候の因果効果を導いたりすることはできません。"
     ],
     "explain": [
-      "社会生态研究关注群体所处的长期环境，而不是当天是否下雨。游戏中的天气、疾病与社会压力事件，只是把环境不确定性转化为可体验的剧情。",
-      "Socioecological research concerns long-term environments at the group level, not whether it rains on a given day. The game's weather, illness and social events are fictional ways to experience environmental uncertainty.",
-      "社会生態学的研究は集団が置かれた長期的環境を扱い、その日の天気を調べるものではありません。ゲームの天候や病気、社会的ストレスは環境の不確かさを体験するための創作です。"
+      "社会生态学关注群体所处的长期生活环境。气候需求反映长期环境条件，而非当天的天气；生活环境中的不确定性与个体如何体验亲密关系之间的关系仍需要进一步研究。",
+      "Socioecological research examines long-term group-level environments. Climatic demands concern enduring environmental conditions rather than daily weather; how environmental uncertainty relates to individuals' experiences of close relationships warrants further research.",
+      "社会生態学は集団が置かれる長期的な生活環境を扱います。気候的要求度は日々の天気ではなく長期的な環境条件を指します。環境の不確かさと個人の親密な関係の経験との関連については、さらなる研究が必要です。"
     ]
   },
   {
