@@ -50,7 +50,7 @@ function ensureMoli(){
  let p=S.characters.find(isMoli);
  if(!p){
  p=S.characters.find(c=>!isFamily(c)&&c.name==='猪茉莉');
- if(!p){p=defaults('猪茉莉','molipig','未设定',0,65,'未设定');p.personality='未设定';p.preference='聊天、散步、喝茶';S.characters.push(p)}
+ if(!p){p=defaults('猪茉莉','molipig','学生',0,65,'未设定');p.personality='体贴';p.preference='聊天、散步、喝茶';S.characters.push(p)}
  p.specialRole='moli';p.kind='molipig';p.family=false;p.location='moli-away';p.action='在自己的家中生活';p.event=null;p.visitUntil=0;p.nextVisit=Math.floor(S.minute/1440)*1440+MOLI_INTERVAL+10*60;
  for(let q of S.characters.filter(isFamily)){p.relations[q.id]??=70;q.relations[p.id]??=70}
  }
@@ -59,7 +59,8 @@ function ensureMoli(){
 ensureMoli();
 function moliTick(p,h){
  if(p.location==='moli-away'){
- p.energy=clamp(p.energy+2);p.hunger=clamp(p.hunger+2);p.action=h>=23||h<7?'在家休息':'在自己的家中生活';
+ let weekday=Math.floor(S.minute/1440)%7<5;
+ p.energy=clamp(p.energy+2);p.hunger=clamp(p.hunger+2);p.action=h>=23||h<7?'在家休息':p.job==='学生'&&weekday&&h>=9&&h<15?'在上课学习':'在自己的家中生活';
  if(S.minute>=p.nextVisit&&h>=9&&h<17&&S.characters.some(c=>isFamily(c)&&c.familyRole==='pig'&&!c.event)){
  p.location='cafe';p.action='来社区和朋友见面';p.lastVisit=S.minute;p.visitUntil=S.minute+MOLI_VISIT;p.nextVisit=S.minute+MOLI_INTERVAL;log(p.name+'来社区和朋友们相聚啦。')
  }return
@@ -85,13 +86,15 @@ function xiaozhaiTick(p,h){
  if(S.minute%60===0){p.location=pick(['park','market','cafe','castle']);p.action=({park:'在花园散步',market:'逛社区商店',cafe:'和朋友喝咖啡',castle:'来香香城堡拜访朋友'})[p.location]}
 }
 function applyCharacterProfiles(){
- if(S.profileVersion>=1)return;
+ if(S.profileVersion>=2)return;
+ let moli=ensureMoli();moli.job='学生';moli.personality='体贴';
+ if(S.profileVersion>=1){S.profileVersion=2;return;}
  let pigs=S.characters.filter(c=>isFamily(c)&&c.familyRole==='pig'),a=pigs.find(c=>c.kind==='pig1')||pigs[0],b=pigs.find(c=>c.id!==a?.id&&c.kind==='pig2')||pigs.find(c=>c.id!==a?.id),cat=S.characters.find(c=>isFamily(c)&&c.familyRole==='cat'),white=ensureXiaobai();
  if(a){a.job='社会心理学家';a.personality='率真'}
  if(b){b.job='学生';b.personality='随和'}
  if(cat)cat.personality='调皮';
  white.job='白领';
- S.profileVersion=1;
+ S.profileVersion=2;
 }
 applyCharacterProfiles();
 const sel=()=>S.characters.find(c=>c.id===S.selected)||S.characters[0], eventOf=c=>S.events.find(e=>e.id===c.event&&e.status==='active'), time=m=>{let h=Math.floor(m%1440/60),n=m%60;return '第'+(Math.floor(m/1440)+1)+'天 '+String(h).padStart(2,'0')+':'+String(n).padStart(2,'0')};
