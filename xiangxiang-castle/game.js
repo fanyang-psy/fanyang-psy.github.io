@@ -203,12 +203,12 @@ function zhaiCatScenes(){return [
  ['西西突然从旁边蹦出来，吓了猪小翟一跳。','猪小翟忍不住笑了，拿起小玩具和西西玩了一会儿。']
 ]}
 function zhaiCatReady(p,c){return p&&c&&!whiteAway(p)&&!eventOf(p)&&!eventOf(c)&&p.location==='castle'&&c.location==='castle'&&!/睡觉/.test(p.action)&&!/睡觉/.test(c.action)}
-function zhaiCatTick(){
+function zhaiCatTick(allowStart=false){
  let [p,c]=zhaiCatPair(),s=zhaiCatState();if(!p||!c)return;
  if(s.active){if(whiteAway(p)){s.active=null;s.cooldownUntil=S.minute+720;return}if(S.minute<s.active.until||!zhaiCatReady(p,c)||catLife().active)return;
  let q=zhaiCatScenes()[s.active.index];relation(p,c,2);p.mood=clamp(p.mood+6);c.mood=clamp(c.mood+3);s.last={minute:S.minute,pig:p.id,cat:c.id};s.active=null;s.cooldownUntil=S.minute+2*1440+Math.floor(Math.random()*1440);markFamilyStory();log(q[1],'repair');return}
- if(!zhaiCatReady(p,c)||catLife().active||coupleState().active||!familyStoryReady()||S.minute<s.cooldownUntil||Math.random()>=.0175)return;
- let index=Math.floor(Math.random()*zhaiCatScenes().length);s.active={index,pig:p.id,cat:c.id,until:S.minute+40};markFamilyStory();relation(p,c,-3);p.mood=clamp(p.mood-6);c.mood=clamp(c.mood-2);log(zhaiCatScenes()[index][0],'conflict')
+ if(!allowStart||!zhaiCatReady(p,c)||catLife().active||coupleState().active||!familyStoryReady()||S.minute<s.cooldownUntil)return false;
+ let index=Math.floor(Math.random()*zhaiCatScenes().length);s.active={index,pig:p.id,cat:c.id,until:S.minute+40};markFamilyStory();relation(p,c,-3);p.mood=clamp(p.mood-6);c.mood=clamp(c.mood-2);log(zhaiCatScenes()[index][0],'conflict');return true
 }
 function ensureMalai(){
  let p=S.characters.find(isMalai)||S.characters.find(c=>c.kind==='malai'&&!isFamily(c));if(p){p.name='马来姐';p.specialRole='malai';p.institution='东洋大学'}
@@ -235,9 +235,9 @@ function malaiRoutine(p,h,weekday){
 }
 function malaiFriendshipTick(h,weekday){
  let p=S.characters.find(isMalai),q=S.characters.find(x=>isFamily(x)&&x.kind==='pig2');
- if(!p||!q||!weekday||!sameSite(p,q)||p.event||q.event||S.minute%30!==0||S.minute-(p.lastFriendChat??-10000)<240||Math.random()>.28)return;
+ if(!p||!q||!weekday||!sameSite(p,q)||p.event||q.event||S.minute%30!==0||S.minute-(p.lastFriendChat??-10000)<240)return;
  p.lastFriendChat=S.minute;relation(p,q,3);p.mood=clamp(p.mood+5);q.mood=clamp(q.mood+4);
- log(p.name+'和'+q.name+pick(['一起在课间聊天，笑个不停。','互相提醒别忘记交作业。','一起复习课堂内容，分享学习笔记。']))
+ log(p.name+'和'+q.name+pick(['一起在课间聊天，笑个不停。','互相提醒别忘记交作业。','一起复习课堂内容，分享学习笔记。']));return true
 }
 function applyCharacterProfiles(){
  ensurePengpeng();ensureSalt();ensureMalai();ensureYiwan();ensureKayoResidents();ensureMoli().gender='女';setupZhaiCat();let whiteCommuter=ensureXiaobai();if(whiteCommuter.commuteProfileVersion!==1){whiteCommuter.commute=60;whiteCommuter.commuteProfileVersion=1}
@@ -360,7 +360,7 @@ function advanceTiff(manual=false){let s=coupleState(),t=s.active;if(!t)return f
 /* V4.54: leave room for quiet days between spontaneous life stories. */
 function familyStoryReady(){return S.minute-(S.lastFamilyStoryAt??-100000)>=360}
 function markFamilyStory(){S.lastFamilyStoryAt=S.minute}
-function relationshipTick(){let [a,b]=couple(),s=coupleState();if(!a||!b)return;if(s.active){if(!sameMoment(a,b)&&S.minute-s.active.started>1440){s.active=null;s.cooldownUntil=S.minute+360;log('两只猪猪暂时各自忙碌，等有合适的时间再好好聊。','conflict')}else advanceTiff();return}if(S.minute<s.cooldownUntil||!sameMoment(a,b)||!familyStoryReady()||catLife().active||zhaiCatState().active)return;let fatigue=(100-Math.min(a.energy,b.energy))/100,lowMood=(100-Math.min(a.mood,b.mood))/100;let hungry=Math.min(a.hunger,b.hunger)<58,options=availableFriction(a,b);if(Math.random()<.005+.005*fatigue+.003*lowMood+(hungry?.009:0)){let hs=options.find(x=>x[1]==='肚子饿了'),other=options.filter(x=>x[1]!=='肚子饿了');let sc=hungry&&hs&&Math.random()<.65?hs:pick(other.length?other:options);if(sc&&beginTiff(a,b,sc))markFamilyStory()}}
+function relationshipTick(allowStart=false){let [a,b]=couple(),s=coupleState();if(!a||!b)return;if(s.active){if(!sameMoment(a,b)&&S.minute-s.active.started>1440){s.active=null;s.cooldownUntil=S.minute+360;log('两只猪猪暂时各自忙碌，等有合适的时间再好好聊。','conflict')}else advanceTiff();return}if(!allowStart||S.minute<s.cooldownUntil||!sameMoment(a,b)||!familyStoryReady()||catLife().active||zhaiCatState().active)return false;let hungry=Math.min(a.hunger,b.hunger)<58,options=availableFriction(a,b);{let hs=options.find(x=>x[1]==='肚子饿了'),other=options.filter(x=>x[1]!=='肚子饿了');let sc=hungry&&hs&&Math.random()<.65?hs:pick(other.length?other:options);if(sc&&beginTiff(a,b,sc)){markFamilyStory();return true}}return false}
 function coupleTiff(a,b){let t=coupleState().active;return !!t&&[t.upset,t.comfort].includes(a.id)&&[t.upset,t.comfort].includes(b.id)}
 
 const catMischief=[
@@ -380,13 +380,13 @@ const catMischief=[
 ];
 function catLife(){return S.catLife??={active:null,last:null,cooldownUntil:0}}
 function catAtHome(p){return p&&p.location==='castle'&&!eventOf(p)&&!(/睡觉/.test(p.action))}
-function catMischiefTick(){
+function catMischiefTick(allowStart=false){
  let s=catLife(),[a,b]=couple(),c=S.characters.find(p=>isFamily(p)&&p.familyRole==='cat');if(!a||!c)return;
  if(s.active){if(S.minute<s.active.until||!catAtHome(a)||!catAtHome(c))return;
  let item=catMischief[s.active.index],repair=catAtHome(b)?item[2]:'香香猪处理好小意外，等西西安静下来后，又温柔地摸了摸它。';
  a.mood=clamp(a.mood+9);c.mood=clamp(c.mood+3);relation(a,c,3);s.last={index:s.active.index,minute:S.minute};s.active=null;s.cooldownUntil=S.minute+3*1440+Math.floor(Math.random()*2*1440);markFamilyStory();log(repair+' 香香猪和西西又亲近起来。','repair');return}
- if(S.minute<s.cooldownUntil||!familyStoryReady()||coupleState().active||zhaiCatState().active||!catAtHome(a)||!catAtHome(c)||!(/玩具|蹦蹦跳跳|拨弄|捉迷藏|打滚/.test(c.action))||Math.random()>=.008)return;
- let choices=catMischief.map((_,i)=>i).filter(i=>i!==s.last?.index&&!(s.recent||[]).includes(i));if(!choices.length){s.recent=[];choices=catMischief.map((_,i)=>i).filter(i=>i!==s.last?.index)}let index=pick(choices);s.recent=[index,...(s.recent||[])].slice(0,5);s.active={index,until:S.minute+40,person:a.id,cat:c.id};markFamilyStory();a.mood=clamp(a.mood-8);relation(a,c,-2);log(catMischief[index][1]+' 香香猪有点不开心。','conflict')
+ if(!allowStart||S.minute<s.cooldownUntil||!familyStoryReady()||coupleState().active||zhaiCatState().active||!catAtHome(a)||!catAtHome(c)||!(/玩具|蹦蹦跳跳|拨弄|捉迷藏|打滚/.test(c.action)))return false;
+ let choices=catMischief.map((_,i)=>i).filter(i=>i!==s.last?.index&&!(s.recent||[]).includes(i));if(!choices.length){s.recent=[];choices=catMischief.map((_,i)=>i).filter(i=>i!==s.last?.index)}let index=pick(choices);s.recent=[index,...(s.recent||[])].slice(0,5);s.active={index,until:S.minute+40,person:a.id,cat:c.id};markFamilyStory();a.mood=clamp(a.mood-8);relation(a,c,-2);log(catMischief[index][1]+' 香香猪有点不开心。','conflict');return true
 }
 
 function emotionOf(c){
@@ -531,11 +531,11 @@ function coupleTogetherTick(h,weekday){if(S.characters.some(c=>isFamily(c)&&kayo
  let keys=h>=18&&h<20?['meal','meal','cook','movie','game','cafe','cake','read','share']:h>=11&&h<13?['meal','cook','cafe','dessert']:['stroll','cafe','shopping','movie','game','cook','qin','smallMap','furniture','photos','read','share','dessert','cake'];
  keys.push('puzzle','boardgame','music','album','planting','origami');if(h>=10&&h<16)keys.push('picnic');if(h>=16&&h<19)keys.push('sunset');if(coffeeReady(b,h)&&coffeeReady(a,h))keys.push('cafe','cafe');else keys=keys.filter(k=>k!=='cafe');if(s.last&&keys.some(k=>k!==s.last))keys=keys.filter(k=>k!==s.last);
  let env=environment(S.minute,'community');if(env.weather.includes('snow')&&env.weather!=='heavy-snow')keys.push('snowplay');if(/drizzle|downpour|thunderstorm/.test(env.weather))keys.push('raintea','raintea');if(env.weather!=='sunny')keys=keys.filter(k=>!['picnic','sunset'].includes(k));if(['downpour','thunderstorm','heavy-snow'].includes(env.weather))keys=keys.filter(k=>!['stroll','shopping','snowplay'].includes(k));let recent=s.recent||[];if(keys.some(k=>!recent.includes(k)))keys=keys.filter(k=>!recent.includes(k));
- let key=pick(keys),p=localActivities[key],duration=Math.min(p.duration,90);
+ if(!keys.length)return false;let key=pick(keys),p=localActivities[key],duration=Math.min(p.duration,90);
  if(activityQueue().some(q=>q.status==='pending'&&q.at<=S.minute+duration+20&&(q.plan?.participants||q.participants||[]).some(id=>id===a.id||id===b.id)))return;
- if(Math.random()>(weekday?.24:.16))return;
+ if(!keys.length)return false;
  let e=eventStart(a,p.title,{kind:'local',place:p.place,duration,stages:[p.action],award:p.award,participants:[a.id,b.id]},true);
- if(e){e.autoCouple=true;markFamilyStory();if(key==='cafe'){e.person=b.id;a.lastCoffee=b.lastCoffee=S.minute;log(b.name+'提议和'+a.name+'一起喝杯咖啡。')}s.count++;s.last=key;s.recent=[key,...(s.recent||[])].slice(0,5);s.next=S.minute+duration+720;log('两只猪猪决定抽出一点时间，一起'+p.title.replace(/^一起/,'')+'。')}
+ if(e){e.autoCouple=true;markFamilyStory();if(key==='cafe'){e.person=b.id;a.lastCoffee=b.lastCoffee=S.minute;log(b.name+'提议和'+a.name+'一起喝杯咖啡。')}s.count++;s.last=key;s.recent=[key,...(s.recent||[])].slice(0,5);s.next=S.minute+duration+720;log('两只猪猪决定抽出一点时间，一起'+p.title.replace(/^一起/,'')+'。');return true}return false
 }
 function tick(){let beforeWork=new Map(S.characters.map(c=>[c.id,{action:c.action,coins:c.coins,event:c.event}]));S.minute+=10;kayoTick();processActivities();let h=S.minute%1440/60,day=Math.floor(S.minute/1440)%7;for(let c of S.characters){c.energy=clamp(c.energy-(h>=23||h<7?0:1.1));c.hunger=clamp(c.hunger-.8);if(kayoAttend(c)){if(isKayoResident(c)&&c.kayoOuting){endKayoOuting(c,true)}kayoMeetingRoutine(c);continue}if(isKayoResident(c)&&!eventOf(c)){kayoResidentTick(c,h);continue}if(c.kayoGuestUntil>S.minute&&!eventOf(c)){c.location='kayo';c.kayoSpot='lounge';c.kayoZone=['sofa','books','dining'][Math.floor((S.minute+13*kayoIndex(c))/40)%3];c.action=c.kayoZone==='books'?'阅读':c.kayoZone==='dining'?'喝茶':'和朋友聊天休息';c.energy=clamp(c.energy+2);continue}if(c.location==='kayo'&&!isKayoResident(c)&&!eventOf(c)){restoreKayoGuest(c)}if(isYiw(c)){yiwanTick(c,h);continue}let e=eventOf(c);if(e){if(e.kind==='local'){c.location=e.place;c.action=isMoli(c)&&/吃饭|做饭|聚餐/.test(e.title)?moliMeal(c,e.id,e.stages[0]):e.stages[0];if(S.minute>=e.next)finishEvent(e);continue}if(e.preset)tripDailyCare(c,e,h);if(S.minute>=e.next)advanceEvent(c,e,'自主推进');if(e.status==='active')autoExplore(e,c,h);continue}if(isXiaobai(c)){xiaobaiTick(c,h);continue}if(isXiaozhai(c)){xiaozhaiTick(c,h);continue}if(isMoli(c)){moliTick(c,h);continue}if(isPengpeng(c)){hamsterTick(c,h);continue}if(isSalt(c)){saltRoutine(c,h,day<5);continue}if(isMalai(c)){malaiRoutine(c,h,day<5);continue}if(campusRoutine(c,h,day<5))continue;if(keepCatHome(c)){c.location='castle';if(h>=23||h<7||c.energy<30){c.action='睡觉';c.lastFurniture=sleepFurniture(c)?.id??null;c.energy=clamp(c.energy+8)}else if(c.hunger<45){c.action='吃饭';c.hunger=clamp(c.hunger+35)}else{let options=c.room.filter(f=>canUse(c,f)&&['catbed','toy','sofa','plant','table'].includes(f.type));if(options.length&&Math.random()<.22)use(c,pick(options));else if(c.personality.includes('调皮')&&Math.random()<.35)playfulCat(c);else c.action='在家守候猪猪们';c.mood=clamp(c.mood+.3)}continue}
 let student=c.job==='学生',researcher=c.job==='社会心理学家',work=c.job!=='无业'&&!student&&c.job!=='自由职业',start=9-c.commute/60,end=(student?15:17)+c.commute/60,weekday=day<5;let prev=c.action;if(S.minute%1440===480){if(day===5){log(c.name+'迎来了社区周末集市。');c.mood=clamp(c.mood+3)}if(day===6){log(c.name+'开启了悠闲的周日。');c.energy=clamp(c.energy+5)}}
@@ -549,8 +549,38 @@ else if(student&&weekday&&h>=15&&h<end){c.location='station';c.action='放学回
 else if(isFamily(c)&&c.familyRole==='cat'&&c.personality.includes('调皮')&&Math.random()<.55){playfulCat(c)}
 else if(Math.random()<(c.order+30)/260||c.energy<40){c.location='castle';let choices=c.room.filter(f=>canUse(c,f)&&(!coffeeFurniture(f)||coffeeReady(c,h))&&Math.random()<Math.min(1,pref(c,f).freq/100*(coffeeFurniture(f)?coffeePreference(c):1)));if(choices.length){let score=f=>pref(c,f).love+Math.random()*45+(coffeeFurniture(f)?(coffeePreference(c)-1)*24:0)+((/阅读|学习|书/.test(c.preference)&&['desk','shelf'].includes(f.type))||(/睡觉|休息/.test(c.preference)&&['bed','catbed','sofa'].includes(f.type))||(/美食|吃|烹饪/.test(c.preference)&&['kitchen','table'].includes(f.type))?25:0);let f=choices.map(f=>({f,s:score(f)})).sort((a,b)=>b.s-a.s)[0].f;use(c,f)}else{c.action='独处休息';c.energy=clamp(c.energy+3)}}
 else{let spots=c.curiosity>60?['park','market','cafe']:['castle','park','cafe'];if(/散步|自然|运动/.test(c.preference))spots.push('park','park');if(/咖啡|美食|吃/.test(c.preference))spots.push('cafe','market');if(/宅|独处|阅读/.test(c.preference))spots.push('castle','castle');if(coffeeReady(c,h)&&coffeePreference(c)>1)spots.push('cafe','cafe','cafe');if(!coffeeReady(c,h))spots=spots.filter(s=>s!=='cafe');c.location=pick(weatherChoices(spots.length?spots:['castle'],'community'));c.action=({park:'在花园散步',market:'买生活用品',cafe:'喝咖啡',castle:'在家放松'})[c.location];c.mood=clamp(c.mood+2+(c.location==='cafe'?coffeePreference(c):0));if(c.location==='cafe')c.lastCoffee=S.minute;if(c.location==='market')c.coins=Math.max(0,c.coins-2)}
-if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');if(S.minute-(c.lastLifeSurprise??-100000)>=2*1440&&Math.random()<.004*(.5+c.curiosity/100)){c.lastLifeSurprise=S.minute;let t=pick(['收到一张意外的明信片','发现社区的新活动','帮助迷路的小朋友','找到很久没见的旧物','发现了一家新开的小店','听到一首特别喜欢的歌','在书里发现一张旧书签','收到好友的温暖问候','发现窗边的植物长出了新叶','想起一个有趣的童年回忆','找到一张珍贵的旧照片','给自己安排了一段安静休息的时间']);log(c.name+t+'。');c.mood=clamp(c.mood+7);award(c,'生活小惊喜',t)}}
-for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&sameSite(a,b)&&a.action!=='睡觉'&&b.action!=='睡觉'&&S.minute-(a.lastAutoSocial??-100000)>=120&&S.minute-(b.lastAutoSocial??-100000)>=120&&Math.random()<(a.social+b.social)/3600){a.lastAutoSocial=b.lastAutoSocial=S.minute;interact(a,b)}}relationshipTick();catMischiefTick();zhaiCatTick();malaiFriendshipTick(h,day<5);coupleTogetherTick(h,day<5);autonomousMilestones(h);celestialTick();festivalTick();worldVisitorTick();festivalVisitorTick();rewardCompletedWork(beforeWork);for(let c of S.characters)refreshFeeling(c)}
+if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');}
+relationshipTick();catMischiefTick();zhaiCatTick();hourlyLifeEvent(h,day<5);autonomousMilestones(h);celestialTick();festivalTick();worldVisitorTick();festivalVisitorTick();rewardCompletedWork(beforeWork);for(let c of S.characters)refreshFeeling(c)}
+/* V4.55: one global Bernoulli trial per game hour, never per character or event type. */
+const LIFE_EVENT_CHANCE=.30;
+function lifeEventFree(c){return !eventOf(c)&&!kayoAttend(c)&&!kayoFunFor(c)&&!/睡觉|睡眠|熟睡|通勤|前往|实验|会议|上课|下班|放学/.test(c.action||'')}
+function hourlySocialEvent(){
+ let ready=S.characters.filter(c=>lifeEventFree(c)&&S.minute-(c.lastAutoSocial??-100000)>=120),pairs=[];
+ for(let i=0;i<ready.length;i++)for(let j=i+1;j<ready.length;j++){let a=ready[i],b=ready[j];if(sameSite(a,b)&&!coupleTiff(a,b)&&!(catLife().active&&[a.id,b.id].includes(catLife().active.cat))&&!(zhaiCatState().active&&[a.id,b.id].includes(zhaiCatState().active.cat)))pairs.push([a,b])}
+ if(!pairs.length)return false;let [a,b]=pick(pairs);a.lastAutoSocial=b.lastAutoSocial=S.minute;interact(a,b);return true
+}
+function hourlySurprise(){
+ let people=S.characters.filter(c=>lifeEventFree(c)&&S.minute-(c.lastLifeSurprise??-100000)>=2*1440);
+ if(!people.length)return false;let c=pick(people);c.lastLifeSurprise=S.minute;let t=pick(['收到一张意外的明信片','发现社区的新活动','帮助迷路的小朋友','找到很久没见的旧物','发现了一家新开的小店','听到一首特别喜欢的歌','在书里发现一张旧书签','收到好友的温暖问候','发现窗边的植物长出了新叶','想起一个有趣的童年回忆','找到一张珍贵的旧照片','给自己安排了一段安静休息的时间']);log(c.name+t+'。');c.mood=clamp(c.mood+7);award(c,'生活小惊喜',t);return true
+}
+function hourlyLifeEvent(h,weekday){
+ let hour=Math.floor(S.minute/60);
+ if(hour===Math.floor((S.minute-10)/60)||S.lastLifeEventHour===hour)return false;
+ S.lastLifeEventHour=hour;
+ if(Math.random()>=LIFE_EVENT_CHANCE)return false;
+ // Weighted order without replacement; only the first eligible successful event starts.
+ let choices=[
+  {w:4,run:()=>coupleTogetherTick(h,weekday)},
+  {w:4,run:hourlySocialEvent},
+  {w:3,run:hourlySurprise},
+  {w:2,run:()=>malaiFriendshipTick(h,weekday)},
+  {w:.8,run:()=>!coupleState().active&&relationshipTick(true)},
+  {w:.7,run:()=>!catLife().active&&catMischiefTick(true)},
+  {w:.5,run:()=>!zhaiCatState().active&&zhaiCatTick(true)}
+ ];
+ while(choices.length){let r=Math.random()*choices.reduce((sum,x)=>sum+x.w,0),i=0;while(i<choices.length-1&&r>=choices[i].w){r-=choices[i++].w}let [choice]=choices.splice(i,1);if(choice.run())return true}
+ return false
+}
 function paidWorkAction(a){return /工作|办公|撰写|整理资料|心理学文献|研究数据|研究资料|实验|研究想法|研究伙伴|研究室.*讨论|组会|学术交流|讨论要点|课堂|上课|自习|复习课堂|完成作业|课程活动|准备资料/.test(a||'')&&!/前往|下班|放学|通勤|休息|睡觉|结束/.test(a||'')}
 function rewardCompletedWork(before){for(let c of S.characters){let p=before.get(c.id);if(!p)continue;let working=paidWorkAction(c.action),was=paidWorkAction(p.action),changed=p.action!==c.action,completed=was&&(!working||changed)&&S.minute-(Number.isFinite(c.workStarted)?c.workStarted:S.minute-10)>=10,e=p.event&&!c.event&&S.events.find(e=>e.id===p.event&&e.status==='done'&&e.kind==='work');if((completed||e)&&c.coins<=p.coins&&c.lastWorkReward!==S.minute){c.coins+=2;c.lastWorkReward=S.minute;log(c.name+'完成工作活动，获得2枚城堡币。')}if(working&&(!was||changed||!Number.isFinite(c.workStarted)))c.workStarted=S.minute;else if(!working)delete c.workStarted;delete c.previousWorkStart}}
 function step(n){for(let i=0;i<n;i++)tick();save();renderDynamic()}
@@ -1510,7 +1540,7 @@ function viewTrip(id){placeView=null;roomReturn=null;let e=S.events.find(x=>x.id
 function stableStrip(el,markup){if(!el||el._castleMarkup===markup)return;let left=el.scrollLeft;el.innerHTML=markup;el._castleMarkup=markup;el.scrollLeft=left}
 function travelNav(){let active=S.events.filter(e=>e.status==='active'&&e.kind==='travel'),root=$('#travelNav'),sc=scene();if(!root)return;stableStrip(root,'<button data-view-home="1" class="'+(view!=='kayo'&&tab!=='room'&&!sc.residential&&!sc.campus&&!sc.travel?'active':'')+'">社区地图</button><button data-kayo="1" class="'+(sc.kayo&&tab!=='room'&&tab!=='awards'?'active':'')+'">火曜地图</button>'+Object.keys(CAMPUSES).map(k=>'<button data-view-campus="'+k+'" class="'+(tab!=='room'&&sc.campus===k?'active':'')+'">'+CAMPUSES[k].name+'</button>').join('')+Object.keys(HOME_CITIES).map(city=>'<button data-view-city="'+city+'" class="'+(tab!=='room'&&sc.residential&&sc.city===city?'active':'')+'">'+city+'生活地图</button>').join('')+active.map(e=>'<button class="'+(view==='follow'&&eventOf(sel())===e&&tab!=='room'?'active':'')+'" data-travel-view="'+esc(e.id)+'">'+esc(eventCity(e))+' · 第'+(e.stage+1)+'天</button>').join('')+'<button data-tab="awards">盖章册 '+bookChapters().reduce((n,p)=>n+p.items.filter(s=>s.unlocked).length,0)+'</button>')}
 
-function settings(){return (window.CastleLocale?.settings()||'')+head('城堡设置','<button data-act="guide">游戏说明</button>')+'<div class="card"><b>时间与存档</b><p class="muted">1× 速度下，现实1分钟相当于1个游戏日；0.5× 为每2分钟1天，2× 为每30秒1天。打开操作弹窗时暂缓自动推进；离开页面后最多补算1个游戏日，暂停时不补算。存档仅保存在当前浏览器。微信内置浏览器、无痕模式或更换浏览器可能无法保留原存档，建议定期导出或复制备份。</p><div class="actions"><button data-act="saveNow">立即保存</button><button data-act="export">导出存档</button><button data-act="import">导入存档</button><button data-act="copyBackup">复制备份</button><button data-act="pasteBackup">粘贴恢复</button><button data-act="reset">重置城堡</button></div><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="card"><b>可选 AI 故事代理</b><p class="muted">填写你自己部署的 HTTPS 代理地址（支持跨域 POST，返回 JSON：stages 字符串数组、award 字符串）。点击 AI 扩写时仅发送事件标题及类别。不要在 GitHub 或游戏内填写 API 密钥。无代理时使用本地生成器。</p><label>代理地址<input id="endpoint" type="url" value="'+esc(S.endpoint)+'" placeholder="https://你的服务/event"></label><button data-act="saveEndpoint">保存设置</button></div>'}
+function settings(){return (window.CastleLocale?.settings()||'')+head('城堡设置','<button data-act="guide">游戏说明</button>')+'<div class="card"><b>时间与存档</b><p class="muted">随机生活事件：每个游戏小时统一以30%的概率尝试触发一件事件；若没有合适的角色或情境，则保持日常生活。</p><p class="muted">1× 速度下，现实1分钟相当于1个游戏日；0.5× 为每2分钟1天，2× 为每30秒1天。打开操作弹窗时暂缓自动推进；离开页面后最多补算1个游戏日，暂停时不补算。存档仅保存在当前浏览器。微信内置浏览器、无痕模式或更换浏览器可能无法保留原存档，建议定期导出或复制备份。</p><div class="actions"><button data-act="saveNow">立即保存</button><button data-act="export">导出存档</button><button data-act="import">导入存档</button><button data-act="copyBackup">复制备份</button><button data-act="pasteBackup">粘贴恢复</button><button data-act="reset">重置城堡</button></div><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="card"><b>可选 AI 故事代理</b><p class="muted">填写你自己部署的 HTTPS 代理地址（支持跨域 POST，返回 JSON：stages 字符串数组、award 字符串）。点击 AI 扩写时仅发送事件标题及类别。不要在 GitHub 或游戏内填写 API 密钥。无代理时使用本地生成器。</p><label>代理地址<input id="endpoint" type="url" value="'+esc(S.endpoint)+'" placeholder="https://你的服务/event"></label><button data-act="saveEndpoint">保存设置</button></div>'}
 
 const furniturePrices={bed:85,sofa:65,desk:45,kitchen:90,plant:15,tv:80,bath:75,toy:12,table:45,shelf:35,catbed:24,coffee:55};
 for(let [k,p] of Object.entries(premium))furniturePrices[k]=p[2];
