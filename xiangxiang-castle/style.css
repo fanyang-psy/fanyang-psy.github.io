@@ -160,3 +160,18 @@ body.immersive main{display:block;width:min(1350px,100%)}body.immersive .panel,b
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);padding:0 7px;gap:9px}#panel{max-height:none}.world{padding:7px}.map:not(.interior):not(.memory-book){aspect-ratio:1.15}.panel{min-height:0}.toolbar .eyebrow{display:none}.brand small{display:none}header{padding:9px 10px}.stamp{width:34px;height:34px;font-size:19px}h1{font-size:clamp(17px,4vw,25px)}.clock strong{font-size:12px}.clock small{font-size:10px;letter-spacing:0}.residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){main{padding:0 3px}.world{padding:4px;border-radius:15px}.toolbar{padding:5px 4px 7px}.toolbar h2{font-size:16px}.speed button{padding:4px 6px;font-size:11px}.map:not(.interior):not(.memory-book){aspect-ratio:1.02;border-radius:12px}.mapfooter span{order:3;flex-basis:100%}.sprite.resident-sprite{width:clamp(42px,11%,65px)}.sprite-bubble{font-size:9px}.expression-gallery{gap:5px}.expression-tile.room-character{padding:4px}.expression-tile b{font-size:11px}body.immersive .map:not(.interior):not(.memory-book){aspect-ratio:.9}}
 @media(prefers-reduced-motion:reduce){.sprite.resident-sprite img,.room-character img,.emotion-mark{animation:none!important}}
+
+/* Taller community landscape; leave the book and interior proportions intact. */
+.map.community-world:not(.interior):not(.memory-book){aspect-ratio:1.16}
+body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-ratio:1.12}
+.map.community-world .place{height:24%}
+.map.community-world .road.h{height:9%}
+.map.community-world .road.v{width:9%}
+@media(max-width:1000px){.map.community-world:not(.interior):not(.memory-book){aspect-ratio:.97}}
+@media(max-width:480px){.map.community-world:not(.interior):not(.memory-book){aspect-ratio:.84}body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-ratio:.78}.map.community-world .place{height:23%}}
+/* A curated issue of ten products, not a permanent endless catalogue. */
+.shop-edition{background:linear-gradient(145deg,#f2e4ce,#fff9e9);border-color:#d9bfa0;padding:13px}
+.shop-edition-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;color:#967654}.shop-edition h3{font-size:19px;margin:5px 0 2px;color:#725b46}.shop-edition p{font-size:12px;color:#8b7159}.shop-edition small{display:block;letter-spacing:0;line-height:1.5;overflow-wrap:anywhere;margin-top:9px}
+.shop-cycle-progress{height:4px;border-radius:5px;background:#e3d5c1;margin-top:9px;overflow:hidden}.shop-cycle-progress i{height:100%;background:#a7b59a;display:block;border-radius:5px}
+.shop-item{position:relative;padding-top:17px}.shop-number{position:absolute;top:4px;left:8px;font-size:9px;letter-spacing:.09em;color:#9d8266}.shop-item .shop-art{width:95px;height:79px}.shop-item small{min-height:2.4em;font-size:10px;line-height:1.2;display:grid;place-items:center}.shop-item b{font-size:13px;line-height:1.35}.shop-item button{align-self:end}.shop-catalog{align-items:stretch}
+@media(max-width:480px){.shop-item .shop-art{width:90px;height:75px}}
