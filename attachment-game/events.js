@@ -42,18 +42,18 @@ const EVENTS = [
     kind: "weather", val: -1,
     title: ["晒蔫了的夏天", "Too hot to sit still", "暑さの続く町"],
     body: [
-      "酷暑一连几天，连街口的大黄狗都懒得抬头了。你和{p}手肘碰了一下，又热得各自挪开。",
-      "The heat wave drags on. Even the dog on the corner barely lifts its head. Your elbows touch, and you both shuffle away. Too hot.",
-      "連日の猛暑。角の犬も顔を上げるのがおっくうそうだ。{p}と肘が触れ、暑さにふたりともすっと離れた。"
+      "天气连续热了好几天。你和{p}坐在沙发上，刚靠在一起，就热得忍不住往旁边挪了挪。",
+      "It has been hot for days. You and {p} are sitting on the sofa. As soon as you snuggle up, you both move apart because of the heat.",
+      "暑い日が何日も続いている。{p}とソファで寄り添って座っていたけれど、あまりの暑さにふたりとも少し離れた。"
     ],
     choices: [
       ["space",
-        ["“今天各占一头，我还是喜欢你。”", "“Opposite ends today. I still like you.”", "「今日は端と端ね。好きな気持ちは同じだよ」"],
-        ["长凳那头伸来一根小指。你们就这么勾着，谁也没再往旁边挪。", "A little finger reaches across the bench. You hook yours around it and stay just where you are.", "長椅子の向こうから小指が伸びてきた。指だけ絡めると、もう離れずにいられた。"]
+        ["“太热了，我们先坐开一点吧，等凉快了再抱抱。”", "“It’s so hot. Let’s sit a little apart and cuddle when it cools down.”", "「暑いから、少し離れて座ろうか。涼しくなったらまたぎゅっとしようね」"],
+        ["{p}笑着说：“好啊，反正能和你待在一起就很开心。”你们各自坐得舒服了一些，继续聊着天。", "{p} smiles. “Sure. I’m happy just spending time with you.” You both get comfortable and keep chatting.", "{p}は笑って言った。「うん。一緒にいられるだけでうれしいよ」ふたりは楽な姿勢で座り直し、おしゃべりを続けた。"]
       ],
       ["team",
-        ["合力给窗外挂一幅竹帘", "Hang a bamboo shade together.", "ふたりで窓にすだれを掛ける"],
-        ["你扶着，{p}打结。竹帘一落，两个人都穿上了细条纹的影子。", "You hold the shade while {p} ties it. Down it rolls, dressing you both in thin stripes of shadow.", "あなたが支えて、{p}がひもを結ぶ。すだれを下ろすと、ふたりおそろいのしま模様の影をまとった。"]
+        ["“我去切点冰西瓜，你把风扇打开，好不好？”", "“I’ll cut up some chilled watermelon. Could you turn on the fan?”", "「冷えたスイカを切ってくるね。扇風機をつけてくれる？」"],
+        ["{p}打开风扇，你端来一盘冰西瓜。你们边吹风边吃西瓜，{p}笑着说：“这下舒服多了！”", "{p} turns on the fan, and you bring over a plate of chilled watermelon. Enjoying the breeze and the fruit, {p} smiles. “That’s much better!”", "{p}が扇風機をつけ、あなたは冷えたスイカを運んだ。風に当たりながらスイカを食べて、{p}は笑った。「これでだいぶ涼しくなったね！」"]
       ]
     ]
   },
