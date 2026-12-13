@@ -76,7 +76,7 @@ function scene(s,d=s.day){
   if(birthday===2){body=L("到了傍晚，{p}才想起今天是你的生日，发来一条消息：“对不起，今天过得太乱了。你愿意告诉我想怎么过吗？”","By evening, {p} remembers your birthday and texts. “Sorry, today got chaotic. How would you like to celebrate?”","夕方になって誕生日を思い出し、連絡が来る。「ごめん、今日はばたばたしてた。どう過ごしたいか聞いてもいい？」");choices[0]=["repair",L("我有些失落，不过现在一起吃顿饭也好。","I'm disappointed, but dinner together would still be nice.","少し寂しかったけど、今からご飯でもいいよ。"),L("{p}认真道歉，问你想吃什么。","{p} apologizes and asks what you'd like to eat.","きちんと謝り、何を食べたいか聞く。")];}
  }
  if(d===6&&st.unresolved.includes(1))body=join(body,L("“那天迟到的事，我想再讲讲。”","“I'd like to talk again about the day I was late.”","「遅刻した日のこと、もう一度話したい」"));
- if(d===20&&st.unresolved.includes(11))body=join(body,L("“上次独处时间的事，我们也没谈完。”","“We didn't finish talking about time apart either.”","「この前の一人の時間の話も、まだ途中だったね」"));
+
  if(d===25)choices=choices.map(x=>[x[0],x[1],join(x[2],L("临走时，恋人问明天下午能否在长椅见面。你们约好了时间。","Before leaving, your partner asks about meeting at the bench tomorrow afternoon. You agree on a time.","帰り際、明日の午後にベンチで会おうと誘われ、時間を決めた。"))]);
  if(d===7&&st.choices[1]===0&&!s.cfg.finale270)body=join(body,L("来工坊前收到消息：公交车堵了，可能晚十分钟。这次提前告诉你啦。","Before the workshop, a text: traffic again, ten minutes late. Telling you early this time!","工房に来る前に連絡が来た。渋滞で十分遅れる。今回は早めに伝えるね。"));
  if(d===15&&st.choices[1]===0)body=join(body,L("“上次答应过你，有变化要早点说。”","“I promised to tell you early if things change.”","「変更があったら早く言うって約束したもんね」"));
@@ -96,7 +96,7 @@ function scene(s,d=s.day){
   const plan=DREAM_DETAILS[st.traits[3]],w=plan.wish,z=plan.step,help=plan.help,seen=Number.isInteger(st.choices[18]),route=s.moments[d]?.route??3;
   const lead=seen?L("前两天，{p}跟你聊过自己的愿望。今天，你们坐在咖啡馆，准备商量接下来几个周末怎么过。","Two days ago, {p} told you about a dream. Today, over coffee, you discuss the next few weekends.","二日前、{p}が自分の夢を話してくれた。今日はカフェでこれからの週末の予定を相談する。"):L("你们在咖啡馆商量接下来几个周末的安排。{p}说有一件自己的事想开始做。","Over coffee, you discuss the next few weekends. {p} mentions something personal they'd like to start.","カフェでこれからの週末の予定を相談していると、{p}が自分で始めたいことがあると話した。");
   const lines=[
-   L("我想"+z[0]+"，可能会占掉半天。可是最近我们见面的时间本来就不多，我有点拿不准。你怎么想？","I'd like to "+z[1]+". It might take half a day, and we haven't had much time together lately. What do you think?",""+z[2]+"ことにしたいんだけど、半日くらいかかりそう。最近あまり会えてないし、どうしようかな。どう思う？"),
+   L("我想"+z[0]+"，可能会占掉半天。不过周末本来还想跟你见面，我有点拿不准。你怎么想？","I'd like to "+z[1]+". It might take half a day, and I'd also hoped to see you this weekend. What do you think?",""+z[2]+"ことにしたいんだけど、半日くらいかかりそう。週末は会いたい気持ちもあるし、どうしようかな。どう思う？"),
    L("我的愿望是"+w[0]+"，想先"+z[0]+"。不过我怕你会觉得我不愿意陪你。","I really want to "+w[1]+", so I'd like to "+z[1]+". I'm worried you might think I don't want to spend time with you.",""+w[2]+"から、今週末は"+z[2]+"つもり。でも、一緒にいたくないって思われないか心配なんだ。"),
    L("我想"+z[0]+"。具体要多久我还没弄清楚，不太想现在就把时间都定死。","I'd like to "+z[1]+". I'm not sure how long it will take and don't want to lock in every plan yet.","週末は"+z[2]+"つもり。どのくらい時間がかかるか分からないから、今全部決めるのはちょっと待ちたいな。"),
    L("我想"+z[0]+"，大概会花半天。你也可以安排自己的事。我们剩下的时间怎么过比较好？","I'd like to "+z[1]+". It'll probably take half a day. You can make your own plans too. How should we spend the rest of the time?","今週末は"+z[2]+"つもりで、半日くらいかかりそう。そっちも自分の予定を入れていいよ。残りの時間はどう過ごそうか？")
@@ -120,19 +120,32 @@ function scene(s,d=s.day){
   if(route===3)choices=[
    ["growth",L("好呀！白天各做自己的事，晚上见面再聊聊今天过得怎么样。","Sounds good! Let's do our own things during the day and catch up in the evening.","いいね！昼はそれぞれ好きなことをして、夜に会って一日の話をしよう。"),L("{p}笑了：“好，那我们晚上见。我也想听听你今天做了什么。”","{p} smiles. “Great, see you in the evening. I'd like to hear about your day too.”","{p}は笑った。「じゃあ夜に会おう。そっちの一日の話も聞きたいな」")],
    ["depend",L("可以啊。如果你需要，我也可以"+help[0]+"。不过你自己决定就好。","Sure. If you'd like, I can "+help[1]+". It's your decision, though.","いいよ。必要なら"+help[2]+"よ。どうするかは自分で決めてね。"),L("{p}说：“谢谢，我先自己试试。需要帮忙的时候再找你。”","{p} says, “Thanks. I'll try on my own first and ask if I need help.”","{p}は言った。「ありがとう。まず自分でやってみて、困ったら頼むね」")],
-   ["date",L("那我们周末留一个晚上一起吃饭吧。白天你就安心去做自己的事。","Let's keep one evening for dinner together. You can focus on your own plans during the day.","じゃあ週末の夜、一緒にご飯を食べよう。昼は自分の予定を楽しんでね。"),L("你们约好周日晚上去常去的餐厅，其他时间各自安排。","You agree on Sunday dinner at your usual restaurant and make your own plans for the rest of the weekend.","日曜の夜にいつものお店でご飯を食べることにして、残りはそれぞれの予定を入れた。")]
+   ["date",L("那我们周末留一个晚上一起吃饭吧。白天你就安心去做自己的事。","Let's keep one evening for dinner together. You can focus on your own plans during the day.","じゃあ週末の夜、一緒にご飯を食べよう。昼は自分の予定を楽しんでね。"),L("你们约好周日晚上找家餐厅，其他时间各自安排。","You agree on Sunday dinner at a restaurant and make your own plans for the rest of the weekend.","日曜の夜にお店でご飯を食べることにして、残りはそれぞれの予定を入れた。")]
   ];
+ }
+
+
+ if(d===20&&st.unresolved.includes(11)){
+  body=join(body,L("说到周末安排，{p}又想起上次独处时间的分歧：“上次我想一个人待会儿，我们好像没说清楚。今天能不能一起商量？”","Talking about the weekend reminds {p} of your disagreement about time alone. “Last time I wanted some time to myself, we didn't quite talk it through. Can we work it out today?”","週末の予定を話していると、{p}は一人の時間をめぐるすれ違いを思い出す。「この前一人でいたいって言った時、ちゃんと話せなかったね。今日相談してもいい？」"));
+  choices=choices.map(x=>x[0]==="repair"?[x[0],L("上次我也有些着急。以后想独处就直接告诉我，我们再约都方便的时间。","I was a little tense last time too. Tell me directly when you need time alone, and we'll find a time that works for both of us.","この前は私も少し焦ってた。一人でいたい時は直接言ってね。二人とも都合のいい時間を決めよう。"),L("{p}说出自己想独处的原因，你也说出自己的顾虑。你们约好各自忙完后再联系。","{p} explains why they need time alone, and you share your concerns. You agree to check in when you're both free.","{p}が一人の時間がほしい理由を話し、あなたも気になることを伝えた。用事が済んだら連絡することにした。")]:x);
+ }
+ if(d===6&&st.unresolved.includes(1)){
+  choices=choices.map(x=>x[0]==="repair"?[x[0],L("那天等得有点着急，语气也不太好。以后有变化我们提前说一声，好吗？","I was anxious waiting that day, and I didn't speak very kindly. Shall we let each other know early when plans change?","あの日は待っていて焦って、言い方もよくなかった。これから予定が変わる時は早めに伝え合わない？"),L("{p}解释那天堵车的经过，你也说出等待时的不安。你们约定以后来不及赴约时先发消息。","{p} explains the traffic delay, and you describe how the wait felt. You agree to text when a meeting time might change.","{p}が渋滞の事情を話し、あなたも待っている時の不安を伝えた。遅れそうな時は先に連絡することにした。")]:x);
  }
 
  if(d===19)body=join(body,habitLines[st.traits[2]]);
  if(d===19&&st.interest==="photo")body=join(body,L("“我看到一个摄影展，想起你说想拍照。”","“I saw a photo exhibition and thought of you.”","「写真展を見つけて、撮影に行きたいって言ってたのを思い出した」"));
  if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
- if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
- if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
+ if(d===23&&st.choices[17]===0)body=join(body,L("你打开纸袋，里面是一个简洁的挂饰。","You open the bag and find a simple charm.","袋を開けると、シンプルな飾りが入っている。"));
+ if(d===23&&st.choices[17]!==0)body=join(body,L("你打开纸袋，发现一枚小鱼形状的书签。","You open the bag and find a fish-shaped bookmark.","袋を開けると、魚の形のしおりが入っている。"));
  if(d===26&&missesMeeting(s)){body=join(body,L("昨天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。后来手机上终于出现一条未说完的消息。","The meeting time you agreed yesterday passes without {p} arriving or replying. Later an unfinished message finally appears.","昨日決めた待ち合わせに{p}は現れず、連絡もなかった。あとになって言いかけのメッセージが届く。"));}
  if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(s.cfg.context272&&s.episodes[topic]?.id==="jealousy"&&s.episodes[topic].i===2){body=join(body,L("恋人提起之前在咖啡馆看到的那条消息：“那天我们都不太舒服。我愿意解释那位朋友的事，也想听听你在意的是什么。”","Your partner brings up the café notification: “Neither of us felt good that day. I can explain about that friend, and I would like to hear what bothered you.”","恋人がカフェで見た通知について切り出す。「あの日はお互い気まずかったね。あの友達のことを説明したいし、何が気になったかも聞きたい」"));}else if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
  if(s.cfg.context272&&d===27&&s.episodes[st.unresolved.at(-1)]?.id==="jealousy"&&s.episodes[st.unresolved.at(-1)].i===2){choices=choices.map(x=>x[0]==="repair"?["repair",L("那天我太着急了。我们先说说那条消息，再谈彼此能接受的边界吧。","I was too quick to react that day. Let's talk about the message and the boundaries we each need.","あの日は焦っていた。あの通知について話して、お互いの境界線を考えよう。"),L("恋人解释那是一起准备活动的朋友。你们说出各自在意的事，约定有疑问先沟通，而不是检查手机。","Your partner explains it was a friend preparing an event. You discuss your concerns and agree to talk first rather than inspect phones.","恋人はイベントの準備を一緒にした友達だと説明した。互いの気になることを話し、スマホの確認ではなく先に対話することにした。")]:x);}
+ if(d===23){choices[2][1]=L("谢谢你！先坐下来聊会儿吧。","Thank you! Let's sit and talk for a bit.","ありがとう！まず座って少し話そう。");choices[2][2]=L("你把礼物收好，两个人坐下来聊起今天的事情。","You put the gift away safely and sit down to talk about your day.","贈り物をしまい、二人で今日のことを話し始めた。");}
  if(d===23&&st.food===1)body=join(body,L("纸袋旁还放着一小盒草莓。","A little box of strawberries sits beside the bag.","紙袋の隣に小さないちごの箱もある。"));
+
+ if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(topics[topic]&&s.episodes[topic]?.id!=="jealousy"){const subject=topics[topic];choices=choices.map(x=>x[0]==="repair"?[x[0],L("好，那就先把"+subject[0]+"的事说清楚。我先听你的想法，也告诉你我的感受。","Okay, let's talk about "+subject[1]+" first. I'll listen and then share how I felt.","うん、まず"+subject[2]+"のことを話そう。話を聞いてから私の気持ちも伝えるね。"),L("你们重新谈起"+subject[0]+"，这次认真听完彼此的解释，也商量了以后遇到类似情况时怎么办。","You revisit "+subject[1]+", listen to each other's explanations and discuss what to do in similar situations next time.",""+subject[2]+"について改めて話し、お互いの説明を最後まで聞いて、次に似たことがあったらどうするか相談した。")]:x);}}
+
  if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&(!s.cfg.finale270?seed(s,992)%2===0:(seed(s,992)%1000)/1000<Math.max(.08,Math.min(.75,.20+(s.stats[2]-35)*.009+(45-s.psych26.stability)*.004)))){
   body=L("你带着鱼灯来到告白的长椅。约定的时间过去了，手机仍然没有新消息。你决定先写下自己的想法，不再替对方猜测。","You bring the lantern to the confession bench. The agreed time passes without a message. You decide to write down what you want, rather than guess for them.","魚灯を持って告白のベンチへ。約束の時間を過ぎても連絡はない。相手の気持ちを推測せず、自分の希望を書くことにした。");
   choices=choices.map(x=>[x[0],x[1],L("你写下这句话，把鱼灯收好。","You write it down and pack the lantern safely.","その言葉を書き、魚灯をしまう。")]);
