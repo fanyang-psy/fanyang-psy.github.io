@@ -1,4 +1,4 @@
-// Public psychology notes (Chinese, English, Japanese). Original bibliography retained.
+// Public-facing research notes in Chinese, English and Japanese. Original references retained.
 const RESEARCH = [
   {
     "title": [
@@ -7,26 +7,26 @@ const RESEARCH = [
       "ひとことの安心と、日々の積み重ね"
     ],
     "text": [
-      "Arriaga 等人的依恋安全感增强模型（ASEM）提出，当下感到安心与长期改变依恋倾向并不相同。忧虑被弃的倾向可能随自我价值、自信和独立完成目标的经验而缓解；回避亲密的倾向可能随积极依赖、信任他人的经验而缓解。",
-      "Arriaga and colleagues’ Attachment Security Enhancement Model distinguishes immediate reassurance from lasting changes in attachment. Confidence, self-worth and autonomous goal pursuit may ease attachment anxiety; positive experiences of depending on trustworthy others may ease avoidance.",
-      "Arriagaらの愛着の安定性を高めるモデル（ASEM）は、その場の安心と長期的な愛着の変化を区別します。自信や自己価値、自分の目標を達成する経験は見捨てられ不安を、相手を頼ってよかったという経験は親密性回避を和らげる可能性があります。"
+      "一句“我在”就可能让人暂时安心。依恋安全感增强模型（ASEM）还提出，反复获得有利于自我价值和信任他人的经验，可能逐渐改变依恋中的不安全感。",
+      "A simple “I’m here” may offer immediate reassurance. The Attachment Security Enhancement Model (ASEM) also proposes that repeated experiences supporting self-worth and trust in others can gradually reduce attachment insecurity.",
+      "「そばにいるよ」のひとことで一時的に安心できることがあります。愛着安心感促進モデル（ASEM）は、自己価値や他者への信頼につながる経験の積み重ねによって、不安定な愛着が少しずつ変化し得ると考えます。"
     ],
     "ref": "Arriaga, X. B., Kumashiro, M., Simpson, J. A., &amp; Overall, N. C. (2018). Revising working models across time: Relationship situations that enhance attachment security. <i>Personality and Social Psychology Review, 22</i>(1), 71–96.",
     "doi": "10.1177/1088868317705257",
     "example": [
-      "恋人完成了一项很困难的任务，你真诚地肯定对方的能力。另一天你答应来接对方，并且准时出现。这两件小事都很温暖，却可能通过不同的途径影响依恋。",
-      "Your partner finishes a difficult task, and you recognize their ability. On another day, you pick them up exactly when you promised. Both moments are warm, but they may influence attachment through different pathways.",
-      "恋人が難しい課題を終えたとき、その力を具体的に認める。別の日には迎えに行く約束を守る。どちらも温かい経験ですが、愛着への働き方は異なるかもしれません。"
+      "恋人面试失利，你没有替对方决定下一步，而是说：“你之前准备得很认真，我相信你能找到适合自己的办法。”另一天，你答应去车站接对方，也确实准时出现。",
+      "Your partner has a disappointing interview. Rather than deciding what to do for them, you recognize their effort and confidence in finding a way forward. On another day, you promise to meet them at the station and actually arrive on time.",
+      "恋人が面接でうまくいかなかった日、代わりに進路を決めるのではなく、努力を認め、自分で道を見つけられると伝えます。別の日には駅まで迎えに行く約束を守ります。"
     ],
     "explain": [
-      "游戏中，肯定恋人擅长的事会积累自我价值经验；兑现约定、可靠地完成任务会积累信任经验。它们分别影响两种倾向，而当下的安慰主要影响一时的安心感。",
-      "The game separately accumulates evidence of self-worth and reliability, while immediate comfort primarily affects felt security.",
-      "ゲームでは恋人の得意なことを認める経験と、約束を守り信頼を築く経験を区別します。その場の慰めは主に一時的な安心感に関わります。"
+      "依恋焦虑可以理解为“我值得被爱吗”的忧虑，依恋回避则常与“依靠别人可靠吗”的疑问有关。ASEM 区分短期的安心与长期的工作模型改变：增强自我价值和能力的经验有望减轻忧虑被弃的倾向，而可靠的依赖经验有望减轻回避亲密的倾向。游戏只追踪恋人的四项指标。",
+      "Anxiety can involve doubts about being worthy of love, and avoidance can involve doubts about relying on others. ASEM distinguishes immediate reassurance from longer-term changes in expectations. Experiences of competence and self-worth may ease anxiety; dependable experiences may ease avoidance. The game tracks your partner's four scores only.",
+      "見捨てられ不安には自分が愛される価値があるかという心配が、親密性回避には他者に頼れるかという疑問が関わることがあります。ASEMは一時的な安心と長期的な期待の変化を区別します。自己価値や能力の経験は不安、信頼できる依存経験は回避を和らげ得ます。ゲームは恋人の四指標だけを記録します。"
     ],
     "caution": [
-      "这是理论模型，不是保证成功的恋爱技巧。改变需要时间和双方意愿，你也没有义务忍受伤害来改变恋人。",
-      "This is a theoretical model, not a guaranteed relationship technique. Change takes time and willingness; nobody must endure harm to change a partner.",
-      "これは理論モデルであり、必ず成功する恋愛の技法ではありません。変化には時間と双方の意思が必要で、傷つくことを我慢して恋人を変える義務もありません。"
+      "这是理论模型，不是保证有效的恋爱技巧。对方有权拒绝帮助，改变需要时间和双方意愿；不能用游戏分数诊断现实中的恋人。",
+      "This is a theoretical model, not a guaranteed relationship technique. Support can be declined, change takes time and willingness, and game scores cannot diagnose a real partner.",
+      "理論モデルであり、必ず効く恋愛テクニックではありません。援助を断る権利があり、変化には時間と意思が必要です。ゲームの数値で現実の恋人を診断できません。"
     ]
   },
   {
@@ -43,19 +43,19 @@ const RESEARCH = [
     "ref": "Chun, D. S., Shaver, P. R., Gillath, O., Mathews, A., &amp; Jorgensen, T. D. (2015). Testing a dual-process model of avoidant defenses. <i>Journal of Research in Personality, 55</i>, 75–83.",
     "doi": "10.1016/j.jrp.2015.02.002",
     "example": [
-      "恋人收到一条语气冷淡的消息，可能很在意；也可能很快假装没看到，继续做自己的事。看起来不在乎，并不意味着没有察觉。",
-      "A curt message may leave your partner uneasy, or they may quickly look away and return to their own tasks. Looking indifferent does not necessarily mean missing the cue.",
-      "そっけない返信を受けて気になることもあれば、気にしないふりをして作業を続けることもあります。平気そうでも、気づいていないとは限りません。"
+      "恋人回复消息时用了一个冷淡的表情。有人会反复想是不是自己做错了；有人想把这件事抛在脑后，却在忙碌时仍忍不住在意。",
+      "A partner sends an unusually cool-looking reply. One person wonders whether they did something wrong; another tries to dismiss it, but still thinks about it while busy.",
+      "恋人からそっけない表情の返信が来ます。自分が何か悪いことをしたのかと考え続ける人もいれば、忘れようとしても忙しい時に気になる人もいます。"
     ],
     "explain": [
-      "游戏中，忙碌的恋人可能更难忽略威胁线索，也可能出现沉默或防御性独立。高忧虑被弃倾向放大部分负面线索的影响，则来自更广泛的依恋理论。",
-      "In the game, a busy partner may struggle to ignore a threatening cue, go quiet or emphasize independence. Amplified threat impact at higher anxiety is inspired by broader attachment theory.",
-      "ゲームでは忙しい恋人が脅威を無視しにくくなったり、沈黙や防衛的な自立を示したりします。不安が高いと脅威の影響が強まる設定は、より広い愛着理論を参考にしています。"
+      "这里的“注意脱离”指把注意力从令人不舒服的刺激移向别处。回避亲密的人并非没有情绪，而可能通过拉开距离来处理情绪；额外的认知负担可能妨碍这种策略。游戏用沉默、独处请求及情境性的威胁敏感反应表现这一思路。",
+      "Disengagement means moving attention away from an uncomfortable cue. Avoiding intimacy does not imply an absence of feelings; distancing may be one regulation strategy, and cognitive demands can interfere with it. The game illustrates this with guarded replies and requests for space.",
+      "注意の解放とは、不快な刺激から注意を別のものへ移すことです。親密性回避が高くても感情がないわけではなく、距離を取って調整することがあります。認知負荷はその方略を妨げ得ます。ゲームでは沈黙や一人の時間を求める返事として描きます。"
     ],
     "caution": [
-      "实验测量的是注意过程，不是这些对白。独处、迟回消息或沉默也可能只是疲惫或需要空间，不能靠单次行为给人贴标签。",
-      "The experiments measured attention, not these dialogues. Silence and time alone may simply reflect tiredness or privacy; one behavior cannot diagnose attachment.",
-      "実験は注意の過程を測定したもので、台詞を検証したわけではありません。沈黙や一人の時間は疲労や休息の必要からも生じ、一つの行動で愛着を判断できません。"
+      "这项实验直接研究的是回避与威胁注意，不是焦虑者全部反应，也不是对恋爱对白的预测。具体概率和对白是游戏创作。",
+      "The experiment directly concerns avoidance and threat-related attention, not all anxious responses or actual romantic dialogue. Specific probabilities and lines are fictional.",
+      "実験が直接検討したのは回避と脅威への注意です。不安のすべての反応や恋愛の台詞を予測する研究ではありません。確率と台詞は創作です。"
     ]
   },
   {
@@ -72,14 +72,19 @@ const RESEARCH = [
     "ref": "Girme, Y. U., Overall, N. C., Simpson, J. A., &amp; Fletcher, G. J. O. (2015). “All or nothing”: Attachment avoidance and the curvilinear effects of partner support. <i>Journal of Personality and Social Psychology, 108</i>(3), 450–475.",
     "doi": "10.1037/a0038866",
     "example": [
-      "你看到恋人赶作业，主动帮了一点，对方却更加烦躁。也许问题还没有解决，却让对方感到不得不依赖别人。",
-      "You help a little with your partner’s assignment, but they become more frustrated. The problem may still be unsolved while dependence feels more salient.",
-      "恋人の課題を少し手伝ったら、かえって困った顔をされた。問題は解決せず、他者に頼ることだけを意識したのかもしれません。"
+      "恋人搬东西时遇到困难。你可以先问对方想要什么帮助：陪在旁边、一起搬，还是分担一整项工作。",
+      "Your partner is struggling with a task. You can ask what would help: keeping them company, working alongside them, or taking responsibility for a whole part of the task.",
+      "恋人が荷物を運ぶのに苦労しています。そばにいる、一緒に運ぶ、一部を引き受けるなど、何が助かるか聞くことができます。"
     ],
     "caution": [
-      "帮助前应问对方需要什么，并尊重拒绝。这项实际帮助的非线性关系不能直接推广到安慰和倾听。",
-      "Ask what kind of help is wanted and respect refusal. The nonlinear practical-support pattern cannot simply be generalized to emotional comfort.",
-      "必要な援助を尋ね、断られたら尊重しましょう。実際の援助の非直線的な結果を情緒的な慰めにそのまま当てはめることはできません。"
+      "充分帮助不等于未经同意接管对方的事情。现实中先询问需求和尊重拒绝，比追求所谓最佳帮助量更重要。",
+      "Fuller assistance is not taking over without permission. Asking about needs and respecting a refusal matters more than seeking a universal optimal amount.",
+      "十分な援助とは無断で相手の課題を取り上げることではありません。最適な量を決めつけず、希望を聞いて断る意思を尊重することが大切です。"
+    ],
+    "explain": [
+      "研究关注的是实际的任务协助，而不是所有支持行为。对希望独立完成任务的人，帮助的方式与程度可能比单纯增加帮助更重要。游戏在指定的任务事件中安排少量、中等与充分帮助的不同反应。",
+      "The research concerns practical task support, not every form of support. For someone who values independence, how help is given may matter as much as its amount. Selected task scenes depict different reactions to small, moderate and fuller assistance.",
+      "研究の対象は課題への実際的な援助であり、あらゆる支援ではありません。自立を重視する人には量だけでなく援助の仕方も重要です。ゲームでは特定の課題場面で援助量による反応の違いを描きます。"
     ]
   },
   {
@@ -96,19 +101,19 @@ const RESEARCH = [
     "ref": "Yang, F., &amp; Oshio, A. (2024). A secure mind is a clear mind: The relationship between attachment security, mindfulness, and self-concept clarity. <i>Current Psychology, 43</i>(12), 11276–11287.",
     "doi": "10.1007/s12144-023-05250-4",
     "example": [
-      "争执时脱口而出“随便你”，其实可能只是希望被认真听见。知道自己的感受，是清楚表达需要的第一步。",
-      "In an argument, “Whatever” may come out when what you really want is to be heard. Noticing feelings is a first step toward expressing needs.",
-      "けんかで「もういい」と言っても、本当は話を聞いてほしいことがあります。気持ちに気づくことが、望みを伝える第一歩です。"
+      "发生误会时，恋人可能一时分不清自己是真的想独处，还是担心再次受伤。安静地谈一谈，有时比马上要求一个答案更有用。",
+      "After a misunderstanding, your partner may be unsure whether they want time alone or are afraid of being hurt. A calm conversation can be more useful than demanding an immediate answer.",
+      "すれ違いの後、一人になりたいのか、傷つくのが怖いのか、自分でも分からないことがあります。すぐ答えを求めず、落ち着いて話すことが役立つ場合があります。"
     ],
     "explain": [
-      "自我概念清晰性是对自己是谁、重视什么有清楚而一致的认识。游戏中的回顾可能增加表达心里话的选项，给恋人更好理解你的机会。",
-      "Self-concept clarity means having a clear, consistent view of who you are. Reflection in the game can open additional ways to communicate so your partner can understand you.",
-      "自己概念の明確性とは自分がどんな人か明確で一貫した理解を持つことです。ゲームの振り返りは、恋人に気持ちを伝える選択肢を増やします。"
+      "自我概念清晰性指对“自己是谁、重视什么”有较明确且一致的理解。研究中的安全感唤起与这一自评指标相关，觉察当下行为可能参与其中。游戏把它转化为留意当下和坦诚表达的机会。",
+      "Self-concept clarity means having a relatively clear and coherent understanding of who you are and what matters to you. The experiment links activated security to this self-report measure; awareness of current behavior may help explain it. The game adapts this into opportunities for reflection and honest conversation.",
+      "自己概念の明確性とは、自分がどんな人で何を大切にするかについて比較的一貫した理解を持つことです。実験での安心感の喚起はこの自己評定と関連し、今の行動への気づきが関与する可能性があります。ゲームでは振り返りや率直な会話の機会に置き換えています。"
     ],
     "caution": [
-      "短时自评差异不能证明人人都会更了解自己，也不能证明一次练习会产生长期改变。",
-      "Short-term self-report differences do not establish lasting effects or guarantee better self-understanding for everyone.",
-      "短期の自己報告の差は、誰もが自己理解を深めることや長期的な変化を保証しません。"
+      "实验与中介分析不能证明所有人都会因一次谈话而更了解自己。游戏的额外对白不是临床干预。",
+      "An experiment and mediation analysis do not guarantee that one conversation improves self-understanding for everyone. The extra dialogue is not clinical treatment.",
+      "実験や媒介分析は、一度の会話で誰もが自己理解を深めることを保証しません。追加の台詞は臨床的介入ではありません。"
     ]
   },
   {
@@ -125,19 +130,19 @@ const RESEARCH = [
     "ref": "Yang, F., &amp; Xie, K. (2026). Imagining the future or recalling the past: Effects on state attachment security through episodic priming. <i>International Journal of Psychology, 61</i>(5), Article e70252.",
     "doi": "10.1002/ijop.70252",
     "example": [
-      "睡前与恋人聊起白天一起吃的晚餐，或者想象下次去看电影。即使此时没有见面，温暖的回忆和期待也可能让人安心。",
-      "At bedtime, talk about the dinner you shared or imagine your next movie date. Warm memories and anticipation may bring comfort even when apart.",
-      "眠る前に一緒に食べた夕食や次の映画の話をする。離れていても、温かい記憶や期待が安心につながる場合があります。"
+      "睡前你们聊起今天在雨中共撑一把伞的经历，或者想象下次旅行时一起看日出。即使此刻没有见面，也能想起彼此的温暖。",
+      "Before bed, you recall sharing an umbrella in the rain or imagine watching sunrise on a future trip. Even while apart, you can recall a sense of closeness.",
+      "寝る前に、雨の日に一本の傘を分け合ったことや、次の旅行で一緒に朝日を見る場面を話します。離れていても温かさを思い出せます。"
     ],
     "explain": [
-      "这种通过回忆或想象短暂唤起被关心、被支持体验的方法称为安全感启动。游戏让恋人一起参与睡前回顾，从而暂时影响恋人的安心感。",
-      "Briefly activating experiences of being cared for through memory or imagination is called security priming. The game invites your partner to share these bedtime reflections, affecting felt security temporarily.",
-      "回想や想像で大切にされた経験を短時間呼び起こす方法を安心感プライミングと呼びます。ゲームでは恋人と一緒に振り返り、一時的な安心感に影響する設定です。"
+      "研究提示，安全感不仅可以来自已经发生的经历，也可以来自对未来亲密互动的想象。游戏将共同回忆和共同想象设计为恋人的短期安心体验，次日会部分消退。",
+      "The research suggests that security can be activated through remembered experiences or imagined future closeness. The game uses shared remembering and imagining as temporary sources of your partner's security that partly fade overnight.",
+      "安心感は過去の経験を思い出すことだけでなく、将来の親しい交流を想像することでも喚起され得ます。ゲームでは一緒に思い出したり想像したりすることで恋人の安心感が一時的に変化し、翌朝には一部が薄れる設定です。"
     ],
     "caution": [
-      "无显著差异不代表两种方法完全等效。研究考察短期变化而非长期疗效，不需要勉强回忆不愉快的经历。",
-      "No significant difference is not proof of equivalence. The study concerns short-term change, not lasting therapeutic effects. Do not force distressing memories.",
-      "有意差がないことは同等性の証明ではありません。短期的な変化の研究であり、長期の治療効果を示すものではありません。つらい記憶を無理に思い出す必要はありません。"
+      "没有显著差异不等于两种方式在所有情况下完全相同。研究测量的是当下的感受，不能据此断言长期依恋发生改变。",
+      "No significant difference does not establish that the methods are identical in every context. The measured outcome was immediate security, not lasting attachment change.",
+      "有意差がないことは、どんな場合にも二つの方法が同じという意味ではありません。測定対象はその場の安心感で、長期的な愛着の変化ではありません。"
     ]
   },
   {
@@ -154,19 +159,19 @@ const RESEARCH = [
     "ref": "Yang, F., &amp; Zhai, Z. (2026). Are gay men more insecurely attached than heterosexual men in romantic relationships? Perceived relationship stability, rather than relationship history, matters. <i>BMC Psychology</i>. Advance online publication.",
     "doi": "10.1186/s40359-026-05621-z",
     "example": [
-      "即使相爱，如果不知道以后是否还能见面，能否得到家人和社会认可，也可能难以安心。关系稳定感并不只取决于个人性格。",
-      "Even when two people care about each other, uncertainty about future contact or social acceptance may undermine security. Perceived stability is not just personality.",
-      "お互いを好きでも、今後会えるのか、家族や社会に受け入れられるのかが不確かだと、安心しにくいことがあります。安定感は性格だけで決まりません。"
+      "恋人明明喜欢你，却担心这段关系能否被家人接纳、未来是否能共同生活。可靠的约定与更友善的社会环境都可能改变这种期待。",
+      "Your partner cares about you but wonders whether your relationship will be accepted by family or whether you can build a life together. Reliable commitments and a more welcoming society may shape those expectations.",
+      "恋人はあなたを大切に思っていても、家族に受け入れられるか、将来一緒に暮らせるか不安かもしれません。信頼できる約束や社会の受容が、その見通しに関わり得ます。"
     ],
     "explain": [
-      "游戏里的制度和舆论事件是虚构的。它们可能影响对未来的期待，但不会因选择同性恋人或异性恋人而直接扣分。",
-      "The institutional and public-opinion events are fictional. They may affect expectations about the future, but choosing a same- or different-gender partner is not penalized.",
-      "制度や世論の出来事は創作です。将来への期待に関わりますが、同性・異性の恋人を選ぶこと自体で減点はされません。"
+      "关系的可持续性感知是对关系能否在未来稳定延续的主观判断，不等同于客观婚姻状态。游戏让可靠承诺和社会事件影响关系中的安全感，而不把性别组合本身设为风险因素。",
+      "Perceived relationship sustainability is a subjective expectation that a relationship can continue, not the same as legal marital status. The game uses reliable commitments and social events to shape security without treating any gender pairing as a risk in itself.",
+      "関係の持続可能性の認知は、関係が将来続くという主観的な見通しであり、法的婚姻状態そのものとは異なります。ゲームでは約束や社会的出来事を扱い、性別の組み合わせ自体をリスクにしません。"
     ],
     "caution": [
-      "调查不能确定因果方向，上海样本也不能代表所有地区和人群。社会压力不是个人缺陷。",
-      "The survey cannot establish causal direction, and its Shanghai sample cannot represent every region or group. Social pressure is not a personal flaw.",
-      "調査から因果の方向は確定できず、上海のサンプルがすべての地域や人々を代表するわけではありません。社会的圧力は個人の欠点ではありません。"
+      "调查中的关联不代表因果，样本也不代表所有国家、年龄和性别群体。社会环境不应成为给个人贴标签的理由。",
+      "Survey associations do not establish causation, and the sample does not represent all countries, ages or gender groups. Social conditions are not reasons to label individuals.",
+      "調査の関連は因果関係を示さず、あらゆる国、年齢、性別を代表するわけでもありません。社会環境を理由に個人を決めつけないことが重要です。"
     ]
   },
   {
@@ -183,14 +188,19 @@ const RESEARCH = [
     "ref": "Yang, F., Deng, X., &amp; Zheng, W. (2027). Socioecological correlates of attachment anxiety and avoidance across 42 countries and regions. <i>International Journal of Psychology, 62</i>(1), Article e70287.",
     "doi": "10.1002/ijop.70287",
     "example": [
-      "疫情、暴雨、搬家或生活成本的变化可能打乱两个人的约会计划。理解亲密关系，有时需要看看两个人之外的环境。",
-      "An outbreak, heavy rain, a move or rising living costs may disrupt a couple’s plans. Understanding relationships sometimes requires looking beyond the two people.",
-      "感染症、豪雨、引っ越しや生活費の変化で会う予定が崩れることがあります。関係を理解するには、ふたりを取り巻く環境にも目を向ける必要があります。"
+      "疫情打乱聚会，连续暴雨又让出门变得困难。即使两人的感情没有改变，生活中的不确定性也可能让人更疲惫。",
+      "An outbreak disrupts gatherings and heavy rain makes travel difficult. Even if the relationship itself has not changed, uncertainty can be exhausting.",
+      "感染症の流行で集まりが中止になり、大雨で外出もしづらくなります。関係そのものが変わらなくても、生活の不確かさは負担になります。"
     ],
     "caution": [
-      "长期气候不等于某天的天气；国家层面的平均关联也不等于个人层面的因果。游戏事件和点数是研究启发的创作。",
-      "Long-term climate is not today's weather, and country-level associations do not establish individual causality. Events and scores are fictional extrapolations.",
-      "長期的な気候と今日の天気は別で、国レベルの関連は個人の因果を意味しません。出来事や点数は研究に着想を得た創作です。"
+      "不能把国家或地区平均水平直接推到个人身上，也不能从长期气候关联推断短期天气的因果效应。",
+      "Group averages cannot be used to infer an individual's attachment, nor can long-term climate associations establish the effects of short-term weather.",
+      "地域の平均から個人の愛着を推測したり、長期の気候との関連から短期の天候の因果効果を導いたりすることはできません。"
+    ],
+    "explain": [
+      "社会生态研究关注群体所处的长期环境，而不是当天是否下雨。游戏中的天气、疾病与社会压力事件，只是把环境不确定性转化为可体验的剧情。",
+      "Socioecological research concerns long-term environments at the group level, not whether it rains on a given day. The game's weather, illness and social events are fictional ways to experience environmental uncertainty.",
+      "社会生態学的研究は集団が置かれた長期的環境を扱い、その日の天気を調べるものではありません。ゲームの天候や病気、社会的ストレスは環境の不確かさを体験するための創作です。"
     ]
   },
   {
@@ -207,14 +217,19 @@ const RESEARCH = [
     "ref": "Selcuk, E., Ascigil, E., &amp; Gunaydin, G. (2025). A theoretical analysis and empirical agenda for understanding the socioecology of adult attachment. <i>European Review of Social Psychology, 36</i>(1), 1–34.",
     "doi": "10.1080/10463283.2024.2367894",
     "example": [
-      "恋人心烦时，可能想让你安静陪坐，也可能希望你直接帮忙解决问题。同一个人今天和明天的需要也可能不同。",
-      "When upset, your partner may want quiet company or help solving a problem. The same person’s needs may change from one day to another.",
-      "落ち込んだ恋人は静かにそばにいてほしいことも、問題解決を手伝ってほしいこともあります。同じ人でも日によって望むことは変わります。"
+      "搬家后的恋人忙着收拾行李，可能更想要一双帮忙的手；而在不忙的晚上，也许只是希望有人听自己说话。",
+      "A partner unpacking after a move may prefer practical help; on a quiet evening, they may simply want someone to listen.",
+      "引っ越し後の荷ほどきでは手伝いが欲しくても、余裕のある夜には話を聞いてほしいだけかもしれません。"
     ],
     "caution": [
-      "这是关于人与环境互动的理论观点，不表示某种文化里的人都偏好同一种支持。现实中可以直接问对方需要怎样的陪伴。",
-      "This is a theoretical account of person–environment interactions, not a universal cultural preference. Ask what kind of support the person wants.",
-      "人と環境の相互作用に関する理論で、文化によって好みが一律に決まるわけではありません。相手が望む関わり方を尋ねましょう。"
+      "这是一种理论视角，不同文化中的人也有很大的个体差异。游戏不会根据国籍决定人物的依恋或支持偏好。",
+      "This is a theoretical perspective; individuals differ greatly within cultures. Nationality does not determine a character's attachment or support preference in the game.",
+      "理論的な視点であり、文化内にも大きな個人差があります。ゲームは国籍で愛着や支援の好みを決めません。"
+    ],
+    "explain": [
+      "支持需求会随情境改变：现实资源不足时，分担任务可能更有帮助；压力较低时，陪伴和倾听也很重要。游戏以当前负担和恋人的反应安排不同剧情。",
+      "Support needs can change with circumstances: practical help may be valuable when resources are stretched, while companionship and listening may matter in calmer moments. The game varies scenes with current demands and partner responses.",
+      "支援のニーズは状況によって変わります。余裕がない時には実際の手助けが、落ち着いた時には陪伴や傾聴が役立つこともあります。ゲームでは負担と恋人の反応によって展開を変えます。"
     ]
   },
   {
@@ -231,19 +246,19 @@ const RESEARCH = [
     "ref": "Fraley, R. C., Gillath, O., &amp; Deboeck, P. R. (2021). Do life events lead to enduring changes in adult attachment styles? A naturalistic longitudinal investigation. <i>Journal of Personality and Social Psychology, 120</i>(6), 1567–1606.",
     "doi": "10.1037/pspi0000326",
     "example": [
-      "一次争吵可能让恋人今晚难以安心，但过几天恢复；反复发生的争执或重要生活变动，却可能改变长期的关系期待。",
-      "An argument may make your partner uneasy tonight, with feelings recovering after a few days. Repeated conflict or major life changes may alter longer-term expectations.",
-      "一度のけんかで今夜は安心できなくても数日で戻ることがあります。繰り返される争いや大きな生活の変化は長期的な期待にも関わるかもしれません。"
+      "一次争吵之后，第二天可能已经和好；也可能因为类似经历不断重复，慢慢开始担心对方是否可靠。考试、工作和家庭变化也可能影响心情。",
+      "After an argument, you may make up the next day. Repeated experiences, however, may gradually change whether you expect a partner to be reliable. Exams, work and family changes can also affect feelings.",
+      "けんかの翌日に仲直りすることもあれば、似た経験が重なるうちに相手を信頼できるか不安になることもあります。試験、仕事、家庭の変化も気持ちに影響し得ます。"
     ],
     "explain": [
-      "游戏区分暂时波动与较慢的倾向变化，每三天的生活小插曲会影响当前安心感，有些经历还可能逐渐积累长期影响。",
-      "The game distinguishes short-lived fluctuations from slower changes in tendencies. Life episodes every three days affect felt security, and some experiences may accumulate into longer-term changes.",
-      "ゲームでは一時的な揺れと緩やかな傾向の変化を区別します。3日ごとの日常の出来事が安心感に影響し、一部の経験は長期的な変化につながります。"
+      "生活事件有时引起短期波动，有时与更持久的变化相关。游戏区分一时安心感和逐渐改变的依恋倾向，并让三次关键关系事件参考此前累积的状态。",
+      "Life events can accompany temporary fluctuations or more persistent changes. The game separates felt security from gradually changing attachment tendencies and uses accumulated experiences at three relationship milestones.",
+      "生活上の出来事は一時的な揺れにも、より長期的な変化にも関連し得ます。ゲームでは一時的な安心感と少しずつ変化する愛着の傾向を分け、三つの節目で過去の経験を考慮します。"
     ],
     "caution": [
-      "纵向关联也不自动等于因果。不同人对同一事件的理解和后续经历不同，游戏将复杂变化压缩为30天，并非现实时间表。",
-      "Longitudinal associations do not automatically establish causality. Interpretations and later experiences differ. The game compresses complex changes into 30 days, not a real-life timetable.",
-      "縦断的な関連だけで因果が確定するわけではありません。出来事の受け止め方やその後の経験は異なり、ゲームの30日間は現実の変化の時間表ではありません。"
+      "自然情境中的纵向关联不等同于随机实验的因果结论。30天的游戏节奏与分数幅度是设计参数，不是研究估计的真实变化速度。",
+      "Naturalistic longitudinal associations are not causal estimates from randomized experiments. The game's 30-day pace and score changes are design parameters, not estimated real-world rates.",
+      "自然場面の縦断的関連は無作為化実験による因果推定とは異なります。30日間の進行と点数はゲーム設定で、実際の変化速度ではありません。"
     ]
   },
   {
@@ -260,19 +275,19 @@ const RESEARCH = [
     "ref": "Yang, F., Ren, M., &amp; Oshio, A. (2024). The effect of attachment style on mindfulness: Findings from a weekly diary study using latent growth modeling. <i>Current Psychology, 43</i>(32), 26395–26402.",
     "doi": "10.1007/s12144-024-06310-z",
     "example": [
-      "同样一条晚安消息，有时让恋人感到温暖，有时却因为当天太累而没有什么反应。心情在不同日子不一定相同。",
-      "The same goodnight message may feel warm one day and matter less when your partner is exhausted. Feelings can vary from day to day.",
-      "同じおやすみのメッセージでも、温かく感じる日と、疲れてあまり反応できない日があります。日によって気持ちは違います。"
+      "同一个恋人，有时很安心，有时却因为没睡好、工作紧张或一次误会显得心事重重。今天的感受不一定代表整段关系。",
+      "The same partner may feel secure one day and uneasy the next after poor sleep, work stress or a misunderstanding. Today's feelings need not define the entire relationship.",
+      "同じ恋人でも、安心できる日もあれば、寝不足や仕事の緊張、すれ違いで不安になる日もあります。今日の気持ちだけで関係全体が決まるわけではありません。"
     ],
     "explain": [
-      "游戏让恋人的安心感每天自然波动，并受到压力和依恋倾向影响。晚间选择的变化与第二天早晨的自然变化分开显示。",
-      "The game allows your partner’s felt security to fluctuate with daily pressures and attachment tendencies. Bedtime changes and next-morning fluctuations are shown separately.",
-      "ゲームでは恋人の一時的な安心感が日々の負担や愛着傾向に応じて変動します。夜の選択による変化と翌朝の自然な変化は別に表示します。"
+      "周记研究采用随时间变化的测量方式，而不是只测一次。游戏借用“状态会波动、倾向会逐渐变化”的思路，设置每天自然波动与安心感回归个人基准的过程。",
+      "Repeated weekly measurements allow researchers to examine change rather than a single snapshot. The game borrows this broader idea by including daily fluctuations and a return toward a personal security baseline.",
+      "週ごとに測定することで、一時点だけでなく時間に伴う変化を調べられます。ゲームではこの考え方を借り、日々の揺れと安心感が個人の基準へ近づく過程を設定しています。"
     ],
     "caution": [
-      "这项研究不能直接证明游戏中的每日波动模型。数值、五级区间和变化速度都属于游戏设定。",
-      "The study does not directly validate the game’s daily fluctuation model. Scores, five-level thresholds and rates of change are fictional.",
-      "この研究がゲームの日々の変動モデルを直接実証したわけではありません。数値、5段階の区分、変化の速さはゲーム上の設定です。"
+      "论文直接研究的是每周正念和朋友依恋，并非恋人每天的安全感。游戏中的日波动、回归速度和数值区间都是创作设定。",
+      "The paper measured weekly mindfulness and attachment to a friend, not daily romantic security. Daily swings, recovery rates and score ranges are fictional mechanics.",
+      "論文が直接調べたのは週ごとのマインドフルネスと友人への愛着で、恋人の日々の安心感ではありません。日々の揺れや回復速度、数値区分は創作です。"
     ]
   }
 ];
