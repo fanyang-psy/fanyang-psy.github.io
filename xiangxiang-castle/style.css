@@ -837,3 +837,12 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 @keyframes guest-swirl{0%,100%{transform:translateX(calc(var(--play-side,1)*60%)) rotate(-15deg)}50%{transform:translate(calc(var(--play-side,1)*210%),-24px) rotate(25deg)}}
 @keyframes guest-bamboo{0%,100%{transform:translateX(calc(var(--play-side,1)*85%)) rotate(-12deg)}50%{transform:translate(calc(var(--play-side,1)*165%),-9px) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){#map .visitor-party,#map .visitor-party *,#map .visitor-shared-effect{animation:none!important;transition:none!important}}
+
+/* V4.49: visually distinct emotional gestures, including the expression gallery. */
+:is(.sprite.resident-sprite:not(.walking),.room-character:not(.sleeping))[data-motion="huff"] img{animation:castle-huff 2.9s ease-in-out infinite}
+:is(.sprite.resident-sprite:not(.walking),.room-character:not(.sleeping))[data-motion="reconcile"] img{animation:castle-reconcile 3s ease-in-out infinite}
+:is(.sprite.resident-sprite:not(.walking),.room-character:not(.sleeping))[data-motion="celebrate"] img{animation:castle-celebrate 1.8s ease-in-out infinite}
+@keyframes castle-huff{0%,100%{transform:translateX(0) rotate(0)}24%,44%{transform:translateX(-2px) rotate(-8deg)}60%{transform:translateX(1px) rotate(3deg)}76%{transform:rotate(-3deg)}}
+@keyframes castle-reconcile{0%,100%{transform:rotate(0)}25%{transform:translateY(-3px) rotate(5deg)}55%{transform:rotate(-5deg)}80%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes castle-celebrate{0%,100%{transform:translateY(0)}25%{transform:translateY(-13px) rotate(-6deg)}45%{transform:scale(1.05,.95)}65%{transform:translateY(-8px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){:is(.sprite.resident-sprite,.room-character)[data-motion="huff"] img,:is(.sprite.resident-sprite,.room-character)[data-motion="reconcile"] img,:is(.sprite.resident-sprite,.room-character)[data-motion="celebrate"] img{animation:none!important}}

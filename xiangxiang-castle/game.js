@@ -368,7 +368,7 @@ function emotionOf(c){
  }
  if(ct&&c.id===ct.person)return {label:'有点生气',icon:'💢',kind:'upset'};
  if(ct&&c.id===ct.cat)return {label:'闯了小祸',icon:'！',kind:'anxious'};
- let z=zhaiCatState();if(z.active&&c.id===z.active.pig)return {label:'有点不高兴',icon:'💢',kind:'upset'};if(z.active&&c.id===z.active.cat)return {label:'傲娇',icon:'💢',kind:'irritated'};if(z.last&&S.minute-z.last.minute<60&&[z.last.pig,z.last.cat].includes(c.id))return {label:'又和好啦',icon:'♡',kind:'happy'};
+ let z=zhaiCatState();if(z.active&&c.id===z.active.pig)return {label:'有点不高兴',icon:'💢',kind:'upset'};if(z.active&&c.id===z.active.cat)return {label:'傲娇',icon:'💨',kind:'irritated'};if(z.last&&S.minute-z.last.minute<60&&[z.last.pig,z.last.cat].includes(c.id))return {label:'又和好啦',icon:'♡',kind:'happy'};
  if(s.last&&S.minute-s.last.minute<90&&[s.last.upset,s.last.comfort].includes(c.id))return {label:'和好啦',icon:'♥',kind:'happy'};
  if(catLife().last&&S.minute-catLife().last.minute<60&&isFamily(c)&&(c.familyRole==='cat'||c.kind==='pig1'))return {label:'又亲近啦',icon:'♡',kind:'happy'};
  let joy=coupleStoryState().last;if(joy&&S.minute-joy.minute<40&&joy.people.includes(c.id)&&c.hunger>=32&&c.energy>=28&&c.mood>=45)return {label:'一起开心',icon:'♥',kind:'joy'};
@@ -573,7 +573,7 @@ facePositions.ragdoll=[59,101,73,80,92,.9];
 faceTemplates.ragdoll='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><g stroke="#76665e" stroke-width="3" stroke-linejoin="round"><ellipse cx="80" cy="145" rx="47" ry="6" fill="#c9b8ab" opacity=".3" stroke="none"/><path d="M114 132Q151 130 140 101Q131 89 127 107Q132 119 109 121" fill="#e4ddd8"/><path d="M51 100Q26 125 41 140Q60 150 80 140Q104 151 122 138Q132 120 110 100" fill="#fffdf8"/><path d="M35 56L29 18Q47 16 65 37Q80 31 95 37Q113 15 131 18L125 56Q141 82 124 103Q112 119 80 117Q49 120 34 103Q19 82 35 56Z" fill="#fffdf8"/><path d="M34 25L51 43 38 48Z M126 25L109 43 122 48Z" fill="#efd4cf"/><path d="M39 64Q48 51 65 55L69 78Q54 87 41 81Z M121 64Q112 51 95 55L91 78Q106 87 119 81Z" fill="#e3dcd9" stroke="none"/><path d="M75 85Q80 82 85 85L80 90Z" fill="#dca3a7"/><path d="M34 88l-15-4m17 11-15 3m105-10 15-4m-17 11 15 3" stroke="#b3a59b"/><path d="M53 129q27 10 54 0" fill="none" stroke="#e9dfd6"/></g></svg>';
 rearDetails.malai=rearDetails.salt.replaceAll('#7188a8','#e6a1b9').replaceAll('#677487','#c4a4a0').replaceAll('#52667e','#ab7488')+'<path d="M37 49Q27 75 28 107Q80 126 132 107L123 49Q104 86 80 87Q56 86 37 49Z" fill="#55433e"/>';
 const dailyFeelings={
- focused:['专注',''],surprised:['惊讶','！'],playful:['俏皮','♪'],satisfied:['满足','♡'],joy:['愉悦','✦'],content:['平静',''],excited:['兴奋','✨'],bored:['无聊','…'],sad:['悲伤','💧'],anxious:['紧张','…'],irritated:['烦躁','💢'],curious:['好奇','?'],shy:['害羞','·'],hungry:['肚子饿了','🍴'],tired:['困倦','Zz'],sleep:['熟睡','Zz'],angry:['生气','💢'],comfort:['温柔安慰','♡'],happy:['和好啦','♥']
+ focused:['专注',''],surprised:['惊讶','！'],playful:['俏皮','♪'],satisfied:['满足','♡'],joy:['愉悦','✦'],content:['平静',''],excited:['兴奋','✨'],bored:['无聊','…'],sad:['悲伤','💧'],anxious:['紧张','💦'],irritated:['烦躁','💨'],curious:['好奇','?'],shy:['害羞','·'],hungry:['肚子饿了','🍴'],tired:['困倦','☾'],sleep:['熟睡','Zz'],angry:['生气','💢'],comfort:['温柔安慰','♡'],happy:['和好啦','♥']
 };
 function refreshFeeling(c,force=false){
  let f=c.feeling;if(!force&&f&&dailyFeelings[f.key]&&S.minute<f.until&&Math.abs(c.mood-f.mood)<18)return f;
@@ -599,13 +599,13 @@ function faceArtwork(kind,state){
  let [x1,x2,y,mx,my,s]=facePositions[kind]||facePositions.other,stroke='#59453e',out='';
  let eye=(x,side)=>{
  let g='';
- if(state==='joy')g='<path d="M-5 1Q0 -7 5 1" fill="none"/>';else if(state==='excited')g='<path d="M-6 1Q0 -9 6 1M-3 -8l3-2 3 2" fill="none"/>';else if(state==='happy')g='<path d="M-6 1Q0 -9 6 1" fill="none"/>';else if(state==='comfort')g='<path d="M-5 0Q0 -4 5 0" fill="none"/>';else if(state==='satisfied')g='<path d="M-6 0Q0 3 6 0" fill="none"/>';else if(state==='playful')g=side===-1?'<path d="M-5 1Q0 -4 5 1" fill="none"/>':'<ellipse rx="3.3" ry="4.1" fill="#59453e" stroke="none"/>';else if(state==='surprised')g='<ellipse rx="4.8" ry="5.8" fill="#fff6e4" stroke-width="1.5"/><ellipse rx="2.4" ry="3.1" fill="#59453e" stroke="none"/><path d="M-4 -9q4-3 8 0" fill="none"/>';else if(state==='focused')g='<ellipse rx="2.9" ry="3.1" fill="#59453e" stroke="none"/><path d="M-5 -5 5 -4" fill="none"/>';
+ if(state==='joy')g='<path d="M-5 1Q0 -7 5 1" fill="none"/>';else if(state==='excited')g='<path d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="#d59a4f" stroke="#9e733e" stroke-width="1.5"/>';else if(state==='happy')g='<path d="M-5 0Q0-7 5 0M-5 3Q0 0 5 3" fill="none" stroke-width="2.2"/>';else if(state==='comfort')g='<path d="M-5-2Q0-6 5-2" fill="none"/><ellipse cy="1" rx="2.4" ry="3" fill="#59453e" stroke="none"/><circle cx="-1" cy="0" r=".8" fill="#fff4e5" stroke="none"/>';else if(state==='satisfied')g='<path d="M-6 0Q0 3 6 0M-4-5h8" fill="none" stroke-width="2.3"/>';else if(state==='playful')g=side===-1?'<path d="M-5 1Q0 -4 5 1" fill="none"/>':'<ellipse rx="3.3" ry="4.1" fill="#59453e" stroke="none"/>';else if(state==='surprised')g='<ellipse rx="4.8" ry="5.8" fill="#fff6e4" stroke-width="1.5"/><ellipse rx="2.4" ry="3.1" fill="#59453e" stroke="none"/><path d="M-4 -9q4-3 8 0" fill="none"/>';else if(state==='focused')g='<ellipse rx="2.9" ry="3.1" fill="#59453e" stroke="none"/><path d="M-5-6H5" fill="none"/><circle cx="-1" cy="-1" r=".9" fill="#fff6e4" stroke="none"/>';
  else if(state==='sleep')g='<path d="M-6 -1Q0 4 6 -1" fill="none"/>';else if(state==='tired')g='<path d="M-5 -2Q0 0 5 -2" fill="none"/><ellipse cy="1" rx="2.5" ry="1.6" fill="#59453e" stroke="none"/>';
  else if(state==='bored')g='<path d="M-5 -2H5" fill="none"/><ellipse cx="1" cy="0" rx="2.3" ry="2.6" fill="'+stroke+'" stroke="none"/>';
- else if(state==='irritated')g='<ellipse cy="1" rx="2.5" ry="2.5" fill="#59453e" stroke="none"/><path d="M-5 -5 5 -3" fill="none"/>';else if(state==='angry')g='<ellipse cy="1" rx="2.8" ry="3.7" fill="'+stroke+'" stroke="none"/><path d="'+(side===-1?'M-6 -7 5 -2':'M-5 -2 6 -7')+'" fill="none"/>';
- else if(state==='sad'||state==='anxious')g='<ellipse cy="1" rx="2.8" ry="3.7" fill="'+stroke+'" stroke="none"/><path d="'+(side===-1?'M-5 -5 4 -8':'M-4 -8 5 -5')+'" fill="none"/>';
+ else if(state==='irritated')g='<path d="M-7-2H7" fill="none" stroke-width="3"/><ellipse cx="'+(side===-1?2.5:3)+'" cy="1.5" rx="2.5" ry="2" fill="#59453e" stroke="none"/><path d="'+(side===-1?'M-6-8l10 1':'M-5-10l10 5')+'" stroke-width="2.3" fill="none"/>';else if(state==='angry')g='<ellipse cy="2" rx="3.5" ry="4.2" fill="'+stroke+'" stroke="none"/><path d="'+(side===-1?'M-8-10L6-2':'M-6-2L8-10')+'" stroke="#824838" stroke-width="4" fill="none"/>';
+ else if(state==='sad')g='<path d="M-5-5Q0-10 5-6" fill="none"/><ellipse cy="2" rx="3" ry="4.2" fill="'+stroke+'" stroke="none"/><ellipse cx="-1" cy="0" rx="1.3" ry="1.6" fill="#fff8ed" stroke="none"/>';else if(state==='anxious')g='<ellipse rx="5.2" ry="5.8" fill="#fff8e8" stroke-width="1.5"/><circle cx="'+(side===-1?1.7:-1.7)+'" cy="1" r="2.1" fill="'+stroke+'" stroke="none"/><path d="'+(side===-1?'M-5-6L4-10':'M-4-10L5-6')+'" fill="none"/>';
  else if(state==='shy')g='<path d="M-4 0Q0 4 4 0" fill="none"/>';
- else if(state==='curious')g='<ellipse rx="'+(side===-1?'3.4':'2.4')+'" ry="'+(side===-1?'4.7':'3.2')+'" fill="'+stroke+'" stroke="none"/>';
+ else if(state==='curious')g='<ellipse rx="'+(side===-1?'3.4':'2.4')+'" ry="'+(side===-1?'4.7':'3.2')+'" fill="'+stroke+'" stroke="none"/>'+(side===-1?'<path d="M-5-8q5-4 10 0" fill="none"/>':'');else if(state==='hungry')g='<ellipse cy="1" rx="3.6" ry="4.7" fill="'+stroke+'" stroke="none"/><circle cx="-1.2" cy="-1.2" r="1.4" fill="#fff7e5" stroke="none"/><path d="M-4-6q4-2 8 0" fill="none" stroke-width="1.5"/>';
  else g='<ellipse rx="'+(kind==='hamster'?'4.6':'2.6')+'" ry="'+(kind==='hamster'?'5.4':'3.4')+'" fill="'+stroke+'" stroke="none"/>';
  if(kind==='hamster'&&!['joy','excited','happy','comfort','sleep','tired','shy','bored'].includes(state))g+='<circle cx="-1.3" cy="-1.5" r="1.25" fill="#fffaf0" stroke="none"/>';
  return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke-width="2.9"><g class="'+(['sleep','shy','joy','happy','comfort','satisfied'].includes(state)?'face-rest':'face-blink')+'">'+g+'</g></g>'
@@ -613,15 +613,17 @@ function faceArtwork(kind,state){
  out+=eye(x1,-1)+eye(x2,1);
  let mouth;
  if(state==='joy')mouth='<path d="M-6 -1Q0 7 6 -1"/>';else if(state==='happy')mouth='<path d="M-7 -2Q0 2 7 -2Q6 8 0 8Q-6 8-7-2Z" fill="#c38175"/>';else if(state==='comfort')mouth='<path d="M-5 0Q0 4 5 0"/>';else if(state==='satisfied')mouth='<path d="M-6 0Q0 5 6 0M-2 5h4"/>';else if(state==='playful')mouth='<path d="M-6 0Q0 5 6-3"/><path d="M2 4q3 5 6 0" fill="#e8a29b" stroke-width="1.3"/>';else if(state==='surprised')mouth='<ellipse cy="1" rx="5" ry="5.6" fill="#ad7768" stroke-width="1.5"/>';else if(state==='focused')mouth='<path d="M-3 1h6"/>';
- else if(state==='excited')mouth='<path d="M-7 -2Q0 1 7 -2Q6 10 0 9Q-6 9-7-2Z" fill="#b77468"/>';
- else if(state==='sad')mouth='<path d="M-5 3Q0 -3 5 3"/>';else if(state==='angry')mouth='<path d="M-6 3 0 -3 6 3"/>';else if(state==='irritated')mouth='<path d="M-6 2q3-4 6-1t6-1"/>';
+ else if(state==='excited')mouth='<ellipse cy="2" rx="7" ry="6" fill="#b77468"/><path d="M-4 4Q0 0 4 4" stroke="#f6b4a1" stroke-width="2.5"/>';
+ else if(state==='sad')mouth='<path d="M-5 3Q0 -3 5 3"/>';else if(state==='angry')mouth='<path d="M-8 4Q0-7 8 4Q0 11-8 4Z" fill="#b85e52"/><path d="M-5 2Q0-1 5 2" stroke="#fff1dc" stroke-width="2.5"/>';else if(state==='irritated')mouth='<path d="M-6 0Q-1-2 2 1L7-2" stroke-width="3"/><path d="M7 3l4-1" stroke="#b88c79" stroke-width="1.5"/>';
  else if(state==='anxious')mouth='<path d="M-4 3q4-6 8 0Z" fill="#b47b70"/>';else if(state==='curious')mouth='<ellipse cy="1" rx="2.7" ry="3.5" fill="#ad7768" stroke-width="1.5"/>';else if(state==='hungry')mouth='<path d="M-5 0Q0 5 5 0"/><path d="M2 3q6 4 5-1" stroke="#a1cdd8" stroke-width="2"/>';
  else if(state==='tired')mouth='<ellipse cy="1" rx="3.5" ry="4" fill="#a97367" stroke-width="1.4"/>';else if(state==='sleep')mouth='<ellipse cy="1" rx="2" ry="1.5" fill="#a97367" stroke-width="1.4"/>';
- else if(state==='bored')mouth='<path d="M-4 1h8"/>';
+ else if(state==='bored')mouth='<path d="M-6 1Q0-1 6 1" stroke-width="2"/>';
  else if(state==='shy')mouth='<path d="M-3 0Q0 3 3 0"/>';
  else mouth='<path d="M-4 0Q0 3 4 0"/>';
  out+='<g transform="translate('+mx+' '+my+') scale('+s+')" stroke-width="2.5">'+mouth+'</g>';
  if(kind==='pig2'&&['content','joy','hungry','excited','happy'].includes(state))out+='<path d="M94 91q9 11 1 14q-8-2-1-14Z" fill="#97d4e1" stroke="#71aabb" stroke-width="1.5"/>';
+ if(state==='irritated')out+='<g stroke="none" fill="#e8a293" opacity=".72"><ellipse cx="'+(x1-6)+'" cy="'+(y+12)+'" rx="6.5" ry="4"/><ellipse cx="'+(x2+6)+'" cy="'+(y+12)+'" rx="6.5" ry="4"/></g><path d="M'+(x2+9)+' '+(y-11)+'q4-3 7 0m-5 4 5 0" stroke="#a69787" stroke-width="1.8"/>'; 
+ if(state==='angry')out+='<g stroke="#cf6c5c" stroke-width="2.3" fill="none" transform="translate('+(x2+8)+' '+(y-13)+')"><path d="M-5-4Q0-4-1 0M5-4Q1-4 2 0M-5 5Q0 5-1 1M5 5Q1 5 2 1"/></g>';
  if(state==='sad')out+='<path d="M'+(x1-3)+' '+(y+6)+'q-5 7 0 9 5-2 0-9Z" fill="#9cc7d9" stroke="#7baabe" stroke-width="1"/>';
  if(state==='anxious')out+='<path d="M'+(x2+8)+' '+(y-6)+'q-4 7 1 8 4-2-1-8Z" fill="#9cc7d9" stroke="none"/>';
  if(state==='shy')out+='<path d="M'+(x1-10)+' '+(y+10)+'l3-4m2 4 3-4M'+(x2+2)+' '+(y+10)+'l3-4m2 4 3-4" stroke="#d88f86" stroke-width="1.5"/>';
@@ -635,8 +637,8 @@ function faceSVG(kind,state){
 function faceAsset(kind,state){if(kind==='kayo-10'&&Math.floor(S.minute/60)%2===0)kind='kayo-10-glasses';kind=Object.hasOwn(faceTemplates,kind)?kind:'other';let key=kind+':'+state;if(!faceCache.has(key))faceCache.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(faceSVG(kind,state)));return faceCache.get(key)}
 function asset(c){return faceAsset(c.kind,faceState(c))}
 function motionByFeeling(c,key){
- if(key==='sleep')return 'sleep';if(['upset','angry','irritated'].includes(key))return 'stomp';if(key==='comfort')return 'comfort';
- if(['happy','excited','joy'].includes(key))return c.kind==='cat'?'cat-pounce':c.kind==='hamster'?'hamster-hop':c.kind==='zhaipig'?'cheer':c.kind==='whitepig'||c.kind==='molipig'?'twirl':c.kind==='pig2'||c.kind==='salt'?'gentle-bounce':'hop';
+ if(key==='sleep')return 'sleep';if(['upset','angry'].includes(key))return 'stomp';if(key==='irritated')return 'huff';if(key==='comfort')return 'comfort';
+ if(key==='happy')return 'reconcile';if(key==='excited')return 'celebrate';if(key==='joy')return c.kind==='cat'?'cat-pounce':c.kind==='hamster'?'hamster-hop':c.kind==='zhaipig'?'cheer':c.kind==='whitepig'||c.kind==='molipig'?'twirl':c.kind==='pig2'||c.kind==='salt'?'gentle-bounce':'hop';
  if(key==='playful')return c.kind==='cat'?'cat-roll':c.kind==='hamster'?'hamster-hop':'twirl';
  return ({sad:'droop',anxious:'fidget',bored:'bored',shy:c.kind==='hamster'?'hamster-hide':'peek',tired:'drowsy',hungry:'hungry',curious:c.kind==='cat'?'cat-peek':c.kind==='hamster'?'hamster-sniff':'curious',surprised:'surprise',focused:'think',satisfied:'satisfied'})[key]||'idle'
 }
