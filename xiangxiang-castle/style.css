@@ -53,3 +53,23 @@
 .city-world.residential .place span{background:#fffdf0ee}
 @media(max-width:450px){.sprite-bubble{font-size:9px;max-width:75px;padding:2px 4px;margin-bottom:3px}}
 @media(prefers-reduced-motion:reduce){.sprite.resident-sprite img,.room-character img{animation:none!important}}
+
+/* Illustrated campus and environment layers. Season is a 90-game-day cycle. */
+.campus-world .place{width:23%;height:23%}.campus-world .place span{font-size:clamp(10px,1.3vw,13px)}
+.world-environment{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}.world-light{position:absolute;inset:0;transition:background 1s}
+.map[data-period="dawn"] .world-light{background:linear-gradient(155deg,#ffd9a845,transparent 70%)}.map[data-period="dusk"] .world-light{background:linear-gradient(140deg,#f7b78660,#e4a4b727 70%)}.map[data-period="night"] .world-light{background:linear-gradient(#728bb54a,#8b9dc02b)}.map[data-period="night"] .city-backdrop{filter:brightness(.94) saturate(.9)}
+.world-sky-icon{position:absolute;top:5px;right:9px;font-size:22px;color:#f5cf7d;text-shadow:0 1px 4px #fff9d7}.map[data-weather="cloudy"] .world-sky-icon,.map[data-weather="rain"] .world-sky-icon,.map[data-weather="snow"] .world-sky-icon{color:#f8f8ee;text-shadow:0 1px 4px #a1b1b5}.map[data-period="night"] .world-sky-icon{color:#fff2c5}
+.world-season-decor{position:absolute;inset:0;opacity:.75}
+.map[data-season="spring"] .world-season-decor{background:radial-gradient(circle at 8% 12%,#efb6c8 0 2.5%,transparent 2.8%),radial-gradient(circle at 38% 5%,#f2c3d0 0 2%,transparent 2.3%),radial-gradient(circle at 94% 49%,#edb4c4 0 2.2%,transparent 2.5%),radial-gradient(circle at 7% 92%,#f7d0db 0 2.7%,transparent 3%)}
+.map[data-season="summer"] .world-season-decor{background:radial-gradient(ellipse at 0 0,#7cb85c66,transparent 35%),radial-gradient(ellipse at 100% 100%,#65ac5a55,transparent 30%)}
+.map[data-season="autumn"] .world-season-decor{background:radial-gradient(ellipse at 0 0,#dca35d77,transparent 34%),radial-gradient(ellipse at 100% 0,#d68b5d66,transparent 26%),radial-gradient(ellipse at 10% 100%,#edc07677,transparent 32%)}
+.map[data-season="winter"] .world-season-decor{background:radial-gradient(ellipse at 0 0,#fffef3dd,transparent 30%),radial-gradient(ellipse at 95% 0,#fafff4bb,transparent 28%),radial-gradient(ellipse at 0 100%,#f8fdf2ce,transparent 30%),radial-gradient(ellipse at 100% 100%,#fffdf0cc,transparent 27%)}
+.map[data-season="winter"]:not(.interior){background-color:#e8eee4}
+.weather-particle{position:absolute;top:-12%;left:var(--px);width:5px;height:8px;border-radius:60% 20% 60% 30%;background:#edb7c8;animation:world-fall 9s linear infinite;animation-delay:var(--delay);opacity:.66}
+.map[data-season="autumn"] .weather-particle{background:#c98e53;width:6px;height:9px}
+.map[data-weather="rain"] .weather-particle{background:#76a8cc;width:1.5px;height:14px;border-radius:2px;animation-duration:1.2s;opacity:.48}
+.map[data-weather="snow"] .weather-particle{background:#fff;width:5px;height:5px;border-radius:50%;animation-duration:6s;box-shadow:0 0 3px #fff}
+.map[data-weather="wind"]:not([data-season="spring"]):not([data-season="autumn"]) .weather-particle{background:#acc7a0}
+@keyframes world-fall{from{transform:translate(0,-10px) rotate(0)}to{transform:translate(var(--drift),420px) rotate(90deg)}}
+.map.interior[data-period="dawn"] .room-sky{fill:#f0cba6}.map.interior[data-period="dusk"] .room-sky{fill:#e7b7ac}.map.interior[data-period="night"] .room-sky{fill:#779bc9}.map.interior[data-season="autumn"] .room-hills{fill:#c9a46c}.map.interior[data-season="winter"] .room-hills{fill:#e6eee7}.map.interior[data-weather="rain"] .room-sky{fill:#b1c7d5}.map.interior[data-weather="snow"] .room-sky{fill:#dbe7ea}
+@media(prefers-reduced-motion:reduce){.weather-particle{animation:none;display:none}}
