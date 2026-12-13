@@ -184,8 +184,14 @@ const Psychology26=(()=>{
    [2,0,3]   // welcoming venues: greater social ease and future possibilities
   ];
   const [security,burden,continuity]=effects[id]||[0,0,0];
-  // Personal relevance varies independently of gender, identity and appearance.
-  const relevance=.35+(s.cfg.luck[(s.day+11)%30]+100)/200*.65;
+  // Selected couple composition is a proxy only for direct applicability of a
+  // same-sex relationship policy, never for sexual orientation or empathy.
+  const baseRelevance=.35+(s.cfg.luck[(s.day+11)%30]+100)/200*.65;
+  const g=Number(s.cfg.g??s.cfg.gender),pg=Number(s.cfg.pg??s.cfg.partnerGender);
+  const differentGender=[0,1].includes(g)&&[0,1].includes(pg)&&g!==pg;
+  const topicSpecific=[6,7,10,11].includes(id);
+  const indirect=Number.isInteger(s.cfg.newsRelevanceFrom)&&s.day>=s.cfg.newsRelevanceFrom&&differentGender&&topicSpecific;
+  const relevance=baseRelevance*(indirect?.15:1);
   const threatSensitivity=security<0?1+prev[1]/200:1;
   const contextual=security*relevance*threatSensitivity;
   // Satisfaction responds to how these two people relate, not to headlines.
@@ -196,7 +202,7 @@ const Psychology26=(()=>{
   s.stats[0]=clamp(prev[0]+contextual+buffer);
   s.stats[3]=clamp(prev[3]+sat);
   s.load=clamp(s.load+burden*relevance+effort);
-  if(continuity)changeStability(s,Math.round(continuity*relevance));
+  if(continuity&&!indirect)changeStability(s,Math.round(continuity*relevance));
   // Explicitly no trait credit from a news item or its one-off response.
   s.news[s.day]={i,delta:s.stats.map((n,j)=>n-prev[j])};
  }
