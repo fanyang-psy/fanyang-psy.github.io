@@ -539,3 +539,13 @@ body #map.map:not(.memory-book),body.immersive #map.map:not(.memory-book){
 @keyframes kayo-bbq-skewer{0%,100%{transform:rotate(18deg)}50%{transform:translateY(-5px) rotate(-13deg)}}
 @media(max-width:859px){#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-fun]{width:min(7%,35px)}#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-fun] span{font-size:9px;padding:1px 2px}}
 @media(prefers-reduced-motion:reduce){#map .resident-sprite[data-bbq-fun] img,#map .resident-sprite[data-bbq-fun] .bbq-skewer{animation:none!important}}
+
+/* Casual barbecue: small hand movements, visible utensils and food. */
+#map .resident-sprite .bbq-hand-prop{position:absolute;right:-16%;top:34%;width:30%;height:46%;pointer-events:none;z-index:3;transform-origin:45% 80%;filter:drop-shadow(0 1px 1px #70543b40)}
+#map .resident-sprite:not(.walking) .bbq-tongs,#map .resident-sprite:not(.walking) .bbq-brush{animation:kayo-grill-hand 1.9s ease-in-out infinite var(--motion-delay,0s)}
+#map .resident-sprite:not(.walking) .bbq-snack,#map .resident-sprite:not(.walking) .bbq-cup{animation:kayo-taste-hand 4.2s ease-in-out infinite var(--motion-delay,0s)}
+#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-role]{width:min(8%,54px);z-index:5}
+@keyframes kayo-grill-hand{0%,100%{transform:rotate(-12deg)}40%{transform:translate(3px,-4px) rotate(21deg)}70%{transform:rotate(8deg)}}
+@keyframes kayo-taste-hand{0%,65%,100%{transform:rotate(10deg)}20%,40%{transform:translate(-5px,-9px) rotate(-16deg)}}
+@media(max-width:859px){#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-role]{width:min(8%,40px)}}
+@media(prefers-reduced-motion:reduce){#map .resident-sprite .bbq-hand-prop{animation:none!important}}
