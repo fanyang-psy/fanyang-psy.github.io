@@ -24,17 +24,23 @@ const Game = (() => {
     return days;
   }
   const dates=[["看电影","Watch a movie","映画を観る","散场后，{p}还在讨论主角为何没有回头。你们在影院外交换感想。","After the credits, {p} wonders why the lead never looked back. You discuss the ending outside.","上映後、{p}と主人公が振り返らなかった理由を話した。","散场突然下雨，你们只有一把伞。","It starts raining. You have one umbrella.","映画館を出ると雨。傘は一本しかない。",7,1,1],["一起逛街","Go shopping","一緒に買い物","{p}试了一条围巾，又递给你另一条。你们为不同的审美笑了起来。","{p} tries a scarf and hands you another. You laugh at your different tastes.","{p}がマフラーを試着し、もう一本を渡す。好みの違いに笑い合った。","你们想去的店不同，已经快到关门时间了。","You want different shops, and closing time is near.","行きたい店が違う。もう閉店時間だ。",10,1,1],["一起吃饭","Share a meal","一緒に食事","热汤端上来，{p}记得你爱吃的菜。","Soup arrives. {p} remembers your favorite dish.","温かいスープが届く。{p}はあなたの好物を覚えていた。","菜迟迟没有上，{p}担心赶不上回家的车。","The food is late; {p} worries about the train.","料理が遅れ、{p}は帰りの電車を気にする。",5,0,1],["在家一起打游戏","Play games at home","家でゲーム","卡了三次的关卡终于通过，是{p}发现了捷径。你们击掌。","After three attempts, {p} finds a shortcut. You high-five.","三回失敗したステージを{p}が見つけた近道でクリア。ハイタッチした。","又一次失败，{p}放下手柄，说自己拖累了你。","After another loss, {p} puts down the controller, feeling like a burden.","また失敗して、{p}はコントローラーを置き、足を引っ張ったとつぶやく。",4,2,1],["短途旅行","Take a day trip","日帰り旅行","你们在湖边分吃饭团。走错路后，{p}打开地图带你找到车站。","You share a picnic. After a wrong turn, {p} navigates back to the station.","湖畔でおにぎりを分け合う。道を間違え、{p}が地図で駅まで案内した。","回程列车停运，你们必须一起找替代路线。","The return train is canceled. You need another route.","帰りの電車が運休し、別の帰り方を探す。",18,2,2],["云南旅行","Yunnan getaway","雲南旅行","你们商量假期和预算，把洱海日出、喜洲早餐写进旅行计划。","You compare budgets and holidays, planning sunrise over Erhai and breakfast in Xizhou.","休みと予算を確認し、洱海の朝日と喜洲の朝食を計画した。","预算超出预期，{p}担心答应了却做不到。","The budget is higher than expected. {p} worries about committing.","予算が想定を超え、{p}は約束を守れないかと心配する。",23,2,3],["江南旅行","Jiangnan getaway","江南旅行","你们把平江路早餐、百间楼夜色排进周末计划。{p}提醒不要安排太满。","You plan breakfast on Pingjiang Road and evening lights at Baijianlou. {p} suggests leaving time to wander.","平江路の朝食と百間楼の夜景を予定に入れる。{p}は詰め込みすぎないよう提案した。","两人想去的景点不同，{p}问能不能各自逛半天。","You want different sights. {p} asks about exploring separately for half a day.","行きたい場所が違い、{p}が半日別々に回ってもいいかと聞く。",21,2,3],["一起自习","Study together","一緒に自習","四十分钟后，{p}划掉最后一项待办，推来一张写着“休息五分钟”的纸条。","Forty minutes later, {p} checks off the last task and slides over a five-minute-break note.","40分後、{p}が最後の課題を終え、「5分休憩」と書いたメモを渡す。","{p}遇到难题，迟迟没有开口求助。","{p} gets stuck but hesitates to ask for help.","{p}は難問につまずき、なかなか助けを求められない。",3,3,0]],episodes=[["cold","感冒了","A cold","風邪","早上七点，{p}发来体温计照片：38.1℃。","At seven, {p} sends a photo of a thermometer: 38.1°C.","朝7時、{p}から38.1℃の体温計の写真が届く。","今天可能不能见面了……","I might not be able to meet today…","今日は会えないかも……",18],["boss","被当众批评","A difficult day","人前で注意された日","{p}在会议上被老师或上司当众批评，消息删了又写。","{p} was criticized in front of others and keeps rewriting a message.","{p}は先生や上司に人前で注意され、メッセージを書き直す。","我是不是做什么都不够好？","Am I just not good enough?","何をやってもうまくできないのかな？",19],["parents","家里的争吵","An argument at home","家族の口論","{p}听见父母争吵，晚上独自坐在楼下。","After hearing their parents argue, {p} sits downstairs alone.","両親の口論を聞いた{p}は夜、家の前に座る。","我有点乱，想坐一会儿。","My head is a mess. I just want to sit.","気持ちがまとまらない。少し座っていたい。",20],["worktrip","一天的异地","A day apart","一日だけの遠距離","{p}临时出差，早班车出发，晚上才能回来。","{p} leaves early on a sudden work trip and returns late.","{p}は急な出張で朝早く出発し、夜に帰る。","今天回得晚，不用等我吃饭。","I'll be late. Don't wait for dinner.","今日は遅くなるから、夕食は待たなくていいよ。",14],["exam","考试倒计时","Exam countdown","試験まであと少し","{p}两天后要考试，笔记贴满便签，咖啡已经凉了。","{p}'s exam is in two days. Notes cover the desk, and the coffee has gone cold.","{p}の試験は二日後。机に付箋だらけのノート、冷めたコーヒー。","我好像还没复习完。","I don't think I'm ready yet.","まだ勉強が終わってない気がする。",22],["achievement","等来的好消息","Good news at last","待っていた知らせ","{p}辛苦准备的作品通过审核，第一时间发给你截图。","{p}'s hard work pays off. You receive the first screenshot.","{p}の作品が認められ、真っ先にスクリーンショットが届く。","真的通过了！我还以为不行呢。","It passed! I didn't think it would.","通った！だめかと思ってたのに。",-8],["lost","找不到的钥匙","Missing keys","なくした鍵","{p}翻遍包和口袋，站在楼下急得满头汗。","{p} searches every pocket for missing keys, flustered outside.","{p}は鞄を探しても鍵が見つからず、焦っている。","怎么偏偏今天发生这种事？","Why today of all days?","なんで今日に限って？",12],["friend","久违的朋友","An old friend","久しぶりの友人","{p}收到老朋友的邀请，刚好与你想约会的时间冲突。","An old friend invites {p} out at the same time as your date.","{p}が旧友に誘われた。ちょうど会いたかった時間だ。","我很久没见那位朋友了。","I haven't seen that friend in ages.","あの友人とは久しぶりなんだ。",8],["sleep","凌晨的消息","A sleepless night","眠れない夜","{p}昨晚没睡好，早上的消息只有几个字。","After a sleepless night, {p} sends an unusually short message.","眠れなかった{p}から、短い朝のメッセージが届く。","今天有点没精神。","I'm worn out today.","今日は少し元気がない。",16],["family","家人的电话","A family call","家族からの電話","{p}接到家人电话，晚上的计划可能要改。","A family call means {p} may need to change tonight's plans.","家族から電話があり、今夜の予定を変える必要がありそうだ。","我想先回家看看。","I should go home first.","先に実家に寄りたい。",12]];
-  const tier=x=>Math.min(4,Math.max(0,Math.floor(x/20))),active=s=>s.cfg.rules>=3;
+  const tier=x=>Math.min(4,Math.max(0,Math.floor(x/20))),active=s=>s.cfg.rules>=3,solo=s=>s.cfg.rules>=5;
   function roll(s,salt){let x=(s.cfg.luck.reduce((a,b,i)=>(Math.imul(a,31)+b+i)>>>0,17)+Math.imul(s.day+1,2654435761)+Math.imul(salt+1,2246822519))>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return ((x^(x>>>16))>>>0)/4294967296}
   function episode(s){const pool=episodes.slice();for(let i=pool.length-1;i>0;i--){const k=((s.cfg.luck[i]+100)*201+s.cfg.luck[29-i]+100)%(i+1);[pool[i],pool[k]]=[pool[k],pool[i]]}return pool[Math.floor(s.day/3)]}
   function afterBulletin(s){s.phase=active(s)&&(s.day+1)%3===0&&!s.episodes[s.day]?5:0}
   function init(c) {
-    if(c.rules>=3){c={...c};if(c.p===-1)c.p=Math.floor(Math.random()*4);if(c.q===-1)c.q=Math.floor(Math.random()*4);}
+    if(c.rules>=3){c={...c};if(c.rules>=5)c.p=0;else if(c.p===-1)c.p=Math.floor(Math.random()*4);if(c.q===-1)c.q=Math.floor(Math.random()*4);}
     const [a,v]=levels[c.p], stats=[0,a,v,50];
     stats[0]=base(stats);
     const luck=c.luck??Array.from({length:30},()=>Math.floor(Math.random()*201)-100);
     const s={cfg:{...c,days:c.days??calendar(),luck},day:0,phase:0,stats,load:18,credit:[0,0],steady:0,primed:0,aware:false,due:false,history:[],news:{},lamp:-1,partner:levels[c.q].slice(),moments:{},life:{},mornings:[]};
     if(active(s)){s.dates={};s.episodes={};s.partner=s.partner.map((x,i)=>clamp(x+Math.round(luck[i]*.14)));s.partnerSecurity=base([0,...s.partner]);}
+    if(solo(s)){
+      // Single canonical vector: partner felt security, abandonment anxiety,
+      // intimacy avoidance, and partner's relationship satisfaction.
+      s.stats=[s.partnerSecurity,...s.partner,50];delete s.partner;delete s.partnerSecurity;
+      Object.defineProperties(s,{partner:{get:()=>s.stats.slice(1,3)},partnerSecurity:{get:()=>s.stats[0]}});
+    }
     experience(s);
     s.ledger=[];s.initial=snapshot(s);
     return s;
@@ -65,13 +71,13 @@ const Game = (() => {
     const rows=s.history.map(h=>h.pair);
     const now=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
     const [a,v,pa,pv,t]=now.map((value,i)=>clamp(.6*value+.4*rows.reduce((n,r)=>n+r[i],0)/rows.length));
-    const loss=.42*a+.58*pa, distance=.42*v+.58*pv;
+    const loss=solo(s)?pa:.42*a+.58*pa, distance=solo(s)?pv:.42*v+.58*pv;
     const threshold=51+(t-50)*.27;
     const route=t<41+(loss+distance-90)*.12?0:Math.max(loss,distance)<threshold?3:loss>=distance?1:2;
     const id=4*Math.floor(s.day/10)+route;
     const u=s.stats[0];
     const impact=route===3?Math.round(2+u*.08):-Math.round([14,10,10][route]*(1.52-u*.012));
-    s.moments[s.day]={id,route,u,impact,a,v,pa,pv,t};
+    s.moments[s.day]=solo(s)?{id,route,u,impact,pa,pv,t}:{id,route,u,impact,a,v,pa,pv,t};
   }
   const additions={
   8:[2,["esteem",["“你这个绳结系得真好。你怎么想到的？”","“That knot is brilliant. How did you come up with it?”","「その結び方、すごいね。どう思いついたの？」"],["{p}眼睛一亮，拿起另一根线，试着做了一个更漂亮的结。“原来我也挺有办法的嘛。”","{p} brightens and makes an even neater knot. “Maybe I’m quite good at this after all.”","{p}の目が輝く。もう一本のひもで、さらにきれいな結び目を作った。「意外と得意なのかも」"]]],
@@ -89,6 +95,7 @@ const scene=(s,d=s.day)=>{
   }
   function strain(day) {return [3,7,10,12].includes(day)}
   function partnerPractice(s,self,trust){
+    if(solo(s)){const credits=s.partnerCredit||(s.partnerCredit=[0,0]);[self,trust].forEach((n,i)=>{credits[i]+=n;while(Math.abs(credits[i])>=3){const sign=Math.sign(credits[i]);s.stats[i+1]=clamp(s.stats[i+1]-sign*4);credits[i]-=sign*3}});return}
     const credits=s.partnerCredit||(s.partnerCredit=[0,0]);
     [self,trust].forEach((n,i)=>{credits[i]+=n;while(Math.abs(credits[i])>=3){const sign=Math.sign(credits[i]);s.partner[i]=clamp(s.partner[i]-sign*4);credits[i]-=sign*3}});
   }
@@ -102,6 +109,7 @@ const scene=(s,d=s.day)=>{
     return "";
   }
   function practice(s,a,v){
+    if(solo(s))return partnerPractice(s,a,v);
     [a,v].forEach((n,j)=>{
       s.credit[j]+=n;
       if(Math.abs(s.credit[j])>=3){
@@ -126,7 +134,7 @@ const scene=(s,d=s.day)=>{
       s.stats[0]=clamp(s.stats[0]-(s.stats[1]>=50?5:2));
     }
     if(EVENTS[s.cfg.days[d-1]]?.kind==="weather")s.load=clamp(s.load+8);
-    if(active(s))s.partnerSecurity=clamp(s.partnerSecurity+(base([0,...s.partner])-s.partnerSecurity)*.28);
+    if(active(s)&&!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(base([0,...s.partner])-s.partnerSecurity)*.28);
     if(s.cfg.days[d]>=0)s.phase=3;
     else {afterBulletin(s);if(clue(s)==="stuck")s.stats[0]=clamp(s.stats[0]-6);}
   }
@@ -209,6 +217,8 @@ const scene=(s,d=s.day)=>{
       if(satisfaction<0)satisfaction=Math.round(satisfaction*threatGain((prev[1]+pa)/2));
       if(threatDay(s.day)&&prev[1]>=52)entry.sensitivity=true;
       if(key==="esteem")partnerPractice(s,3,0);
+      if(solo(s)&&key==="growth")partnerPractice(s,2,0);
+      if(solo(s)&&key==="soft")partnerPractice(s,1,0);
       if(key==="reliable")s.carryLantern=true;
       if(key==="full")partnerPractice(s,0,2);
       if(key==="depend")partnerPractice(s,1,0);
@@ -222,14 +232,15 @@ const scene=(s,d=s.day)=>{
     }
     s.stats[0]=clamp(prev[0]+security);
     s.stats[3]=clamp(prev[3]+satisfaction);
-    practice(s,self,trust);
+    if(!solo(s))practice(s,self,trust);
+    else if(s.day===22||s.day===20)partnerPractice(s,["pressure","withdraw"].includes(key)?-2:0,["pressure","withdraw"].includes(key)?-1:0);
     s.load=clamp(s.load+work);
     entry.delta=diff(s.stats,prev);
     entry.after=s.stats.slice();
     entry.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
     s.history.push(entry);
     if(key==="clear")s.aware=false;
-    if(active(s))s.partnerSecurity=clamp(s.partnerSecurity+security*.42);
+    if(active(s)&&!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+security*.42);
     s.phase=active(s)?4:1;
   }
   function lifeEpisode(s,i){
@@ -238,7 +249,7 @@ const scene=(s,d=s.day)=>{
     s.load=clamp(s.load+e[10]+[-9,-5,5][i]);
     s.stats[0]=clamp(prev[0]+(positive?4:-e[10]*.22*threatGain(prev[1]))+[4,2,-3][i]);
     s.stats[3]=clamp(prev[3]+[2,1,-3][i]);
-    s.partnerSecurity=clamp(s.partnerSecurity+(positive?5:-e[10]*.33*threatGain(s.partner[0]))+[6,3,-5][i]);
+    if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(positive?5:-e[10]*.33*threatGain(s.partner[0]))+[6,3,-5][i]);
     if(i===0)partnerPractice(s,positive||["boss","exam"].includes(e[0])?2:0,positive?0:1);
     if(i===2)partnerPractice(s,-1,-1);
     s.episodes[s.day]={id:e[0],i,delta:diff(s.stats,prev)};s.phase=0;
@@ -257,13 +268,13 @@ const scene=(s,d=s.day)=>{
     const fatigue=s.load+(["cold","exam","worktrip","sleep"].includes(s.episodes[s.day]?.id)?22:0);
     const repeat=Object.values(s.dates).slice(-3).filter(x=>x.i===i&&x.accepted).length;
     const cost=d[9],autonomy=d[10],closeness=d[11];
-    const prob=Math.max(.12,Math.min(.94,.72+.05*(u-2)+.035*(a-2)+.035*(me-2)+(prev[3]-50)*.004-.065*(v-2)*closeness/2+.025*(v-2)*autonomy-.004*(fatigue-25)-cost*.007-.06*repeat));
+    const prob=Math.max(.12,Math.min(.94,.72+.05*(u-2)+.035*(a-2)+(solo(s)?0:.035*(me-2))+(prev[3]-50)*.004-.065*(v-2)*closeness/2+.025*(v-2)*autonomy-.004*(fatigue-25)-cost*.007-.06*repeat));
     const accepted=roll(s,i+20)<prob,twist=accepted&&roll(s,i+90)<.23+.045*Math.max(a,v)+.04*(4-u);
     let reason=accepted?"yes":fatigue>55?"busy":v>=3&&closeness>=2?"space":a>=3?"worry":"other";
-    let sec=accepted?2+u*.55:-2*threatGain(prev[1]),sat=accepted?Math.max(1,4-repeat*2+(u-2)*.5):0;
-    if(!accepted&&tier(prev[1])>=3)sat=-1;if(twist)sat-=1;
+    let sec=accepted?2+u*.55:solo(s)?0:-2*threatGain(prev[1]),sat=accepted?Math.max(1,4-repeat*2+(u-2)*.5):0;
+    if(!solo(s)&&!accepted&&tier(prev[1])>=3)sat=-1;if(twist){sat-=1;if(solo(s))sec-=2*threatGain(prev[1]);}
     s.stats[0]=clamp(prev[0]+sec);s.stats[3]=clamp(prev[3]+sat);
-    s.load=clamp(s.load+(accepted?cost*.5:-4));s.partnerSecurity=clamp(s.partnerSecurity+(accepted?3:-1));
+    s.load=clamp(s.load+(accepted?cost*.5:-4));if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(accepted?3:-1));
     if(accepted&&!twist){if([3,4,7,18].includes(i))partnerPractice(s,1,0);if([2,4,18,19].includes(i))partnerPractice(s,0,1);if(i===19)s.load=clamp(s.load-3)}
     s.dates[s.day]={i,accepted,twist,reason,delta:diff(s.stats,prev),prob};
     h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=!accepted||twist?6:1;
@@ -272,7 +283,7 @@ const scene=(s,d=s.day)=>{
     if(s.phase!==6||![0,1,2].includes(i))return;
     const r=s.dates[s.day],prev=s.stats.slice(),h=s.history[s.day],v=tier(s.partner[1]);
     s.stats[0]=clamp(prev[0]+[4,2,-4*threatGain(prev[1])][i]);s.stats[3]=clamp(prev[3]+[3,1,-(3+v*.65)][i]);
-    s.partnerSecurity=clamp(s.partnerSecurity+[4,2,-5][i]);s.load=clamp(s.load+[-3,-5,6][i]);
+    if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+[4,2,-5][i]);s.load=clamp(s.load+[-3,-5,6][i]);
     if(i===0)partnerPractice(s,r.twist&&[3,18].includes(r.i)?2:0,1);else if(i===2)partnerPractice(s,-1,-2);
     r.reply=i;r.replyDelta=diff(s.stats,prev);h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=1;
   }
@@ -288,7 +299,7 @@ const scene=(s,d=s.day)=>{
       s.steady+=h.plan==="kept"?1:h.plan==="missed"?-1:0;
       if(Math.abs(s.steady)>=2){
         const dir=Math.sign(s.steady);
-        practice(s,dir*2,dir*2);
+        if(solo(s))partnerPractice(s,0,dir*2);else practice(s,dir*2,dir*2);
         s.steady=0;
         h.pattern=dir;
       }
@@ -325,14 +336,14 @@ const scene=(s,d=s.day)=>{
       s.stats[3]=clamp(s.stats[3]+4);
       s.stats[0]=clamp(s.stats[0]+4);
       h.bridge=true;
-      if(++s.steady>=2){ practice(s,2,2); h.pattern=1;s.steady=0; }
+      if(++s.steady>=2){ if(solo(s))partnerPractice(s,0,2);else practice(s,2,2); h.pattern=1;s.steady=0; }
     }
     milestone(s);
     h.morning=diff(s.stats,h.after);
   }
   function ending(s) {
     const [u,a,v,t]=s.stats;
-    const modern=s.cfg.rules>=4,aa=modern?Math.round((a+s.partner[0])/2):a,vv=modern?Math.round((v+s.partner[1])/2):v,uu=modern?Math.round((u+s.partnerSecurity)/2):u;
+    const modern=s.cfg.rules===4,aa=modern?Math.round((a+s.partner[0])/2):a,vv=modern?Math.round((v+s.partner[1])/2):v,uu=modern?Math.round((u+s.partnerSecurity)/2):u;
     if(t<35)return 5;
     if(t<56||uu<39)return 4;
     if(aa>=50&&aa>=vv)return 2;
@@ -341,8 +352,8 @@ const scene=(s,d=s.day)=>{
     return 1;
   }
   // One immutable snapshot for all visual displays and replayed decisions.
-  function snapshot(s){return {player:s.stats.slice(0,3),partner:[Number.isFinite(s.partnerSecurity)?s.partnerSecurity:null,...s.partner],satisfaction:s.stats[3]}}
-  function changes(before,after){return {player:after.player.map((n,i)=>n-before.player[i]),partner:after.partner.map((n,i)=>n===null||before.partner[i]===null?null:n-before.partner[i]),satisfaction:after.satisfaction-before.satisfaction}}
+  function snapshot(s){return {...(solo(s)?{}:{player:s.stats.slice(0,3)}),partner:[Number.isFinite(s.partnerSecurity)?s.partnerSecurity:null,...s.partner],satisfaction:s.stats[3]}}
+  function changes(before,after){return {...(after.player?{player:after.player.map((n,i)=>n-before.player[i])}:{}),partner:after.partner.map((n,i)=>n===null||before.partner[i]===null?null:n-before.partner[i]),satisfaction:after.satisfaction-before.satisfaction}}
   function apply(s,turn){
     const [k,i,m]=turn,phase=s.phase,day=s.day,before=snapshot(s);
     s.nightSnapshot=null;
