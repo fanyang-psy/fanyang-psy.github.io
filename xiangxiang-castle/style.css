@@ -1071,3 +1071,18 @@ footer .footer-creator{display:inline-block;font-weight:600;color:#806d59;margin
 .creator-credit>span,.footer-creator>span,.intro-creator>span{display:block;line-height:1.45}
 .creator-credit>span+span,.footer-creator>span+span,.intro-creator>span+span{font-size:.9em;font-weight:400;margin-top:2px}
 @media(max-height:650px){#intro .intro-how{max-height:38dvh;gap:5px;padding:6px 8px}#intro .intro-feature{padding-bottom:5px}#intro .intro-feature b,#intro .intro-feature span{font-size:12px}}
+
+/* Make delivered Santa ornaments clearly visible, with a direct route from the gift list. */
+#map .santa-room-decor{z-index:39}
+#map .santa-room-decor .gift-room{width:clamp(45px,14%,115px);top:var(--gift-y);filter:drop-shadow(0 0 5px #f4d58b80)}
+#map .santa-building-gifts{inset:12% 4% 20%;z-index:5;gap:0;align-content:flex-start}
+#map .santa-building-gifts .gift-building{width:40%;max-width:65px}
+#map .santa-building-gifts svg,#map .santa-building-detail svg{width:100%;height:auto;filter:drop-shadow(0 0 3px #f5db9e)}
+#map .santa-building-detail{z-index:38;top:22%;left:12%;right:12%}
+#map .santa-building-detail .gift-building{width:clamp(45px,17%,110px)}
+.santa-gift-rows{display:grid;gap:6px;margin-top:8px}
+.santa-gift-row{display:flex;align-items:center;text-align:left;gap:9px;padding:5px 8px;background:#fff7e6}
+.santa-gift-row svg{width:48px;flex:none}
+.santa-gift-row span{display:flex;flex-direction:column;min-width:0}
+.santa-gift-row small{font-size:11px;color:var(--muted)}
+.santa-all-gifts details>summary{cursor:pointer;color:#657f5d;font-weight:600}
