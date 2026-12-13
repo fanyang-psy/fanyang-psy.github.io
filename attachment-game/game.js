@@ -494,6 +494,11 @@ function focusSpeaker(){
 }
 function scrollDialogue(){focusSpeaker();const p=app.querySelector(".vn-main .paper");if(p&&typeof p.scrollTo==="function")p.scrollTo({top:p.scrollHeight,behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function startShow(){stopShow();paginateStory()}
+function endingFeedback(){
+ if(s.cfg.rules<11||!s.psych26||typeof Psychology26.feedback!=="function")return "";
+ const rows=Psychology26.feedback(s);
+ return '<section class="v26-feedback" aria-label="'+esc(Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り"))+'"><h3>'+Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り")+'</h3><p class="v26-feedback-note">'+Town25.tr("以下根据你本局的选择和互动生成，是依恋理论科普，不是人格测验或心理诊断。","Based on your choices in this playthrough. Educational reflections, not a personality test or diagnosis.","今回の選択に基づく愛着理論の解説です。性格検査や心理診断ではありません。")+'</p>'+rows.map((r,i)=>'<article class="v26-feedback-item"><h4><span>'+String(i+1).padStart(2,"0")+'</span> '+txt(r.head)+'</h4><p>'+txt(r.body)+'</p><small>'+esc(r.ref)+'</small></article>').join("")+'</section>';
+}
 function game(){
   if(intro>=0)return introPanel();
   if(beat)return beatPage();
@@ -502,7 +507,7 @@ function game(){
     return `<div class="final"><div class="tag">${t("end")} · ${String(index+1).padStart(2,"0")}</div>
       <h2>${txt(name)}</h2>${icon("heart")}
       <p class="prose">${txt(desc)}</p>${s.cfg.rules>=10?Town25.fish(s.story.lamp,s.story.patched)+'<blockquote class="v25-secret">“'+txt(Narrative25.secret)+'”</blockquote>':""}
-      <p>${t("collected")} ${found.size} / ${ends.length}</p>
+      ${endingFeedback()}<p>${t("collected")} ${found.size} / ${ends.length}</p>
       <div class="marks">${ends.map((a,i)=>`<span class="${found.has(i)?"found":""}" title="${found.has(i)?txt(a[0]):"？？？"}">${found.has(i)?stampSymbols[i%stampSymbols.length]:"?"}</span>`).join("")}</div>
       ${button("stamps",icon("diary")+t("stampBook"),"text-link")}${button("diary",icon("diary")+t("curve"),"text-link")}
       ${button("back",t("again")+icon("next"),"primary")}</div>`;
