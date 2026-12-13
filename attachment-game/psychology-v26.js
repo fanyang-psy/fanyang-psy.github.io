@@ -34,6 +34,8 @@ const Psychology26=(()=>{
   for(let k=0;k<6;k++){const variant=(luck[k]+100)%2;chosen.push(2*k+variant);remaining.push(2*k+1-variant);}
   const shuffle=(arr,offset)=>{for(let i=arr.length-1;i>0;i--){const j=(luck[(i+offset)%30]+100)%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
   chosen.push(...shuffle(remaining,9).slice(0,4));shuffle(chosen,17);
+  // When both outbreak and recovery appear, preserve their chronology.
+  const illness=chosen.indexOf(0),recovery=chosen.indexOf(1);if(illness>=0&&recovery>=0&&illness>recovery)[chosen[illness],chosen[recovery]]=[chosen[recovery],chosen[illness]];
   for(let i=0;i<10;i++){let candidates=[3*i,3*i+1].filter(d=>d!==0&&![6,13,20,27].includes(d));days[candidates[(luck[20+i]+100)%candidates.length]]=chosen[i];}
   return days;
  }
@@ -103,16 +105,39 @@ const Psychology26=(()=>{
   s.aware=false;s.phase=d===29?1:4;
  }
  function bulletin(s,i,event){
-  const prev=s.stats.slice(),key=event.choices[i][0],v=event.val,a=prev[1];
-  const social=["law","queer","love"].includes(event.kind);
-  // A fictional appraisal of today's news, NOT a country-level coefficient.
-  const relevance=.35+(s.cfg.luck[s.day]+100)/200*.65;
-  const context=v*(social?2:3)*relevance*(v<0?1+a/150:1);
-  const buffer=key==="hide"?-1:key==="team"?2:key==="talk"?2:1;
-  s.stats[0]=clamp(prev[0]+context+buffer);
-  s.stats[3]=clamp(prev[3]+(key==="hide"?-1:1));
-  if(["weather","illness","move"].includes(event.kind))s.load=clamp(s.load+(v<0?5:v>0?-2:0)+(key==="team"?2:0));
-  if(social&&Math.abs(context)>=1.5)changeStability(s,v); // possible subjective continuity, not trait change
+  const prev=s.stats.slice(),key=event.choices[i][0],id=s.cfg.days[s.day];
+  // Separate situational disruption, subjective relationship continuity, and
+  // interpersonal response. These are narrative parameters, not coefficients
+  // estimated from cross-country or cross-sectional research.
+  const effects=[
+   [-3,6,0], // outbreak: cancelled gathering and uncertainty
+   [2,-3,0], // recovery: shared routines become easier again
+   [-1,5,0], // heat: practical discomfort, not a climate-demand effect
+   [-3,5,0], // rain: a planned meeting is actually disrupted
+   [-2,4,-2],// relocation: recurring contact becomes less predictable
+   [1,0,0],  // new neighbors: a small positive community experience
+   [1,0,3],  // legal recognition: a potentially more feasible future
+   [-1,0,-2],// delayed recognition: uncertainty for friends or oneself
+   [-1,1,-2],// marriage pressure: concern over freedom to choose one's pace
+   [1,0,2],  // diverse life paths: greater freedom and acceptance
+   [-2,2,-3],// hostility: a less welcoming social climate
+   [2,0,3]   // welcoming venues: greater social ease and future possibilities
+  ];
+  const [security,burden,continuity]=effects[id]||[0,0,0];
+  // Personal relevance varies independently of gender, identity and appearance.
+  const relevance=.35+(s.cfg.luck[(s.day+11)%30]+100)/200*.65;
+  const threatSensitivity=security<0?1+prev[1]/200:1;
+  const contextual=security*relevance*threatSensitivity;
+  // Satisfaction responds to how these two people relate, not to headlines.
+  const interaction={
+   talk:[2,1,0],team:[2,1,1],space:[1,0,-1],celebrate:[1,1,0],hide:[-1,-1,0]
+  }[key]||[0,0,0];
+  const [buffer,sat,effort]=interaction;
+  s.stats[0]=clamp(prev[0]+contextual+buffer);
+  s.stats[3]=clamp(prev[3]+sat);
+  s.load=clamp(s.load+burden*relevance+effort);
+  if(continuity)changeStability(s,Math.round(continuity*relevance));
+  // Explicitly no trait credit from a news item or its one-off response.
   s.news[s.day]={i,delta:s.stats.map((n,j)=>n-prev[j])};
  }
  function observe(s,ctx,entry){
