@@ -251,16 +251,52 @@ const everydayFriction=[
 ['travel','拍照的小插曲','想拍张满意的照片，对方却有些着急','我想留下一张好看的回忆。','刚才太着急了。我们再拍一张，你来选。','重新拍了一张合照'],
 ['travel','路线意见不同','对下一站去哪儿没有达成一致','我也很期待自己想去的地方。','我明白了，我们看看怎么把两个人的愿望都安排进去。','重新规划了路线'],
 ['home','肚子饿了','饿着肚子等吃饭，语气不由得急了一点','我饿得有点烦躁了，想先吃点东西。','好，我们先吃点东西，吃饱了再慢慢聊。','一起吃了点东西'],
-['travel','肚子饿了','走了很久还没吃东西，有些烦躁','我有点饿了，能不能先找个地方吃饭？','当然可以，景点不用赶。','找了一家小店吃饭']
+['travel','肚子饿了','走了很久还没吃东西，有些烦躁','我有点饿了，能不能先找个地方吃饭？','当然可以，景点不用赶。','找了一家小店吃饭'],
+["home","等得有点久","等了很久，原本的计划被打乱了","下次晚一点回来，能提前告诉我吗？","好，今天让你等久了。以后我会记得发消息。","重新约好时间，坐下来聊了一会儿","any"],
+["home","想要独处","想安静一会儿，却被连续打扰","我想自己待一会儿，不是不想和你一起。","好，等你想聊天的时候再来找我。","各自休息后，再一起分享小事","rest"],
+["home","料理的小失误","晚饭的火候没掌握好，有些着急","我担心晚饭做不好。","没关系，我们重新调味，实在不行换个菜。","一起尝了尝新做的菜","cook"],
+["home","蛋糕不太成功","精心做的小点心没想象中好看","我本来想做得漂亮一点。","我们都尽力了，味道好就很棒。","笑着分吃了不太完美的蛋糕","cake"],
+["home","游戏配合失误","没配合好，游戏任务又失败了","刚才有点急，我不想一直被责怪。","先休息一下，再试一次。玩得开心更重要。","商量了新的配合方式","game"],
+["home","还想看一集","一个想继续看剧，一个已经困了","我有点困了，明天再看好吗？","好，把进度记下来，明天一起继续。","约好下次继续看，给彼此盖好毯子","movie"],
+["home","家具摆放意见不同","新买的东西放在哪里还没决定","我也希望参与决定家里的布置。","好，我们试试不同的位置，再一起选。","一起商量了新的布置方式","furniture"],
+["home","分享好消息的时机","想分享开心的小事，对方却在忙","我想和你分享这件事，等你有空再说也可以。","我很想听，先把手上的事收尾。","留出时间认真听完了彼此的故事","any"],
+["home","零食分配","最想吃的点心被对方先拿走了","那块我也想吃呀。","那我们分着吃，或者再拿一份。","笑着分了剩下的零食","meal"],
+["home","临时改变计划","期待的安排因为疲惫需要改变","我有点失望，也想知道你现在需要什么。","今天实在有些累，换个轻松的安排吧。","重新安排了轻松的居家时间","rest"],
+["travel","换乘路线","一个想少换乘，一个想早点到达","我比较想走轻松一点的路线。","一起看看时间和换乘次数吧。","选了一条都能接受的路线","any"],
+["travel","走错了小路","绕了一段路还没找到想去的地方","我有点着急，先停下来看看地图吧。","好，慢慢找，走错也没关系。","一起确认地图，找到了新的方向","any"],
+["travel","想逛的店不一样","一只想继续逛，另一只想走了","我想再看一小会儿。","你慢慢看，我在旁边等一会儿。","约好集合的位置，各自享受了一会儿","any"],
+["travel","行李收拾","出门前还没收拾好东西，有些急躁","我想先把东西确认清楚再走。","不着急，一起检查一遍吧。","互相帮忙收拾好了行李","any"],
+["travel","天气打乱行程","原本期待的室外活动不适合现在的天气","有点可惜，不过我们可以换个地方。","好，找个舒服的室内地方吧。","重新商量了当天的安排","wet"],
+["travel","喜欢的照片","对照片的选择有不同意见","我喜欢这张自然一点的。","那我们各留一张自己喜欢的。","选好了各自珍惜的旅行照片","any"]
 ];
 function couple(){return S.characters.filter(c=>isFamily(c)&&c.familyRole==='pig').slice(0,2)}
 function coupleState(){return S.coupleLife??={active:null,last:null,cooldownUntil:0,history:[]}}
 function teacherStudent(a,b){return isMoli(a)&&isSalt(b)||isSalt(a)&&isMoli(b)}
 function sameSite(a,b){if(teacherStudent(a,b))return campusResident(a)&&campusResident(b)&&a.location==='waseda'&&b.location==='waseda'&&a.campusSpot===b.campusSpot&&['lab','experiment','library','hall'].includes(a.campusSpot)&&!/休息|睡觉/.test(a.action+' '+b.action);if(campusResident(a)||campusResident(b))return campusResident(a)&&campusResident(b)&&a.location===b.location&&a.campusSpot===b.campusSpot;if(cityResident(a)||cityResident(b))return cityResident(a)&&cityResident(b)&&a.home===b.home&&a.citySpot===b.citySpot&&a.citySpot!=='home';return a.location===b.location&&!whiteAway(a)&&!whiteAway(b)&&(a.location!=='castle'||a.home===b.home||isFriend(a)||isFriend(b))}
-function sameMoment(a,b){if(!a||!b||a.location!==b.location||/睡觉/.test(a.action)||/睡觉/.test(b.action))return false;if(a.energy<15||b.energy<15||a.hunger<25||b.hunger<25)return false;return !!((a.event&&a.event===b.event&&eventOf(a)?.preset)||(!a.event&&!b.event&&a.location==='castle'&&a.home===b.home))}
-function beginTiff(a,b,scenario){let s=coupleState();if(s.active||!sameMoment(a,b)||S.minute<s.cooldownUntil)return false;let hungry=scenario[1]==='肚子饿了',u=hungry&&Math.abs(a.hunger-b.hunger)>=10?(a.hunger<b.hunger?a:b):Math.random()<.8?a:b,v=u===a?b:a;s.active={upset:u.id,comfort:v.id,scenario:everydayFriction.indexOf(scenario),stage:'upset',started:S.minute,next:S.minute+30+Math.floor(Math.random()*4)*10,attempts:0};u.mood=clamp(u.mood-9);v.mood=clamp(v.mood-3);relation(u,v,-3);log(u.name+'和'+v.name+'因为'+scenario[1]+'闹了点小情绪。'+u.name+scenario[2]+'。');return true}
-function advanceTiff(manual=false){let s=coupleState(),t=s.active;if(!t)return false;let u=S.characters.find(c=>c.id===t.upset),v=S.characters.find(c=>c.id===t.comfort),sc=everydayFriction[t.scenario];if(!u||!v||!sc){s.active=null;return false}if(!sameMoment(u,v)||(!manual&&S.minute<t.next))return false;if(t.stage!=='comfort'){if(sc[1]==='肚子饿了'){u.hunger=clamp(u.hunger+25);v.hunger=clamp(v.hunger+20)}t.stage='comfort';t.attempts++;t.next=S.minute+20;log(u.name+'：「'+sc[3]+'」');log(v.name+'：「'+sc[4]+'」');return true}if(t.attempts===1&&Math.random()<.23){t.stage='space';t.next=S.minute+40;log(u.name+'还需要一点时间。'+v.name+'尊重对方的感受，先让对方安静一会儿。');return true}u.mood=clamp(u.mood+12);v.mood=clamp(v.mood+7);relation(u,v,5);let record={minute:S.minute,upset:u.id,comfort:v.id,topic:sc[1],gesture:sc[5]};s.last=record;s.history.unshift(record);s.history=s.history.slice(0,60);s.active=null;s.cooldownUntil=S.minute+1440+Math.floor(Math.random()*1450);log(v.name+'和'+u.name+sc[5]+'，两只猪猪终于和好啦。');award(v,'温柔的哄哄','愿意倾听对方的感受，主动修复生活中的小别扭。');award(u,'重新靠近','表达自己的感受，并一起找到解决办法。');if(s.history.some(x=>x.comfort===u.id)&&s.history.some(x=>x.comfort===v.id))for(let p of [u,v])award(p,'双向奔赴','两只猪猪都曾主动安慰对方。');return true}
-function relationshipTick(){let [a,b]=couple(),s=coupleState();if(!a||!b)return;if(s.active){advanceTiff();return}if(S.minute<s.cooldownUntil||!sameMoment(a,b))return;let fatigue=(100-Math.min(a.energy,b.energy))/100,lowMood=(100-Math.min(a.mood,b.mood))/100;let hungry=Math.min(a.hunger,b.hunger)<58,options=everydayFriction.filter(x=>x[0]===(a.event?'travel':'home'));if(Math.random()<.010+.010*fatigue+.006*lowMood+(hungry?.018:0))beginTiff(a,b,hungry&&Math.random()<.65?options.find(x=>x[1]==='肚子饿了'):pick(options.filter(x=>x[1]!=='肚子饿了')))}
+const coupleJoyScenes={"smallMap":["两只猪猪在地图上圈出了想一起去的小店和散步路线。","画地图时发现彼此都想去同一个地方，两只猪猪开心地交换了想法。"],"cake":["蛋糕虽然有点歪，两只猪猪还是分着吃完了。","刚出炉的香味飘满了房间，两只猪猪抢着尝第一口。"],"cook":["一只切菜，另一只调味，尝到成品时两只猪猪相视一笑。","两只猪猪试了新的料理搭配，决定下次再做一次。"],"meal":["两只猪猪把最好吃的一口留给了对方。","一顿热乎乎的晚饭后，两只猪猪都放松下来。"],"cafe":["口水猪尝了喜欢的咖啡，香香猪在旁边听它分享今天的故事。","两只猪猪交换着尝了对方的饮品，聊起今天的趣事。"],"dessert":["两只猪猪分吃了一块点心，最后一口留给了彼此。","看到柜台上的可爱点心，两只猪猪决定各选一种分享。"],"furniture":["两只猪猪一起讨论房间的配色，终于找到都喜欢的搭配。","摆好家里的小物件后，两只猪猪坐在一起欣赏成果。"],"photos":["翻到一张有趣的旅行照片，两只猪猪忍不住笑了出来。","两只猪猪挑了一张彼此都喜欢的风景，留作纪念。"],"game":["两只猪猪默契地完成了游戏任务，开心地击掌。","虽然游戏里有些小失误，两只猪猪还是玩得很开心。"],"movie":["两只猪猪窝在沙发上分享零食，在同一个笑点笑出声。","看完电影后，两只猪猪聊起各自喜欢的情节。"],"read":["两只猪猪各自看着书，偶尔抬头相视一笑。","看到有趣的内容时，两只猪猪把书递给对方一起看。"],"share":["一只猪猪分享学习与研究中的小进展，另一只认真听完，为它开心。","两只猪猪聊起今天遇到的趣事，觉得平凡的一天也值得记住。"],"stroll":["在花园的小路上，两只猪猪不约而同地放慢脚步。","两只猪猪发现了开得很漂亮的小花，停下来一起欣赏。"],"shopping":["两只猪猪发现一件都觉得可爱的小物件，商量怎么布置。","在商店里，两只猪猪分享了彼此喜欢的颜色和款式。"],"qin":["琴声慢慢响起，两只猪猪享受了一段安静温柔的时光。","弹完一段琴曲，两只猪猪坐在一起回味刚才的旋律。"],"travel":["两只猪猪一路收集不同的风景，回家后仍聊着旅行里的趣事。","两只猪猪发现最喜欢的回忆不一定是著名景点，而是一起度过的时间。"]};
+function coupleStoryState(){return S.coupleStories??={last:null,history:[],lastTopics:{},followup:null}}
+function coupleActivityKey(e){return e&&e.kind==='local'?Object.keys(localActivities).find(k=>localActivities[k].title===e.title)||'':e?.kind==='travel'?'travel':''}
+function availableFriction(a,b){
+ let e=eventOf(a),travel=e?.kind==='travel',context=e&&e===eventOf(b)?coupleActivityKey(e):/休息|放松|独处|疲惫/.test(a.action+' '+b.action)?'rest':'',s=coupleStoryState(),weather=environment(S.minute,travel?eventCity(e):'community').weather;
+ let opts=everydayFriction.filter(x=>x[0]===(travel?'travel':'home')&&(!x[6]||x[6]==='any'||x[6]===context||x[6]==='wet'&&weather!=='sunny'||x[6]==='rest'&&!e));
+ let fresh=opts.filter(x=>S.minute-(s.lastTopics[x[1]]??-100000)>5*1440);return fresh.length?fresh:opts
+}
+function recordCoupleJoy(e,members){
+ let [a,b]=couple();if(!a||!b||!members.includes(a)||!members.includes(b)||coupleState().active)return;
+ let key=coupleActivityKey(e),pool=coupleJoyScenes[key];if(!pool?.length)return;
+ let s=coupleStoryState(),choices=pool.filter(x=>x!==s.last?.text);let text=pick(choices.length?choices:pool);
+ if(s.followup==='等得有点久'&&key==='cafe'){text='这次出门前，猪猪提前告诉对方自己的到达时间。两只猪猪安心地喝起咖啡。';s.followup=null}
+ if(s.followup==='游戏配合失误'&&key==='game'){text='两只猪猪按照上次商量好的办法配合，默契地完成了任务。';s.followup=null}
+ s.last={minute:S.minute,text,key,people:[a.id,b.id]};s.history.unshift(s.last);s.history=s.history.slice(0,60);a.mood=clamp(a.mood+3);b.mood=clamp(b.mood+3);log(text,'milestone')
+}
+function repairGesture(sc,t){
+ let group=sc[6]||'any',options=group==='rest'?['给彼此留出一点独处时间，之后重新坐在一起']:group==='cook'||group==='cake'?['一起把料理收尾，互相尝了一口']:group==='game'?['暂停游戏，重新商量分工']:group==='movie'?['约好下次再一起看']:group==='furniture'?['尝试了两种家具布置方式']:['认真听完彼此的想法，再商量接下来的安排'];
+ return t.attempts>1&&Math.random()<.55?pick(options):sc[5]
+}
+function sameMoment(a,b){if(!a||!b||a.location!==b.location||/睡觉/.test(a.action)||/睡觉/.test(b.action))return false;if(a.energy<15||b.energy<15||a.hunger<25||b.hunger<25)return false;let e=eventOf(a);return !!((e&&e===eventOf(b)&&(e.preset||e.kind==='local'))||(!a.event&&!b.event&&['castle','cafe','park','market'].includes(a.location)&&a.home===b.home))}
+function beginTiff(a,b,scenario){let s=coupleState();if(s.active||!sameMoment(a,b)||S.minute<s.cooldownUntil)return false;let hungry=scenario[1]==='肚子饿了',u=hungry&&Math.abs(a.hunger-b.hunger)>=10?(a.hunger<b.hunger?a:b):Math.random()<.8?a:b,v=u===a?b:a;s.active={upset:u.id,comfort:v.id,scenario:everydayFriction.indexOf(scenario),stage:'upset',started:S.minute,next:S.minute+30+Math.floor(Math.random()*4)*10,attempts:0};coupleStoryState().lastTopics[scenario[1]]=S.minute;u.mood=clamp(u.mood-9);v.mood=clamp(v.mood-3);relation(u,v,-3);log(u.name+'和'+v.name+'因为'+scenario[1]+'闹了点小情绪。'+u.name+scenario[2]+'。');return true}
+function advanceTiff(manual=false){let s=coupleState(),t=s.active;if(!t)return false;let u=S.characters.find(c=>c.id===t.upset),v=S.characters.find(c=>c.id===t.comfort),sc=everydayFriction[t.scenario];if(!u||!v||!sc){s.active=null;return false}if(!sameMoment(u,v)||(!manual&&S.minute<t.next))return false;if(t.stage!=='comfort'){if(sc[1]==='肚子饿了'){u.hunger=clamp(u.hunger+25);v.hunger=clamp(v.hunger+20)}let returning=t.stage==='space';t.stage='comfort';t.attempts++;t.next=S.minute+20;log(u.name+'：「'+(returning?'我现在可以慢慢说了。'+sc[3]:sc[3])+'」');log(v.name+'：「'+(returning?'谢谢你愿意再和我聊。'+sc[4]:sc[4])+'」');return true}if(t.attempts===1&&Math.random()<.23){t.stage='space';t.next=S.minute+40;log(u.name+'还需要一点时间。'+v.name+'尊重对方的感受，先让对方安静一会儿。');return true}u.mood=clamp(u.mood+12);v.mood=clamp(v.mood+7);relation(u,v,5);let gesture=repairGesture(sc,t),record={minute:S.minute,upset:u.id,comfort:v.id,topic:sc[1],gesture};if(['等得有点久','游戏配合失误'].includes(sc[1]))coupleStoryState().followup=sc[1];s.last=record;s.history.unshift(record);s.history=s.history.slice(0,60);s.active=null;s.cooldownUntil=S.minute+1440+Math.floor(Math.random()*1450);log(v.name+'和'+u.name+gesture+'，两只猪猪终于和好啦。','repair');award(v,'温柔的哄哄','愿意倾听对方的感受，主动修复生活中的小别扭。');award(u,'重新靠近','表达自己的感受，并一起找到解决办法。');if(s.history.some(x=>x.comfort===u.id)&&s.history.some(x=>x.comfort===v.id))for(let p of [u,v])award(p,'双向奔赴','两只猪猪都曾主动安慰对方。');return true}
+function relationshipTick(){let [a,b]=couple(),s=coupleState();if(!a||!b)return;if(s.active){if(!sameMoment(a,b)&&S.minute-s.active.started>1440){s.active=null;s.cooldownUntil=S.minute+360;log('两只猪猪暂时各自忙碌，等有合适的时间再好好聊。','conflict')}else advanceTiff();return}if(S.minute<s.cooldownUntil||!sameMoment(a,b))return;let fatigue=(100-Math.min(a.energy,b.energy))/100,lowMood=(100-Math.min(a.mood,b.mood))/100;let hungry=Math.min(a.hunger,b.hunger)<58,options=availableFriction(a,b);if(Math.random()<.010+.010*fatigue+.006*lowMood+(hungry?.018:0)){let hs=options.find(x=>x[1]==='肚子饿了'),other=options.filter(x=>x[1]!=='肚子饿了');let sc=hungry&&hs&&Math.random()<.65?hs:pick(other.length?other:options);if(sc)beginTiff(a,b,sc)}}
 function coupleTiff(a,b){let t=coupleState().active;return !!t&&[t.upset,t.comfort].includes(a.id)&&[t.upset,t.comfort].includes(b.id)}
 
 const catMischief=[
@@ -292,6 +328,7 @@ function emotionOf(c){
  let z=zhaiCatState();if(z.active&&c.id===z.active.pig)return {label:'有点不高兴',icon:'💢',kind:'upset'};if(z.active&&c.id===z.active.cat)return {label:'傲娇',icon:'💢',kind:'irritated'};if(z.last&&S.minute-z.last.minute<60&&[z.last.pig,z.last.cat].includes(c.id))return {label:'又和好啦',icon:'♡',kind:'happy'};
  if(s.last&&S.minute-s.last.minute<90&&[s.last.upset,s.last.comfort].includes(c.id))return {label:'和好啦',icon:'♥',kind:'happy'};
  if(catLife().last&&S.minute-catLife().last.minute<60&&isFamily(c)&&(c.familyRole==='cat'||c.kind==='pig1'))return {label:'又亲近啦',icon:'♡',kind:'happy'};
+ let joy=coupleStoryState().last;if(joy&&S.minute-joy.minute<40&&joy.people.includes(c.id)&&c.hunger>=32&&c.energy>=28&&c.mood>=45)return {label:'一起开心',icon:'♥',kind:'joy'};
  let shared=sharedCoupleMoment(c);if(shared){let f=dailyFeelings[shared.key];return {label:f[0],icon:f[1],kind:shared.key}}
  let key=c.hunger<32?'hungry':c.energy<28?'tired':/害羞|躲起来|小心翼翼/.test(a)?'shy':c.feeling?.key||'content';
  let f=dailyFeelings[key]||dailyFeelings.content;
@@ -340,6 +377,14 @@ function presetStages(key,days){let p=tripLibrary[key];if(!p.flex)return p.theme
 function makePreset(key,days,ids){let p=tripLibrary[key];return {kind:'travel',dest:p.dest,stages:presetStages(key,days),award:p.award,preset:key,days,participants:ids}}
 
 const localActivities={
+smallMap:{"title":"绘制小镇地图","place":"castle","duration":60,"action":"一起画小镇地图和想去的小店","award":"共同的地图"},
+cake:{"title":"一起烤蛋糕","place":"castle","duration":90,"action":"一起搅拌面糊、烤小蛋糕","award":"甜甜的时光"},
+furniture:{"title":"一起布置房间","place":"castle","duration":60,"action":"一起商量家具与房间布置","award":"家的模样"},
+photos:{"title":"整理旅行照片","place":"castle","duration":60,"action":"一起挑选喜欢的旅行照片","award":"留下的风景"},
+read:{"title":"一起读书","place":"castle","duration":60,"action":"在各自的书旁安静陪伴","award":"安静的陪伴"},
+share:{"title":"分享今天的小事","place":"castle","duration":40,"action":"聊聊今天的研究、学习和生活","award":"认真听你说"},
+dessert:{"title":"一起吃点心","place":"cafe","duration":40,"action":"一起分享喜欢的小点心","award":"甜蜜的一口"},
+
  game:{title:'玩剑网三',place:'castle',duration:120,action:'玩剑网三',award:'江湖时光'},
  qin:{title:'弹古琴',place:'castle',duration:60,action:'弹古琴',award:'琴声悠扬'},
  meal:{title:'一起吃饭',place:'castle',duration:60,action:'一起享用美食',award:'温暖的一餐'},
@@ -381,7 +426,7 @@ function nextPresetTime(e){let base=Math.floor(e.minute/1440)*1440;if(e.stage<e.
 function tripDailyCare(c,e,h){let phase=e.stages[e.stage];if(h>=23||h<7){c.energy=clamp(c.energy+8);c.action='在旅馆睡觉'}else if(c.hunger<45){c.hunger=clamp(c.hunger+35);c.action='品尝当地美食'}else if(c.energy<30){c.energy=clamp(c.energy+5);c.action='在旅途中休息'}else if(!c.action||/睡觉|休息|美食/.test(c.action)){c.action=phase}c.location='travel'}
 function keepCatHome(c){return isFamily(c)&&c.familyRole==='cat'&&S.events.some(e=>e.preset==='yunnan'&&e.status==='active')}
 function eventStart(c,title,p,silent=false){let ids=(p.participants||[c.id]).filter(id=>p.kind==='local'||!isFriend(S.characters.find(x=>x.id===id)));if(whiteTripAllowed(p)&&ids.some(id=>S.characters.some(x=>x.id===id&&isFamily(x)&&x.familyRole==='pig')))ids.push(ensureXiaobai().id);let members=S.characters.filter(x=>ids.includes(x.id));if(!members.length||members.some(x=>eventOf(x)))return notify('参与者正在进行其他事件，或好友不能单独开启旅行。');let e={id:uid(),person:c.id,participants:members.map(x=>x.id),title,kind:p.kind,dest:p.dest,stages:p.stages,award:p.award,stage:0,status:'active',next:S.minute+90,visited:[],npcs:[],minute:S.minute,preset:p.preset||'',days:p.days||0,place:p.place||'',duration:p.duration||0};if(e.kind==='local')e.next=S.minute+e.duration;else if(e.preset)e.next=nextPresetTime(e);S.events.unshift(e);for(let x of members){x.event=e.id;x.action=e.stages[0];x.location=e.kind==='local'?e.place:'travel'}if(e.preset==='yunnan'){let cat=S.characters.find(x=>isFamily(x)&&x.familyRole==='cat');if(cat&&!ids.includes(cat.id)){cat.location='castle';cat.action='在家留守，等猪猪们回来';log(cat.name+'留在香香城堡，开启独立生活。')}}log(members.map(x=>x.name).join('、')+'开始活动：'+title);if(!silent){view='follow';save();render()}return e}
-function finishEvent(e,cancelled=false){let members=eventMembers(e);e.status=cancelled?'cancelled':'done';e.completed=S.minute;for(let c of members){c.event=null;if(e.kind==='local'){c.location=e.place;c.action='结束'+e.title;if(!cancelled){c.mood=clamp(c.mood+(e.autoCouple?4:8));if(/吃饭|做饭/.test(e.title))c.hunger=clamp(c.hunger+35)}}else if(isXiaobai(c)){returnWhite(c);log(c.name+'回到上海。')}else if(isXiaozhai(c)){returnZhai(c)}else if(isMoli(c)){c.location='moli-away';c.citySpot='home';c.action='返回东京';c.visitUntil=0}else{c.location='castle';c.action=cancelled?'回到家中':'整理回忆'}if(!cancelled&&!isMemoryTitle(e.title)){if(e.kind!=='local')award(c,e.award+' · '+e.title,'完成活动「'+e.title+'」。');else if(S.events.filter(q=>q.status==='done'&&q.kind==='local'&&q.title===e.title&&(q.participants||[q.person]).includes(c.id)).length>=66)award(c,e.award+' · '+e.title,'累计完成66次「'+e.title+'」。')}}if(!cancelled){memoryFromEvent(e);for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++)relation(members[i],members[j],e.autoCouple?2:8);if(e.preset==='yunnan'){let cat=S.characters.find(x=>isFamily(x)&&x.familyRole==='cat');if(cat){award(cat,'城堡小管家','独自在香香城堡度过云南旅行期间的日常。');log(members.map(x=>x.name).join('、')+'回到家，与西西团聚。')}}}log(members.map(x=>x.name).join('、')+(cancelled?'结束了':'完成了')+'「'+e.title+'」。')}
+function finishEvent(e,cancelled=false){let members=eventMembers(e);e.status=cancelled?'cancelled':'done';e.completed=S.minute;for(let c of members){c.event=null;if(e.kind==='local'){c.location=e.place;c.action='结束'+e.title;if(!cancelled){c.mood=clamp(c.mood+(e.autoCouple?4:8));if(/吃饭|做饭/.test(e.title))c.hunger=clamp(c.hunger+35)}}else if(isXiaobai(c)){returnWhite(c);log(c.name+'回到上海。')}else if(isXiaozhai(c)){returnZhai(c)}else if(isMoli(c)){c.location='moli-away';c.citySpot='home';c.action='返回东京';c.visitUntil=0}else{c.location='castle';c.action=cancelled?'回到家中':'整理回忆'}if(!cancelled&&!isMemoryTitle(e.title)){if(e.kind!=='local')award(c,e.award+' · '+e.title,'完成活动「'+e.title+'」。');else if(S.events.filter(q=>q.status==='done'&&q.kind==='local'&&q.title===e.title&&(q.participants||[q.person]).includes(c.id)).length>=66)award(c,e.award+' · '+e.title,'累计完成66次「'+e.title+'」。')}}if(!cancelled){memoryFromEvent(e);recordCoupleJoy(e,members);for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++)relation(members[i],members[j],e.autoCouple?2:8);if(e.preset==='yunnan'){let cat=S.characters.find(x=>isFamily(x)&&x.familyRole==='cat');if(cat){award(cat,'城堡小管家','独自在香香城堡度过云南旅行期间的日常。');log(members.map(x=>x.name).join('、')+'回到家，与西西团聚。')}}}log(members.map(x=>x.name).join('、')+(cancelled?'结束了':'完成了')+'「'+e.title+'」。')}
 function advanceEvent(c,e,reason){if(e.status!=='active')return;let members=eventMembers(e),oldCity=eventCity(e);e.stage++;for(let p of members){p.mood=clamp(p.mood+4);p.skill=clamp(p.skill+2)}if(e.stage>=e.stages.length){finishEvent(e);return}e.next=e.preset?nextPresetTime(e):S.minute+90;if(eventCity(e)!==oldCity){e.current=null;e.nextExplore=0;e.npcs=[];log('旅行队伍抵达'+eventCity(e)+'。')}for(let p of members)p.action=e.stages[e.stage];if(e.preset){for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++)relation(members[i],members[j],1);if(e.preset==='yunnan'&&e.stage%7===0)for(let p of members)award(p,oldCity+'旅行纪念','完成'+oldCity+'的7日旅程。')}log(members.map(p=>p.name).join('、')+'：'+e.stages[e.stage]+(reason?'（'+reason+'）':''))}
 function playfulCat(c){c.location='castle';if(S.minute%60===0||!['追逐小玩具','在沙发上蹦蹦跳跳','偷偷拨弄桌上的东西','钻进角落玩捉迷藏','在地毯上打滚'].includes(c.action)){let actions=['追逐小玩具','在沙发上蹦蹦跳跳','偷偷拨弄桌上的东西','钻进角落玩捉迷藏','在地毯上打滚'];c.action=pick(actions);let f=c.room.find(x=>x.type==='toy');if(f&&c.action===actions[0])c.lastFurniture=f.id;c.mood=clamp(c.mood+2)}c.energy=clamp(c.energy-.3)}
 function sharedCoupleMoment(c){
@@ -389,8 +434,8 @@ function sharedCoupleMoment(c){
  let e=eventOf(a);if(!e||e!==eventOf(b)||e.status!=='active'||!sameSite(a,b)&&e.kind!=='travel')return null;
  if([a,b].some(p=>p.hunger<32||p.energy<28||p.mood<45||/睡觉|熟睡|睡眠/.test(p.action||'')))return null;
  if(catLife().active&&[a.id,b.id].includes(catLife().active.person))return null;
- let text=e.title+' '+a.action+' '+b.action,key=/吃|喝|料理|咖啡/.test(text)?'satisfied':/学习|研究|论文|古琴/.test(text)?'focused':/电影|游戏|玩耍|庆祝/.test(text)?'excited':/散步|旅行|探索/.test(text)?'joy':'content';
- return {e,key,motion:/吃|喝|料理|咖啡/.test(text)?'munch':/学习|研究|论文|古琴/.test(text)?'think':/游戏|玩耍|庆祝/.test(text)?'hop':/散步|旅行|探索/.test(text)?'turn':/电影/.test(text)?'sway':'idle'}
+ let text=e.title+' '+a.action+' '+b.action,key=/吃|喝|料理|咖啡/.test(text)?'satisfied':/学习|研究|论文|古琴|读书|地图|布置|照片/.test(text)?'focused':/电影|游戏|玩耍|庆祝/.test(text)?'excited':/散步|旅行|探索/.test(text)?'joy':'content';
+ return {e,key,motion:/吃|喝|料理|咖啡/.test(text)?'munch':/学习|研究|论文|古琴|读书|地图|布置|照片/.test(text)?'think':/游戏|玩耍|庆祝/.test(text)?'hop':/散步|旅行|探索/.test(text)?'turn':/电影/.test(text)?'sway':'idle'}
 }
 function coupleTogetherTick(h,weekday){
  let [a,b]=couple();if(!a||!b)return;
@@ -399,7 +444,7 @@ function coupleTogetherTick(h,weekday){
  if(s.count>=2||S.minute<s.next||S.minute%30!==0||coupleState().active||catLife().active)return;
  if(weekday?(h<18.3||h>=21.5):(h<9||h>=21.5))return;
  if([a,b].some(p=>eventOf(p)||!['castle','park','market','cafe'].includes(p.location)||p.energy<36||p.hunger<26||/睡觉|下班|上课|工作|通勤/.test(p.action)))return;
- let keys=h>=18&&h<20?['meal','meal','cook','movie','game','cafe']:h>=11&&h<13?['meal','cook','cafe']:['stroll','cafe','shopping','movie','game','cook','qin'];
+ let keys=h>=18&&h<20?['meal','meal','cook','movie','game','cafe','cake','read','share']:h>=11&&h<13?['meal','cook','cafe','dessert']:['stroll','cafe','shopping','movie','game','cook','qin','smallMap','furniture','photos','read','share','dessert','cake'];
  if(coffeeReady(b,h)&&coffeeReady(a,h))keys.push('cafe','cafe');else keys=keys.filter(k=>k!=='cafe');if(s.last&&keys.some(k=>k!==s.last))keys=keys.filter(k=>k!==s.last);
  let env=environment(S.minute,'community');if(['downpour','thunderstorm','heavy-snow'].includes(env.weather))keys=keys.filter(k=>k!=='stroll'&&k!=='shopping');
  let key=pick(keys),p=localActivities[key],duration=Math.min(p.duration,90);
