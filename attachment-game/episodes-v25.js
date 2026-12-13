@@ -135,9 +135,9 @@ const V25_EPISODES={
       "温かい飲み物を持っていくね。自分のペースで勉強して。"
     ],
     [
-      "今天不打扰你，考完再约。",
-      "I'll leave you to study. Let's meet after the exam.",
-      "今日は邪魔しない。試験が終わったら会おう。"
+      "今天见一小会儿就好，剩下的时间留给你复习。",
+      "Let's just meet briefly today so you have time to study.",
+      "今日は少しだけ会って、あとは勉強の時間にしよう。"
     ],
     [
       "你复习得也太慢了。",
@@ -150,9 +150,9 @@ const V25_EPISODES={
       "「よかった。コーヒーはもう冷めてた」"
     ],
     [
-      "“考完我要睡一整天！”",
-      "“I'll sleep all day when it's over!”",
-      "「終わったら一日中寝る！」"
+      "“好，稍微休息一下，等会儿再继续。”",
+      "“Okay, a little break and then I'll get back to studying.”",
+      "「うん、少し休憩してからまた勉強するね」"
     ],
     [
       "{p}把笔记往自己身边拉了一点。",
@@ -263,9 +263,9 @@ const V25_EPISODES={
       "無理しないで。昼寝できたらしてね。"
     ],
     [
-      "今晚改天再约，我也早点休息。",
-      "Let's postpone tonight. I'll rest early too.",
-      "今夜は別の日にしよう。私も早く休むね。"
+      "今天不用安排太多事，累了就早点休息。",
+      "Let's keep today light. Rest early if you're tired.",
+      "今日は予定を詰め込まず、疲れたら早めに休もう。"
     ],
     [
       "你昨晚怎么不好好睡？",
@@ -278,9 +278,9 @@ const V25_EPISODES={
       "「眠りたいのに眠れなくて……今日はゆっくりする」"
     ],
     [
-      "“嗯，明天再联系。晚安提前说了。”",
-      "“Okay, tomorrow. An early goodnight.”",
-      "「うん、また明日。先におやすみ」"
+      "“嗯，今天慢慢来，晚上早点睡。”",
+      "“Okay, let's take it easy today and get an early night.”",
+      "「うん、今日はゆっくり過ごして、夜は早めに寝よう」"
     ],
     [
       "{p}只回了一个省略号。",
@@ -319,103 +319,103 @@ const V25_EPISODES={
       "{p} is quiet on the phone for a few seconds.",
       "電話の向こうで数秒黙る。"
     ]
-  ]
-  ,"wallpaper": [
-  [
-    "前几天换的。看到你就会想起我们一起度过的时光。你介意的话，我也可以换掉。",
-    "A few days ago. Seeing you reminds me of our time together. If you're uncomfortable with it, I can change it.",
-    "数日前だよ。見ると一緒に過ごした時間を思い出すんだ。気になるなら変えるよ。"
   ],
-  [
-    "哈哈，被你发现了！我很喜欢这张照片。",
-    "Haha, you caught me! I really like this photo.",
-    "あ、見つかった！ この写真が好きなんだ。"
+  "wallpaper": [
+    [
+      "前几天换的。看到你就会想起我们一起度过的时光。你介意的话，我也可以换掉。",
+      "A few days ago. Seeing you reminds me of our time together. If you're uncomfortable with it, I can change it.",
+      "数日前だよ。見ると一緒に過ごした時間を思い出すんだ。気になるなら変えるよ。"
+    ],
+    [
+      "哈哈，被你发现了！我很喜欢这张照片。",
+      "Haha, you caught me! I really like this photo.",
+      "あ、見つかった！ この写真が好きなんだ。"
+    ],
+    [
+      "你也要把锁屏换成我的照片才行，不然就是没那么喜欢我。",
+      "You have to use my photo too, or you don't like me as much.",
+      "そっちも私の写真にしてよ。じゃないと同じくらい好きじゃないってことだよ。"
+    ],
+    [
+      "{p}看着照片，轻轻笑了：“原来你会这样想起我啊。谢谢你也考虑我的感受。”",
+      "{p} looks at the photo and smiles softly. “So that's how you think of me. Thanks for caring how I feel, too.”",
+      "{p}は写真を見て微笑んだ。「そんなふうに思い出してくれるんだね。私の気持ちも考えてくれてありがとう」"
+    ],
+    [
+      "{p}忍不住笑了：“这张啊？我还记得那天。下次再拍一张好看的吧。”",
+      "{p} laughs. “That one? I remember that day. Let's take another nice photo sometime.”",
+      "{p}は思わず笑った。「この写真？ あの日覚えてるよ。今度またいい写真を撮ろうね」"
+    ],
+    [
+      "{p}的笑容慢慢收了起来：“我很高兴你喜欢这张照片，但我想自己决定手机上放什么。”",
+      "{p}'s smile fades. “I'm glad you like the photo, but I'd like to choose what's on my own phone.”",
+      "{p}の笑顔が少し消えた。「この写真が好きなのはうれしいけど、自分のスマホは自分で決めたいな」"
+    ]
   ],
-  [
-    "你也要把锁屏换成我的照片才行，不然就是没那么喜欢我。",
-    "You have to use my photo too, or you don't like me as much.",
-    "そっちも私の写真にしてよ。じゃないと同じくらい好きじゃないってことだよ。"
+  "daycare": [
+    [
+      "早呀！昨天过得怎么样？有没有什么有意思的事？",
+      "Morning! How was your day yesterday? Anything interesting happen?",
+      "おはよう！ 昨日はどうだった？ 何か面白いことあった？"
+    ],
+    [
+      "早呀！我昨天回家路上发现一家新面包店，下次带你去。",
+      "Morning! I found a new bakery on my way home yesterday. Let's go sometime.",
+      "おはよう！ 昨日帰り道で新しいパン屋を見つけたよ。今度一緒に行こう。"
+    ],
+    [
+      "昨晚怎么都没跟我说你在做什么？以后记得告诉我。",
+      "Why didn't you tell me what you were doing last night? Make sure you tell me next time.",
+      "昨日の夜、何をしてたか全然教えてくれなかったね。次からちゃんと教えてよ。"
+    ],
+    [
+      "“昨天挺平常的。回家时看见一只猫在窗台晒太阳，拍了张照片。发给你看看。”",
+      "“Pretty ordinary. I saw a cat sunning itself on a windowsill on my way home and took a photo. I'll send it.”",
+      "「普通だったよ。帰り道で窓辺の猫が日向ぼっこしてたから写真撮った。送るね」"
+    ],
+    [
+      "“好呀！下次试试。昨天我回家路上还看见一只晒太阳的猫呢。”",
+      "“Sounds good! Let's try it. I saw a cat sunning itself on my way home yesterday, too.”",
+      "「いいね！ 今度行こう。昨日は帰り道で日向ぼっこしてる猫も見かけたよ」"
+    ],
+    [
+      "“昨天只是有点忙……我不是每天都能把所有事情告诉你。”",
+      "“I was just a bit busy yesterday… I can't tell you everything every day.”",
+      "「昨日はちょっと忙しかっただけ……毎日全部話せるわけじゃないよ」"
+    ]
   ],
-  [
-    "{p}看着照片，轻轻笑了：“原来你会这样想起我啊。谢谢你也考虑我的感受。”",
-    "{p} looks at the photo and smiles softly. “So that's how you think of me. Thanks for caring how I feel, too.”",
-    "{p}は写真を見て微笑んだ。「そんなふうに思い出してくれるんだね。私の気持ちも考えてくれてありがとう」"
-  ],
-  [
-    "{p}忍不住笑了：“这张啊？我还记得那天。下次再拍一张好看的吧。”",
-    "{p} laughs. “That one? I remember that day. Let's take another nice photo sometime.”",
-    "{p}は思わず笑った。「この写真？ あの日覚えてるよ。今度またいい写真を撮ろうね」"
-  ],
-  [
-    "{p}的笑容慢慢收了起来：“我很高兴你喜欢这张照片，但我想自己决定手机上放什么。”",
-    "{p}'s smile fades. “I'm glad you like the photo, but I'd like to choose what's on my own phone.”",
-    "{p}の笑顔が少し消えた。「この写真が好きなのはうれしいけど、自分のスマホは自分で決めたいな」"
-  ]
-]
-  ,"daycare": [
-  [
-    "早呀！昨天过得怎么样？有没有什么有意思的事？",
-    "Morning! How was your day yesterday? Anything interesting happen?",
-    "おはよう！ 昨日はどうだった？ 何か面白いことあった？"
-  ],
-  [
-    "早呀！我昨天回家路上发现一家新面包店，下次带你去。",
-    "Morning! I found a new bakery on my way home yesterday. Let's go sometime.",
-    "おはよう！ 昨日帰り道で新しいパン屋を見つけたよ。今度一緒に行こう。"
-  ],
-  [
-    "昨晚怎么都没跟我说你在做什么？以后记得告诉我。",
-    "Why didn't you tell me what you were doing last night? Make sure you tell me next time.",
-    "昨日の夜、何をしてたか全然教えてくれなかったね。次からちゃんと教えてよ。"
-  ],
-  [
-    "“昨天挺平常的。回家时看见一只猫在窗台晒太阳，拍了张照片。发给你看看。”",
-    "“Pretty ordinary. I saw a cat sunning itself on a windowsill on my way home and took a photo. I'll send it.”",
-    "「普通だったよ。帰り道で窓辺の猫が日向ぼっこしてたから写真撮った。送るね」"
-  ],
-  [
-    "“好呀！下次试试。昨天我回家路上还看见一只晒太阳的猫呢。”",
-    "“Sounds good! Let's try it. I saw a cat sunning itself on my way home yesterday, too.”",
-    "「いいね！ 今度行こう。昨日は帰り道で日向ぼっこしてる猫も見かけたよ」"
-  ],
-  [
-    "“昨天只是有点忙……我不是每天都能把所有事情告诉你。”",
-    "“I was just a bit busy yesterday… I can't tell you everything every day.”",
-    "「昨日はちょっと忙しかっただけ……毎日全部話せるわけじゃないよ」"
-  ]
-],
   "jealousy": [
-  [
-    "刚才那条消息让我有点不安。我不知道发生了什么，你愿意跟我说说吗？",
-    "That message made me a little uneasy. I don't know what happened. Would you tell me about it?",
-    "さっきの通知が少し気になった。何があったか分からないから、話してくれる？"
-  ],
-  [
-    "我现在有点乱，想先冷静一下。等会儿我们再聊那条消息，可以吗？",
-    "I'm a bit unsettled. I'd like a moment to calm down. Could we talk about the message later?",
-    "今ちょっと気持ちが乱れてる。少し落ち着いてから、あの通知について話してもいい？"
-  ],
-  [
-    "你是不是有别人了？把手机给我看，不然我怎么相信你？",
-    "Are you seeing someone else? Show me your phone, or how can I trust you?",
-    "ほかに好きな人がいるの？ スマホを見せてよ。じゃないと信じられない。"
-  ],
-  [
-    "“那是昨天一起准备活动的朋友，发消息一向喜欢加爱心。我知道那句话看起来会让人误会。我们可以聊聊彼此觉得合适的交往边界。”",
-    "“That's a friend I was preparing an event with yesterday. They often use hearts in messages. I understand why it looked ambiguous. We can talk about what boundaries feel right to both of us.”",
-    "「昨日イベントの準備を一緒にした友達だよ。普段からハートを使う人なんだ。紛らわしく見えるのは分かる。お互いにどんな距離感なら納得できるか話そう」"
-  ],
-  [
-    "“好，我们先喝点东西。等你准备好了，我愿意告诉你。” 晚些时候，你们重新聊起这件事。恋人解释那是一起准备活动的朋友，你们也谈了彼此能接受的交往边界。",
-    "“Okay, let's have our drinks first. I'll tell you when you're ready.” Later, you return to the conversation. Your partner explains that the message came from a friend preparing an event, and you discuss mutually acceptable boundaries.",
-    "「うん、まず飲み物を飲もう。気持ちが整ったら話すよ」その後、改めて話し合う。恋人はイベントの準備を一緒にした友達だと説明し、お互いに納得できる境界線についても話した。"
-  ],
-  [
-    "“我可以解释那条消息，但我不想被当作犯人审问。手机里还有朋友的隐私。” 对话暂时停住，误会没有解决。",
-    "“I can explain the message, but I don't want to be interrogated like I've done something wrong. My phone also contains my friends' private messages.” The conversation stops without resolving the misunderstanding.",
-    "「説明はできるけど、犯人みたいに問い詰められたくない。友達のプライバシーもあるから」会話は止まり、誤解は解けなかった。"
+    [
+      "刚才那条消息让我有点不安。那位朋友是谁？你们是约了什么事吗？",
+      "That message made me a little uneasy. Who's that friend, and what were you planning to meet for?",
+      "さっきの通知が少し気になった。あの友達は誰？何か会う予定があるの？"
+    ],
+    [
+      "我现在有点乱，想先冷静一下。等会儿我们再聊那条消息，可以吗？",
+      "I'm a bit unsettled. I'd like a moment to calm down. Could we talk about the message later?",
+      "今ちょっと気持ちが乱れてる。少し落ち着いてから、あの通知について話してもいい？"
+    ],
+    [
+      "你是不是有别人了？把手机给我看，不然我怎么相信你？",
+      "Are you seeing someone else? Show me your phone, or how can I trust you?",
+      "ほかに好きな人がいるの？ スマホを見せてよ。じゃないと信じられない。"
+    ],
+    [
+      "“那是昨天一起准备活动的朋友，发消息一向喜欢加爱心。我知道那句话看起来会让人误会。我们可以聊聊彼此觉得合适的交往边界。”",
+      "“That's a friend I was preparing an event with yesterday. They often use hearts in messages. I understand why it looked ambiguous. We can talk about what boundaries feel right to both of us.”",
+      "「昨日イベントの準備を一緒にした友達だよ。普段からハートを使う人なんだ。紛らわしく見えるのは分かる。お互いにどんな距離感なら納得できるか話そう」"
+    ],
+    [
+      "“好，我们先喝点东西。等你准备好了，我愿意告诉你。” 晚些时候，你们重新聊起这件事。恋人解释那是一起准备活动的朋友，你们也谈了彼此能接受的交往边界。",
+      "“Okay, let's have our drinks first. I'll tell you when you're ready.” Later, you return to the conversation. Your partner explains that the message came from a friend preparing an event, and you discuss mutually acceptable boundaries.",
+      "「うん、まず飲み物を飲もう。気持ちが整ったら話すよ」その後、改めて話し合う。恋人はイベントの準備を一緒にした友達だと説明し、お互いに納得できる境界線についても話した。"
+    ],
+    [
+      "“我可以解释那条消息，但我不想被当作犯人审问。手机里还有朋友的隐私。” 对话暂时停住，误会没有解决。",
+      "“I can explain the message, but I don't want to be interrogated like I've done something wrong. My phone also contains my friends' private messages.” The conversation stops without resolving the misunderstanding.",
+      "「説明はできるけど、犯人みたいに問い詰められたくない。友達のプライバシーもあるから」会話は止まり、誤解は解けなかった。"
+    ]
   ]
-]
 };
 const V28_CARE_LOW=[
   [
