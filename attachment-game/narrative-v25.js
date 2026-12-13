@@ -32,23 +32,40 @@ const add=(a,x)=>{if(!a.includes(x))a.push(x)};
 const known=(st,i)=>add(st.known,i);
 const join=(a,b)=>a.map((x,i)=>x+" "+b[i]);
 const quote=(a,b)=>a.map((x,i)=>x.replace("%s",b[i]));
+const topics={1:L("那次迟到","the late arrival","遅刻した日"),6:L("那次桥边的谈话","our conversation by the bridge","橋辺での話"),11:L("独处的时间","our time apart","一人の時間"),13:L("鱼灯破损","the broken lantern","魚灯が破れた日"),15:L("临时改计划","the changed plans","予定を変えた日"),17:L("那份礼物","the gift","あの贈り物"),20:L("个人计划","our own plans","個人の計画"),26:L("没说完的话","the unfinished conversation","言いかけた話")};
+const habitLines=[
+ L("“周末的早晨别太早叫我，我总想赖一会儿床。”","“Don't wake me too early on weekends. I love sleeping in.”","「週末の朝は早く起こさないで。つい寝坊したくなる」"),
+ L("“甜食店经过一次，我就记住了。”","“I remember every sweets shop I pass.”","「甘いもののお店は一度通ると覚えちゃう」"),
+ L("“说好啊，找路不一定能靠我。我经常迷路。”","“Fair warning: I get lost a lot.”","「道案内は期待しないでね。よく迷うから」"),
+ L("“我总想给走过的地方留个小纪念。”","“I like a little souvenir from places I visit.”","「行った場所の小さな記念が好き」"),
+ L("“我总忍不住把好看的东西拍下来。”","“I can't resist photographing pretty things.”","「きれいなものはつい写真に撮っちゃう」"),
+ L("“我习惯先看一下日历，不然心里没底。”","“I like checking the calendar first.”","「先にカレンダーを見るのが習慣なんだ」"),
+ L("“出门总有一种忘了东西的感觉。”","“I always feel like I've forgotten something.”","「出かける時、いつも何か忘れた気がする」")
+];
 function scene(s,d=s.day){
  const st=s.story;if(!st)return null;
  if(s.history[d]?.narrativeScene)return s.history[d].narrativeScene;
  const base=s.moments[d]?V25_WEEKLY[s.moments[d].id]:V25_DAILY[d];if(!base)return null;
  let body=base.body.slice(),choices=base.choices.map(x=>[x[0],x[1].slice(),x[2].slice()]);
+ if(d===2)choices[2][2]=join(choices[2][2],quote(L("恋人说，自己很喜欢%s。","Your partner says they especially like %s.","恋人は「%s」が特に好きだと話す。"),traits[4][st.traits[4]]));
+ if(d===4)choices[1][2]=join(choices[1][2],quote(L("“我最近特别喜欢%s。”","“Lately I've really enjoyed %s.”","「最近は%sが特に好き」"),traits[1][st.traits[1]]));
  if(d===5)body=join(body,rain[st.traits[0]]);
+ if(d===6&&st.unresolved.includes(1))body=join(body,L("“那天迟到的事，我想再讲讲。”","“I'd like to talk again about the day I was late.”","「遅刻した日のこと、もう一度話したい」"));
+ if(d===20&&st.unresolved.includes(11))body=join(body,L("“上次独处时间的事，我们也没谈完。”","“We didn't finish talking about time apart either.”","「この前の一人の時間の話も、まだ途中だったね」"));
+ if(d===25)choices=choices.map(x=>[x[0],x[1],join(x[2],L("临走时，恋人问明天下午能否在长椅见面。你们约好了时间。","Before leaving, your partner asks about meeting at the bench tomorrow afternoon. You agree on a time.","帰り際、明日の午後にベンチで会おうと誘われ、時間を決めた。"))]);
  if(d===7&&st.choices[1]===0)body=join(body,L("来工坊前收到消息：公交车堵了，可能晚十分钟。这次提前告诉你啦。","Before the workshop, a text: traffic again, ten minutes late. Telling you early this time!","工房に来る前に連絡が来た。渋滞で十分遅れる。今回は早めに伝えるね。"));
  if(d===15&&st.choices[1]===0)body=join(body,L("“上次答应过你，有变化要早点说。”","“I promised to tell you early if things change.”","「変更があったら早く言うって約束したもんね」"));
  if(d===15&&st.choices[1]===2)body=join(body,L("“你先别生气，我确认了就告诉你。”","“Please don't be angry. I'll tell you once I know.”","「怒らないで。分かったら伝えるね」"));
  if(d===9&&st.food!==null)body=join(body,st.food===2?L("“你上次说更喜欢热汤，我就记住了。”","“You said you preferred soup. I remembered.”","「スープのほうが好きって言ってたから覚えてた」"):L("袋子里还放着一小盒草莓。","A small box of strawberries is in the bag too.","袋には小さないちごのパックも入っていた。"));
  if(d===18)body=join(body,quote(L("纸上的第一行写着：%s。","The first line reads: %s.","一行目には「%s」と書いてある。"),traits[3][st.traits[3]]));
+ if(d===19)body=join(body,habitLines[st.traits[2]]);
  if(d===19&&st.interest==="photo")body=join(body,L("“我看到一个摄影展，想起你说想拍照。”","“I saw a photo exhibition and thought of you.”","「写真展を見つけて、撮影に行きたいって言ってたのを思い出した」"));
  if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
  if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
  if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
- if(d===26&&st.unresolved.length>=3&&seed(s,991)%3===0){body=join(body,L("前一天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。今天手机上终于出现一条未说完的消息。","Yesterday's agreed meeting time passed without {p} arriving or replying. Today an unfinished message finally appears.","昨日の約束の時間に{p}は現れず、連絡もなかった。今日、ようやく言いかけのメッセージが届く。"));}
- if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1),topics={1:L("那次迟到","the late arrival","遅刻した日"),11:L("独处的时间","our time apart","一人の時間"),13:L("鱼灯破损","the broken lantern","魚灯が破れた日"),15:L("临时改计划","the changed plans","予定を変えた日"),17:L("那份礼物","the gift","あの贈り物"),20:L("个人计划","our own plans","個人の計画"),26:L("没说完的话","the unfinished conversation","言いかけた話")};if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
+ if(d===26&&st.choices[25]!==undefined&&st.unresolved.length>=3&&seed(s,991)%3===0){body=join(body,L("前一天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。今天手机上终于出现一条未说完的消息。","Yesterday's agreed meeting time passed without {p} arriving or replying. Today an unfinished message finally appears.","昨日の約束の時間に{p}は現れず、連絡もなかった。今日、ようやく言いかけのメッセージが届く。"));}
+ if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
+ if(d===23&&st.food===1)body=join(body,L("纸袋旁还放着一小盒草莓。","A little box of strawberries sits beside the bag.","紙袋の隣に小さないちごの箱もある。"));
  if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&seed(s,992)%2===0){
   body=L("你带着鱼灯来到告白的长椅。约定的时间过去了，手机仍然没有新消息。你决定先写下自己的想法，不再替对方猜测。","You bring the lantern to the confession bench. The agreed time passes without a message. You decide to write down what you want, rather than guess for them.","魚灯を持って告白のベンチへ。約束の時間を過ぎても連絡はない。相手の気持ちを推測せず、自分の希望を書くことにした。");
   choices=choices.map(x=>[x[0],x[1],L("你写下这句话，把鱼灯收好。","You write it down and pack the lantern safely.","その言葉を書き、魚灯をしまう。")]);
@@ -63,15 +80,20 @@ function after(s,ctx,entry){
  if(mode===0){
   const h=s.history[d];h.narrativeScene=ctx.sc;st.choices[d]=i;
   const key=ctx.sc.choices[i][0],harm=key==="pressure"||key==="withdraw";
+  const beforeUnresolved=st.unresolved.slice();
   if(harm){st.hurt++;add(st.unresolved,d);}
-  if(key==="repair"&&st.unresolved.length){const old=st.unresolved.pop();add(st.repaired,old);}
+  // Resolve only a disagreement actually raised again in this scene.
+  let repairTopic=d===6&&beforeUnresolved.includes(1)?1:d===20&&beforeUnresolved.includes(11)?11:d===27&&topics[beforeUnresolved.at(-1)]?beforeUnresolved.at(-1):null;
+  if(d===15&&beforeUnresolved.includes(1)&&i===0)repairTopic=1;
+  if(key==="repair"&&repairTopic!==null){st.unresolved=st.unresolved.filter(x=>x!==repairTopic);add(st.repaired,repairTopic);}
+  if(d===13&&s.moments[d]?.route===0&&key==="repair")add(st.repaired,13);
   if([2,11,20,27].includes(d)&&!harm&&key==="soft")st.space++;
   if([4,7,18,20].includes(d)&&!harm&&["growth","esteem","depend"].includes(key))st.growth++;
   if(d===0)add(st.collections,"lamp");
   if(d===1&&i===0){st.promises++;add(st.mem,"early-message");}
-  if(d===2){known(st,4);if(i===0)add(st.collections,"handhold")}
+  if(d===2){if(i===2)known(st,4);if(i===0)add(st.collections,"handhold")}
   if(d===3){st.food=i;add(st.mem,"food")}
-  if(d===4)known(st,1);
+  if(d===4&&i===1)known(st,1);
   if(d===5)known(st,0);
   if(d===7&&st.choices[1]===0)add(st.recalls,"early-message");
   if(d===10)add(st.collections,"sun");
@@ -83,7 +105,7 @@ function after(s,ctx,entry){
   if(d===18)known(st,3);
   if(d===19)known(st,2);
   if(d===24)add(st.collections,"route17");
-  if(d===26&&st.unresolved.length>=3&&seed(s,991)%3===0)st.missed++;
+  if(d===26&&st.choices[25]!==undefined&&beforeUnresolved.length>=3&&seed(s,991)%3===0)st.missed++;
   if(d===29){st.future=i;st.absent=!!ctx.sc.absent;}
  }
  if(mode===4&&i>=0&&s.dates[d]?.accepted){if(i>=8&&i<18)add(st.plans,i);else add(st.collections,"date-"+i);}
@@ -144,8 +166,9 @@ function ending(s){const st=s.story,[u,a,v,t]=s.stats;
  if(st.hurt>=5&&recent>=3&&t<35)return 8;
  if(st.future===2||t<52||u<35)return t<26?6:5;
  if(st.unresolved.length>=3&&t<68)return 7;
- if(st.future===1&&t>=75&&u>=55&&st.unresolved.length<=1&&st.growth>=1)return 2;
- if(st.repaired.length>=2&&t>=52)return 3;
+ const trend=t-s.initial.satisfaction,partnerReady=t>=73&&u>=48&&st.unresolved.length<=1&&(a+v<=120||trend>=20);
+ if(st.future===1&&partnerReady&&st.growth>=1)return 2;
+ if(st.repaired.length>=1&&st.patched&&t>=52&&trend>=0)return 3;
  if(st.growth>=3&&t>=58)return 1;
  if(st.space>=2&&t>=58)return 4;
  return 0;
