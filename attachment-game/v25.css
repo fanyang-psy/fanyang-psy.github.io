@@ -71,3 +71,12 @@ body.playing main.vn-main .paper .v25-town,body.playing main.vn-main .paper .v25
 .guide-paged .intro-nav{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);margin-top:16px!important}
 .guide-reference .guide-page-content{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #ead6d3}
 @media(max-width:360px){.guide-paged .guide-metrics{grid-template-columns:1fr}.guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V26.9: dedicated night bedroom, separate from daytime atlas. */
+.stage.bedroom-night{background:#333e59!important;overflow:hidden}
+.bedroom-land{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bedroom-art{width:100%;height:100%;display:block;object-fit:cover}
+.bedroom-night .scene-light{background:transparent!important;animation:none!important}
+.bedroom-night .shade{background:linear-gradient(transparent 63%,#24243c80)!important}
+.bedroom-night .prop{display:none!important}
+.trait-settle-note{color:#795c86!important;font-size:13px!important;line-height:1.6;margin:10px 0!important}
