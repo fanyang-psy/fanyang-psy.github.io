@@ -1034,3 +1034,14 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 .santa-gift-list svg{display:block;width:50px;max-width:100%;margin:auto}
 .santa-gift-list small{font-size:.72rem;line-height:1.3;display:block}
 @media(prefers-reduced-motion:reduce){#map .visitor-party[data-animal="santa"]{transition:none!important}.santa-flight-trail i{animation:none!important}}
+
+
+/* V4.74: deliberately separated building footprints for every residential and campus map. */
+#map.landscape-world.residential .place{width:26%;height:18%;left:var(--place-x)!important}
+#map.landscape-world.campus-world .place{width:22%;height:18%;left:var(--place-x)!important}
+#map.landscape-world.residential .place>span,#map.landscape-world.campus-world .place>span{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-align:center}
+@media(max-width:600px){
+ #map.landscape-world.residential .place{width:26%;height:17%}
+ #map.landscape-world.campus-world .place{width:22%;height:17%}
+ #map.landscape-world.campus-world .place>span{font-size:clamp(9px,2.4vw,11px);padding:1px 2px}
+}
