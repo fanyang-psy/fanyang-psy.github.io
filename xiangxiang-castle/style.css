@@ -975,3 +975,9 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 /* V4.65: original + three transformation designs. */
 .morph-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:420px){.morph-gallery{gap:4px}.morph-choice{padding:3px}.morph-choice small{font-size:10px}}
+
+
+/* V4.67: double the umbrella width, retaining the handle near the character's side. */
+#map .sprite.resident-sprite > .character-umbrella{width:116%;left:-59%;right:auto;top:-19%;transform:rotate(-13deg);transform-origin:48% 85%}
+#map.kayo-world .resident-sprite[data-outdoors="true"] > .character-umbrella{width:132%;left:-67%;right:auto;top:-30%;transform:rotate(-13deg)}
+#map .sprite.resident-sprite:has(.character-umbrella) .sprite-bubble{z-index:6}
