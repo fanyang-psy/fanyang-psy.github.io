@@ -675,16 +675,16 @@ const V25_WEEKLY=[
         ]
       ],
       [
-        "pressure",
+        "withdraw",
         [
-          "事情都过去了，还提什么？",
-          "It's over. Why bring it up?",
-          "もう過ぎたことなのに、なぜ？"
+          "过去的事就不要再提了。我不想谈。",
+          "It's in the past. I don't want to talk about it.",
+          "もう過ぎたことだよ。その話はしたくない。"
         ],
         [
-          "{p}把话收了回去。",
-          "{p} takes the words back.",
-          "言葉を飲み込む。"
+          "{p}把话收了回去。你们换了话题，但那个问题并没有解决。",
+          "{p} stops talking. You change the subject, but the issue remains unresolved.",
+          "言葉を飲み込む。話題は変わったが、問題は解決していない。"
         ]
       ]
     ]
