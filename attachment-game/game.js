@@ -546,7 +546,7 @@ function endingFeedback(){
 }
 function game(){
   if(intro>=0)return introPanel();
-  if(beat)return beatPage();
+  if(beat)return Cinematic27.context()+beatPage();
   if(s.phase===2){
     const index=Game.ending(s),ends=s.cfg.finale270?Narrative25.sixEndings:s.cfg.rules>=10?Narrative25.endings:s.cfg.rules>=8?NEW_ENDINGS:ENDINGS,[name,desc]=ends[index],found=s.cfg.finale270?sixUnlocked:s.cfg.rules>=10?v25Unlocked:s.cfg.rules>=8?newUnlocked:unlocked;
     return `<div class="final"><div class="tag">${t("end")} · ${String(index+1).padStart(2,"0")}</div>
@@ -560,7 +560,7 @@ function game(){
   const info=s.load>=55?"busy":s.load>=33?"normal":"calm";
   return `<div class="tracker"><b>${day(s.day)} / 30</b><span>${s.aware?"✧ "+t("ready")+" · ":""}${t(info)}</span></div>
     <div class="track">${Array.from({length:30},(_,i)=>`<i class="${s.day>=i?"on":""}"></i>`).join("")}</div>
-    ${s.phase===1?evening():s.phase>=4?extraPage():eventPage()}`;
+    ${Cinematic27.context()}${s.phase===1?evening():s.phase>=4?extraPage():eventPage()}`;
 }
 function render(scroll=false){
   document.documentElement.lang=["zh-CN","en","ja"][l];
@@ -669,7 +669,7 @@ function play(turn){
   turns.push(turn);
   if(mode===0&&i===-1&&s.history[d]?.skipped){beat=null;sync();render(true);return}
   if(s.cfg.rules>=10&&s.phase===2&&mode===1){beat=null;sync();Music.play("end");render(true);return}
-  if(s.cfg.rules>=11&&(mode===4&&i===-1&&!m||mode===1&&i==="sleep")){beat=null;sync();Music.play("next");render(true);return}
+  if(s.cfg.rules>=11&&(mode===4&&i===-1&&!m||mode===1&&i==="sleep"&&!(s.cfg.context272&&record.delta.partner.slice(1).some(n=>n!==0)))){beat=null;sync();Music.play("next");render(true);return}
   const ds=[...record.delta.partner.map(n=>n??0),record.delta.satisfaction];
   beat={day:d,mode,i,action:i,record,reaction:mode===0?s.history[d].reaction:"",mood:["pressure","withdraw","hide"].includes(k)||ds[3]<0?"tense":["safe","date","growth","repair","depend","full","celebrate","team","finish","esteem","reliable"].includes(k)||ds[3]>0?"warm":"think"};
   sync();Music.play(s.phase===2?"end":mode===1?"next":"choice");
@@ -726,7 +726,7 @@ function handle(e){
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,finale270:true,cutSeen270:[]});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,finale270:true,context272:true,cutSeen270:[]});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
