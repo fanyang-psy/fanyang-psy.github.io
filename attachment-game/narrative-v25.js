@@ -85,7 +85,7 @@ function scene(s,d=s.day){
 
  if(d===18){
   const plan=DREAM_DETAILS[st.traits[3]],w=plan.wish,z=plan.step;
-  body=L("下午，你们在咖啡馆休息。{p}翻开自己的笔记本，指给你看刚写下的几行字。 “我一直"+w[0]+"。想了好久，打算"+z[0]+"。你觉得怎么样？”","You are taking a break at a café. {p} opens a notebook and shows you a few new lines. “I've always wanted to "+w[1]+". I've been thinking about it for a while. I'd like to "+z[1]+". What do you think?”","午後、カフェで休んでいると、{p}がノートを開いて書いたばかりのページを見せた。「"+w[2]+"んだ。前から考えていて、"+z[2]+"つもり。どう思う？」");
+  body=L("下午，你们在咖啡馆休息。{p}翻开自己的笔记本，指给你看刚写下的几行字。 “我一直有个愿望，就是"+w[0]+"。最近想了很久，打算"+z[0]+"。你觉得怎么样？”","You are taking a break at a café. {p} opens a notebook and shows you a few new lines. “I've always wanted to "+w[1]+". I've been thinking about it for a while. I'd like to "+z[1]+". What do you think?”","午後、カフェで休んでいると、{p}がノートを開いて書いたばかりのページを見せた。「"+w[2]+"んだ。前から考えていて、"+z[2]+"つもり。どう思う？」");
   choices=[
    ["growth",L("听起来很不错啊！你为什么一直想做这件事？","That sounds great! What made you want to do it?","いいね！前からやりたいと思っていた理由、聞かせて？"),L("{p}说起最早产生这个想法的时候，越说越开心。 “原来跟你聊这个也挺开心的。”","{p} tells you how the idea began, growing more animated. “It's really nice getting to talk about this with you.”","{p}はきっかけを楽しそうに話す。「こういう話を聞いてもらえるの、うれしいな」")],
    ["esteem",L("你都开始想怎么实现了，真不错。先试试周末的计划吧，我支持你。","You've already thought about how to start. Give your weekend plan a try. I'm rooting for you.","もうどう始めるか考えてるんだね。週末、まず試してみたら？応援してるよ。"),L("{p}笑了，把周末的安排记进手机。 “好，先试试看。到时候再跟你讲。”","{p} smiles and notes the weekend plan on their phone. “Okay, I'll give it a try and tell you how it goes.”","{p}は笑って週末の予定をスマホに入れた。「うん、まずやってみる。あとで話すね」")],
@@ -97,9 +97,9 @@ function scene(s,d=s.day){
   const lead=seen?L("前两天，{p}跟你聊过自己的愿望。今天，你们坐在咖啡馆，准备商量接下来几个周末怎么过。","Two days ago, {p} told you about a dream. Today, over coffee, you discuss the next few weekends.","二日前、{p}が自分の夢を話してくれた。今日はカフェでこれからの週末の予定を相談する。"):L("你们在咖啡馆商量接下来几个周末的安排。{p}说有一件自己的事想开始做。","Over coffee, you discuss the next few weekends. {p} mentions something personal they'd like to start.","カフェでこれからの週末の予定を相談していると、{p}が自分で始めたいことがあると話した。");
   const lines=[
    L("我想"+z[0]+"，可能会占掉半天。可是最近我们见面的时间本来就不多，我有点拿不准。你怎么想？","I'd like to "+z[1]+". It might take half a day, and we haven't had much time together lately. What do you think?",""+z[2]+"ことにしたいんだけど、半日くらいかかりそう。最近あまり会えてないし、どうしようかな。どう思う？"),
-   L("我的愿望是"+w[0]+"，这周末想先"+z[0]+"。不过我怕你会觉得我不愿意陪你。","I really want to "+w[1]+", so this weekend I'd like to "+z[1]+". I'm worried you might think I don't want to spend time with you.",""+w[2]+"から、今週末は"+z[2]+"つもり。でも、一緒にいたくないって思われないか心配なんだ。"),
-   L("周末我想先"+z[0]+"。具体要多久我还没弄清楚，不太想现在就把时间都定死。","This weekend I'd like to "+z[1]+". I'm not sure how long it will take and don't want to lock in every plan yet.","週末は"+z[2]+"つもり。どのくらい時間がかかるか分からないから、今全部決めるのはちょっと待ちたいな。"),
-   L("这个周末我想"+z[0]+"，大概会花半天。你也可以安排自己的事。我们剩下的时间怎么过比较好？","This weekend I'd like to "+z[1]+". It'll probably take half a day. You can make your own plans too. How should we spend the rest of the time?","今週末は"+z[2]+"つもりで、半日くらいかかりそう。そっちも自分の予定を入れていいよ。残りの時間はどう過ごそうか？")
+   L("我的愿望是"+w[0]+"，想先"+z[0]+"。不过我怕你会觉得我不愿意陪你。","I really want to "+w[1]+", so I'd like to "+z[1]+". I'm worried you might think I don't want to spend time with you.",""+w[2]+"から、今週末は"+z[2]+"つもり。でも、一緒にいたくないって思われないか心配なんだ。"),
+   L("我想"+z[0]+"。具体要多久我还没弄清楚，不太想现在就把时间都定死。","I'd like to "+z[1]+". I'm not sure how long it will take and don't want to lock in every plan yet.","週末は"+z[2]+"つもり。どのくらい時間がかかるか分からないから、今全部決めるのはちょっと待ちたいな。"),
+   L("我想"+z[0]+"，大概会花半天。你也可以安排自己的事。我们剩下的时间怎么过比较好？","I'd like to "+z[1]+". It'll probably take half a day. You can make your own plans too. How should we spend the rest of the time?","今週末は"+z[2]+"つもりで、半日くらいかかりそう。そっちも自分の予定を入れていいよ。残りの時間はどう過ごそうか？")
   ];
   body=join(lead,lines[route].map((x,i)=>["“"+x+"”","“"+x+"”","「"+x+"」"][i]));
   if(route===0)choices=[
