@@ -361,6 +361,20 @@ function splitScene(text){
   if(!m)return {before:text,speech:"",after:""};
   return {before:text.slice(0,m.index).trim(),speech:m[1]||m[2],after:text.slice(m.index+m[0].length).trim()};
 }
+function storyPassages(text,reaction=false,quotedSpeaker=true,escaped=false){
+ const name=esc(names()[1]),cls=reaction?"reaction":"narration",spoken=reaction?"spoken reaction":"spoken",safe=x=>escaped?x:esc(x);
+ if(!quotedSpeaker)return dialogue(t("narrator"),safe(text),cls);
+ const re=/“([^”]+)”|「([^」]+)」/g;let cursor=0,html="";
+ for(const match of text.matchAll(re)){
+  const before=text.slice(cursor,match.index).trim();
+  if(before)html+=dialogue(t("narrator"),safe(before),cls);
+  html+=dialogue(name,safe(match[1]||match[2]),spoken);
+  cursor=match.index+match[0].length;
+ }
+ const tail=text.slice(cursor).trim();
+ if(tail)html+=dialogue(t("narrator"),safe(tail),cls);
+ return html;
+}
 function dialogue(name,body,cls=""){return '<div class="vn-dialog '+cls+'"><div class="vn-speaker">'+name+'</div><p>'+body+'</p></div>'}
 function reveal(html,delay){return '<div class="reveal" data-reveal="'+delay+'" hidden>'+html+'</div>'}
 function ritual(){
@@ -376,8 +390,9 @@ function eventPage(){
   const ticker=s.phase===3,scene=ticker?EVENTS[s.cfg.days[s.day]]:Game.scene(s),split=splitScene(storyRaw(scene.body));
   const list=scene.choices.map(([k,caption],i)=>i===3&&!s.aware&&s.cfg.rules<10?"":button((ticker?"news:":"pick:")+i,'<span>'+storyTxt(caption)+'</span>'+icon("next"),"option")).join("");
   const authored=s.cfg.rules<10&&!ticker&&!(s.cfg.rules>=6&&DAILY[s.day])&&!(s.cfg.rules>=8&&(s.moments[s.day]||WEEKLY_FILL[s.day]))&&sceneLines[s.day],fallback=s.cfg.rules<10&&!ticker&&s.moments[s.day]?turnLines[s.moments[s.day].route]:null;
-  const main=authored?dialogue(t("narrator"),txt(scene.body),"narration"):split.before?dialogue(t("narrator"),esc(split.before),"narration"):"";
-  const speech=authored?dialogue(esc(names()[1]),txt(authored),"spoken"):split.speech?dialogue(esc(names()[1]),esc(split.speech),"spoken")+(split.after?'<p class="story-tail">'+esc(split.after)+'</p>':""):fallback?dialogue(esc(names()[1]),txt(fallback),"spoken"):"";
+  const complete=s.cfg.rules>=10,neighbor=ticker&&scene.title[0]==="新来的邻居";
+  const main=complete?storyPassages(storyRaw(scene.body),false,!neighbor):authored?dialogue(t("narrator"),txt(scene.body),"narration"):split.before?dialogue(t("narrator"),esc(split.before),"narration"):"";
+  const speech=complete?"":authored?dialogue(esc(names()[1]),txt(authored),"spoken"):split.speech?dialogue(esc(names()[1]),esc(split.speech),"spoken")+(split.after?'<p class="story-tail">'+esc(split.after)+'</p>':""):fallback?dialogue(esc(names()[1]),txt(fallback),"spoken"):"";
   let key=s.day+":"+s.phase,task=!ticker&&(s.cfg.rules>=10?s.day===0&&!s.cfg.fishReady:(s.day===0||!!s.moments[s.day])&&!ritualDone.has(key));
   const cues=[];
   if(s.cfg.rules<10&&s.history[s.day-1]&&!(s.cfg.rules>=7&&["recall","imagine","recallShare","imagineShare"].includes(s.history[s.day-1].action))){let p=past(s.history[s.day-1]);if(p)cues.push(p)}
@@ -458,6 +473,7 @@ function renderReaction(response,b){
  if(b.action==="recall"&&s.cfg.rules>=7){for(let d=b.day;d>=Math.max(0,b.day-6);d--){const date=s.dates?.[d];if(date?.accepted&&!date.twist){memory=txt(Game.dates[date.i].slice(3,6));break}}}else if(b.action==="recall"&&r?.accepted&&!r.twist)memory=txt(Game.dates[r.i].slice(3,6));
  else if(b.action==="recall"&&h?.delta?.[3]>0)memory=outcome(b.day);
  return dialogue(t("narrator"),(memory?memory+" · ":"")+response+(s.cfg.rules>=7&&["recall","imagine"].includes(b.action)?" "+t("reflectionNext"):""),"reaction")}
+ if(s.cfg.rules>=10)return storyPassages(response,true,!(b.mode===3&&EVENTS[s.cfg.days[b.day]]?.title[0]==="新来的邻居"),true);
  const x=splitScene(response);return (x.before?dialogue(t("narrator"),x.before,"reaction"):"")+(x.speech?dialogue(esc(names()[1]),x.speech,"spoken reaction"):"")+(x.after?'<p class="story-tail">'+x.after+'</p>':"")
 }
 function sharedReflectionPage(b){
