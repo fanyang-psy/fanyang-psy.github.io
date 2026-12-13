@@ -383,6 +383,38 @@ const V25_EPISODES={
     "“I was just a bit busy yesterday… I can't tell you everything every day.”",
     "「昨日はちょっと忙しかっただけ……毎日全部話せるわけじゃないよ」"
   ]
+],
+  "jealousy": [
+  [
+    "刚才那条消息让我有点不安。我不知道发生了什么，你愿意跟我说说吗？",
+    "That message made me a little uneasy. I don't know what happened. Would you tell me about it?",
+    "さっきの通知が少し気になった。何があったか分からないから、話してくれる？"
+  ],
+  [
+    "我现在有点乱，想先冷静一下。等会儿我们再聊那条消息，可以吗？",
+    "I'm a bit unsettled. I'd like a moment to calm down. Could we talk about the message later?",
+    "今ちょっと気持ちが乱れてる。少し落ち着いてから、あの通知について話してもいい？"
+  ],
+  [
+    "你是不是有别人了？把手机给我看，不然我怎么相信你？",
+    "Are you seeing someone else? Show me your phone, or how can I trust you?",
+    "ほかに好きな人がいるの？ スマホを見せてよ。じゃないと信じられない。"
+  ],
+  [
+    "“那是昨天一起准备活动的朋友，发消息一向喜欢加爱心。我知道那句话看起来会让人误会。我们可以聊聊彼此觉得合适的交往边界。”",
+    "“That's a friend I was preparing an event with yesterday. They often use hearts in messages. I understand why it looked ambiguous. We can talk about what boundaries feel right to both of us.”",
+    "「昨日イベントの準備を一緒にした友達だよ。普段からハートを使う人なんだ。紛らわしく見えるのは分かる。お互いにどんな距離感なら納得できるか話そう」"
+  ],
+  [
+    "“好，我们先喝点东西。等你准备好了，我愿意告诉你。” 你们约好晚些时候再聊。",
+    "“Okay, let's have our drinks first. I'll tell you when you're ready.” You agree to talk later.",
+    "「うん、まず飲み物を飲もう。気持ちが整ったら話すよ」あとで話す約束をした。"
+  ],
+  [
+    "“我可以解释那条消息，但我不想被当作犯人审问。手机里还有朋友的隐私。” 对话暂时停住，误会没有解决。",
+    "“I can explain the message, but I don't want to be interrogated like I've done something wrong. My phone also contains my friends' private messages.” The conversation stops without resolving the misunderstanding.",
+    "「説明はできるけど、犯人みたいに問い詰められたくない。友達のプライバシーもあるから」会話は止まり、誤解は解けなかった。"
+  ]
 ]
 };
 const V28_CARE_LOW=[
