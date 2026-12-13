@@ -352,4 +352,49 @@ const V25_EPISODES={
     "{p}の笑顔が少し消えた。「この写真が好きなのはうれしいけど、自分のスマホは自分で決めたいな」"
   ]
 ]
+  ,"daycare": [
+  [
+    "早呀！昨天过得怎么样？有没有什么有意思的事？",
+    "Morning! How was your day yesterday? Anything interesting happen?",
+    "おはよう！ 昨日はどうだった？ 何か面白いことあった？"
+  ],
+  [
+    "早呀！我昨天回家路上发现一家新面包店，下次带你去。",
+    "Morning! I found a new bakery on my way home yesterday. Let's go sometime.",
+    "おはよう！ 昨日帰り道で新しいパン屋を見つけたよ。今度一緒に行こう。"
+  ],
+  [
+    "昨晚怎么都没跟我说你在做什么？以后记得告诉我。",
+    "Why didn't you tell me what you were doing last night? Make sure you tell me next time.",
+    "昨日の夜、何をしてたか全然教えてくれなかったね。次からちゃんと教えてよ。"
+  ],
+  [
+    "“昨天挺平常的。回家时看见一只猫在窗台晒太阳，拍了张照片。发给你看看。”",
+    "“Pretty ordinary. I saw a cat sunning itself on a windowsill on my way home and took a photo. I'll send it.”",
+    "「普通だったよ。帰り道で窓辺の猫が日向ぼっこしてたから写真撮った。送るね」"
+  ],
+  [
+    "“好呀！下次试试。昨天我回家路上还看见一只晒太阳的猫呢。”",
+    "“Sounds good! Let's try it. I saw a cat sunning itself on my way home yesterday, too.”",
+    "「いいね！ 今度行こう。昨日は帰り道で日向ぼっこしてる猫も見かけたよ」"
+  ],
+  [
+    "“昨天只是有点忙……我不是每天都能把所有事情告诉你。”",
+    "“I was just a bit busy yesterday… I can't tell you everything every day.”",
+    "「昨日はちょっと忙しかっただけ……毎日全部話せるわけじゃないよ」"
+  ]
+]
 };
+const V28_CARE_LOW=[
+  [
+    "{p}隔了一会儿才回复：“你居然还记得问我昨天过得怎么样。其实没什么大事，就是忙完路过一家店，看到窗边有只猫。还拍了照片，想给你看看。”",
+    "After a moment, {p} replies: “You remembered to ask about yesterday. Nothing big happened, really. I passed a shop and saw a cat in the window. I took a photo; want to see?”",
+    "少しして{p}から返事が来た。「昨日のこと聞いてくれるんだ。大したことはないけど、帰り道のお店の窓に猫がいてね。写真撮ったから、見てみる？」"
+  ],
+  [
+    "“好呀，下次去。” {p}回了一个笑脸，没有再提起昨天的事。",
+    "“Sounds good, let's go sometime.” {p} sends a smile and doesn't mention yesterday.",
+    "「いいね、今度行こう」{p}は笑顔のスタンプを返し、昨日のことには触れなかった。"
+  ]
+];
+
