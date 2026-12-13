@@ -539,6 +539,7 @@ function sync(){
 }
 function play(turn){
   if(intro>=0)return;
+  if([1,4].includes(turn[0]))turn=[turn[0],turn[1],turn[2]??null,231];
   const [mode,i,m]=turn;const d=s.day;
   const sc=mode===0?Game.scene(s):mode===3?EVENTS[s.cfg.days[d]]:null;
   const k=sc?.choices[i]?.[0]||i;
