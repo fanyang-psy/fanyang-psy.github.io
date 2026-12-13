@@ -271,7 +271,7 @@ const GUIDE_PAGES=[
   ["第7、14、21、28天是关系转折点，剧情会随此前的相处经历而变化。","Days 7, 14, 21 and 28 are turning points shaped by your experiences together.","7・14・21・28日目は関係の節目。これまでの経験で展開が変わります。"]
  ],note:["恋人也有自己的安排、喜好和情绪，拒绝邀约不一定代表不喜欢你。","Your partner has plans, preferences and feelings of their own. Declining an invitation need not mean rejection.","恋人にも予定や好み、気持ちがあります。誘いを断ることは、嫌いという意味とは限りません。"]},
  {icon:"☾",title:["安全感，慢慢建立","Security grows over time","安心感は少しずつ育つ"],lines:[
-  ["一时的安心感会起伏，依恋焦虑和依恋回避通常需要多次有意义的经历才会慢慢改变。","Felt security fluctuates. Attachment anxiety and avoidance usually change slowly through repeated meaningful experiences.","一時的な安心感は変動します。愛着不安と回避は意味のある経験を重ねてゆっくり変化します。"],
+  ["一时的安心感会起伏；有意义的互动可能使依恋倾向小幅变化，长期改变还需要累积经验。","Felt security fluctuates. Meaningful interactions may shift attachment tendencies slightly; lasting changes require accumulated experience.","一時的な安心感は変動します。意味のあるやり取りで愛着傾向が少し変わることがあり、長期的な変化には経験の積み重ねが必要です。"],
   ["睡前可以写手账，也可邀请恋人回忆或想象安心的关系情境。恋人自愿参与时，可能短暂提升其安心感。","At night, journal or invite your partner to recall or imagine a secure relationship experience. Their voluntary participation may briefly boost felt security.","夜は手帳を書いたり、安心できる関係の記憶や未来を思い描くよう恋人を誘えます。本人が参加すると一時的な安心感が高まることがあります。"]
  ],note:["不需要每天练习，也不用强迫对方参与。","There is no need to practice daily or pressure your partner to join.","毎日行う必要も、参加を強いる必要もありません。"]},
  {icon:"♡",title:["写下属于你们的结局","Write your own ending","ふたりらしい結末へ"],lines:[
@@ -515,7 +515,7 @@ function paginateStory(){
      Array.from(n.children).filter(x=>x!==details&&x!==done).forEach(x=>body.append(x));
      if(!body.textContent.trim()){const p=document.createElement("p");p.textContent=t("quiet");body.append(p)}
      body.querySelector(".tag")?.remove();const title=document.createElement("h3");title.className="result-title";title.textContent=t("resultHeading");body.prepend(title);
-     if(beat&&!immersive){const compact=document.createElement("div");compact.className="doodle-deltas";compact.innerHTML=resultCards(beat.record);body.append(compact);if(s.cfg.traits269&&beat.mode===1&&beat.record.delta.partner.slice(1).some(n=>n!==0)){const note=document.createElement("p");note.className="trait-settle-note";note.textContent=Town25.tr("此前积累的关系经历，让恋人的依恋倾向发生了一点变化。","Accumulated relationship experiences have slightly shifted your partner’s attachment tendencies.","これまでの関係経験の積み重ねで、恋人の愛着傾向が少し変化しました。");body.append(note)}}
+     if(beat&&!immersive){const compact=document.createElement("div");compact.className="doodle-deltas";compact.innerHTML=resultCards(beat.record);body.append(compact);if(s.cfg.traits269&&beat.record.delta.partner.slice(1).some(n=>n!==0)){const note=document.createElement("p");note.className="trait-settle-note";note.textContent=beat.mode===1?storyRaw(["此前积累的关系经历，让恋人的依恋倾向发生了一点变化。","Accumulated relationship experiences have slightly shifted your partner’s attachment tendencies.","これまでの関係経験の積み重ねで、恋人の愛着傾向が少し変化しました。"]):storyRaw(["这次互动涉及自我价值或对彼此的信任，因此依恋倾向也有了小幅变化。","This interaction touched on self-worth or confidence in the relationship, so an attachment tendency shifted slightly.","今回のやり取りは自己価値や相手への信頼に関わり、愛着傾向も少し変化しました。"]);body.append(note)}}
      const controls=document.createElement("div");controls.className="result-controls";
      if(details)controls.innerHTML=button("pageInfo",t("pageResults"),"text-link");
      if(done)controls.append(done);body.append(controls);
@@ -738,8 +738,8 @@ function handle(e){
   if(["style","g","pg"].includes(k))c[k]=+x;
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
-  if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,finale270:true,context272:true,cutSeen270:[]});c={...s.cfg};sync()}
+  if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.traits274From)){s.cfg.traits274From=turns.length===0?0:s.day+1;sync();}c={...s.cfg}}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,cutSeen270:[]});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
