@@ -434,7 +434,7 @@ function extraBeat(b){
  const r=s.dates?.[b.day],d=r&&r.i>=0?Game.dates[r.i]:null,e=b.mode===5?Game.episode(s):null;
  let player="",partner="",narration="",ds=[0,0,0,0];
  if(b.mode===4){if(r.i<0){player=t("inviteSkip");partner=t("dateAnswer1")}else{player=dateLine(r.i);partner=dateSpeech(r);if(r.accepted)narration=txt(d.slice(r.twist?6:3,r.twist?9:6))}ds=r.delta}
- if(b.mode===5){player=episodeText(b.i);partner=s.cfg.rules>=10?txt(V25_EPISODES[e[0]][3+b.i]):t("epAnswer"+b.i);ds=s.episodes[b.day].delta;if(s.cfg.rules>=11&&e[0]==="cold")narration=Town25.tr("今天的约会取消了，恋人在家休息。","Today’s date is cancelled; your partner rests at home.","今日のデートは中止になり、恋人は家で休む。")}
+ if(b.mode===5){player=episodeText(b.i);partner=s.cfg.rules>=10?txt(e[0]==="daycare"&&s.episodes[b.day]?.careLow&&b.i<2?V28_CARE_LOW[b.i]:V25_EPISODES[e[0]][3+b.i]):t("epAnswer"+b.i);ds=s.episodes[b.day].delta;if(s.cfg.rules>=11&&e[0]==="cold")narration=Town25.tr("今天的约会取消了，恋人在家休息。","Today’s date is cancelled; your partner rests at home.","今日のデートは中止になり、恋人は家で休む。")}
  if(b.mode===6){player=dateChoice(r,b.i);partner=dateReaction(r,b.i);ds=r.replyDelta}
  return '<div class="vn-response">'+dialogue(esc(names()[0]),player,"spoken")+reveal(dialogue(esc(names()[1]),partner,"spoken reaction")+(narration?'<p class="story-tail">'+narration+'</p>':""),650)+reveal('<div class="afterglow"><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div>',1750)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
 }
@@ -720,7 +720,7 @@ function handle(e){
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
@@ -774,7 +774,7 @@ function updatePortraitMotion(){
  }else if(s){
   if(s.phase===1){mood="thinking";pose="relax";}
   else if(s.phase===6){mood="worried";pose="retreat";}
-  else if(s.phase===5){const e=Game.episode(s);mood=["achievement","wallpaper"].includes(e[0])?"happy":e[0]==="cold"||e[0]==="sleep"?"tired":"worried";pose=mood==="happy"?"open":mood==="tired"?"slouch":"lean";}
+  else if(s.phase===5){const e=Game.episode(s);mood=["achievement","wallpaper"].includes(e[0])?"happy":e[0]==="daycare"?"gentle":e[0]==="cold"||e[0]==="sleep"?"tired":"worried";pose=mood==="happy"?"open":mood==="tired"?"slouch":"lean";}
   else if(s.phase===3){mood=EVENTS[s.cfg.days[s.day]]?.val<0?"worried":"gentle";pose=mood==="worried"?"lean":"relax";}
   else if(s.phase===0){
    const title=Game.scene(s)?.title?.[0]||"";
