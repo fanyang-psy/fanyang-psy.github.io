@@ -251,9 +251,9 @@ const RESEARCH = [
       "けんかの翌日に仲直りすることもあれば、似た経験が重なるうちに相手を信頼できるか不安になることもあります。試験、仕事、家庭の変化も気持ちに影響し得ます。"
     ],
     "explain": [
-      "生活事件有时引起短期波动，有时与更持久的变化相关。游戏区分一时安心感和逐渐改变的依恋倾向，并让三次关键关系事件参考此前累积的状态。",
-      "Life events can accompany temporary fluctuations or more persistent changes. The game separates felt security from gradually changing attachment tendencies and uses accumulated experiences at three relationship milestones.",
-      "生活上の出来事は一時的な揺れにも、より長期的な変化にも関連し得ます。ゲームでは一時的な安心感と少しずつ変化する愛着の傾向を分け、三つの節目で過去の経験を考慮します。"
+      "生活事件有时引起短期波动，有时与更持久的变化相关。游戏区分一时的安心感和逐渐改变的依恋倾向，并让每周一次的关键关系事件参考此前累积的状态。",
+      "Life events can accompany temporary fluctuations or more persistent changes. The game separates felt security from gradually changing attachment tendencies and uses accumulated experiences at weekly relationship milestones.",
+      "生活上の出来事は一時的な揺れにも、より長期的な変化にも関連し得ます。ゲームでは一時的な安心感と少しずつ変化する愛着の傾向を分け、週ごとの節目で過去の経験を考慮します。"
     ],
     "caution": [
       "自然情境中的纵向关联不等同于随机实验的因果结论。30天的游戏节奏与分数幅度是设计参数，不是研究估计的真实变化速度。",
