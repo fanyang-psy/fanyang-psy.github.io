@@ -936,7 +936,7 @@ function renderPlaceScene(){
  let kayoPoints=sc.kayo?kayoAllocate(people,spot):null;if(sc.kayo)m.dataset.kayoCrowd=String(people.length>5);else delete m.dataset.kayoCrowd;
  people.forEach((p,i)=>{let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.type='button';node.className='sprite resident-sprite detail-resident';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
  if(sc.kayo){if(spot[0]==='bbq')animateKayoFun(node,p,kayoPoints.get(p.id),m,true);else animateSprite(node,kayoPoints.get(p.id),false,m);node.classList.toggle('kayo-speaking',spot[0]==='zoom'&&kayoState().phase===1&&p.name===kayoSpeaker())}else{node.style.left=(18+(i%4)*21)+'%';node.style.top=(73+Math.floor(i/4)*15)+'%'}node.style.setProperty('--motion-delay',sharedCoupleMoment(p)?'0s':(-i*.61)+'s');node.dataset.kind=p.kind;node.dataset.motion=motionFor(p);node.dataset.feeling=faceState(p);node.classList.toggle('selected',p.id===sel().id);
- node.dataset.outdoors=String(outdoor);let content='<div class="sprite-bubble">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+(sc.kayo&&spot[0]==='bbq'&&kayoFunFor(p)?'<img src="'+asset(p)+'" alt="">':characterPicture(p))+(sc.kayo&&spot[0]==='bbq'?kayoSkewer(p):'')+(outdoor?umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community')):'')+'<span>'+esc(p.name)+'</span>';if(node._content!==content){node.innerHTML=content;node._content=content}node.setAttribute('aria-label',p.name+' · '+activityText(p))});
+ node.dataset.outdoors=String(outdoor);let content='<div class="sprite-bubble">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+(sc.kayo&&spot[0]==='bbq'&&kayoFunFor(p)?'<img src="'+asset(p)+'" alt="">':characterPicture(p))+(sc.kayo&&spot[0]==='bbq'?(kayoSkewer(p)||kayoBBQOrdinaryProp(p)):'')+(outdoor?umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community')):'')+'<span>'+esc(p.name)+'</span>';if(node._content!==content){node.innerHTML=content;node._content=content}node.setAttribute('aria-label',p.name+' · '+activityText(p))});
  applyEnvironment(m,environment(S.minute,sc.city||sc.campus||'community'),!outdoor);
  if(sc.kayo){let label=m.querySelector('.kayo-dialogue');if(label){if(spot[0]==='zoom'&&kayoState().phase===1){let t=kayoTopic();let html='<b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small><div>'+esc(kayoSpeaker())+'：'+esc(kayoLine())+'</div>';if(label._content!==html){label.innerHTML=html;label._content=html}}else{let msg=spot[0]==='bbq'?(kayoState().phase===2&&kayoState().bbq?kayoFunLabel(kayoBBQFun()):'草地上的烧烤与休闲区'):spot[0]==='lounge'&&kayoState().phase===2&&!kayoState().bbq?'大家正在聚餐':spot[0]==='zoom'?'交流会暂未开始':'大家可以自由休息与住宿。';if(label._content!==msg){label.textContent=msg;label._content=msg}}}}
  m.querySelector('.detail-presence').textContent=pv.historical?'旅行回忆 · 场景预览':people.length?people.length+' 位角色在这里':'此刻没有角色在这里';
@@ -966,7 +966,7 @@ function renderMap(){
  let i=S.characters.indexOf(p),loc=sceneLocation(sc,p),sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0],to=sc.kayo?kayoPoints.get(p.id):{x:Math.max(7,Math.min(93,sp[2]+(i%3-1)*6)),y:groundY(Math.min(94,sp[3]+11+(i%2)*4))};
  let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.className='sprite resident-sprite';node.type='button';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
  node.classList.toggle('selected',p.id===c.id);
- node.dataset.outdoors=String(spotOutdoors(sc,sp));let content='<div class="sprite-bubble" aria-hidden="true">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+(sc.kayo&&kayoFunFor(p)?'<img src="'+asset(p)+'" alt="">':characterPicture(p))+(sc.kayo?kayoSkewer(p):'')+umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community'))+'<span>'+esc(p.name)+'</span>';
+ node.dataset.outdoors=String(spotOutdoors(sc,sp));let content='<div class="sprite-bubble" aria-hidden="true">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+(sc.kayo&&kayoFunFor(p)?'<img src="'+asset(p)+'" alt="">':characterPicture(p))+(sc.kayo?(kayoSkewer(p)||kayoBBQOrdinaryProp(p)):'')+umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community'))+'<span>'+esc(p.name)+'</span>';
  if(node._content!==content){node.innerHTML=content;node._content=content}
  node.setAttribute('aria-label',p.name+' · '+activityText(p));node.title=p.name+' · '+activityText(p);
  node.style.setProperty('--motion-delay',sharedCoupleMoment(p)?'0s':(-((i*0.73)%3))+'s');
@@ -1561,8 +1561,8 @@ function kayoFunLabel(f){return KAYO_BBQ_FUN.find(v=>v[0]===f?.kind)?.[1]||'大�
 function kayoSkewer(c){let f=kayoFunFor(c);if(!f||f.kind==='chase')return '';let i=f.members.indexOf(c.id),v=[['#a86b50','#db996e','#ae604b'],['#76a65e','#d6bc66','#92b66c'],['#d99762','#f0c77f','#b96f58'],['#dcb46e','#a5b96e','#c48453'],['#ae887b','#e6d3a2','#8eaa69'],['#da8268','#e7b775','#ca9662']][i%6];return '<svg class="bbq-skewer" viewBox="0 0 30 75" aria-hidden="true"><path d="M15 3v69" stroke="#9a7044" stroke-width="3" stroke-linecap="round"/>'+v.map((color,j)=>'<rect x="5" y="'+(10+j*15)+'" width="20" height="12" rx="'+(i%2?6:3)+'" fill="'+color+'" stroke="#795840" stroke-width="1.5"/>').join('')+'</svg>'}
 function kayoFunPoint(f,index,phase=0){let n=f.members.length,inner=n>9&&index>=Math.ceil(n*.65),outerCount=n>9?Math.ceil(n*.65):n,count=inner?n-outerCount:outerCount,j=inner?index-outerCount:index,angle=2*Math.PI*(j/Math.max(1,count)+phase+(inner?.075:0));let rx=inner?22:40,ry=inner?12:23;if(f.kind==='cheer')phase=0;return {x:50+rx*Math.cos(angle),y:67+ry*Math.sin(angle)}}
 function stopKayoFun(node){if(node._bbqMotion){node._bbqMotion.cancel();node._bbqMotion=null}if(node._bbqToken){node._bbqToken=null;node._target=null}delete node.dataset.bbqFun}
-function animateKayoFun(node,c,to,map,detail){let f=kayoFunFor(c);if(!f){stopKayoFun(node);animateSprite(node,to,false,map);return}
- node.dataset.bbqFun=f.kind;
+function animateKayoFun(node,c,to,map,detail){let f=kayoFunFor(c);if(!f){stopKayoFun(node);if(detail&&kayoAttend(c)&&c.kayoSpot==='bbq')node.dataset.bbqRole=c.kayoZone||'garden';else delete node.dataset.bbqRole;animateSprite(node,to,false,map);return}
+ delete node.dataset.bbqRole;node.dataset.bbqFun=f.kind;
  if(!detail){animateSprite(node,to,false,map);return}
  let idx=f.members.indexOf(c.id),token=f.start+':'+f.kind+':'+idx;
  if(node._bbqToken===token)return;
@@ -1574,17 +1574,49 @@ function animateKayoFun(node,c,to,map,detail){let f=kayoFunFor(c);if(!f){stopKay
  let key=f.start+':'+f.kind;if(map._bbqClockKey!==key){map._bbqClockKey=key;map._bbqClockStart=document.timeline?.currentTime}
  let a=node.animate(frames,{duration,iterations:Infinity,easing:'linear'});if(Number.isFinite(map._bbqClockStart))a.startTime=map._bbqClockStart;node._bbqMotion=a
 }
+// Ordinary barbecue: irregular gathering spots around the actual furniture.
+// Slots are interleaved so even a small gathering uses all three areas.
+const KAYO_BBQ_SPOTS=[
+ [14,40,'grill'],[64,39,'picnic'],[20,64,'garden'],
+ [29,41,'grill'],[79,40,'picnic'],[31,70,'garden'],
+ [7,31,'grill'],[91,30,'picnic'],[48,56,'garden'],
+ [35,33,'grill'],[56,28,'picnic'],[60,61,'garden'],
+ [20,28,'grill'],[72,21,'picnic'],[75,69,'garden'],
+ [86,20,'picnic'],[43,85,'garden'],[84,85,'garden']
+];
+function kayoBBQHash(value){let h=2166136261;for(let ch of String(value)){h=Math.imul(h^ch.codePointAt(0),16777619)}return h>>>0}
+function kayoBBQAssignments(k=kayoState()){
+ let ids=k.members.filter(id=>S.characters.some(c=>c.id===id&&kayoAttend(c)));
+ ids.sort((a,b)=>kayoBBQHash(k.start+':'+a)-kayoBBQHash(k.start+':'+b));
+ // Only one pair trades tasks at a time, rather than everybody moving together.
+ let steps=Math.max(0,Math.floor((S.minute-k.discussionEnd)/20));
+ if(ids.length>1)for(let step=1;step<=steps;step++){let h=kayoBBQHash(k.start+':swap:'+step),a=h%ids.length,b=(a+1+((h>>>8)%(ids.length-1)))%ids.length;for(let n=0;n<ids.length-1&&KAYO_BBQ_SPOTS[a][2]===KAYO_BBQ_SPOTS[b][2];n++)b=(b+1)%ids.length;[ids[a],ids[b]]=[ids[b],ids[a]]}
+ return new Map(ids.map((id,i)=>[id,{x:KAYO_BBQ_SPOTS[i][0],y:KAYO_BBQ_SPOTS[i][1],zone:KAYO_BBQ_SPOTS[i][2],slot:i}]))
+}
+function kayoBBQOrdinary(c){let k=kayoState(),p=kayoBBQAssignments(k).get(c.id);if(!p)return;c.kayoZone=p.zone;
+ let turn=Math.floor((S.minute-k.discussionEnd+(kayoBBQHash(c.id)%30))/30);
+ let acts=p.zone==='grill'?['烤肉串','翻动烤串','烤蔬菜','给烤肉刷酱']:p.zone==='picnic'?['吃烧烤','分享烧烤美食','取餐分给好友','喝饮料']:['和朋友聊天','拿着烤串聊天','吃烧烤','散步休息'];
+ c.action=acts[(Math.max(0,turn)+kayoIndex(c))%acts.length]
+}
+function kayoBBQOrdinaryProp(c){if(!kayoAttend(c)||c.kayoSpot!=='bbq'||kayoFunFor(c))return '';let action=c.action||'',i=kayoIndex(c),colors=['#b96d4f','#8eb167','#dda85d','#cf9472'];
+ if(/烤肉|烤蔬菜|翻动烤串/.test(action)&&c.kayoZone==='grill')return '<svg class="bbq-hand-prop bbq-tongs" viewBox="0 0 40 64" aria-hidden="true"><path d="M10 8Q8 34 19 58Q31 34 30 8" fill="none" stroke="#777d78" stroke-width="4" stroke-linecap="round"/><path d="M8 8l6 7M32 8l-6 7" stroke="#b8bdb5" stroke-width="5" stroke-linecap="round"/></svg>';
+ if(/刷酱/.test(action))return '<svg class="bbq-hand-prop bbq-brush" viewBox="0 0 36 64" aria-hidden="true"><path d="M18 29v29" stroke="#9a7044" stroke-width="5" stroke-linecap="round"/><rect x="9" y="8" width="18" height="23" rx="4" fill="#d3a366" stroke="#916c47" stroke-width="2"/><path d="M14 10v15m8-15v15" stroke="#a87942" stroke-width="2"/></svg>';
+ if(/喝饮料/.test(action))return '<svg class="bbq-hand-prop bbq-cup" viewBox="0 0 36 56" aria-hidden="true"><path d="M8 13h20l-3 35H11Z" fill="#e8c79a" stroke="#9d7956" stroke-width="2"/><path d="M21 17l5-12" stroke="#b96b67" stroke-width="3"/><path d="M7 13h22" stroke="#fff7df" stroke-width="4"/></svg>';
+ if(/吃烧烤|烤串聊天|取餐|分享烧烤/.test(action))return '<svg class="bbq-hand-prop bbq-snack" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 4v62" stroke="#9a7044" stroke-width="3"/>'+[0,1,2].map((j)=>'<rect x="5" y="'+(10+j*14)+'" width="20" height="11" rx="4" fill="'+colors[(i+j)%colors.length]+'" stroke="#8c624a" stroke-width="1.5"/>').join('')+'</svg>';
+ return ''
+}
 function kayoMeetingRoutine(c){
  let k=kayoState(),stage=k.phase,i=kayoIndex(c),elapsed=Math.max(0,S.minute-(stage===1?k.start:k.discussionEnd));
  c.location='kayo';c.kayoSpot=stage===1?'zoom':k.bbq?'bbq':'lounge';
  if(stage===1){c.kayoZone='meeting';c.action=c.name===kayoSpeaker()?'讨论研究想法':['听取研究报告','记录讨论要点','阅读心理学文献'][Math.floor((elapsed+i*10)/30)%3]}
  else if(k.bbq&&kayoFunFor(c)){c.kayoZone='garden';c.action=KAYO_BBQ_FUN.find(v=>v[0]===kayoFunFor(c).kind)[2]}
- else if(k.bbq){let r=Math.floor((elapsed+i*13)/20)%6;c.kayoZone=r<2?'grill':r<4?'picnic':'garden';c.action=r===0?'烤肉串':r===1?'烤蔬菜':r===2?'分享烧烤美食':r===3?'吃烧烤':'和朋友聊天'}
+ else if(k.bbq){kayoBBQOrdinary(c)}
  else{let r=Math.floor((elapsed+i*17)/30)%5;c.kayoZone=r<3?'dining':r===3?'sofa':'kitchen';c.action=r<3?'吃饭':r===3?'和朋友聊天':c.name==='猪一文'?'做饭':'准备点心'}
 }
 // Allocate unique positions across the entire scene, including activity zones.
 // The stable grid and individual plan serial avoid synchronous seat shuffling.
 function kayoAllocate(people,spot){
+ if(spot?.[0]==='bbq'&&kayoState().phase===2&&kayoState().bbq){let assigned=kayoBBQAssignments(),out=new Map(),used=new Set();for(let c of people){let p=assigned.get(c.id);if(p){out.set(c.id,p);used.add(p.slot)}}for(let c of people)if(!out.has(c.id)){let i=KAYO_BBQ_SPOTS.findIndex((p,j)=>!used.has(j));if(i>=0){let [x,y,zone]=KAYO_BBQ_SPOTS[i];out.set(c.id,{x,y,zone});used.add(i)}}return out}
  let slots=[],out=new Map(),used=new Set(),grid=(xs,ys,zone)=>{for(let y of ys)for(let x of xs)slots.push({x,y,zone})};
  if(!spot){grid([5,14,23,32,41],[groundY(39),groundY(48),groundY(57),groundY(66)],'zoom');grid([59,68,77,86,95],[groundY(39),groundY(48),groundY(57),groundY(66)],'lounge');grid([8,25,42,58,75,92],[groundY(75),groundY(85),groundY(95)],'bbq')}
  else if(spot[0]==='zoom')grid([9,25.4,41.8,58.2,74.6,91],[43,65,87],'meeting');
