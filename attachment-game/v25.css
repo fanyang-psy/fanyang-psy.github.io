@@ -47,3 +47,27 @@ body.playing main.vn-main .paper .v25-town,body.playing main.vn-main .paper .v25
 .v26-feedback-item h4 span{font-size:.8rem;margin-right:.3rem;opacity:.8}
 .v26-feedback-item p{font-size:.92rem;line-height:1.65;margin:0 0 .4rem;text-align:left}
 .v26-feedback-item small{display:block;font-size:.72rem;line-height:1.4;color:#80646d}
+
+/* V26.6: short, responsive onboarding pages. */
+.guide-paged .intro-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:#906675}
+.guide-progress{display:flex;gap:6px;margin:7px 0 16px}
+.guide-progress i{flex:1;height:4px;border-radius:10px;background:#e8d6d1}
+.guide-progress i.on{background:#bd748a}
+.guide-page-content{min-width:0;overflow-wrap:anywhere}
+.guide-emblem{margin:0 auto 8px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#f4dfe3;color:#a95f78;font-size:25px;line-height:1}
+.guide-paged .guide-page-content h2,.guide-reference .guide-page-content h2{text-align:center;margin:0 0 14px!important;color:#75485e;font-size:clamp(19px,4.5vw,25px)}
+.guide-line,.guide-lead{font-size:clamp(14px,3.8vw,16px)!important;line-height:1.65!important;color:#513e36!important;margin:0 0 11px!important}
+.guide-lead{text-align:center;font-size:13px!important}
+.guide-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 16px}
+.guide-steps div{display:grid;gap:4px;align-content:center;text-align:center;padding:8px 3px;border:1px solid #e5c7c9;border-radius:10px;background:#fffaf4;min-width:0}
+.guide-steps small{color:#b16f83;font-size:11px}
+.guide-steps b{color:#795563;font-size:clamp(11px,3vw,13px);line-height:1.4}
+.guide-note{border-left:3px solid #d5a1ae;background:#f8eae7;color:#78565a!important;padding:9px 12px;border-radius:0 9px 9px 0;line-height:1.65!important;font-size:13px!important;margin:13px 0 0!important}
+.guide-paged .guide-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guide-paged .guide-metrics .onboarding-score{padding:9px;gap:6px}
+.guide-paged .guide-metrics .metric-icon{flex-basis:20px;font-size:20px}
+.guide-paged .guide-metrics b{font-size:13px;line-height:1.4}
+.guide-paged .guide-metrics p{font-size:12px!important;line-height:1.5!important}
+.guide-paged .intro-nav{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);margin-top:16px!important}
+.guide-reference .guide-page-content{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #ead6d3}
+@media(max-width:360px){.guide-paged .guide-metrics{grid-template-columns:1fr}.guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
