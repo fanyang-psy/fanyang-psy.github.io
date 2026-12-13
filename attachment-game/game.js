@@ -608,7 +608,7 @@ function drawChart(){
 }
 function diary(){
  const titles={0:"scoreEvent",1:"scoreEvening",3:"news",4:"scoreDate",5:"episodeTitle",6:"scoreReply"};
- const entries=Array.from({length:s.day+1},(_,d)=>{
+ const entries=Story15.order(s.cfg).filter(d=>d<=s.day).map(d=>{
  const ledger=s.ledger.filter(r=>r.day===d);if(!ledger.length)return "";
  return '<details><summary>'+day(d)+'</summary>'+ledger.map(r=>'<details class="journal-event"><summary>'+t(titles[r.mode])+(r.mode===4&&r.i>=0?" · "+esc(Game.dates[r.i][l]):"")+'</summary>'+scorePanel(r.after,r.before)+(r.morning?'<details><summary>'+t("scoreMorning")+'</summary>'+scorePanel(r.morning.after,r.morning.before)+'</details>':"")+'</details>').join("")+'</details>'
  }).reverse().join("");
