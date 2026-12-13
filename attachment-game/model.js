@@ -27,13 +27,13 @@ const Game = (() => {
   const tier=x=>Math.min(4,Math.max(0,Math.floor(x/20))),active=s=>s.cfg.rules>=3,solo=s=>s.cfg.rules>=5;
   function roll(s,salt){let x=(s.cfg.luck.reduce((a,b,i)=>(Math.imul(a,31)+b+i)>>>0,17)+Math.imul(s.day+1,2654435761)+Math.imul(salt+1,2246822519))>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return ((x^(x>>>16))>>>0)/4294967296}
   function episode(s){const pool=episodes.slice();for(let i=pool.length-1;i>0;i--){const k=((s.cfg.luck[i]+100)*201+s.cfg.luck[29-i]+100)%(i+1);[pool[i],pool[k]]=[pool[k],pool[i]]}return pool[Math.floor(s.day/3)]}
-  function afterBulletin(s){s.phase=active(s)&&(s.day+1)%3===0&&!s.episodes[s.day]?5:0}
+  function afterBulletin(s){s.phase=active(s)&&(s.cfg.rules>=11?Psychology26.episodeDay(s):(s.day+1)%3===0)&&!s.episodes[s.day]?5:0}
   function init(c) {
     if(c.rules>=3){c={...c};if(c.rules>=5)c.p=0;else if(c.p===-1)c.p=Math.floor(Math.random()*4);if(c.q===-1)c.q=Math.floor(Math.random()*4);if(c.rules>=8)c.style=1;}
     const [a,v]=levels[c.p], stats=[0,a,v,50];
     stats[0]=base(stats);
     const luck=c.luck??Array.from({length:30},()=>Math.floor(Math.random()*201)-100);
-    const s={cfg:{...c,days:c.days??calendar(),luck},day:0,phase:0,stats,load:18,credit:[0,0],steady:0,primed:0,aware:false,due:false,history:[],news:{},lamp:-1,partner:levels[c.q].slice(),moments:{},life:{},mornings:[]};
+    const s={cfg:{...c,days:c.days??(c.rules>=11?Psychology26.calendar(luck):calendar()),luck},day:0,phase:0,stats,load:18,credit:[0,0],steady:0,primed:0,aware:false,due:false,history:[],news:{},lamp:-1,partner:levels[c.q].slice(),moments:{},life:{},mornings:[]};
     if(active(s)){s.dates={};s.episodes={};s.partner=s.partner.map((x,i)=>clamp(x+Math.round(luck[i]*.14)));s.partnerSecurity=base([0,...s.partner]);}
     if(solo(s)){
       // Single canonical vector: partner felt security, abandonment anxiety,
@@ -41,6 +41,7 @@ const Game = (() => {
       s.stats=[s.partnerSecurity,...s.partner,50];delete s.partner;delete s.partnerSecurity;
       Object.defineProperties(s,{partner:{get:()=>s.stats.slice(1,3)},partnerSecurity:{get:()=>s.stats[0]}});
     }
+    if(c.rules>=11)Psychology26.init(s);
     experience(s);
     s.ledger=[];s.initial=snapshot(s);
     if(c.rules>=10)Narrative25.init(s);
@@ -54,13 +55,13 @@ const Game = (() => {
     const sensitivity=(a*.56+v*.44)/100;
     // The weekly study concerns mindfulness. This connection to felt security
     // is a game rule, not an estimated day-level slope or variance.
-    const settling=1-.48*s.day/29;
+    const settling=s.cfg.rules>=11?1:1-.48*s.day/29;
     const strength=3+sensitivity*8*settling;
     const burden=Math.max(0,s.load-36)/14*sensitivity*settling;
     const drift=s.cfg.luck[s.day]/100*strength-burden+(s.cfg.rules<7&&s.aware?1:0);
     s.stats[0]=clamp(before+drift);
     s.mornings.push(s.stats[0]-before);
-    if(shocks[s.day]){
+    if(s.cfg.rules<11&&shocks[s.day]){
       const at=s.stats[0];
       s.stats[0]=clamp(at+(s.cfg.rules>=2&&shocks[s.day]<0?shocks[s.day]*threatGain(a):shocks[s.day]));
       s.life[s.day]=s.stats[0]-at;
@@ -86,6 +87,7 @@ const Game = (() => {
   23:[0,["esteem",["“你也帮了好多忙。我特别喜欢你想出的那些点子。”","“You contributed so much. I especially loved the ideas you came up with.”","「あなたもたくさん力を貸してくれたね。考えたアイデアが本当に好き」"],["{p}低头笑了，在纪念册空白处画了一条小鱼。“那我也给自己留个签名。”","{p} smiles and sketches a fish in the margin. “Then I’ll leave my own signature too.”","{p}は照れ笑いして、余白に小魚を描く。「じゃあ、自分のサインも残そう」"]]]
 };
 const scene=(s,d=s.day)=>{
+  if(s.cfg.rules>=11)return Psychology26.decorate(s,d,Narrative25.scene(s,d));
   if(s.cfg.rules>=10)return Narrative25.scene(s,d);
   if(s.cfg.rules>=8){if(s.moments[d])return WEEKLY[s.moments[d].id];if(WEEKLY_FILL[d])return WEEKLY_FILL[d];}
   if(s.cfg.rules>=6&&DAILY[d])return DAILY[d];
@@ -94,11 +96,12 @@ const scene=(s,d=s.day)=>{
   const [i,choice]=additions[d],choices=original.choices.slice();choices[i]=choice;return {...original,choices};
 };
   function clue(s) {
-    if(![4,12].includes(s.day)||s.stats[2]<50)return "";
+    if(s.cfg.rules>=11||![4,12].includes(s.day)||s.stats[2]<50)return "";
     return s.load>=55?"stuck":"shift";
   }
   function strain(day) {return [3,7,10,12].includes(day)}
   function partnerPractice(s,self,trust){
+    if(s.cfg.rules>=11){Psychology26.evidence(s,self,trust);return;}
     if(solo(s)){const credits=s.partnerCredit||(s.partnerCredit=[0,0]);[self,trust].forEach((n,i)=>{credits[i]+=n;while(Math.abs(credits[i])>=3){const sign=Math.sign(credits[i]);s.stats[i+1]=clamp(s.stats[i+1]-sign*4);credits[i]-=sign*3}});return}
     const credits=s.partnerCredit||(s.partnerCredit=[0,0]);
     [self,trust].forEach((n,i)=>{credits[i]+=n;while(Math.abs(credits[i])>=3){const sign=Math.sign(credits[i]);s.partner[i]=clamp(s.partner[i]-sign*4);credits[i]-=sign*3}});
@@ -106,7 +109,7 @@ const scene=(s,d=s.day)=>{
   const threatGain=a=>.70+a*.013;
   const threatDay=d=>[1,4,5,7,11,12,15,17,20,21,22,25].includes(d);
   function defense(s,day){
-    if(!(s.cfg.rules>=2))return "";
+    if(s.cfg.rules>=11||!(s.cfg.rules>=2))return "";
     if(threatDay(day)||s.moments[day]?.route===0||s.moments[day]?.route===1||s.moments[day]?.route===2){
       if(active(s)){let a=tier(s.partner[0]),v=tier(s.partner[1]),u=tier(s.partnerSecurity);if(v>=3&&roll(s,40)<.32+.14*v-.07*u)return s.load>=55?"guarded":"selfReliant";if(a>=3&&roll(s,41)<.28+.14*a-.06*u)return "reassurance";}else{if(s.partner[1]>=52)return s.load>=55?"guarded":"selfReliant";if(s.partner[0]>=55)return "reassurance";}
     }
@@ -130,14 +133,14 @@ const scene=(s,d=s.day)=>{
     const raw=s.stats[0]-s.primed;
     s.stats[0]=clamp(raw+(anchor-raw)*.27+s.primed*.46);
     s.primed=0;
-    s.load=clamp(s.load*.72+load[d]);
+    s.load=s.cfg.rules>=11?Psychology26.morningLoad(s):clamp(s.load*.72+load[d]);
     experience(s);
-    if(s.cfg.rules>=2&&threatDay(d))s.stats[0]=clamp(s.stats[0]-Math.round(2*threatGain(s.stats[1])));
-    if(strain(d)){
+    if(s.cfg.rules<11&&s.cfg.rules>=2&&threatDay(d))s.stats[0]=clamp(s.stats[0]-Math.round(2*threatGain(s.stats[1])));
+    if(s.cfg.rules<11&&strain(d)){
       practice(s,-1,0);
       s.stats[0]=clamp(s.stats[0]-(s.stats[1]>=50?5:2));
     }
-    if(EVENTS[s.cfg.days[d-1]]?.kind==="weather")s.load=clamp(s.load+8);
+    if(s.cfg.rules<11&&EVENTS[s.cfg.days[d-1]]?.kind==="weather")s.load=clamp(s.load+8);
     if(active(s)&&!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(base([0,...s.partner])-s.partnerSecurity)*.28);
     if(s.cfg.days[d]>=0)s.phase=3;
     else {afterBulletin(s);if(clue(s)==="stuck")s.stats[0]=clamp(s.stats[0]-6);}
@@ -145,6 +148,7 @@ const scene=(s,d=s.day)=>{
   function bulletin(s,i){
     if(s.phase!==3||![0,1].includes(i))return;
     const event=EVENTS[s.cfg.days[s.day]],prev=s.stats.slice();
+    if(s.cfg.rules>=11){Psychology26.bulletin(s,i,event);afterBulletin(s);return;}
     const [security,sat,work,self,trust]={
       talk:[6,2,-3,0,0],team:[3,4,12,0,1],space:[3,1,-9,1,0],
       celebrate:[2,5,6,0,0],hide:[0,-4,-5,0,-1]
@@ -169,6 +173,7 @@ const scene=(s,d=s.day)=>{
   function choose(s,i,intentOnly=false){
     const opt=scene(s)?.choices[i];
     if(s.phase!==0||!opt||i===3&&!s.aware&&s.cfg.rules<10)return;
+    if(s.cfg.rules>=11){Psychology26.choose(s,i,scene(s));return;}
     const key=opt[0],prev=s.stats.slice(),[pa,pv]=s.partner;
     if(s.cfg.rules>=10&&s.day===29&&intentOnly){s.history.push({i,extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]});s.phase=1;return;}
     let [security,satisfaction,work,self,trust]=effects[key];
@@ -257,7 +262,8 @@ const scene=(s,d=s.day)=>{
     s.stats[0]=clamp(prev[0]+(positive?4:-e[10]*.22*threatGain(prev[1]))+[4,2,-3][i]);
     s.stats[3]=clamp(prev[3]+[2,1,-3][i]);
     if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(positive?5:-e[10]*.33*threatGain(s.partner[0]))+[6,3,-5][i]);
-    if(i===0)partnerPractice(s,positive||["boss","exam"].includes(e[0])?2:0,positive?0:1);
+    if(s.cfg.rules>=11){if(i===0&&positive)partnerPractice(s,1,0);}
+    else if(i===0)partnerPractice(s,positive||["boss","exam"].includes(e[0])?2:0,positive?0:1);
     if(i===2)partnerPractice(s,-1,-1);
     s.episodes[s.day]={id:e[0],i,delta:diff(s.stats,prev)};s.phase=0;
     if(s.moments[s.day])milestone(s);
@@ -281,8 +287,9 @@ const scene=(s,d=s.day)=>{
       const recent=Object.values(s.dates).filter(x=>x.i>=0).reverse();
       let streak=0;for(const prior of recent){if(prior.accepted)break;streak++}
       // Balance pacing without making agreement obligatory or altering prior turns.
-      prob=Math.max(.32,Math.min(.95,.83+.045*(u-2)+.025*(a-2)+(solo(s)?0:.025*(me-2))+(prev[3]-50)*.0035-.05*(v-2)*closeness/2+.025*(v-2)*autonomy-.0025*(fatigue-25)-cost*.004-.035*repeat+Math.min(.24,.12*streak)));
+      prob=Math.max(.32,Math.min(.95,.83+.045*(u-2)+.025*(a-2)+(solo(s)?0:.025*(me-2))+(prev[3]-50)*.0035-.05*(v-2)*closeness/2+.025*(v-2)*autonomy-.0025*(fatigue-25)-cost*.004-.035*repeat+(s.cfg.rules>=11?0:Math.min(.24,.12*streak))));
     }
+    if(s.cfg.rules>=11){const interest=s.story.traits[1],preferred=[null,null,4,3,0,18,7][interest];if(i===preferred||interest===2&&i>=8&&i<18)prob=Math.min(.95,prob+.055);}
     const accepted=roll(s,i+20)<prob,twist=accepted&&roll(s,i+90)<.23+.045*Math.max(a,v)+.04*(4-u);
     let reason=accepted?"yes":fatigue>55?"busy":v>=3&&closeness>=2?"space":a>=3?"worry":"other";
     if(!accepted&&s.cfg.rules>=9){
@@ -297,16 +304,24 @@ const scene=(s,d=s.day)=>{
     }
     let sec=accepted?2+u*.55:solo(s)?0:-2*threatGain(prev[1]),sat=accepted?Math.max(1,4-repeat*2+(u-2)*.5):0;
     if(!solo(s)&&!accepted&&tier(prev[1])>=3)sat=-1;if(twist){sat-=1;if(solo(s))sec-=2*threatGain(prev[1]);}
+    if(s.cfg.rules>=11){sec=accepted?(twist?0:2):0;sat=accepted?(twist?0:Math.max(0,2-repeat)):0;}
     s.stats[0]=clamp(prev[0]+sec);s.stats[3]=clamp(prev[3]+sat);
     s.load=clamp(s.load+(accepted?cost*.5:-4));if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(accepted?3:-1));
-    if(accepted&&!twist){if([3,4,7,18].includes(i))partnerPractice(s,1,0);if([2,4,18,19].includes(i))partnerPractice(s,0,1);if(i===19)s.load=clamp(s.load-3);if(i===21){partnerPractice(s,1,1);s.stats[0]=clamp(s.stats[0]+3)}if(i===22){partnerPractice(s,1,0);s.load=clamp(s.load-5)}}
+    if(s.cfg.rules<11&&accepted&&!twist){if([3,4,7,18].includes(i))partnerPractice(s,1,0);if([2,4,18,19].includes(i))partnerPractice(s,0,1);if(i===19)s.load=clamp(s.load-3);if(i===21){partnerPractice(s,1,1);s.stats[0]=clamp(s.stats[0]+3)}if(i===22){partnerPractice(s,1,0);s.load=clamp(s.load-5)}}
     s.dates[s.day]={i,accepted,twist,reason,delta:diff(s.stats,prev),prob,...(s.cfg.rules>=9?{context:{a:prev[1],v:prev[2],u:prev[0],load:fatigue}}:{})};
     h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=!accepted||twist?6:1;
   }
   function dateReply(s,i){
     if(s.phase!==6||![0,1,2].includes(i))return;
     const r=s.dates[s.day],prev=s.stats.slice(),h=s.history[s.day],v=tier(s.partner[1]);
-    if(s.cfg.rules>=9){
+    if(s.cfg.rules>=11){
+      const boundary=!r.twist&&["space","tired","ill"].includes(r.reason)||r.twist&&[19,20,21,22].includes(r.i);
+      const security=i===2?-Math.round(4*threatGain(prev[1])):i===1&&boundary?2:1;
+      const satisfaction=i===2?-3:i===1&&boundary?2:1;
+      s.stats[0]=clamp(prev[0]+security);s.stats[3]=clamp(prev[3]+satisfaction);
+      if(i===2)partnerPractice(s,-1,-1);
+      s.load=clamp(s.load+[0,-2,4][i]);
+    }else if(s.cfg.rules>=9){
       const failure=r.twist&&[3,7,18].includes(r.i),boundary=!r.twist&&["space","tired","ill"].includes(r.reason)||r.twist&&[19,20,21,22].includes(r.i);
       const security=i===2?-4*threatGain(prev[1]):i===0?(boundary?2:4):(boundary?4:2);
       const satisfaction=i===2?-(3+v*.65):i===0?(boundary?1:3):(boundary?3:1);
@@ -353,7 +368,7 @@ const scene=(s,d=s.day)=>{
       s.due=true;
       s.stats[3]=clamp(s.stats[3]+2);
     }else if(action==="notice")s.aware=true;
-    else if(action==="rest"||action==="sleep")s.load=clamp(s.load-36);
+    else if(action==="rest"||action==="sleep"){if(s.cfg.rules<11)s.load=clamp(s.load-36);}
     else if(["recallShare","imagineShare"].includes(action)){
       // The player reflects privately first, then invites the partner to do their own secure imagery.
       // Only the partner’s own participation changes partner felt security. Values are fictional.
@@ -362,20 +377,21 @@ const scene=(s,d=s.day)=>{
       let probability=Math.max(.25,Math.min(.92,.88-.004*fatigue-.003*s.partner[1]+.002*s.stats[3]));
       if(balanced){
         let streak=0;for(const previous of s.history.slice(0,-1).reverse()){if(!previous.reflection)continue;if(previous.reflection.accepted)break;streak++}
-        probability=Math.max(.42,Math.min(.96,.92-.0025*fatigue-.0018*s.partner[1]+.0015*s.stats[3]+Math.min(.18,.09*streak)));
+        probability=Math.max(.42,Math.min(.96,.92-.0025*fatigue-.0018*s.partner[1]+.0015*s.stats[3]+(s.cfg.rules>=11?0:Math.min(.18,.09*streak))));
       }
       const accepted=roll(s,action==="recallShare"?970:971)<probability;
       h.reflection={accepted,reason:accepted?"":fatigue>=45?"tired":"later"};
       if(accepted){const gain=Math.min(5,100-s.stats[0]);s.stats[0]+=gain;s.primed+=gain;h.reflection.gain=gain;}
     }
     else if(["recall","imagine"].includes(action)){
-      if(s.cfg.rules>=7){s.aware=true; /* Private reflection opens dialogue options, not a change in the partner. */}
+      if(s.cfg.rules>=7){if(s.cfg.rules<10)s.aware=true; /* Legacy dialogue unlock only. */}
       else {s.primed=Math.min(14,100-s.stats[0]);s.stats[0]+=s.primed;}
     }
     h.night=diff(s.stats,h.after);
     h.after=s.stats.slice();
     if(s.cfg.rules>=4)h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
     s.nightSnapshot=snapshot(s);
+    if(s.cfg.rules>=11)Psychology26.settle(s);
     s.day++;
     s.phase=0;
     enter(s);
@@ -391,6 +407,7 @@ const scene=(s,d=s.day)=>{
     h.morning=diff(s.stats,h.after);
   }
   function ending(s) {
+    if(s.cfg.rules>=11)return Psychology26.ending(s);
     if(s.cfg.rules>=10)return Narrative25.ending(s);
     const [u,a,v,t]=s.stats;
     if(s.cfg.rules>=8){
@@ -434,7 +451,7 @@ const scene=(s,d=s.day)=>{
     if(s.phase===phase&&s.day===day)return null;
     const current=snapshot(s),after=k===1&&s.day!==day&&s.nightSnapshot?s.nightSnapshot:current;
     const entry={day,mode:k,i,before,after,delta:changes(before,after),morning:s.day!==day?{before:after,after:current,delta:changes(after,current)}:null};
-    if(ctx)Narrative25.after(s,ctx,entry);
+    if(ctx){Narrative25.after(s,ctx,entry);if(s.cfg.rules>=11)Psychology26.observe(s,ctx,entry);}
     s.ledger.push(entry);s.nightSnapshot=null;return entry;
   }
   // Rebuild from an append-only list of decisions so saved JSON cannot inject markup.
