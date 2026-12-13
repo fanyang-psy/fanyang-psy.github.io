@@ -288,7 +288,7 @@ const scene=(s,d=s.day)=>{
     s.stats[0]=clamp(prev[0]+(positive?4:-e[10]*.22*threatGain(prev[1]))+[4,2,-3][i]);
     s.stats[3]=clamp(prev[3]+[2,1,-3][i]);
     if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(positive?5:-e[10]*.33*threatGain(s.partner[0]))+[6,3,-5][i]);
-    if(s.cfg.rules>=11){if(i===0&&positive)partnerPractice(s,1,0);}
+    if(s.cfg.rules>=11){if(i===0&&positive)partnerPractice(s,s.cfg.traits269?2:1,0);if(s.cfg.traits269&&i===0&&["cold","parents","lost"].includes(e[0]))partnerPractice(s,0,1);}
     else if(i===0)partnerPractice(s,positive||["boss","exam"].includes(e[0])?2:0,positive?0:1);
     if(i===2)partnerPractice(s,-1,-1);
     s.episodes[s.day]={id:e[0],i,delta:diff(s.stats,prev)};if(s.cfg.rules>=11&&restDay&&e[0]==="cold")s.episodes[s.day].restDay=true;s.phase=0;
@@ -414,11 +414,12 @@ const scene=(s,d=s.day)=>{
       if(s.cfg.rules>=7){if(s.cfg.rules<10)s.aware=true; /* Legacy dialogue unlock only. */}
       else {s.primed=Math.min(14,100-s.stats[0]);s.stats[0]+=s.primed;}
     }
+    if(s.cfg.rules>=11&&s.cfg.traits269)Psychology26.settle(s);
     h.night=diff(s.stats,h.after);
     h.after=s.stats.slice();
     if(s.cfg.rules>=4)h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
     s.nightSnapshot=snapshot(s);
-    if(s.cfg.rules>=11)Psychology26.settle(s);
+    if(s.cfg.rules>=11&&!s.cfg.traits269)Psychology26.settle(s);
     s.day++;
     s.phase=0;
     enter(s);
