@@ -1354,7 +1354,7 @@ function santaVisitTick(v){
  v.seen??={};v.encounters??={};
  if(v.leg!==leg||!v.map||!v.spot||!v.santaPhase){
   let all=visitorScenes().filter(sc=>visitorOutdoorSpots(sc).length),preferred=visitorRoute(v,leg),previous=v.map,choices=all.filter(sc=>visitorMapId(sc)!==previous);
-  let sc=(choices.includes(preferred)?preferred:choices[worldRoll(v.day*7+leg,193)%choices.length])||preferred||all[0];if(!sc)return;
+  let populated=choices.filter(sc=>visitorCandidates(v,sc).length),pool=populated.length?populated:choices;let sc=pool.find(sc=>visitorMapId(sc)===visitorMapId(preferred))||pool[worldRoll(v.day*7+leg,193)%pool.length]||preferred||all[0];if(!sc)return;
   let spots=visitorOutdoorSpots(sc),candidates=visitorCandidates(v,sc),p=spots.find(p=>p[0]===candidates[0]?.spot)||spots[worldRoll(v.day*7+leg,197)%spots.length];if(!p)return;
   v.leg=leg;v.approach=null;v.encounters={};visitorMoveTo(v,sc,p[0]);v.santaPhase='';visitorAnnouncement(v,sc,true)
  }
@@ -1400,6 +1400,19 @@ function visitorAnimal(kind,i){
 }
 function visitorEffect(c){let v=visitorEncounter(c);if(!v)return '';let kind=VISITOR_SPEC[v.kind][2],art={ghost:'<path d="M8 32Q2 18 9 8Q20 -1 30 8Q38 18 32 32Q25 24 20 33Q14 24 8 32Z" fill="#f5e9e3" stroke="#b6a5ac" stroke-width="1.5"/><circle cx="15" cy="16" r="2" fill="#867579"/><circle cx="25" cy="16" r="2" fill="#867579"/><path d="M17 23q3 4 6 0" fill="none" stroke="#a58b89"/>',gift:'<rect x="7" y="12" width="26" height="23" rx="3" fill="#dfa495" stroke="#a9826e" stroke-width="1.5"/><path d="M20 12v23M7 21h26M20 12q-19-16-10-9 8-5 10 9q19-16 10-9-8-5-10 9" stroke="#f7e4ad" stroke-width="3" fill="none"/>',wave:'<path d="M8 30q-10-12 0-23m10 17q-6-9 0-17m15 20q8-10 0-20" fill="none" stroke="#d5a76d" stroke-width="3" stroke-linecap="round"/>',ball:'<circle cx="20" cy="20" r="11" fill="#dfa590" stroke="#a47d62" stroke-width="2"/><path d="M10 14q10 6 20 0m-10-5v22" stroke="#fff0cf" stroke-width="2" fill="none"/>',bamboo:'<path d="M15 34L25 5M22 15l11-6M19 24L7 15" stroke="#789f67" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="9" rx="7" ry="3" fill="#a7c58a" transform="rotate(-35 32 9)"/>',splash:'<path d="M20 9Q6 25 12 29Q20 34 25 26Q28 20 20 9ZM5 7Q0 15 6 17Q12 14 5 7ZM35 5Q28 12 34 16Q40 14 35 5Z" fill="#9fc6d2" stroke="#6c9db3" stroke-width="1"/>',flutter:'<path d="M20 20Q0 0 4 17Q0 30 20 20Q40 0 36 17Q40 30 20 20" fill="#e4bbcd" stroke="#b996a3" stroke-width="1.5"/>',spiral:'<path d="M20 2l4 12 13 2-10 8 2 13-9-8-12 7 3-12L1 16l14-2Z" fill="#e8cb83" stroke="#bb9b5d" stroke-width="1.5"/>',waddle:'<path d="M9 9q9-8 17 0M5 20q15-9 29 0M10 30q9-7 18 0" fill="none" stroke="#d5a76d" stroke-width="3" stroke-linecap="round"/>',hop:'<path d="M4 25Q10 7 19 22Q26 2 36 20" fill="none" stroke="#d5a76d" stroke-width="3" stroke-linecap="round"/>'}[kind];return '<svg class="visitor-effect" data-effect="'+kind+'" viewBox="0 0 40 40" aria-hidden="true">'+art+'</svg>'}
 function renderVisitorLayer(m,sc,spot=null,historical=false){renderOneVisitor(m,sc,spot,historical,visitorActive(),'weekly');renderOneVisitor(m,sc,spot,historical,festivalVisitorActive(),'festival')}
+function santaPosition(node,v,p,detail,fraction=0){
+ let t=(S.minute-v.start)%150+fraction,phase=v.santaPhase||'parade',x=detail?48:Math.max(28,Math.min(72,p[2]+10)),y=detail?74:groundY(Math.min(94,p[3]+13));
+ node.dataset.santaPhase=phase;node.dataset.santaDetail=String(detail);node.style.opacity='1';
+ if(phase==='parade'){let angle=2*Math.PI*t/30;x=50+21*Math.sin(angle);y=(detail?61:60)+16*Math.cos(angle);node.style.setProperty('--santa-facing',Math.cos(angle)>=0?'1':'-1')}
+ else if(phase==='depart'){let q=Math.max(0,Math.min(1,(t-130)/20));x=x+(135-x)*q;y=y+(-12-y)*q;node.style.opacity=String(q>.72?Math.max(0,1-(q-.72)/.28):1);node.style.setProperty('--santa-facing','1')}
+ else node.style.setProperty('--santa-facing','1');
+ return [x,y]
+}
+function santaMotionFrame(){
+ let v=festivalVisitorActive(),node=document.querySelector('#map .visitor-party[data-animal="santa"]');if(!node||v?.kind!=='santa'||v.santaPhase==='stop')return;
+ let sc=visitorScenes().find(a=>visitorMapId(a)===v.map),p=sc?.spots.find(a=>a[0]===v.spot);if(!p)return;
+ let fraction=Math.min(9.99,clockCarry/timeTickCost(S.minute)*10),[x,y]=santaPosition(node,v,p,node.dataset.santaDetail==='true',fraction);node.style.left=x+'%';node.style.top=y+'%'
+}
 function renderOneVisitor(m,sc,spot,historical,v,channel){let node=m.querySelector('.visitor-party[data-channel="'+channel+'"]'),status=m.querySelector('.visitor-status[data-channel="'+channel+'"]');if(v&&!historical&&!spot){let dest=visitorScenes().find(a=>visitorMapId(a)===v.map),label=VISITOR_SPEC[v.kind][0]+' · '+(dest?.title||'旅行中');if(!status){status=document.createElement('div');status.className='visitor-status';status.dataset.channel=channel;m.appendChild(status)}if(status._label!==label){status.textContent=label;status._label=label}}else if(status)status.remove();let show=v&&!historical&&v.map===visitorMapId(sc)&&(!spot||spot[0]===v.spot&&spotOutdoors(sc,spot));
  if(!show){if(node)node.remove();return}
  let p=sc.spots.find(a=>a[0]===v.spot);if(!p)return;let key=v.week+':'+v.leg+':'+v.kind;if(!node){node=document.createElement('div');node.className='visitor-party';node.dataset.channel=channel;m.appendChild(node)}
@@ -1407,7 +1420,7 @@ function renderOneVisitor(m,sc,spot,historical,v,channel){let node=m.querySelect
  let playing=scenePeople(sc).find(c=>visitorEncounter(c)===v),approaching=!playing&&v.approach?scenePeople(sc).find(c=>c.id===v.approach.id):null,c=playing||approaching,sprite=c&&movingSprites.get(c.id),target=sprite&&(sprite._target||{x:parseFloat(sprite.style.left),y:parseFloat(sprite.style.top)});
  let x=spot?48:Math.min(84,Math.max(16,p[2]+10)),y=spot?74:groundY(Math.min(94,p[3]+13)),side=1;
  if(target&&Number.isFinite(target.x)&&Number.isFinite(target.y)){side=target.x>57?-1:1;x=Math.max(15,Math.min(85,target.x+side*(spot?19:16)));y=Math.max(spot?39:48,Math.min(93,target.y+4))}
- if(v.kind==='santa'){let t=(S.minute-v.start)%150,phase=v.santaPhase||'parade';node.dataset.santaPhase=phase;if(phase==='parade'){let angle=2*Math.PI*(t/30);x=50+21*Math.sin(angle);y=(spot?61:60)+16*Math.cos(angle);node.style.setProperty('--santa-facing',Math.cos(angle)>=0?'1':'-1')}else if(phase==='depart'){let q=Math.max(0,Math.min(1,(t-130)/20));x=58+76*q;y=55-65*q;node.style.setProperty('--santa-facing','1')}else{x=Math.max(28,Math.min(72,x));node.style.setProperty('--santa-facing','1')}node.style.opacity='1'}else{delete node.dataset.santaPhase;node.style.opacity=''}
+ if(v.kind==='santa'){[x,y]=santaPosition(node,v,p,!!spot)}else{delete node.dataset.santaPhase;node.style.opacity=''}
  node.style.left=x+'%';node.style.top=y+'%';node.dataset.interacting=String(!!playing);node.dataset.approaching=String(!!approaching);node.dataset.count=String(v.count);node.style.setProperty('--play-side',String(-side));
  let label=VISITOR_SPEC[v.kind][0]+(v.kind==='santa'?' · '+santaPhaseLabel(v):approaching?' · 正在寻找好友':playing?' · 一起玩耍':'');let name=node.querySelector(':scope > span');if(name&&name._label!==label){name.textContent=label;name._label=label}
  let effect=node.querySelector('.visitor-shared-effect');if(playing){let type=VISITOR_SPEC[v.kind][2];if(!effect){node.insertAdjacentHTML('beforeend',visitorEffect(playing).replace('class="visitor-effect"','class="visitor-shared-effect"'));effect=node.querySelector('.visitor-shared-effect')}if(effect)effect.dataset.effect=type}else if(effect)effect.remove()
@@ -2165,6 +2178,7 @@ function clockPulse(){
  while(n<36){let cost=timeTickCost(S.minute);if(clockCarry+1e-7<cost)break;clockCarry-=cost;tick();n++;if(performance.now()-start>35)break}
  if(n){clockDirty=true;clockVisualDirty=true}
  if(clockVisualDirty&&now-clockRenderAt>=500){renderDynamic();clockRenderAt=now;clockVisualDirty=false}
+ santaMotionFrame();
  if(clockDirty&&now-clockSaveAt>=2000){save();clockSaveAt=now;clockDirty=false}
 }
 setInterval(clockPulse,125);
