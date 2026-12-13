@@ -250,3 +250,12 @@ body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-rati
 
 /* Keep the guide forward action green on every page. */
 #intro #intro-next,#intro #intro-next:hover,#intro #intro-next:active,#intro #intro-next:focus,#intro #intro-next:focus-visible{background:var(--green);border-color:var(--green);color:#fff;opacity:1}#intro #intro-next:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* An umbrella is a small independent accessory alongside the character. */
+.sprite.resident-sprite .character-umbrella{position:absolute;left:auto;right:-18%;top:29%;width:43%;height:auto;transform:rotate(13deg);transform-origin:55% 85%;z-index:4;pointer-events:none;filter:drop-shadow(0 1px 1px #66533d30)}
+.sprite.resident-sprite .character-umbrella svg{width:100%;height:auto;display:block}
+.sprite.resident-sprite[data-outdoors="true"]:has(.character-umbrella) .sprite-bubble,.sprite.resident-sprite.walking:has(.character-umbrella) .sprite-bubble{bottom:100%}
+.sprite.resident-sprite[data-outdoors="true"]:has(.character-umbrella) .emotion-mark{top:0}
+.sprite.resident-sprite.walking .character-umbrella{animation:castle-umbrella-sway 1s ease-in-out infinite}
+@keyframes castle-umbrella-sway{0%,100%{transform:rotate(10deg)}50%{transform:rotate(17deg)}}
+@media(prefers-reduced-motion:reduce){.sprite.resident-sprite.walking .character-umbrella{animation:none}}
