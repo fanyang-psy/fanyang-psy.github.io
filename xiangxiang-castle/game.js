@@ -1421,6 +1421,14 @@ function kayoState(){if(!S.kayo||!Array.isArray(S.kayo.members))S.kayo={day:-1,p
 function kayoAttend(c){let k=kayoState();return !!c&&k.phase>0&&k.members.includes(c.id)&&!eventOf(c)}
 function kayoSchedule(day){let weekday=day%7,odd=Math.floor(day/7)%2;if(weekday===1)return {start:1020,discussion:120,dinner:60,full:true};if(!(odd?[3,5,6]:[0,3,5]).includes(weekday))return null;return {start:[1050,1020,990,1080,1050,900,930][weekday],discussion:90,dinner:40,full:false}}
 function kayoTopic(){let k=kayoState();return KAYO_TOPICS[(k.topicIndex??Math.max(0,k.sessions-1))%KAYO_TOPICS.length]}
+function chooseKayoPaper(k){
+ let count=KAYO_TOPICS.length,last=Number.isInteger(k.topicIndex)?k.topicIndex:k.sessions>0?(k.sessions-1)%count:-1;
+ let bag=Array.isArray(k.paperBag)?[...new Set(k.paperBag.filter(i=>Number.isInteger(i)&&i>=0&&i<count))]:[];
+ if(!bag.length){bag=Array.from({length:count},(_,i)=>i);for(let i=bag.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}
+ if(bag.length>1&&bag[0]===last){let j=1+Math.floor(Math.random()*(bag.length-1));[bag[0],bag[j]]=[bag[j],bag[0]]}
+ k.topicIndex=bag.shift();k.paperBag=bag;k.sessions++;return KAYO_TOPICS[k.topicIndex]
+}
+
 function kayoEligible(c){return !eventOf(c)&&(isKayoResident(c)||isFamily(c)&&['pig1','pig2'].includes(c.kind)||isXiaozhai(c))}
 function kayoExternal(c){return !isKayoResident(c)||!!c.kayoHomeCity||!!campusKey(c)}
 function kayoInviteGuests(all,sch,day){let eligible=all.filter(c=>kayoExternal(c)&&!c.kayoOuting&&c.energy>40&&c.hunger>30&&!eventOf(c));let host=eligible.find(c=>isFamily(c)&&c.kind==='pig1'),guests=[];let last=c=>Number.isFinite(c.kayoLastMeetingDay)?c.kayoLastMeetingDay:-1000;
@@ -1436,7 +1444,7 @@ function maybeShowKayoGuide(){if(S.kayoGuideSeen||tab==='room'||tab==='awards'||
 function showKayoAction(id){let k=kayoState(),status=kayoManualStatus(id),indoor=id==='bbq'&&!kayoBBQWeather(),mode=indoor?'indoor':id;if(indoor)status=kayoManualStatus('indoor');let n=S.characters.filter(kayoEligible).length,label=id==='zoom'?'召集学术交流':'召集户外烧烤';if(indoor)label='改为室内聚餐';
  openDialog('<h2>'+esc(id==='zoom'?'学术交流 Zoom':'户外烧烤区')+'</h2><p>'+esc(id==='zoom'?'邀请有空的火曜成员，一起讨论依恋理论文献。':'邀请有空的火曜成员，一起分享美食、聊天休息。')+'</p>'+(indoor?'<p class="muted">当前天气不适合户外烧烤，可以改为室内聚餐。</p>':'')+'<p>'+esc(status.ok?'可召集好友：'+n+' 人':status.reason+(status.left?' · 剩余 '+kayoCooldownText(status.left):''))+'</p><p class="muted">本活动结束后冷却 7 个游戏日，不影响另一种召集。</p><div class="actions"><button class="primary" data-kayo-summon="'+mode+'" '+(status.ok?'':'disabled')+'>'+label+'</button><button data-kayo-observe="'+id+'">仅观察场景</button></div>')}
 function startKayoManual(kind){if(!['zoom','bbq','indoor'].includes(kind))return {ok:false,reason:'无法开始该活动。'};let status=kayoManualStatus(kind);if(!status.ok)return status;let k=kayoState(),people=S.characters.filter(kayoEligible),host=people.find(c=>isFamily(c)&&c.kind==='pig1');if(host)people=[host,...people.filter(c=>c!==host)];
- let zoom=kind==='zoom',day=Math.floor(S.minute/1440);k.day=day;k.manual=true;k.start=S.minute;k.discussionEnd=S.minute+(zoom?120:0);k.end=k.discussionEnd+(zoom?60:90);k.phase=zoom?1:2;k.bbq=kind==='bbq';k.manualReadyBy[zoom?'zoom':'bbq']=k.end+KAYO_MANUAL_COOLDOWN;k.members=people.map(c=>c.id);k.lastTurn=-1;if(zoom){k.topicIndex=k.sessions%KAYO_TOPICS.length;k.sessions++}
+ let zoom=kind==='zoom',day=Math.floor(S.minute/1440);k.day=day;k.manual=true;k.start=S.minute;k.discussionEnd=S.minute+(zoom?120:0);k.end=k.discussionEnd+(zoom?60:90);k.phase=zoom?1:2;k.bbq=kind==='bbq';k.manualReadyBy[zoom?'zoom':'bbq']=k.end+KAYO_MANUAL_COOLDOWN;k.members=people.map(c=>c.id);k.lastTurn=-1;if(zoom){chooseKayoPaper(k)}
  for(let c of people){c.kayoLastMeetingDay=day;if(!isKayoResident(c)&&c.location!=='kayo')c.kayoPrevious={location:c.location,citySpot:c.citySpot,campusSpot:c.campusSpot};if(isKayoResident(c)&&c.kayoOuting)endKayoOuting(c,true);c.kayoPlan=null;kayoMeetingRoutine(c)}
  log('火曜心理学术交流会：'+(zoom?'大家应邀参加学术交流。今日主题：'+kayoTopic()[0]+'（'+kayoTopic()[1]+'）。':k.bbq?'大家应邀参加户外烧烤。':'大家应邀参加室内聚餐。'));return {ok:true,spot:zoom?'zoom':k.bbq?'bbq':'lounge',participants:people.length}}
 function kayoTick(){
@@ -1451,7 +1459,7 @@ function kayoTick(){
   host=guests.find(c=>isFamily(c)&&c.kind==='pig1');
   if(attendees.length<3)return;
   let lead=host||attendees[0];attendees=[lead,...attendees.filter(c=>c!==lead)];
-  k.manual=false;k.start=day*1440+sch.start;k.discussionEnd=k.start+sch.discussion;k.end=k.discussionEnd+sch.dinner;k.phase=1;k.topicIndex=k.sessions%KAYO_TOPICS.length;k.sessions++;k.members=attendees.map(c=>c.id);k.lastTurn=-1;
+  k.manual=false;k.start=day*1440+sch.start;k.discussionEnd=k.start+sch.discussion;k.end=k.discussionEnd+sch.dinner;k.phase=1;chooseKayoPaper(k);k.members=attendees.map(c=>c.id);k.lastTurn=-1;
   for(let c of attendees){c.kayoLastMeetingDay=day;if(!isKayoResident(c)&&c.location!=='kayo')c.kayoPrevious={location:c.location,citySpot:c.citySpot,campusSpot:c.campusSpot};if(isKayoResident(c))c.kayoPlan=null}
   log('火曜心理学术交流会：'+lead.name+'主持讨论。今日主题：'+kayoTopic()[0]+'（'+kayoTopic()[1]+'）。');
  }
