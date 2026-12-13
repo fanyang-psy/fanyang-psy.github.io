@@ -116,3 +116,27 @@
 .premium-item{background:linear-gradient(150deg,#fff9e9,#f2e6d2);border-color:#d7bd91}.premium-item .shop-art{width:94px;height:80px}.premium-item small{font-size:10px;color:#92785e}.premium-item b{overflow-wrap:anywhere}.shop-catalog .shop-item{min-width:0}
 
 .book-seal.empty-seal{opacity:.65}.book-seal.ink-seal{color:var(--stamp-ink);width:min(100%,116px)}.book-stamp.unlocked .book-seal{filter:none}.book-stamp.unlocked b{color:#765744}.book-seal svg{overflow:visible}.book-stamp .seal-landmark{inset:20% 21% 25%}.sprite img[src*="hamster.svg"],.room-character img[src*="hamster.svg"]{width:78%;margin:auto}
+
+/* Expressive faces share the same illustrated bodies, with state-specific motion. */
+.sprite.resident-sprite[data-kind="hamster"] img,.room-character[data-kind="hamster"] img{width:78%;margin:auto}
+.emotion-mark.upset,.emotion-mark.angry,.emotion-mark.irritated{color:#bb4d48;background:#fff0df;animation:castle-anger-mark 1.15s ease-in-out infinite}
+.emotion-mark.sad,.emotion-mark.anxious{color:#7895ae}.emotion-mark.joy,.emotion-mark.excited{color:#d5a34d;background:#fff6d8;animation:gentle-heart 2s ease-in-out infinite}
+.emotion-mark.bored,.emotion-mark.tired,.emotion-mark.sleep{color:#8c879f}.emotion-mark.curious{color:#709182}.emotion-mark.shy{color:#ce8c90}
+.sprite.resident-sprite:not(.walking)[data-motion="stomp"] img,.room-character:not(.sleeping)[data-motion="stomp"] img{animation:castle-stomp 1.8s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="droop"] img,.room-character:not(.sleeping)[data-motion="droop"] img{animation:castle-droop 3.5s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="fidget"] img,.room-character:not(.sleeping)[data-motion="fidget"] img{animation:castle-fidget 2.8s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="bored"] img,.room-character:not(.sleeping)[data-motion="bored"] img{animation:castle-bored 4.5s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="peek"] img,.room-character:not(.sleeping)[data-motion="peek"] img{animation:castle-peek 3.7s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="drowsy"] img,.room-character:not(.sleeping)[data-motion="drowsy"] img{animation:castle-drowsy 3.9s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="hungry"] img,.room-character:not(.sleeping)[data-motion="hungry"] img{animation:castle-hungry 2.8s ease-in-out infinite}
+.sprite.resident-sprite:not(.walking)[data-motion="curious"] img,.room-character:not(.sleeping)[data-motion="curious"] img{animation:castle-curious 3.1s ease-in-out infinite}
+@keyframes castle-anger-mark{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(8deg) scale(1.13)}}
+@keyframes castle-stomp{0%,65%,100%{transform:translate(0,0)}10%{transform:translate(-2px,-4px) rotate(-7deg)}20%{transform:translate(2px,1px) scale(1.05,.94)}30%{transform:translate(2px,-4px) rotate(6deg)}40%{transform:translate(0,1px) scale(1.05,.94)}}
+@keyframes castle-droop{0%,100%{transform:rotate(-4deg) scaleY(.98)}50%{transform:translateY(3px) rotate(3deg) scaleY(.93)}}
+@keyframes castle-fidget{0%,60%,100%{transform:translateX(0)}10%,30%{transform:translateX(-2px) rotate(-3deg)}20%,40%{transform:translateX(2px) rotate(3deg)}}
+@keyframes castle-bored{0%,100%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}70%{transform:rotate(0) scaleY(.95)}}
+@keyframes castle-peek{0%,100%{transform:scale(.94) rotate(-4deg)}25%{transform:translateY(-3px) rotate(7deg)}50%{transform:scale(1) rotate(0)}}
+@keyframes castle-drowsy{0%,100%{transform:rotate(0)}35%{transform:translateY(3px) rotate(7deg) scaleY(.96)}60%{transform:rotate(-3deg)}}
+@keyframes castle-hungry{0%,100%{transform:scale(1)}30%{transform:scale(1.05,.95) rotate(-3deg)}60%{transform:scale(.98,1.02) rotate(3deg)}}
+@keyframes castle-curious{0%,100%{transform:rotate(0)}30%{transform:rotate(-11deg) translateY(-2px)}65%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.sprite.resident-sprite img,.room-character img,.emotion-mark{animation:none!important}}

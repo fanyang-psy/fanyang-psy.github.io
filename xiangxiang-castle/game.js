@@ -229,9 +229,23 @@ function catMischiefTick(){
  let index=c.action.includes('拨弄')&&Math.random()<.65?1:Math.floor(Math.random()*catMischief.length);s.active={index,until:S.minute+40,person:a.id,cat:c.id};a.mood=clamp(a.mood-8);relation(a,c,-2);log(catMischief[index][1]+' 香香猪有点不开心。','conflict')
 }
 
-function emotionOf(c){let s=coupleState(),t=s.active;if(t){if(c.id===t.upset)return {label:t.stage==='comfort'?'正在说心里话':t.stage==='space'?'需要一点时间':'有点小情绪',icon:'☁',kind:'upset'};if(c.id===t.comfort)return {label:t.stage==='comfort'?'正在温柔地哄哄':t.stage==='space'?'给对方一点空间':'想哄哄对方',icon:'♡',kind:'comfort'}}if(s.last&&S.minute-s.last.minute<90&&[s.last.upset,s.last.comfort].includes(c.id))return {label:'和好啦',icon:'♥',kind:'happy'};let ct=catLife().active;if(ct&&c.id===ct.person)return {label:'有点小情绪',icon:'☁',kind:'upset'};if(ct&&c.id===ct.cat)return {label:'闯了小祸',icon:'！',kind:'sad'};return null}
-function activityText(c){let e=emotionOf(c);return e?e.label+' · '+c.action:c.action}
-function emotionMark(c){let e=emotionOf(c);return e?'<i class="emotion-mark '+e.kind+'">'+e.icon+'</i>':''}
+function emotionOf(c){
+ let a=c.action||'',s=coupleState(),t=s.active,ct=catLife().active;
+ if(/睡觉|睡眠|熟睡/.test(a))return {label:'熟睡',icon:'Zz',kind:'sleep'};
+ if(t){
+ if(c.id===t.upset)return t.stage==='comfort'?{label:'说心里话',icon:'💧',kind:'sad'}:t.stage==='space'?{label:'需要一点时间',icon:'💢',kind:'upset'}:{label:'有点生气',icon:'💢',kind:'upset'};
+ if(c.id===t.comfort)return t.stage==='upset'?{label:'有点着急',icon:'…',kind:'anxious'}:{label:t.stage==='space'?'给对方一点空间':'温柔地哄哄',icon:'♡',kind:'comfort'};
+ }
+ if(ct&&c.id===ct.person)return {label:'有点生气',icon:'💢',kind:'upset'};
+ if(ct&&c.id===ct.cat)return {label:'闯了小祸',icon:'！',kind:'anxious'};
+ if(s.last&&S.minute-s.last.minute<90&&[s.last.upset,s.last.comfort].includes(c.id))return {label:'和好啦',icon:'♥',kind:'happy'};
+ if(catLife().last&&S.minute-catLife().last.minute<60&&isFamily(c)&&(c.familyRole==='cat'||c.kind==='pig1'))return {label:'又亲近啦',icon:'♡',kind:'happy'};
+ let key=c.hunger<32?'hungry':c.energy<28?'tired':/害羞|躲起来|小心翼翼/.test(a)?'shy':c.feeling?.key||'content';
+ let f=dailyFeelings[key]||dailyFeelings.content;
+ return {label:f[0],icon:f[1],kind:key}
+}
+function activityText(c){let e=emotionOf(c);return e.label+' · '+c.action}
+function emotionMark(c){let e=emotionOf(c);return e.icon?'<i class="emotion-mark '+e.kind+'" aria-hidden="true">'+e.icon+'</i>':''}
 function coupleCard(c){let [a,b]=couple();if(!a||!b||![a.id,b.id].includes(c.id))return '';let s=coupleState(),t=s.active,u=t&&S.characters.find(p=>p.id===t.upset),v=t&&S.characters.find(p=>p.id===t.comfort),sc=t&&everydayFriction[t.scenario],recent=s.last;let label=t?'小情绪 · '+(sc?.[1]||'生活琐事'):recent&&S.minute-recent.minute<90?'已经和好啦':'温暖的日常';let details=t&&u&&v?esc(u.name)+'有点不开心，'+esc(v.name)+(t.stage==='comfort'?'正在认真倾听。':t.stage==='space'?'在给对方一点空间。':'准备安慰对方。'):recent?'最近1次和好：'+esc(S.characters.find(p=>p.id===recent.comfort)?.name||'猪猪')+'主动哄哄，'+esc(recent.gesture)+'。':'两只猪猪有时也会闹别扭，之后会互相理解、主动和好。';return '<div class="card couple-card"><div class="couple-heading"><b>两只猪猪的感情</b><span>'+esc(label)+'</span></div><div class="couple-affection">亲密度 '+Math.round(a.relations[b.id]??50)+' / 100</div><div class="meter"><i style="width:'+clamp(a.relations[b.id]??50)+'%"></i></div><p>'+details+'</p>'+(t&&u&&v&&sameMoment(u,v)&&c.id===v.id?'<div class="actions"><button data-act="comfortPig">主动哄哄</button></div>':'')+'</div>'}
 
 function interact(a,b){let p=isPengpeng(a)?a:isPengpeng(b)?b:null;if(p&&p.personality.includes('胆小')){let other=p===a?b:a,close=p.relations[other.id]??40;if(close<65&&Math.random()<.5){p.action='害羞地躲起来';p.location='castle';relation(p,other,1);log(other.name+'轻轻地和彭彭打招呼，给它一点适应的空间。');return}relation(p,other,2);p.mood=clamp(p.mood+4);log(p.name+'慢慢熟悉了'+other.name+'，愿意在旁边停留。');return}if(coupleTiff(a,b)){advanceTiff();return}let positive=Math.random()<(a.social+b.social+80)/280;relation(a,b,positive?3:-1);a.mood=clamp(a.mood+(positive?5:-2));b.mood=clamp(b.mood+(positive?4:-1));log(a.name+'和'+b.name+(positive?pick(['分享了今天的小事。','一起喝茶，聊得很开心。','互相帮了一个小忙。']):'想聊天的时机不太一致，各自休息了一会儿。'));if(a.relations[b.id]>=85)award(a,'心有灵犀 · '+b.name,'建立了深厚的邻里情谊。')}
@@ -330,13 +344,13 @@ else if(isFamily(c)&&c.familyRole==='cat'&&c.personality.includes('调皮')&&Mat
 else if(Math.random()<(c.order+30)/260||c.energy<40){c.location='castle';let choices=c.room.filter(f=>canUse(c,f)&&Math.random()<pref(c,f).freq/100);if(choices.length){let score=f=>pref(c,f).love+Math.random()*45+((/阅读|学习|书/.test(c.preference)&&['desk','shelf'].includes(f.type))||(/睡觉|休息/.test(c.preference)&&['bed','catbed','sofa'].includes(f.type))||(/美食|吃|烹饪/.test(c.preference)&&['kitchen','table'].includes(f.type))?25:0);let f=choices.map(f=>({f,s:score(f)})).sort((a,b)=>b.s-a.s)[0].f;use(c,f)}else{c.action='独处休息';c.energy=clamp(c.energy+3)}}
 else{let spots=c.curiosity>60?['park','market','cafe']:['castle','park','cafe'];if(/散步|自然|运动/.test(c.preference))spots.push('park','park');if(/咖啡|美食|吃/.test(c.preference))spots.push('cafe','market');if(/宅|独处|阅读/.test(c.preference))spots.push('castle','castle');c.location=pick(spots);c.action=({park:'在花园散步',market:'买生活用品',cafe:'喝咖啡',castle:'在家放松'})[c.location];c.mood=clamp(c.mood+2);if(c.location==='market')c.coins=Math.max(0,c.coins-2)}
 if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');if(Math.random()<.008*(.5+c.curiosity/100)){let t=pick(['收到一张意外的明信片','发现社区的新活动','帮助迷路的小朋友','找到很久没见的旧物']);log(c.name+t+'。');c.mood=clamp(c.mood+7);award(c,'生活小惊喜',t)}}
-for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&a.location===b.location&&!whiteAway(a)&&!whiteAway(b)&&(a.location!=='castle'||a.home===b.home||isFriend(a)||isFriend(b))&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();catMischiefTick();autonomousMilestones(h)}
+for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&a.location===b.location&&!whiteAway(a)&&!whiteAway(b)&&(a.location!=='castle'||a.home===b.home||isFriend(a)||isFriend(b))&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();catMischiefTick();autonomousMilestones(h);for(let c of S.characters)refreshFeeling(c)}
 function step(n){for(let i=0;i<n;i++)tick();save();renderDynamic()}
 function motionFor(c){
  let a=c.action||'',e=emotionOf(c);
- if(e?.kind==='upset')return 'sad';
+ if(e.kind==='sleep')return 'sleep';if(e.kind==='upset'||e.kind==='angry'||e.kind==='irritated')return 'stomp';
  if(e?.kind==='comfort')return 'comfort';
- if(e?.kind==='happy')return 'hop';
+ if(e?.kind==='happy'||e.kind==='excited')return 'hop';if(e.kind==='sad')return 'droop';if(e.kind==='anxious')return 'fidget';if(e.kind==='bored')return 'bored';if(e.kind==='shy')return 'peek';if(e.kind==='tired')return 'drowsy';if(e.kind==='hungry')return 'hungry';if(e.kind==='curious')return 'curious';
  if(/睡觉|睡眠|在家休息|独处休息/.test(a))return 'sleep';if(/跑轮|梳理毛毛/.test(a))return 'hop';if(/探出脑袋|害羞|小心翼翼/.test(a))return 'think';
  if(/跳|游戏|玩耍|小玩具|打滚|捉迷藏|庆祝|团聚/.test(a))return 'hop';
  if(/拨弄|逛街|探索|散步|购物|买东西/.test(a))return 'turn';
@@ -344,16 +358,79 @@ function motionFor(c){
  if(/学习|工作|复习|阅读|看书|研究|实验|论文|数据/.test(a))return 'think';
  if(/聊天|讨论|相聚|拜访|做客|见面/.test(a))return 'wave';
  if(/通勤|搭车|上学|回家/.test(a))return 'sway';
- return c.mood>=75?'happy':'idle'
+ return e.kind==='joy'?'happy':'idle'
 }
 function shortActionText(c){
  let a=c.action||'休息中',e=emotionOf(c);
- if(e?.kind==='upset')return '小情绪';if(e?.kind==='comfort')return '哄哄中';if(e?.kind==='happy')return '和好啦';
+ if(e?.kind==='upset')return '小情绪';if(e?.kind==='comfort')return '哄哄中';if(e?.kind==='happy')return e.label;if(e.kind==='hungry')return '肚子饿了';
  let rules=[[/睡觉|睡眠/,'睡觉中'],[/上课|学习|复习|作业/,'学习中'],[/心理学|研究|实验|论文|数据/,'做研究'],[/工作|上班/,'工作中'],[/通勤|搭车|去学校|放学|下班/,'通勤中'],[/做饭|料理/,'做饭中'],[/吃|用餐/,'吃饭中'],[/咖啡|喝茶/,'喝咖啡/茶'],[/散步/,'散步中'],[/玩具|玩耍|打滚|跳|捉迷藏|拨弄/,'玩耍中'],[/购物|买东西|逛街|商店/,'逛街中'],[/聊天|相聚|拜访|见面|做客/,'和朋友相聚'],[/休息|放松/,'休息中'],[/探索/,'探索中']];
  for(let [r,t] of rules)if(r.test(a))return t;
  return Array.from(a).length>8?Array.from(a).slice(0,7).join('')+'…':a
 }
-function asset(c){return 'assets/'+(types[c.kind]?c.kind:'other')+'.svg'+(c.kind==='hamster'?'?v=30':'')}
+const faceTemplates={"pig1":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><g stroke=\"#59453e\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"80\" cy=\"143\" rx=\"49\" ry=\"8\" fill=\"#a88c73\" opacity=\".17\" stroke=\"none\"/><path d=\"M49 139 Q45 111 62 98 L98 98 Q118 113 112 139\" fill=\"#ffc28e\"/><path d=\"M37 52 Q13 43 20 34 Q42 38 48 23 Q56 17 65 33 Q83 26 103 33 Q112 21 119 27 Q129 39 148 35 Q146 49 124 57 Q135 76 119 96 Q104 115 80 113 Q41 114 30 89 Q23 71 37 52Z\" fill=\"#ffc18d\"/><ellipse cx=\"83\" cy=\"78\" rx=\"22\" ry=\"15\" fill=\"#f4a873\"/><ellipse cx=\"75\" cy=\"77\" rx=\"2.6\" ry=\"4\" fill=\"#59453e\" stroke=\"none\"/><ellipse cx=\"90\" cy=\"77\" rx=\"2.6\" ry=\"4\" fill=\"#59453e\" stroke=\"none\"/><ellipse cx=\"47\" cy=\"76\" rx=\"8\" ry=\"5\" fill=\"#ee947b\" stroke=\"none\" opacity=\".65\"/><ellipse cx=\"115\" cy=\"77\" rx=\"8\" ry=\"5\" fill=\"#ee947b\" stroke=\"none\" opacity=\".65\"/></g></svg>","pig2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><g stroke=\"#59453e\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"80\" cy=\"143\" rx=\"51\" ry=\"8\" fill=\"#a88c73\" opacity=\".17\" stroke=\"none\"/><path d=\"M39 45 Q21 34 25 22 Q40 18 55 32 Q85 25 115 36 Q132 22 140 29 L132 53 Q145 65 137 84 L128 101 Q133 122 116 133 L47 133 Q29 123 34 100 Q16 87 25 72 Q24 53 39 45Z\" fill=\"#ffe0c4\"/><ellipse cx=\"82\" cy=\"68\" rx=\"18\" ry=\"12\" fill=\"#f7c6ad\"/><path d=\"M76 66l0 4m12-4v4\" fill=\"none\"/><path d=\"M43 126 Q25 122 30 101 Q34 85 42 76 L48 81 L54 77 Q66 101 61 119 Q55 132 43 126Z M117 126 Q101 129 98 112 Q96 93 106 81 L112 86 L119 80 Q134 97 131 115 Q128 126 117 126Z\" fill=\"#ffebd7\"/><path d=\"M39 83l8 7 7-8m52 6 6 5 7-9\" stroke=\"#b4784c\" fill=\"none\"/></g></svg>","cat":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><g stroke=\"#59453e\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"80\" cy=\"143\" rx=\"45\" ry=\"8\" fill=\"#a88c73\" opacity=\".17\" stroke=\"none\"/><path d=\"M49 119 Q18 104 20 124 Q22 141 55 137\" fill=\"#f5ce77\"/><path d=\"M49 140 Q38 112 57 92 L102 94 Q118 113 112 140Z\" fill=\"#f9d992\"/><path d=\"M39 65 L45 19 Q48 16 65 41 Q81 35 97 40 L114 18 Q120 37 124 62 Q137 85 117 101 Q80 122 47 99 Q29 86 39 65Z\" fill=\"#ffdb88\"/><path d=\"M40 78 Q59 65 79 81 Q102 67 123 79 Q123 105 83 109 Q45 109 40 78Z\" fill=\"#fff9e6\" stroke=\"none\"/><path d=\"M66 43l5 13m10-15v14m10-12-3 12M43 63l11 5m65-6-12 6M77 82l5 3 5-3M82 85v5M48 85l-12-2m13 8-11 3M116 85l12-2m-13 8 11 3\" fill=\"none\"/><path d=\"M63 113l13-5 7 8 9-8 12 5-10 12-12-7-11 7Z\" fill=\"#60906a\" stroke=\"#426749\"/><circle cx=\"83\" cy=\"119\" r=\"5\" fill=\"#d97066\" stroke=\"none\"/></g></svg>","whitepig":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><ellipse cx=\"80\" cy=\"143\" rx=\"47\" ry=\"7\" fill=\"#a88c73\" opacity=\".17\"/><g stroke=\"#59453e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M53 99Q40 110 36 138Q80 150 124 138Q120 110 105 99Z\" fill=\"#e7a6b7\"/><path d=\"M50 122Q80 136 110 122\" fill=\"none\" stroke=\"#fff1e3\" stroke-width=\"4\"/><path d=\"M38 50Q14 40 24 24Q40 20 55 34Q80 26 105 34Q124 18 138 31Q145 45 124 54Q140 82 121 100Q106 115 80 114Q47 114 31 94Q19 73 38 50Z\" fill=\"#fff3e8\"/><path d=\"M27 28Q41 28 50 39M113 37Q127 28 135 32\" stroke=\"#eeb8b0\" stroke-width=\"6\" fill=\"none\"/><ellipse cx=\"80\" cy=\"77\" rx=\"22\" ry=\"15\" fill=\"#f2c4be\"/><path d=\"M73 75v4m14-4v4\" stroke-width=\"3\"/><ellipse cx=\"43\" cy=\"78\" rx=\"9\" ry=\"5\" fill=\"#f3b3b8\" stroke=\"none\"/><ellipse cx=\"117\" cy=\"78\" rx=\"9\" ry=\"5\" fill=\"#f3b3b8\" stroke=\"none\"/><path d=\"M102 31Q87 16 91 10Q102 5 112 24Q123 4 135 10Q143 20 119 32Z\" fill=\"#de8da9\" stroke=\"#9e5c72\"/><circle cx=\"112\" cy=\"26\" r=\"6\" fill=\"#edb2c0\" stroke=\"#9e5c72\"/><path d=\"M50 111q-10 8-5 18m65-18q10 8 5 18\" fill=\"none\"/></g></svg>","zhaipig":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><ellipse cx=\"80\" cy=\"143\" rx=\"46\" ry=\"7\" fill=\"#a88c73\" opacity=\".19\"/><g stroke=\"#61483d\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M47 100Q34 114 35 139Q80 150 125 139Q123 115 111 100Z\" fill=\"#9ab8a2\"/><path d=\"M61 107L80 121 99 107\" fill=\"#fff5e4\"/><path d=\"M42 111Q32 117 22 104L15 92M118 112q11 6 18-10\" fill=\"none\" stroke=\"#61483d\" stroke-width=\"5\"/><path d=\"M36 48Q16 33 25 25Q38 20 52 34Q80 25 107 34Q127 20 138 29Q144 41 125 53Q138 79 125 95Q111 115 80 114Q45 114 32 95Q20 75 36 48Z\" fill=\"#f7cfad\"/><path d=\"M28 28Q40 28 49 39M113 39Q125 28 134 31\" fill=\"none\" stroke=\"#edaa9a\" stroke-width=\"5\"/><ellipse cx=\"80\" cy=\"78\" rx=\"22\" ry=\"15\" fill=\"#efa8a1\"/><path d=\"M73 76v4m14-4v4\" fill=\"none\"/><ellipse cx=\"43\" cy=\"80\" rx=\"10\" ry=\"5\" fill=\"#f29c91\" stroke=\"none\"/><ellipse cx=\"117\" cy=\"80\" rx=\"10\" ry=\"5\" fill=\"#f29c91\" stroke=\"none\"/><path d=\"M53 40Q63 29 73 32M75 32Q86 24 96 34\" fill=\"none\"/><rect x=\"101\" y=\"113\" width=\"21\" height=\"21\" rx=\"3\" fill=\"#fff1d7\"/><path d=\"M107 120h9m-9 5h9\" stroke-width=\"2\"/></g></svg>","molipig":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><ellipse cx=\"80\" cy=\"143\" rx=\"46\" ry=\"7\" fill=\"#a88c73\" opacity=\".18\"/><g stroke=\"#61483d\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M48 100Q35 116 36 139Q80 149 124 139Q122 115 110 100Z\" fill=\"#c4b9db\"/><path d=\"M55 111q25 15 50 0\" fill=\"none\" stroke=\"#fff3e4\" stroke-width=\"4\"/><path d=\"M36 48Q16 32 25 25Q39 20 52 34Q80 25 107 34Q127 20 138 29Q144 42 125 53Q139 80 125 96Q110 115 80 114Q45 114 32 95Q20 75 36 48Z\" fill=\"#f8d8bf\"/><path d=\"M28 28Q40 28 49 39M113 39Q125 28 134 31\" stroke=\"#e9aaa5\" stroke-width=\"5\" fill=\"none\"/><ellipse cx=\"80\" cy=\"78\" rx=\"22\" ry=\"15\" fill=\"#f1b6ae\"/><path d=\"M73 76v4m14-4v4\" fill=\"none\"/><ellipse cx=\"43\" cy=\"80\" rx=\"9\" ry=\"5\" fill=\"#edaaa7\" stroke=\"none\"/><ellipse cx=\"117\" cy=\"80\" rx=\"9\" ry=\"5\" fill=\"#edaaa7\" stroke=\"none\"/><g fill=\"#fff9e8\" stroke=\"#a58f7c\" stroke-width=\"1.7\"><circle cx=\"111\" cy=\"25\" r=\"6\"/><circle cx=\"121\" cy=\"25\" r=\"6\"/><circle cx=\"116\" cy=\"17\" r=\"6\"/><circle cx=\"116\" cy=\"32\" r=\"6\"/><circle cx=\"116\" cy=\"25\" r=\"4\" fill=\"#e4c278\"/></g></g></svg>","other":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><g stroke=\"#59453e\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"80\" cy=\"143\" rx=\"44\" ry=\"8\" fill=\"#a88c73\" opacity=\".17\" stroke=\"none\"/><path d=\"M44 140 Q39 110 60 99 H100 Q120 112 116 140\" fill=\"#b8d8d0\"/><path d=\"M44 50 Q19 48 28 26 Q39 15 55 34 Q80 26 105 34 Q123 13 135 29 Q145 49 119 54 Q137 95 103 108 Q80 119 56 108 Q24 95 44 50Z\" fill=\"#dbc4a7\"/><ellipse cx=\"80\" cy=\"86\" rx=\"24\" ry=\"17\" fill=\"#f7e5ce\" stroke=\"none\"/><path d=\"M75 81l5 4 5-4M80 85v5\" fill=\"none\"/></g></svg>","hamster":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><g stroke=\"#59453e\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"80\" cy=\"143\" rx=\"42\" ry=\"7\" fill=\"#a88c73\" opacity=\".17\" stroke=\"none\"/><path d=\"M42 55Q18 42 26 24Q35 10 51 20Q63 29 61 44M102 44Q110 17 128 21Q143 26 134 44L119 57\" fill=\"#a78063\"/><path d=\"M31 28Q36 20 47 27M114 29Q124 23 130 31\" stroke=\"#d0a08c\" stroke-width=\"5\" fill=\"none\"/><path d=\"M47 96Q34 111 39 133Q43 145 80 144Q117 145 122 132Q128 109 112 94Z\" fill=\"#f5c78b\"/><path d=\"M58 108Q80 98 103 109L105 136Q80 145 55 136Z\" fill=\"#ffe8c4\" stroke=\"none\"/><path d=\"M35 58Q31 40 51 32Q70 24 80 30Q105 25 121 42Q134 55 129 76Q137 97 113 108Q81 120 49 107Q23 98 30 78Z\" fill=\"#f5cc94\"/><path d=\"M36 83Q46 69 64 76Q80 82 96 76Q114 69 124 83Q121 107 80 109Q39 107 36 83Z\" fill=\"#ffeacb\" stroke=\"none\"/><ellipse cx=\"43\" cy=\"85\" rx=\"7\" ry=\"4.5\" fill=\"#edaf96\" opacity=\".7\" stroke=\"none\"/><ellipse cx=\"117\" cy=\"85\" rx=\"7\" ry=\"4.5\" fill=\"#edaf96\" opacity=\".7\" stroke=\"none\"/><path d=\"M72 79Q80 75 88 79L80 86Z\" fill=\"#e99e98\" stroke=\"#b77b70\" stroke-width=\"2\"/><path d=\"M80 86v5\" fill=\"none\" stroke-width=\"2.5\"/><path d=\"M35 84l-10-2m10 8-10 2m100-8 10-2m-10 8 10 2\" stroke=\"#b28a6e\" stroke-width=\"1.8\"/><path d=\"M49 109Q56 101 68 108L79 115Q75 125 65 122Q53 118 49 109ZM110 109Q104 101 92 108L81 115Q85 125 95 122Q107 118 110 109Z\" fill=\"#f7c4ae\" stroke-width=\"2.5\"/><path d=\"M57 111l9 5m37-5-9 5\" stroke=\"#ce9584\" stroke-width=\"1.6\"/><path d=\"M45 138Q53 133 65 138l3 6H44Zm48 0Q104 133 115 138l1 6H92Z\" fill=\"#f6c3ae\" stroke-width=\"2.5\"/></g></svg>"};
+const facePositions={"pig1":[60,99,58,97,98,1],"pig2":[58,106,60,89,87,1],"cat":[62,97,74,82,92,0.87],"whitepig":[60,100,57,80,99,1],"zhaipig":[58,102,57,80,98,1],"molipig":[58,102,57,80,99,1],"hamster":[54,105,60,80,94,0.88],"other":[59,101,65,80,92,0.85]};
+
+const dailyFeelings={
+ joy:['愉悦','✦'],content:['平静',''],excited:['兴奋','✨'],bored:['无聊','…'],sad:['悲伤','💧'],anxious:['紧张','…'],irritated:['烦躁','💢'],curious:['好奇','?'],shy:['害羞','·'],hungry:['肚子饿了','🍴'],tired:['困倦','Zz'],sleep:['熟睡','Zz'],angry:['生气','💢'],comfort:['温柔安慰','♡'],happy:['和好啦','♥']
+};
+function refreshFeeling(c,force=false){
+ let f=c.feeling;if(!force&&f&&dailyFeelings[f.key]&&S.minute<f.until&&Math.abs(c.mood-f.mood)<18)return f;
+ let a=c.action||'',choices;
+ if(c.mood<32)choices=['sad','sad','anxious','irritated'];
+ else if(c.mood<55)choices=['content','bored','sad','anxious','irritated'];
+ else if(c.mood>=85)choices=['joy','joy','excited','content','curious','bored','sad'];
+ else choices=['content','content','joy','curious','bored','bored','sad','anxious'];
+ if(/胆小|害羞/.test(c.personality||''))choices.push('shy','shy','anxious');
+ if(/热情|调皮/.test(c.personality||''))choices.push('excited','joy');
+ if(/学习|工作|研究|论文|自习/.test(a))choices.push('content','bored','anxious');
+ if(/玩耍|相聚|庆祝|喜欢|旅行/.test(a))choices.push('joy','excited','curious');
+ // Avoid repeatedly selecting the same ordinary feeling, without forcing positive/negative swings.
+ if(f&&choices.some(k=>k!==f.key))choices=choices.filter(k=>k!==f.key);
+ c.feeling={key:pick(choices),until:S.minute+(12+Math.floor(Math.random()*13))*10,at:S.minute,mood:c.mood};
+ return c.feeling
+}
+function faceState(c){
+ let e=emotionOf(c);return e.kind==='upset'?'angry':e.kind
+}
+function faceArtwork(kind,state){
+ let [x1,x2,y,mx,my,s]=facePositions[kind]||facePositions.other,stroke='#59453e',out='';
+ let eye=(x,side)=>{
+ let g='';
+ if(['joy','excited','happy','comfort'].includes(state))g='<path d="M-5 1Q0 -7 5 1" fill="none"/>';
+ else if(state==='sleep'||state==='tired')g='<path d="M-5 -1Q0 4 5 -1" fill="none"/>';
+ else if(state==='bored')g='<path d="M-5 -2H5" fill="none"/><ellipse cx="1" cy="0" rx="2.3" ry="2.6" fill="'+stroke+'" stroke="none"/>';
+ else if(state==='angry'||state==='irritated')g='<ellipse cy="1" rx="2.8" ry="3.7" fill="'+stroke+'" stroke="none"/><path d="'+(side===-1?'M-6 -7 5 -2':'M-5 -2 6 -7')+'" fill="none"/>';
+ else if(state==='sad'||state==='anxious')g='<ellipse cy="1" rx="2.8" ry="3.7" fill="'+stroke+'" stroke="none"/><path d="'+(side===-1?'M-5 -5 4 -8':'M-4 -8 5 -5')+'" fill="none"/>';
+ else if(state==='shy')g='<path d="M-4 0Q0 4 4 0" fill="none"/>';
+ else if(state==='curious')g='<ellipse rx="'+(side===-1?'3.4':'2.4')+'" ry="'+(side===-1?'4.7':'3.2')+'" fill="'+stroke+'" stroke="none"/>';
+ else g='<ellipse rx="'+(kind==='hamster'?'4.6':'2.6')+'" ry="'+(kind==='hamster'?'5.4':'3.4')+'" fill="'+stroke+'" stroke="none"/>';
+ if(kind==='hamster'&&!['joy','excited','happy','comfort','sleep','tired','shy','bored'].includes(state))g+='<circle cx="-1.3" cy="-1.5" r="1.25" fill="#fffaf0" stroke="none"/>';
+ return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke-width="2.9">'+g+'</g>'
+ };
+ out+=eye(x1,-1)+eye(x2,1);
+ let mouth;
+ if(state==='joy'||state==='happy'||state==='comfort')mouth='<path d="M-6 -1Q0 7 6 -1"/>';
+ else if(state==='excited')mouth='<path d="M-7 -2Q0 1 7 -2Q6 10 0 9Q-6 9-7-2Z" fill="#b77468"/>';
+ else if(['sad','angry','irritated'].includes(state))mouth='<path d="M-5 3Q0 -3 5 3"/>';
+ else if(['anxious','curious','hungry'].includes(state))mouth='<ellipse cy="1" rx="3" ry="3.5" fill="#ad7768" stroke-width="1.5"/>';
+ else if(state==='tired'||state==='sleep')mouth='<ellipse cy="1" rx="2.5" ry="2" fill="#a97367" stroke-width="1.4"/>';
+ else if(state==='bored')mouth='<path d="M-4 1h8"/>';
+ else if(state==='shy')mouth='<path d="M-3 0Q0 3 3 0"/>';
+ else mouth='<path d="M-4 0Q0 3 4 0"/>';
+ out+='<g transform="translate('+mx+' '+my+') scale('+s+')" stroke-width="2.5">'+mouth+'</g>';
+ if(kind==='pig2'&&['content','joy','hungry','excited','happy'].includes(state))out+='<path d="M94 91q9 11 1 14q-8-2-1-14Z" fill="#97d4e1" stroke="#71aabb" stroke-width="1.5"/>';
+ if(state==='sad')out+='<path d="M'+(x1-3)+' '+(y+6)+'q-5 7 0 9 5-2 0-9Z" fill="#9cc7d9" stroke="#7baabe" stroke-width="1"/>';
+ if(state==='anxious')out+='<path d="M'+(x2+8)+' '+(y-6)+'q-4 7 1 8 4-2-1-8Z" fill="#9cc7d9" stroke="none"/>';
+ if(state==='shy')out+='<path d="M'+(x1-10)+' '+(y+10)+'l3-4m2 4 3-4M'+(x2+2)+' '+(y+10)+'l3-4m2 4 3-4" stroke="#d88f86" stroke-width="1.5"/>';
+ return '<g fill="none" stroke="'+stroke+'" stroke-linecap="round" stroke-linejoin="round">'+out+'</g>'
+}
+const faceCache=new Map();
+function faceSVG(kind,state){
+ kind=Object.hasOwn(faceTemplates,kind)?kind:'other';state=Object.hasOwn(dailyFeelings,state)?state:'content';
+ return faceTemplates[kind].replace('</svg>',faceArtwork(kind,state)+'</svg>')
+}
+function asset(c){let kind=Object.hasOwn(faceTemplates,c.kind)?c.kind:'other',state=faceState(c),key=kind+':'+state;if(!faceCache.has(key))faceCache.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(faceSVG(kind,state)));return faceCache.get(key)}
+
 function building(kind){let p={house:'<path d="M15 38 50 12 85 38v40H15Z" fill="#f5d3ad"/><path d="M8 39 50 8 92 39" fill="#c98170" stroke-width="8"/><rect x="43" y="54" width="15" height="24" rx="3" fill="#ae785e"/><rect x="23" y="46" width="13" height="13" rx="2" fill="#fef3be"/><rect x="64" y="46" width="13" height="13" rx="2" fill="#fef3be"/>',park:'<ellipse cx="50" cy="76" rx="40" ry="10" fill="#b3c98d" stroke="none"/><path d="M50 39v40m-26-24v20m52-28v28" stroke="#9f7653" stroke-width="6"/><circle cx="50" cy="30" r="24" fill="#90b478"/><circle cx="24" cy="48" r="16" fill="#a8c589"/><circle cx="76" cy="43" r="19" fill="#7ea16d"/><path d="M32 79h37" stroke="#f3dca3" stroke-width="5"/>',shop:'<rect x="17" y="30" width="66" height="48" rx="5" fill="#f3dbb9"/><path d="M13 34 21 17h58l8 17v10H13Z" fill="#d6a18a"/><path d="M30 18 26 43m18-25-1 25m14-25 3 25m13-25 5 25" stroke="#fff0d0" stroke-width="7"/><rect x="26" y="49" width="22" height="16" rx="3" fill="#b9d8d1"/><rect x="57" y="49" width="15" height="29" rx="3" fill="#a98063"/>',office:'<rect x="17" y="14" width="66" height="65" rx="5" fill="#e7c9a7"/><path d="M12 17h76" stroke="#a58d73" stroke-width="7"/>'+[27,46,65].map(x=>[26,44].map(y=>'<rect x="'+x+'" y="'+y+'" width="10" height="11" rx="2" fill="#c1dbd3"/>').join('')).join('')+'<rect x="43" y="60" width="15" height="19" fill="#a58d73"/>',station:'<rect x="13" y="38" width="74" height="39" rx="4" fill="#e8d0ae"/><path d="M8 40 50 14 92 40" fill="#9eb4ac" stroke-width="5"/><rect x="23" y="48" width="18" height="15" fill="#c4e0db"/><rect x="56" y="48" width="22" height="29" fill="#a68b75"/><circle cx="50" cy="30" r="7" fill="#fff8e7"/>'}[kind];return '<svg viewBox="0 0 100 90" aria-hidden="true"><g stroke="#8d705a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+p+'</g></svg>'}
 
 /* Each travel city has its own storybook geography and landmark silhouettes.
@@ -498,7 +575,7 @@ function renderMap(){
  if(node._content!==content){node.innerHTML=content;node._content=content}
  node.setAttribute('aria-label',p.name+' · '+activityText(p));node.title=p.name+' · '+activityText(p);
  node.style.setProperty('--motion-delay',(-((i*0.73)%3))+'s');
- node.dataset.motion=motionFor(p);animateSprite(node,to,!sc.travel&&!sc.residential&&!sc.campus,m)
+ node.dataset.motion=motionFor(p);node.dataset.kind=p.kind;node.dataset.feeling=faceState(p);animateSprite(node,to,!sc.travel&&!sc.residential&&!sc.campus,m)
  });
  applyEnvironment(m,environment(S.minute,sc.city||sc.campus||'community'));$('#focus').textContent=(sc.residential||sc.campus)&&!people.some(p=>p.id===c.id)?(people.length?people.map(p=>p.name+' · '+activityText(p)).join('、'):'此刻没有角色在这里'):c.name+' · '+activityText(c);$('#home').disabled=!sc.travel&&!sc.residential&&!sc.campus&&view==='home'
 }
@@ -551,7 +628,7 @@ function renderInterior(){
  for(let f of [...c.room].sort((a,b)=>a.cell-b.cell)){if(!furniture[f.type])continue;let [x,y]=roomPoint(f.cell),label=isFamily(c)&&f.type==='bed'?'猪猪们的双人床':isFamily(c)&&f.type==='catbed'?'西西的猫窝':furniture[f.type][0];out+='<button class="room-object '+(chosenCell===f.cell?'picked':'')+'" data-room-cell="'+f.cell+'" style="left:'+x+'%;top:'+y+'%;z-index:'+(10+f.cell)+'" aria-label="'+esc(label)+'">'+furnitureDrawing(f.type)+'<span>'+esc(label)+'</span></button>'}
  let crowd={};
  for(let p of present){let asleep=p.action==='睡觉',used=asleep?sleepFurniture(p):p.room.find(f=>f.id===p.lastFurniture&&(p.action==='使用'+furniture[f.type]?.[0]||p.action===premium[f.type]?.[3]))||p.room.find(f=>p.action==='吃饭'&&['table','kitchen'].includes(f.type));let key=used?.id||'free',i=crowd[key]||0;crowd[key]=i+1;let [x,y]=used?roomPoint(used.cell):[32+i*17,88];if(asleep&&used){x+=p.familyRole==='pig'&&isFamily(p)?(members.filter(q=>q.familyRole==='pig').indexOf(p)===0?-3.8:3.8):0;y-=1}else if(used){x+=(i%2?1:-1)*7;y+=4+(Math.floor(i/2)*4)}x=Math.max(7,Math.min(93,x));y=Math.min(97,y);
- out+='<button class="room-character '+(asleep?'sleeping ':'')+(p.id===c.id?'focused':'')+'" data-motion="'+motionFor(p)+'" data-person="'+esc(p.id)+'" style="left:'+x+'%;top:'+y+'%;z-index:'+(40+i)+'" aria-label="'+esc(p.name+' '+p.action)+'"><div class="room-bubble">'+esc(p.name)+' · '+(asleep?'Zzz':esc(emotionOf(p)?.label||p.action))+'</div>'+(asleep?'':emotionMark(p))+'<img src="'+asset(p)+'" alt="'+esc(p.name)+'"></button>'}
+ out+='<button class="room-character '+(asleep?'sleeping ':'')+(p.id===c.id?'focused':'')+'" data-motion="'+motionFor(p)+'" data-kind="'+esc(p.kind)+'" data-feeling="'+faceState(p)+'" data-person="'+esc(p.id)+'" style="left:'+x+'%;top:'+y+'%;z-index:'+(40+i)+'" aria-label="'+esc(p.name+' '+p.action)+'"><div class="room-bubble">'+esc(p.name)+' · '+(asleep?'Zzz':esc(shortActionText(p)))+'</div>'+(asleep?'':emotionMark(p))+'<img src="'+asset(p)+'" alt="'+esc(p.name)+'"></button>'}
  m.innerHTML=out;applyEnvironment(m,environment(S.minute,isFriend(c)?c.home:'community'),true);$('#focus').textContent=present.length?present.map(p=>p.name).join('、')+'在家':'大家暂时都不在家';$('#home').disabled=false;
 }
 function room(){let c=sel();if(isFriend(c))return head(c.name+'的家')+'<div class="card"><p>'+esc(c.home)+' · 自主生活</p><p>储蓄 '+Math.floor(c.coins)+' 枚城堡币</p><p class="muted">'+(c.savingFor?'正在攒钱购买 '+esc(furniture[c.savingFor]?.[0]||'新物品'):'由好友自己选择和布置家居')+'</p></div>'+head('家中物品')+c.room.map(f=>'<div class="stock-item"><div class="stock-art">'+furnitureDrawing(f.type)+'</div><div><b>'+esc(furniture[f.type][0])+'</b><small>使用 '+pref(c,f).uses+' 次</small></div></div>').join('');let f=c.room.find(f=>f.cell===chosenCell),atHome=c.location==='castle'&&!eventOf(c);let p=f?pref(c,f):null;let desc={energy:'恢复精力',mood:'改善心情',skill:'提升技能',hunger:'恢复饱腹'};
@@ -752,4 +829,4 @@ document.addEventListener('change',async ev=>{if(ev.target.id!=='importFile')ret
 $('#home').onclick=()=>{if(tab==='awards')tab='life';view='home';if(isFriend(sel())&&whiteAway(sel()))S.selected=S.characters.find(isFamily).id;if(tab==='room'){tab='life';moving=false}render()};$('#step').onclick=()=>step(3);
 function showIntro(){if(!$('#intro').open)$('#intro').showModal()}
 $('#intro').addEventListener('close',()=>{S.introSeen=true;save()});
-let elapsed=Math.max(0,Date.now()-(S.savedAt||Date.now()));if(S.speed>0){let n=Math.min(144,Math.floor(elapsed/5000)*S.speed);for(let i=0;i<n;i++)tick()}save();render();if(!S.introSeen)showIntro();setInterval(()=>{if(S.speed>0&&!document.hidden&&!$('#intro').open){step(S.speed)}},5000);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();timer=Date.now()}else if(timer){let n=$('#intro').open?0:Math.min(144,Math.floor((Date.now()-S.savedAt)/5000)*S.speed);if(n>0)step(n);timer=0}});
+let elapsed=Math.max(0,Date.now()-(S.savedAt||Date.now()));if(S.speed>0){let n=Math.min(144,Math.floor(elapsed/5000)*S.speed);for(let i=0;i<n;i++)tick()}for(let c of S.characters)refreshFeeling(c);save();render();if(!S.introSeen)showIntro();setInterval(()=>{if(S.speed>0&&!document.hidden&&!$('#intro').open){step(S.speed)}},5000);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();timer=Date.now()}else if(timer){let n=$('#intro').open?0:Math.min(144,Math.floor((Date.now()-S.savedAt)/5000)*S.speed);if(n>0)step(n);timer=0}});
