@@ -1444,7 +1444,7 @@ function maybeShowKayoGuide(){if(S.kayoGuideSeen||tab==='room'||tab==='awards'||
 function showKayoAction(id){let k=kayoState(),status=kayoManualStatus(id),indoor=id==='bbq'&&!kayoBBQWeather(),mode=indoor?'indoor':id;if(indoor)status=kayoManualStatus('indoor');let n=S.characters.filter(kayoEligible).length,label=id==='zoom'?'召集学术交流':'召集户外烧烤';if(indoor)label='改为室内聚餐';
  openDialog('<h2>'+esc(id==='zoom'?'学术交流 Zoom':'户外烧烤区')+'</h2><p>'+esc(id==='zoom'?'邀请有空的火曜成员，随机抽取一篇依恋理论论文进行交流。':'邀请有空的火曜成员，一起分享美食、聊天休息。')+'</p>'+(indoor?'<p class="muted">当前天气不适合户外烧烤，可以改为室内聚餐。</p>':'')+'<p>'+esc(status.ok?'可召集好友：'+n+' 人':status.reason+(status.left?' · 剩余 '+kayoCooldownText(status.left):''))+'</p><p class="muted">本活动结束后冷却 7 个游戏日，不影响另一种召集。</p><div class="actions"><button class="primary" data-kayo-summon="'+mode+'" '+(status.ok?'':'disabled')+'>'+label+'</button><button data-kayo-observe="'+id+'">仅观察场景</button></div>')}
 function startKayoManual(kind){if(!['zoom','bbq','indoor'].includes(kind))return {ok:false,reason:'无法开始该活动。'};let status=kayoManualStatus(kind);if(!status.ok)return status;let k=kayoState(),people=S.characters.filter(kayoEligible),host=people.find(c=>isFamily(c)&&c.kind==='pig1');if(host)people=[host,...people.filter(c=>c!==host)];
- let zoom=kind==='zoom',day=Math.floor(S.minute/1440);k.day=day;k.manual=true;k.start=S.minute;k.discussionEnd=S.minute+(zoom?120:0);k.end=k.discussionEnd+(zoom?60:240);k.phase=zoom?1:2;k.bbq=kind==='bbq';k.bbqFun=null;k.bbqFunCount=0;k.bbqFunNext=S.minute+10;k.manualReadyBy[zoom?'zoom':'bbq']=k.end+KAYO_MANUAL_COOLDOWN;k.members=people.map(c=>c.id);k.lastTurn=-1;if(zoom){chooseKayoPaper(k)}
+ let zoom=kind==='zoom',day=Math.floor(S.minute/1440);k.day=day;k.manual=true;k.start=S.minute;k.discussionEnd=S.minute+(zoom?120:0);k.end=k.discussionEnd+(zoom?60:240);k.phase=zoom?1:2;k.bbq=kind==='bbq';k.bbqFun=null;k.bbqFunCount=0;k.bbqFunNext=S.minute+30;k.manualReadyBy[zoom?'zoom':'bbq']=k.end+KAYO_MANUAL_COOLDOWN;k.members=people.map(c=>c.id);k.lastTurn=-1;if(zoom){chooseKayoPaper(k)}
  for(let c of people){c.kayoLastMeetingDay=day;if(!isKayoResident(c)&&c.location!=='kayo')c.kayoPrevious={location:c.location,citySpot:c.citySpot,campusSpot:c.campusSpot};if(isKayoResident(c)&&c.kayoOuting)endKayoOuting(c,true);c.kayoPlan=null;kayoMeetingRoutine(c)}
  log('火曜心理学术交流会：'+(zoom?'大家应邀参加学术交流。今日主题：'+kayoTopic()[0]+'（'+kayoTopic()[1]+'）。':k.bbq?'大家应邀参加户外烧烤。':'大家应邀参加室内聚餐。'));return {ok:true,spot:zoom?'zoom':k.bbq?'bbq':'lounge',participants:people.length}}
 function kayoTick(){
@@ -1545,13 +1545,15 @@ function kayoCityRoutine(c,h){let prior=c.action,night=h>=23||h<7||c.energy<25,m
 const KAYO_BBQ_FUN=[['dance','大家拿着烤串围圈跳舞','拿着烤串跳舞'],['chase','大家在草坪上你追我赶','和朋友追逐跑步'],['cheer','大家举起各自的烤串欢呼','举起烤串欢呼']];
 function kayoBBQFun(k=kayoState()){return k.phase===2&&k.bbq&&k.bbqFun&&S.minute<k.bbqFun.until?k.bbqFun:null}
 function kayoBBQFunTick(k){if(k.phase!==2||!k.bbq){k.bbqFun=null;return}
- if(k.bbqFun&&S.minute>=k.bbqFun.until){k.bbqFun=null;k.bbqFunNext=S.minute+10}
- if(k.bbqFun||S.minute<(k.bbqFunNext||k.discussionEnd+10)||k.end-S.minute<20||(k.bbqFunCount||0)>=2)return;
+ // Keep celebrations short, with a substantial stretch of ordinary barbecue between them.
+ if(k.bbqFun)k.bbqFun.until=Math.min(k.bbqFun.until,k.bbqFun.start+20);
+ if(k.bbqFun&&S.minute>=k.bbqFun.until){k.bbqFun=null;k.bbqFunNext=S.minute+60}
+ if(k.bbqFun||S.minute<(k.bbqFunNext||k.discussionEnd+10)||k.end-S.minute<30||(k.bbqFunCount||0)>=2)return;
  let members=S.characters.filter(kayoAttend);if(members.length<3)return;
  let chance=!k.bbqFunCount&&k.manual?1:!k.bbqFunCount?.72:.46;
  if(Math.random()>=chance){k.bbqFunNext=S.minute+10;return}
  let choices=KAYO_BBQ_FUN.filter(v=>v[0]!==k.bbqLastFun),v=pick(choices);
- k.bbqFun={kind:v[0],start:S.minute,until:Math.min(k.end,S.minute+30),members:members.map(c=>c.id)};k.bbqLastFun=v[0];k.bbqFunCount=(k.bbqFunCount||0)+1;
+ k.bbqFun={kind:v[0],start:S.minute,until:Math.min(k.end,S.minute+20),members:members.map(c=>c.id)};k.bbqLastFun=v[0];k.bbqFunCount=(k.bbqFunCount||0)+1;
  for(let c of members)c.mood=clamp(c.mood+2);log('火曜心理学术交流会：'+v[1]+'。')
 }
 function kayoFunFor(c){let f=kayoBBQFun();return f&&f.members.includes(c.id)&&c.location==='kayo'&&c.kayoSpot==='bbq'?f:null}
