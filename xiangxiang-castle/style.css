@@ -239,3 +239,11 @@ body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-rati
 .sprite.resident-sprite[data-outdoors="true"]:has(.character-umbrella) .sprite-bubble,.sprite.resident-sprite.walking:has(.character-umbrella) .sprite-bubble{bottom:123%;z-index:6}
 .sprite.resident-sprite[data-outdoors="true"]:has(.character-umbrella) .emotion-mark{top:-17%;z-index:6}
 @media(prefers-reduced-motion:reduce){.climate-overlay .weather-particle,.window-weather .weather-particle{display:block;animation:none!important;top:var(--py);opacity:.55}.climate-overlay .world-lightning{display:none}}
+
+/* Illustrated regional scenes, with snow accumulated on the extra landscape elements. */
+.scenic-snow{opacity:0}.map[data-weather="light-snow"] .scenic-snow{opacity:.6}.map[data-weather="heavy-snow"] .scenic-snow{opacity:1;stroke-width:10}
+.map[data-season="autumn"] .tree-crown{filter:sepia(.45) saturate(1.4)}.map[data-season="winter"] .tree-crown{filter:saturate(.68)}
+.detail-regional-art{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.detail-regional-art.outdoor-regional{opacity:.82;z-index:1}
+.map.community-world .city-backdrop{z-index:-1}
+.map[data-period="night"] .city-backdrop,.map[data-period="night"] .detail-backdrop{filter:brightness(.8) saturate(.86)}
