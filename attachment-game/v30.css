@@ -1,0 +1,76 @@
+/* V30: single reading surface; responsive illustrated storybook. Loaded after legacy runtime CSS. */
+:root{--v30-paper:#fffaf1;--v30-ink:#503f39;--v30-muted:#78665d;--v30-line:#e5d5c7;--v30-green:#477a64;--v30-rose:#a65d68}
+html,body{max-width:100%;overflow-x:clip}
+body.landing,body.playing{background:linear-gradient(135deg,#f8e9dd,#f1e9d9 48%,#e3ece4)!important;color:var(--v30-ink)!important}
+body #app{max-width:1440px!important;margin:0 auto!important;min-width:0!important}
+body #app header{background:#fffaf3!important;color:var(--v30-ink)!important;border-bottom:1px solid var(--v30-line)!important;box-shadow:none!important;gap:8px!important;padding:10px clamp(10px,3vw,26px)!important;flex-wrap:wrap!important}
+body #app header button{border-radius:12px!important;min-height:36px!important}
+body #app .primary{background:var(--v30-green)!important;color:#fffdf6!important;border:1px solid #3d6c58!important;border-radius:12px!important;box-shadow:0 3px 0 #335f4b!important;font-weight:700!important;min-height:46px!important;white-space:normal!important;line-height:1.45!important}
+body #app .primary:hover{background:#396b55!important}
+body #app .primary:active{box-shadow:none!important}
+body #app footer{background:transparent!important;color:var(--v30-muted)!important;padding:14px 12px 22px!important}
+body #app footer .credit{color:var(--v30-muted)!important;font-size:12px!important}
+body.playing #app main.vn-main{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:clamp(10px,2vw,24px)!important;gap:14px!important;align-items:start!important;max-width:1300px!important;width:100%!important;margin:0 auto!important;box-sizing:border-box!important;grid-template-areas:"scene" "controls"!important;grid-template-columns:minmax(0,1fr)!important}
+body.playing #app main.vn-main>.stage{width:100%!important;border-radius:20px!important;box-shadow:0 8px 24px #624c3b18!important;border:1px solid #fff7e8!important;overflow:hidden!important;min-width:0!important}
+body.playing #app main.vn-main>.paper,body.playing #app main.vn-main.result-view>.paper,body.playing #app main.vn-main.result-detail>.paper,body.playing.prologue #app main.vn-main>.paper,body.playing #app main.vn-main>.paper:has(.place-board:not([hidden])){grid-area:controls!important;position:relative!important;inset:auto!important;align-self:start!important;justify-self:stretch!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:clamp(16px,2.6vw,30px)!important;background:var(--v30-paper)!important;color:var(--v30-ink)!important;border:1px solid var(--v30-line)!important;border-radius:20px!important;box-shadow:0 8px 24px #624c3b12!important;box-sizing:border-box!important}
+body.playing #app .vn-main>.paper:before,body.playing #app .vn-main>.paper:after,body.playing #app .vn-main .paper>.tape{display:none!important}
+body.playing #app main.vn-main>.stage.safe-stage{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"caption" "portrait"!important;gap:4px!important;padding:12px 12px 0!important;--portrait-height:clamp(210px,34svh,380px)}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person,body.playing #app main.vn-main.result-view>.stage.safe-stage>.actors.first-person{height:var(--portrait-height)!important;min-height:0!important;max-height:none!important;width:100%!important;align-items:end!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person>.actor{width:min(100%,420px)!important;max-width:100%!important;min-width:0!important;height:100%!important}
+body.playing #app main.vn-main>.stage.safe-stage>.actors.first-person .manga-sprite{object-fit:contain!important;object-position:center bottom!important}
+body.playing #app main.vn-main>.stage.safe-stage>.speech-layer{display:none!important}
+body.playing #app main.vn-main>.stage.safe-stage>.scene-caption{border-radius:10px!important;background:#fffaf0ed!important;color:#55483e!important;padding:7px 10px!important;box-shadow:none!important;text-shadow:none!important;font-size:13px!important;max-width:100%!important;white-space:normal!important}
+body.playing #app main.vn-main>.stage.safe-stage.finale{grid-template-areas:"portrait" "speech"!important;grid-template-rows:auto auto!important}
+body.playing #app main.vn-main>.stage.safe-stage.finale>.finale-title{color:#fffaf3!important;text-shadow:0 2px 6px #332a2c!important}
+body.playing #app .vn-main .paper .vn-event,body.playing #app .vn-main .paper .vn-response,body.playing #app .vn-main .paper .night-view,body.playing #app .vn-main .paper .story-page{width:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important}
+body.playing #app .vn-main .paper h2{font-family:inherit!important;font-size:clamp(22px,2.4vw,30px)!important;line-height:1.35!important;color:var(--v30-ink)!important;text-align:left!important;margin:8px 0 18px!important;letter-spacing:.01em!important;overflow-wrap:anywhere}
+body.playing #app .vn-main .paper .vn-dialog,body.playing #app .vn-main .paper .vn-dialog.on-stage{display:block!important;position:relative!important;inset:auto!important;clip-path:none!important;width:auto!important;max-width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;white-space:normal!important;padding:11px 14px!important;margin:0 0 12px!important;border:0!important;border-radius:12px!important;background:#f4eee4!important;box-shadow:none!important;color:var(--v30-ink)!important;text-align:left!important}
+body.playing #app .vn-main .paper .vn-dialog.spoken{background:#f7e6e4!important;border-left:3px solid #c68b91!important}
+body.playing #app .vn-main .paper .vn-dialog.spoken.v30-player{background:#e6efe6!important;border-left:3px solid #82a98b!important}
+body.playing #app .vn-main .paper .vn-dialog .vn-speaker{position:static!important;display:block!important;font-size:12px!important;line-height:1.4!important;color:var(--v30-rose)!important;font-weight:700!important;letter-spacing:.04em!important;margin:0 0 5px!important;background:none!important;padding:0!important;text-shadow:none!important}
+body.playing #app .vn-main .paper .vn-dialog.narration .vn-speaker,body.playing #app .vn-main .paper .vn-dialog.reaction:not(.spoken) .vn-speaker{color:var(--v30-muted)!important}
+body.playing #app .vn-main .paper .vn-dialog.v30-player .vn-speaker{color:var(--v30-green)!important}
+body.playing #app .vn-main .paper .vn-dialog p,body.playing #app .vn-main .paper .story-tail{color:var(--v30-ink)!important;font-size:clamp(16px,1.4vw,18px)!important;line-height:1.8!important;white-space:normal!important;overflow-wrap:anywhere!important;text-shadow:none!important;margin:0!important}
+body.playing #app .vn-main .paper .story-tail{margin:10px 0!important}
+body.playing #app .vn-main .paper .answers{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;margin:10px 0 0!important}
+body.playing #app .vn-main .paper .option,body.playing #app .vn-main .paper .action{background:#fffdf7!important;border:1px solid #d2dfd0!important;color:var(--v30-ink)!important;box-shadow:none!important;border-radius:12px!important;min-height:48px!important;font-size:16px!important;line-height:1.6!important;padding:11px 13px!important;text-align:left!important;white-space:normal!important;max-width:100%!important;overflow-wrap:anywhere!important}
+body.playing #app .vn-main .paper .option:hover,body.playing #app .vn-main .paper .action:hover{background:#e8f0e5!important;border-color:#8bad93!important}
+body.playing #app .vn-main .paper .option>.ic{color:var(--v30-green)!important}
+body.playing #app .vn-main .paper .tag{color:var(--v30-muted)!important;background:transparent!important;text-shadow:none!important;font-weight:600!important}
+body.playing #app .vn-main .paper .tracker{color:var(--v30-green)!important}
+body.playing #app .vn-main .paper .track i{background:#e8ddd0!important}
+body.playing #app .vn-main .paper .track i.on{background:#82a68b!important}
+body.playing #app .vn-main .paper .c27-context{margin:0 0 14px!important;padding:6px 0 8px!important;background:none!important;border:0!important;border-bottom:1px solid var(--v30-line)!important;border-radius:0!important}
+body.playing #app .vn-main .paper .c27-context-label{color:var(--v30-muted)!important;font-size:13px!important}
+body.playing #app .vn-main .paper .c27-context p{display:none!important}
+body.playing #app .vn-main .paper .story-nav{position:static!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:16px 0 0!important;padding:12px 0 0!important;border-top:1px solid var(--v30-line)!important;background:none!important}
+body.playing #app .vn-main .paper .story-nav .primary{width:auto!important;flex:0 1 auto!important;min-width:108px!important;padding:8px 16px!important}
+body.playing #app .vn-main .paper .story-nav .text-link,body.playing #app .vn-main .paper .page-count{color:var(--v30-muted)!important}
+body.playing #app .vn-main .afterglow.outcome-page{background:#fff6e7!important;border:1px solid #e6d5bd!important;box-shadow:none!important;border-radius:14px!important;padding:16px!important}
+body.playing #app .vn-main .paper .result-controls{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+body.playing #app .vn-main .paper .result-controls .primary{flex:1 1 140px!important}
+body.playing #app .vn-main .paper .doodle-deltas{max-width:100%!important}
+body.landing #app main.cover-main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;min-height:0!important;max-height:none!important;height:auto!important;gap:0!important;width:min(100% - 24px,1150px)!important;margin:12px auto!important;border-radius:22px!important;overflow:hidden!important;background:var(--v30-paper)!important;box-shadow:0 10px 35px #624c3b1c!important}
+body.landing #app main.cover-main>.stage.quiet-cover{grid-area:1/1!important;position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:clamp(260px,46vw,510px)!important;min-height:0!important;aspect-ratio:auto!important}
+body.landing #app main.cover-main>.paper{grid-area:2/1!important;position:relative!important;inset:auto!important;align-self:start!important;justify-self:center!important;width:min(100%,480px)!important;min-width:0!important;margin:0!important;padding:20px!important;background:none!important}
+body.landing #app .cover-main .daylight-title{inset:5% 4% 30%!important;padding:0!important}
+body.landing #app .cover-main .daylight-title h1{font-size:clamp(36px,8vw,90px)!important;transform:none!important;color:#8f4d56!important}
+body.landing #app .cover-main .daylight-title p{font-size:clamp(16px,2vw,22px)!important;color:#66483f!important;letter-spacing:.08em!important}
+body.landing #app .cover-main .home-books{left:50%!important;right:auto!important;bottom:5%!important;transform:translateX(-50%)!important;width:min(85%,350px)!important;gap:10px!important;justify-content:center!important}
+body.landing #app .cover-main .home-books .cover-book{min-width:0!important;flex:1!important;padding:9px!important;border-radius:10px!important;background:#fff8ecf2!important;color:#694c49!important;border:1px solid #ead4c4!important;box-shadow:none!important}
+body.landing #app .cover-main .paper .welcome .primary{margin:0!important}
+body.landing #app .cover-main .paper .welcome .continue{background:#f2e8de!important;border:1px solid #e2d1c1!important;color:var(--v30-ink)!important;box-shadow:none!important}
+body.landing #app main.setup-main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;min-height:0!important;height:auto!important;max-height:none!important;gap:14px!important;padding:12px!important;background:none!important;overflow:visible!important}
+body.landing #app main.setup-main>.stage.quiet-cover{grid-area:1/1!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(240px,36svh,430px)!important;border-radius:18px!important;overflow:hidden!important}
+body.landing #app main.setup-main>.stage .selection-pair{inset:3% 5% 4%!important}
+body.landing #app main.setup-main>.paper{grid-area:2/1!important;position:relative!important;inset:auto!important;min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:20px!important;background:var(--v30-paper)!important;border:1px solid var(--v30-line)!important;border-radius:18px!important}
+@media(min-width:1000px){
+body.playing:not(.onboarding) #app main.vn-main{grid-template-areas:"scene controls"!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;gap:22px!important}
+body.playing:not(.onboarding) #app main.vn-main>.stage{position:sticky!important;top:12px!important;align-self:start!important;min-height:clamp(360px,65svh,640px)!important}
+body.playing #app main.vn-main>.stage.safe-stage{--portrait-height:clamp(310px,56svh,590px)}
+body.landing #app main.setup-main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:auto!important;max-width:1150px!important;margin:auto!important;gap:20px!important}
+body.landing #app main.setup-main>.stage.quiet-cover{grid-area:1/1!important;height:clamp(420px,70svh,650px)!important;position:sticky!important;top:12px!important}
+body.landing #app main.setup-main>.paper{grid-area:1/2!important}
+}
+@media(max-width:480px){body.playing #app main.vn-main{padding:8px!important;gap:10px!important}body.playing #app main.vn-main>.stage.safe-stage{--portrait-height:clamp(175px,29svh,250px);padding:8px 8px 0!important}body.playing #app main.vn-main>.paper{padding:15px!important;border-radius:15px!important}body.playing #app main.vn-main>.stage{border-radius:15px!important}body.playing #app .vn-main .paper .vn-dialog{padding:10px 12px!important}body.playing #app .vn-main .paper .option{font-size:15px!important}body.landing #app main.cover-main{width:calc(100% - 16px)!important}body.landing #app main.cover-main>.stage.quiet-cover{height:clamp(250px,42svh,340px)!important}}
+@media(prefers-reduced-motion:reduce){body #app *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
