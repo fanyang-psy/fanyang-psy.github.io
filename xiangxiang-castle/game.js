@@ -510,13 +510,8 @@ else if(Math.random()<(c.order+30)/260||c.energy<40){c.location='castle';let cho
 else{let spots=c.curiosity>60?['park','market','cafe']:['castle','park','cafe'];if(/散步|自然|运动/.test(c.preference))spots.push('park','park');if(/咖啡|美食|吃/.test(c.preference))spots.push('cafe','market');if(/宅|独处|阅读/.test(c.preference))spots.push('castle','castle');if(coffeeReady(c,h)&&coffeePreference(c)>1)spots.push('cafe','cafe','cafe');if(!coffeeReady(c,h))spots=spots.filter(s=>s!=='cafe');c.location=pick(weatherChoices(spots.length?spots:['castle'],'community'));c.action=({park:'在花园散步',market:'买生活用品',cafe:'喝咖啡',castle:'在家放松'})[c.location];c.mood=clamp(c.mood+2+(c.location==='cafe'?coffeePreference(c):0));if(c.location==='cafe')c.lastCoffee=S.minute;if(c.location==='market')c.coins=Math.max(0,c.coins-2)}
 if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');if(Math.random()<.008*(.5+c.curiosity/100)){let t=pick(['收到一张意外的明信片','发现社区的新活动','帮助迷路的小朋友','找到很久没见的旧物']);log(c.name+t+'。');c.mood=clamp(c.mood+7);award(c,'生活小惊喜',t)}}
 for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&sameSite(a,b)&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();catMischiefTick();zhaiCatTick();malaiFriendshipTick(h,day<5);coupleTogetherTick(h,day<5);autonomousMilestones(h);celestialTick();worldVisitorTick();rewardCompletedWork(beforeWork);for(let c of S.characters)refreshFeeling(c)}
-function paidWorkAction(a){return /工作|办公|撰写|整理资料|心理学文献|研究数据|研究资料|实验|研究想法|研究伙伴|研究室.*讨论|课堂|上课|自习|复习课堂|完成作业|课程活动|准备资料/.test(a||'')&&!/前往|下班|放学|通勤|休息|睡觉|结束/.test(a||'')}
-function rewardCompletedWork(before){for(let c of S.characters){let p=before.get(c.id);if(!p)continue;let working=paidWorkAction(c.action),was=paidWorkAction(p.action);if(working&&(!was||p.action!==c.action||!Number.isFinite(c.workStarted)))c.workStarted=S.minute;
- if(was&&(!working||p.action!==c.action)){let start=Number.isFinite(c.workStarted)?c.workStarted:S.minute-10;if(working&&p.action!==c.action)start=c.previousWorkStart??S.minute-10;
- if(S.minute-start>=10&&S.minute-(c.lastWorkReward??-1000)>=30&&c.coins<=p.coins){c.coins+=2;c.lastWorkReward=S.minute;log(c.name+'完成工作活动，获得2枚城堡币。')}}
- if(!working)delete c.workStarted;c.previousWorkStart=c.workStarted;
- let e=p.event&&!c.event&&S.events.find(e=>e.id===p.event&&e.status==='done'&&e.kind==='work');if(e&&c.coins<=p.coins&&c.lastWorkReward!==S.minute){c.coins+=2;c.lastWorkReward=S.minute;log(c.name+'完成工作活动，获得2枚城堡币。')}
- }}
+function paidWorkAction(a){return /工作|办公|撰写|整理资料|心理学文献|研究数据|研究资料|实验|研究想法|研究伙伴|研究室.*讨论|组会|学术交流|讨论要点|课堂|上课|自习|复习课堂|完成作业|课程活动|准备资料/.test(a||'')&&!/前往|下班|放学|通勤|休息|睡觉|结束/.test(a||'')}
+function rewardCompletedWork(before){for(let c of S.characters){let p=before.get(c.id);if(!p)continue;let working=paidWorkAction(c.action),was=paidWorkAction(p.action),changed=p.action!==c.action,completed=was&&(!working||changed)&&S.minute-(Number.isFinite(c.workStarted)?c.workStarted:S.minute-10)>=10,e=p.event&&!c.event&&S.events.find(e=>e.id===p.event&&e.status==='done'&&e.kind==='work');if((completed||e)&&c.coins<=p.coins&&c.lastWorkReward!==S.minute){c.coins+=2;c.lastWorkReward=S.minute;log(c.name+'完成工作活动，获得2枚城堡币。')}if(working&&(!was||changed||!Number.isFinite(c.workStarted)))c.workStarted=S.minute;else if(!working)delete c.workStarted;delete c.previousWorkStart}}
 function step(n){for(let i=0;i<n;i++)tick();save();renderDynamic()}
 
 /* Back views are individual drawings, keeping the front silhouette and costume. */
@@ -1025,7 +1020,7 @@ function renderVisitorLayer(m,sc,spot=null,historical=false){let v=visitorActive
  if(target){x=Math.max(12,Math.min(88,target.x+(target.x>60?-11:11)));y=Math.max(spot?39:48,Math.min(92,target.y+5))}
  node.style.left=x+'%';node.style.top=y+'%';node.dataset.interacting=String(!!c)
 }
-function storybookIcon(svg){return svg.replace(/stroke="#(?:897662|8d705a|8c705b|80664e)"/g,'stroke="#9b8068"').replace(/stroke-linejoin="round"/g,'stroke-linejoin="round" stroke-linecap="round"')}
+function storybookIcon(svg){return svg.replace(/stroke="#(?:897662|8d705a|8c705b|80664e)"/g,'stroke="#9b8068"')}
 function renderMap(){
  if(placeView){renderPlaceDirectory(null);renderPlaceScene();return}
  $('#home').textContent=roomReturn&&tab==='room'?'返回地图':'返回城堡';
