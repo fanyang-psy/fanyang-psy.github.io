@@ -261,9 +261,10 @@ function notify(t){$('#toast').textContent=t;$('#toast').classList.add('show');c
 const diaryStyles={milestone:['特别的回忆','✧'],arrival:['好友来访','✦'],departure:['好友离开','↗'],conflict:['小小矛盾','☁'],repair:['和好啦','♡'],gift:['收到心意','◇'],purchase:['添置物品','⌂']};
 function diaryKind(t){if(/结束.*拜访|和朋友们道别|猪小白回到上海/.test(t))return 'departure';if(/来社区.*做客|来社区拜访朋友|来社区和朋友们相聚啦/.test(t))return 'arrival';if(/闹了点小情绪/.test(t))return 'conflict';if(/终于和好啦/.test(t))return 'repair';return ''}
 function importantDiary(){return S.importantDiary??=[]}
-function log(t,kind=''){let r={minute:S.minute,text:t,kind:kind||diaryKind(t)};S.logs.unshift(r);S.logs=S.logs.slice(0,400);if(diaryStyles[r.kind]){importantDiary().unshift(r);S.importantDiary=S.importantDiary.slice(0,300)}}
+function coreDiary(t,kind){if(!kind)return '';if(/^火曜心理学术交流会[:：]/.test(t))return '';return /香香猪|口水猪|西西|两只猪猪|猪猪们|香香城堡收藏了回忆印章|香香城堡添置了|来社区.*(?:做客|拜访|相聚)|结束.*拜访/.test(t)?kind:''}
+function log(t,kind=''){let r={minute:S.minute,text:t,kind:coreDiary(t,kind||diaryKind(t))};S.logs.unshift(r);S.logs=S.logs.slice(0,400);if(diaryStyles[r.kind]){importantDiary().unshift(r);S.importantDiary=S.importantDiary.slice(0,300)}}
 let diaryFilter='all';
-function diaryEntries(){let rows=[...S.logs,...importantDiary()],seen=new Set();return rows.sort((a,b)=>b.minute-a.minute).filter(r=>{let key=r.minute+'|'+r.text;if(seen.has(key))return false;seen.add(key);return true}).map(r=>({...r,kind:r.kind||diaryKind(r.text)}))}
+function diaryEntries(){let rows=[...S.logs,...importantDiary()],seen=new Set();return rows.sort((a,b)=>b.minute-a.minute).filter(r=>{let key=r.minute+'|'+r.text;if(seen.has(key))return false;seen.add(key);return true}).map(r=>({...r,kind:coreDiary(r.text,r.kind||diaryKind(r.text))}))}
 function diaryCard(r){let kind=diaryStyles[r.kind];return kind?'<div class="diary-highlight diary-'+r.kind+'"><span class="diary-icon">'+kind[1]+'</span><div><div class="diary-label"><b>'+kind[0]+'</b><small>'+time(r.minute).split(' ').at(-1)+'</small></div><p>'+esc(r.text)+'</p></div></div>':'<div class="diary-ordinary"><small>'+time(r.minute).split(' ').at(-1)+'</small><p>'+esc(r.text)+'</p></div>'}
 function diary(){let rows=diaryEntries(),important=rows.filter(r=>diaryStyles[r.kind]),chosen=diaryFilter==='important'?important.slice(0,60):[...new Set([...rows.slice(0,40),...important.slice(0,12)])].sort((a,b)=>b.minute-a.minute);let days=new Map();for(let r of chosen){let day=Math.floor(r.minute/1440)+1;if(!days.has(day))days.set(day,[]);days.get(day).push(r)}return head('生活日历')+'<div class="actions diary-filters"><button data-diary-filter="all" class="'+(diaryFilter==='all'?'active':'')+'">全部记录</button><button data-diary-filter="important" class="'+(diaryFilter==='important'?'active':'')+'">重要时刻</button></div><div class="diary-days">'+([...days].map(([d,entries])=>'<section class="diary-day"><h3>第'+d+'天 <small>'+entries.filter(r=>diaryStyles[r.kind]).length+' 个特别时刻</small></h3>'+entries.map(diaryCard).join('')+'</section>').join('')||'<div class="card muted">还没有特别的故事。</div>')+'</div>'}
 
@@ -489,7 +490,7 @@ function coupleTogetherTick(h,weekday){if(S.characters.some(c=>isFamily(c)&&kayo
  let e=eventStart(a,p.title,{kind:'local',place:p.place,duration,stages:[p.action],award:p.award,participants:[a.id,b.id]},true);
  if(e){e.autoCouple=true;if(key==='cafe'){e.person=b.id;a.lastCoffee=b.lastCoffee=S.minute;log(b.name+'提议和'+a.name+'一起喝杯咖啡。')}s.count++;s.last=key;s.next=S.minute+duration+180;log('两只猪猪决定抽出一点时间，一起'+p.title.replace(/^一起/,'')+'。')}
 }
-function tick(){S.minute+=10;kayoTick();processActivities();let h=S.minute%1440/60,day=Math.floor(S.minute/1440)%7;for(let c of S.characters){c.energy=clamp(c.energy-(h>=23||h<7?0:1.1));c.hunger=clamp(c.hunger-.8);if(kayoAttend(c)){c.location='kayo';c.kayoSpot=kayoState().phase===2?'lounge':'zoom';c.action=kayoState().phase===2?'和朋友一起聚餐':'参加火曜心理学术交流会';c.kayoZone=kayoState().phase===2?'dining':'meeting';continue}if(isKayoResident(c)&&!eventOf(c)){kayoResidentTick(c,h);continue}if(c.kayoGuestUntil>S.minute&&!eventOf(c)){c.location='kayo';c.kayoSpot='lounge';c.kayoZone='sofa';c.action='和朋友聊天休息';c.energy=clamp(c.energy+2);continue}if(c.location==='kayo'&&!isKayoResident(c)&&!eventOf(c)){restoreKayoGuest(c)}if(isYiw(c)){yiwanTick(c,h);continue}let e=eventOf(c);if(e){if(e.kind==='local'){c.location=e.place;c.action=isMoli(c)&&/吃饭|做饭|聚餐/.test(e.title)?moliMeal(c,e.id,e.stages[0]):e.stages[0];if(S.minute>=e.next)finishEvent(e);continue}if(e.preset)tripDailyCare(c,e,h);if(S.minute>=e.next)advanceEvent(c,e,'自主推进');if(e.status==='active')autoExplore(e,c,h);continue}if(isXiaobai(c)){xiaobaiTick(c,h);continue}if(isXiaozhai(c)){xiaozhaiTick(c,h);continue}if(isMoli(c)){moliTick(c,h);continue}if(isPengpeng(c)){hamsterTick(c,h);continue}if(isSalt(c)){saltRoutine(c,h,day<5);continue}if(isMalai(c)){malaiRoutine(c,h,day<5);continue}if(campusRoutine(c,h,day<5))continue;if(keepCatHome(c)){c.location='castle';if(h>=23||h<7||c.energy<30){c.action='睡觉';c.lastFurniture=sleepFurniture(c)?.id??null;c.energy=clamp(c.energy+8)}else if(c.hunger<45){c.action='吃饭';c.hunger=clamp(c.hunger+35)}else{let options=c.room.filter(f=>canUse(c,f)&&['catbed','toy','sofa','plant','table'].includes(f.type));if(options.length&&Math.random()<.22)use(c,pick(options));else if(c.personality.includes('调皮')&&Math.random()<.35)playfulCat(c);else c.action='在家守候猪猪们';c.mood=clamp(c.mood+.3)}continue}
+function tick(){S.minute+=10;kayoTick();processActivities();let h=S.minute%1440/60,day=Math.floor(S.minute/1440)%7;for(let c of S.characters){c.energy=clamp(c.energy-(h>=23||h<7?0:1.1));c.hunger=clamp(c.hunger-.8);if(kayoAttend(c)){kayoMeetingRoutine(c);continue}if(isKayoResident(c)&&!eventOf(c)){kayoResidentTick(c,h);continue}if(c.kayoGuestUntil>S.minute&&!eventOf(c)){c.location='kayo';c.kayoSpot='lounge';c.kayoZone=['sofa','books','dining'][Math.floor((S.minute+13*kayoIndex(c))/40)%3];c.action=c.kayoZone==='books'?'阅读':c.kayoZone==='dining'?'喝茶':'和朋友聊天休息';c.energy=clamp(c.energy+2);continue}if(c.location==='kayo'&&!isKayoResident(c)&&!eventOf(c)){restoreKayoGuest(c)}if(isYiw(c)){yiwanTick(c,h);continue}let e=eventOf(c);if(e){if(e.kind==='local'){c.location=e.place;c.action=isMoli(c)&&/吃饭|做饭|聚餐/.test(e.title)?moliMeal(c,e.id,e.stages[0]):e.stages[0];if(S.minute>=e.next)finishEvent(e);continue}if(e.preset)tripDailyCare(c,e,h);if(S.minute>=e.next)advanceEvent(c,e,'自主推进');if(e.status==='active')autoExplore(e,c,h);continue}if(isXiaobai(c)){xiaobaiTick(c,h);continue}if(isXiaozhai(c)){xiaozhaiTick(c,h);continue}if(isMoli(c)){moliTick(c,h);continue}if(isPengpeng(c)){hamsterTick(c,h);continue}if(isSalt(c)){saltRoutine(c,h,day<5);continue}if(isMalai(c)){malaiRoutine(c,h,day<5);continue}if(campusRoutine(c,h,day<5))continue;if(keepCatHome(c)){c.location='castle';if(h>=23||h<7||c.energy<30){c.action='睡觉';c.lastFurniture=sleepFurniture(c)?.id??null;c.energy=clamp(c.energy+8)}else if(c.hunger<45){c.action='吃饭';c.hunger=clamp(c.hunger+35)}else{let options=c.room.filter(f=>canUse(c,f)&&['catbed','toy','sofa','plant','table'].includes(f.type));if(options.length&&Math.random()<.22)use(c,pick(options));else if(c.personality.includes('调皮')&&Math.random()<.35)playfulCat(c);else c.action='在家守候猪猪们';c.mood=clamp(c.mood+.3)}continue}
 let student=c.job==='学生',researcher=c.job==='社会心理学家',work=c.job!=='无业'&&!student&&c.job!=='自由职业',start=9-c.commute/60,end=(student?15:17)+c.commute/60,weekday=day<5;let prev=c.action;if(S.minute%1440===480){if(day===5){log(c.name+'迎来了社区周末集市。');c.mood=clamp(c.mood+3)}if(day===6){log(c.name+'开启了悠闲的周日。');c.energy=clamp(c.energy+5)}}
 if(h>=23||h<7||c.energy<15){c.location='castle';c.action='睡觉';c.lastFurniture=sleepFurniture(c)?.id??null;c.energy=clamp(c.energy+5+c.rest/30)}
 else if(c.hunger<38||(h>=12&&h<12.3)){c.location='castle';c.hunger=clamp(c.hunger+35);c.action='吃饭';if(prev!==c.action)log(c.name+pick(foods)+'。')}
@@ -925,9 +926,10 @@ function renderPlaceScene(){
  let pv=placeView,sc=pv.sc,spot=pv.spot,m=$('#map'),profile=placeProfile(sc,spot),outdoor=detailProfiles[profile][1],people=observedPeople(pv),key='detail:'+pv.key;
  $('#sceneTitle').textContent=spot[1]+(sc.campus?'':(' · '+(outdoor?'近景':'内部')));m.className='map place-detail '+(sc.kayo?'kayo-interior ':'')+(outdoor?'detail-outdoor sky-detail':'detail-indoor interior')+(S.minute%1440/60<6||S.minute%1440/60>=20?' night':'');
  if(renderedMapKey!==key||!m.querySelector('.detail-caption')){clearMapSprites();renderedMapKey=key;m.innerHTML=detailArt(sc,spot)+'<div class="detail-caption"><b>'+esc(spot[1])+'</b><small>'+esc(detailProfiles[profile][0])+'</small></div><div class="detail-presence" aria-live="polite"></div>'}
- let visible=new Set(people.map(p=>p.id));for(let [id,n] of movingSprites)if(!visible.has(id)){n.remove();movingSprites.delete(id)}
+ let visible=new Set(people.map(p=>p.id));for(let [id,n] of movingSprites)if(!visible.has(id)){if(n._walk)n._walk.cancel();n.remove();movingSprites.delete(id)}
+ let kayoPoints=sc.kayo?kayoAllocate(people,spot):null;if(sc.kayo)m.dataset.kayoCrowd=String(people.length>5);else delete m.dataset.kayoCrowd;
  people.forEach((p,i)=>{let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.type='button';node.className='sprite resident-sprite detail-resident';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
- if(sc.kayo){animateSprite(node,kayoIndoorPoint(p,spot),false,m)}else{node.style.left=(18+(i%4)*21)+'%';node.style.top=(73+Math.floor(i/4)*15)+'%'}node.style.setProperty('--motion-delay',sharedCoupleMoment(p)?'0s':(-i*.61)+'s');node.dataset.kind=p.kind;node.dataset.motion=motionFor(p);node.dataset.feeling=faceState(p);node.classList.toggle('selected',p.id===sel().id);
+ if(sc.kayo){animateSprite(node,kayoPoints.get(p.id),false,m)}else{node.style.left=(18+(i%4)*21)+'%';node.style.top=(73+Math.floor(i/4)*15)+'%'}node.style.setProperty('--motion-delay',sharedCoupleMoment(p)?'0s':(-i*.61)+'s');node.dataset.kind=p.kind;node.dataset.motion=motionFor(p);node.dataset.feeling=faceState(p);node.classList.toggle('selected',p.id===sel().id);
  node.dataset.outdoors=String(outdoor);let content='<div class="sprite-bubble">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+characterPicture(p)+(outdoor?umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community')):'')+'<span>'+esc(p.name)+'</span>';if(node._content!==content){node.innerHTML=content;node._content=content}node.setAttribute('aria-label',p.name+' · '+activityText(p))});
  applyEnvironment(m,environment(S.minute,sc.city||sc.campus||'community'),!outdoor);
  if(sc.kayo){let label=m.querySelector('.kayo-dialogue');if(label)label.textContent=spot[0]==='zoom'&&kayoState().phase===1?kayoTopic()[0]+' · '+kayoSpeaker()+'：'+kayoLine():spot[0]==='lounge'&&kayoState().phase===2?'大家正在聚餐':spot[0]==='zoom'?'交流会暂未开始':'大家可以自由休息与住宿。';}
@@ -950,11 +952,11 @@ function renderMap(){
  if(sc.travel)sc.spots.forEach((sp,i)=>{out+='<button class="sprite npc" data-npc="'+i+'" style="left:'+Math.min(94,sp[2]+11)+'%;top:'+groundY(Math.max(10,sp[3]-3))+'%"><img alt="" src="assets/other.svg"><span>？</span></button>'});
  m.innerHTML=out
  }
- let people=scenePeople(sc);for(let n of m.querySelectorAll('[data-place]'))n.classList.toggle('current',people.some(p=>p.id===c.id&&sceneLocation(sc,p)===n.dataset.place));
+ let people=scenePeople(sc),kayoPoints=sc.kayo?kayoAllocate(people):null;if(sc.kayo)m.dataset.kayoCrowd=String(people.length>5);else delete m.dataset.kayoCrowd;for(let n of m.querySelectorAll('[data-place]'))n.classList.toggle('current',people.some(p=>p.id===c.id&&sceneLocation(sc,p)===n.dataset.place));
  let visible=new Set(people.map(p=>p.id));
  for(let [id,node] of movingSprites){if(!visible.has(id)){if(node._walk)node._walk.cancel();node.remove();movingSprites.delete(id)}}
  people.forEach(p=>{
- let i=S.characters.indexOf(p),loc=sceneLocation(sc,p),sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0],to=sc.kayo?kayoMapPoint(p,sp):{x:Math.max(7,Math.min(93,sp[2]+(i%3-1)*6)),y:groundY(Math.min(94,sp[3]+11+(i%2)*4))};
+ let i=S.characters.indexOf(p),loc=sceneLocation(sc,p),sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0],to=sc.kayo?kayoPoints.get(p.id):{x:Math.max(7,Math.min(93,sp[2]+(i%3-1)*6)),y:groundY(Math.min(94,sp[3]+11+(i%2)*4))};
  let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.className='sprite resident-sprite';node.type='button';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
  node.classList.toggle('selected',p.id===c.id);
  node.dataset.outdoors=String(spotOutdoors(sc,sp));let content='<div class="sprite-bubble" aria-hidden="true">'+esc(shortActionText(p))+'</div>'+emotionMark(p)+characterPicture(p)+umbrellaArt(p,environment(S.minute,sc.city||sc.campus||'community'))+'<span>'+esc(p.name)+'</span>';
@@ -969,7 +971,7 @@ function renderResidents(){ stableStrip($('#residents'),(scene().kayo?scenePeopl
 function bars(c){return '<div class="stats">'+[['energy','精力'],['hunger','饱腹'],['mood','心情'],['skill','技能']].map(([k,n])=>'<div class="stat">'+n+' '+Math.round(c[k])+'<div class="meter"><i style="width:'+clamp(c[k])+'%"></i></div></div>').join('')+'</div>'}
 function head(t,extra=''){return '<div class="sectionhead"><h3>'+t+'</h3>'+extra+'</div>'}
 function live(){let c=sel(),e=eventOf(c);return head('此刻的生活')+'<div class="card"><div class="avatarline"><img src="'+asset(c)+'" alt=""><div><b>'+esc(c.name)+'</b><p class="muted">'+esc(c.job)+(c.institution?' · '+esc(c.institution):'')+' · '+esc(homeName(c))+' · '+c.coins+'枚城堡币</p><p>'+esc(activityText(c))+'</p></div></div>'+bars(c)+(e?'<p class="tag">进行中：'+esc(e.title)+'</p>':'')+'<div class="actions"><button data-act="visit">跟随角色</button><button data-act="social">与邻居互动</button><button data-gift="all">送礼物</button><button data-expressions="'+esc(c.id)+'">表情图鉴</button></div></div>'+coupleCard(c)+diary()}
-function remoteFriendCard(p){let status=activityText(p);return '<div class="card"><div class="avatarline"><img src="'+asset(p)+'" alt=""><div><b>'+esc(p.name)+'</b><p class="muted">好友 · '+esc([p.personality,p.job,p.institution].filter(Boolean).join(' · '))+(isYiw(p)?' · 猪小白的弟弟':'')+'</p><p>'+esc(status)+'</p></div></div>'+bars(p)+castleRelationBar(p)+'<div class="actions"><button data-person="'+esc(p.id)+'">观察好友</button><button data-edit="'+esc(p.id)+'">编辑好友属性</button><button data-gift="'+esc(p.id)+'">送礼物</button><button data-friend-home="'+esc(p.id)+'">观察好友的家</button><button data-expressions="'+esc(p.id)+'">表情图鉴</button></div></div>'}
+function remoteFriendCard(p){let status=activityText(p);return '<div class="card"><div class="avatarline"><img src="'+asset(p)+'" alt=""><div><b>'+esc(p.name)+'</b><p class="muted">'+esc(['好友',p.personality,p.job,p.institution,isYiw(p)?'猪小白的弟弟':''].filter(Boolean).join(' · '))+'</p><p>'+esc(status)+'</p></div></div>'+bars(p)+castleRelationBar(p)+'<div class="actions"><button data-person="'+esc(p.id)+'">观察好友</button><button data-edit="'+esc(p.id)+'">编辑好友属性</button><button data-gift="'+esc(p.id)+'">送礼物</button><button data-friend-home="'+esc(p.id)+'">观察好友的家</button><button data-expressions="'+esc(p.id)+'">表情图鉴</button></div></div>'}
 function friendCard(){return remoteFriendCard(ensureXiaobai())}
 function zhaiCard(){return remoteFriendCard(ensureXiaozhai())}
 function people(){return head('城堡居民','<button class="primary" data-act="add">＋ 新居民</button>')+S.characters.filter(c=>!isFriend(c)).map(c=>'<div class="card"><div class="avatarline"><img src="'+asset(c)+'" alt=""><div><b>'+esc(c.name)+'</b><p class="muted">'+esc(homeName(c))+' · '+esc(c.job)+(c.institution?' · '+esc(c.institution):'')+' · '+esc(c.personality)+'</p></div></div>'+bars(c)+'<div class="actions"><button data-person="'+esc(c.id)+'">跟随</button><button data-edit="'+esc(c.id)+'">编辑属性</button><button data-expressions="'+esc(c.id)+'">表情图鉴</button></div></div>').join('')+'<p class="muted">新居民自动获得独立房间，可以是玩家自己的邻居角色。</p>'}
@@ -1430,20 +1432,47 @@ function ensureKayoResidents(){
 }
 function restoreKayoGuest(c){let p=c.kayoPrevious;c.location=p?.location==='kayo'?'castle':p?.location||(isXiaozhai(c)?'nagoya':'castle');if(p){c.citySpot=p.citySpot;c.campusSpot=p.campusSpot}c.kayoPrevious=null;c.kayoGuestUntil=0}
 function kayoIndex(c){return isKayoResident(c)?c.kayoIndex:Math.max(0,KAYO_ROSTER.findIndex(p=>p.kind===c.kind))}
+
+const kayoActivities=[
+ ['lounge','sofa','和朋友聊天',2,0,1.2,0],['lounge','books','阅读',.8,0,.5,.35],['lounge','sofa','休息',3,0,.7,0],['lounge','dining','喝茶',1.5,2,.7,0],['lounge','books','整理资料',.6,0,.4,.45],['lounge','kitchen','准备点心',.5,2,.8,0],['lounge','bed','休息',4,0,.4,0],['zoom','meeting','阅读心理学文献',.5,0,.3,.5],['zoom','meeting','整理交流资料',.3,0,.4,.6],['lounge','dining','吃饭',.5,10,.6,0],['lounge','bed','睡觉',8,0,.2,0],['lounge','kitchen','做饭',.4,3,.8,0],['lounge','sofa','散步',1,0,.6,0],['zoom','meeting','讨论研究想法',.4,0,.7,.5]
+];
 function kayoResidentTick(c,h){
- let i=kayoIndex(c),day=Math.floor(S.minute/1440),slot=Math.floor((S.minute+i*17)/50),r=(slot+i*3)%7,old=c.action;
- c.location='kayo';c.kayoSpot='lounge';
- if(h>=23||h<7||c.energy<26){c.kayoZone='bed';c.action='睡觉';c.energy=clamp(c.energy+7)}
- else if(c.hunger<42||h>=12&&h<13||h>=18&&h<19){c.kayoZone='dining';c.action='吃饭';c.hunger=clamp(c.hunger+9)}
- else if(h>=9&&h<17&&r<2){c.kayoSpot='zoom';c.kayoZone='meeting';c.action=r===0?'阅读心理学文献':'整理交流资料';c.skill=clamp(c.skill+.4)}
- else if(c.name==='猪一文'&&r===2){c.kayoZone='kitchen';c.action='做饭';c.hunger=clamp(c.hunger+4);c.mood=clamp(c.mood+1)}
- else{c.kayoZone=['sofa','books','dining','sofa','books','kitchen','bed'][r];c.action=['和朋友聊天','阅读','喝茶','休息','整理资料','准备点心','休息'][r];c.energy=clamp(c.energy+2);c.mood=clamp(c.mood+.5);if(c.kayoZone==='books')c.skill=clamp(c.skill+.25)}
- if(old!==c.action&&S.minute%60===0)log(c.name+'：'+c.action+'。')
+ let old=c.action,plan=c.kayoPlan,night=h>=23||h<7,sleep=night||c.energy<25,meal=!sleep&&c.hunger<43;
+ if(!plan||!Number.isFinite(plan.until)||S.minute>=plan.until||sleep&&plan.index!==10||meal&&plan.index!==9||!sleep&&plan.index===10&&c.energy>75){
+  let choices=sleep?[10]:meal?[9]:[0,1,2,3,4,5,6,12];
+  if(!sleep&&!meal&&h>=8&&h<19)choices.push(7,8,13);
+  if(!sleep&&!meal&&c.name==='猪一文')choices.push(11,11);
+  if(!sleep&&!meal&&c.energy<50)choices.push(2,6,6);
+  if(!sleep&&!meal&&c.social>60)choices.push(0,13);
+  if(choices.length>1&&plan)choices=choices.filter(x=>x!==plan.index);
+  let index=pick(choices),duration=index===10?30:index===9?20:30+Math.floor(Math.random()*7)*10;
+  plan=c.kayoPlan={index,until:S.minute+duration,serial:(plan?.serial||0)+1};
+ }
+ let v=kayoActivities[plan.index]||kayoActivities[2];c.location='kayo';c.kayoSpot=v[0];c.kayoZone=v[1];c.action=v[2];c.energy=clamp(c.energy+v[3]);c.hunger=clamp(c.hunger+v[4]);c.mood=clamp(c.mood+v[5]);c.skill=clamp(c.skill+v[6]);
+ if(old!==c.action&&Math.random()<.15)log(c.name+'：'+c.action+'。');
 }
-function kayoMapPoint(c,sp){let i=kayoIndex(c),j=(i+Math.floor(S.minute/60)%3)%12;return {x:Math.max(7,Math.min(93,sp[2]+((j%3)-1)*13)),y:groundY(48+Math.floor(j/3)*13)}}
-function kayoIndoorPoint(c,spot){let i=kayoIndex(c),j=(i+Math.floor(S.minute/60)%2)%12;if(spot[0]==='zoom')return {x:15+(j%4)*23,y:32+Math.floor(j/4)*25};
- if(c.kayoZone==='bed')return {x:9.5+(i%6)*16.1,y:i<6?30:50};
- let zones={dining:[68,76],sofa:[25,76],books:[84,28],kitchen:[15,58],meeting:[50,65]},p=zones[c.kayoZone]||zones.sofa;let peers=scenePeople({kayo:true}).filter(q=>q.kayoSpot==='lounge'&&q.kayoZone===c.kayoZone),n=Math.max(0,peers.indexOf(c));return {x:Math.max(8,Math.min(92,p[0]+((n%3)-1)*10)),y:Math.max(18,Math.min(90,p[1]+Math.floor(n/3)*8))}
+function kayoMeetingRoutine(c){
+ let stage=kayoState().phase,i=kayoIndex(c),elapsed=S.minute%1440-(stage===1?1020:1110);
+ c.location='kayo';c.kayoSpot=stage===1?'zoom':'lounge';
+ if(stage===1){c.kayoZone='meeting';c.action=c.name===kayoSpeaker()?'讨论研究想法':['听取研究报告','记录讨论要点','阅读心理学文献'][Math.floor((elapsed+i*10)/30)%3]}
+ else{let r=Math.floor((elapsed+i*17)/30)%5;c.kayoZone=r<3?'dining':r===3?'sofa':'kitchen';c.action=r<3?'吃饭':r===3?'和朋友聊天':c.name==='猪一文'?'做饭':'准备点心'}
+}
+// Allocate unique positions across the entire scene, including activity zones.
+// The stable grid and individual plan serial avoid synchronous seat shuffling.
+function kayoAllocate(people,spot){
+ let slots=[],out=new Map(),used=new Set(),grid=(xs,ys,zone)=>{for(let y of ys)for(let x of xs)slots.push({x,y,zone})};
+ if(!spot){grid([8,25,42],[groundY(48),groundY(63),groundY(78),groundY(93)],'zoom');grid([58,75,92],[groundY(48),groundY(63),groundY(78),groundY(93)],'lounge')}
+ else if(spot[0]==='zoom')grid([15,38,61,84],[32,55,78],'meeting');
+ else grid([9.5,25.6,41.7,57.8,73.9,90],[30,50,70,90],'room');
+ let preferred=c=>{let i=kayoIndex(c),serial=c.kayoPlan?.serial||0,j=(i+serial*5)%12;
+  if(!spot){let x=(c.kayoSpot==='zoom'?8:58)+j%3*17;return {x,y:groundY(48+Math.floor(j/3)*15),zone:c.kayoSpot}}
+  if(spot[0]==='zoom'){if(kayoState().phase===1)j=i;return {x:15+j%4*23,y:32+Math.floor(j/4)*23,zone:'meeting'}}
+  if(c.kayoZone==='bed')return {x:9.5+i%6*16.1,y:i<6?30:50,zone:'room'};
+  let p=({dining:[73,80],sofa:[25,80],books:[83,30],kitchen:[12,70],meeting:[50,70]})[c.kayoZone]||[25,80];return {x:p[0]+(j%3-1)*7,y:p[1]+(Math.floor(j/3)%3-1)*6,zone:'room'}
+ };
+ let ordered=people.slice().sort((a,b)=>(spot?.[0]==='lounge'?Number(b.kayoZone==='bed')-Number(a.kayoZone==='bed'):0)||kayoIndex(a)-kayoIndex(b));
+ for(let c of ordered){let p=preferred(c),best=-1,dist=Infinity;for(let j=0;j<slots.length;j++){let q=slots[j];if(used.has(j)||q.zone!==p.zone)continue;let d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<dist){dist=d;best=j}}if(best<0)best=slots.findIndex((q,j)=>!used.has(j));if(best>=0){used.add(best);out.set(c.id,slots[best])}}
+ return out;
 }
 function kayoBackdrop(){return '<svg class="city-backdrop" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><rect width="800" height="600" fill="#dce6c7"/><path d="M0 230Q180 200 400 238T800 230M208 230V90M592 230V90M400 238V600" stroke="#c6b99f" stroke-width="44" fill="none"/><path d="M0 230Q180 200 400 238T800 230M208 230V90M592 230V90M400 238V600" stroke="#f3e9d1" stroke-width="31" fill="none"/><ellipse cx="400" cy="111" rx="72" ry="48" fill="#b1cfa0"/><ellipse cx="400" cy="111" rx="36" ry="24" fill="#b3d6d8"/>'+[[55,92,.9],[750,100,.9],[58,352,.8],[739,352,.8],[80,550,.9],[720,550,.9],[355,525,.65],[445,525,.65]].map(([x,y,z])=>scenicTree(x,y,z)).join('')+scenicBench(350,350)+scenicBench(450,350)+'</svg>'}
 function kayoBuilding(id){if(id==='zoom')return building('office');return '<svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="#8d705a" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="31" width="100" height="58" rx="4" fill="#f3d4ac"/><path d="M5 33 60 8 115 33Z" fill="#bd8675"/><path d="M10 59H110" stroke="#c8a68a"/>'+[21,42,70,91].map(x=>'<rect x="'+x+'" y="40" width="11" height="12" rx="2" fill="#c4deda"/><rect x="'+x+'" y="66" width="11" height="12" rx="2" fill="#f9e8af"/>').join('')+'<rect x="52" y="66" width="16" height="23" rx="3" fill="#9e7860"/></g></svg>'}
