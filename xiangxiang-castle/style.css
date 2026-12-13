@@ -1053,3 +1053,11 @@ footer .footer-creator{display:inline-block;font-weight:600;color:#806d59;margin
 .intro-creator{margin:5px 0 0;text-align:center;color:#806d59;font-size:11px}
 .creator-card p{margin:6px 0}
 @media(max-width:480px){footer .footer-creator{display:block;margin:5px 0}.brand .creator-credit{white-space:normal}.brand h1{overflow-wrap:anywhere}}
+
+
+/* Pengpeng's nest and wheel blend into the shared home, without a separate enclosure. */
+.pengpeng-nook{background:none;border:0;border-radius:0;box-shadow:none}
+.pengpeng-nook-title{display:none}
+.pengpeng-nest{top:5%}
+.pengpeng-wheel{bottom:3%}
+.pengpeng-furniture{background:none!important;border:0!important;box-shadow:none!important}
