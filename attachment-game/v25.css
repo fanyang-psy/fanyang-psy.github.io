@@ -37,3 +37,13 @@ body.playing main.vn-main .paper .v25-town,body.playing main.vn-main .paper .v25
 
 /* V26: optional activities and shorter everyday reading flow. */
 .v26-day-end{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%;box-sizing:border-box;margin:12px 0}.v26-day-end>button{width:100%;box-sizing:border-box}.v26-optional{border:1px solid #e6cfc7;border-radius:12px;padding:10px;background:#fffaf3;min-width:0;overflow-wrap:anywhere}.v26-optional>summary{cursor:pointer;color:#795462;font-weight:600;line-height:1.6}.v26-optional[open]>summary{margin-bottom:8px}.v26 .v25-initiative{margin:0 0 3px}.v26 .story-page>.vn-dialog+.vn-dialog{margin-top:10px}.v26 .story-page>.choice-panel{margin-top:12px}.v26 .story-page>.outcome-page{margin-top:12px}.v26 .v26-day-end .place-board{max-height:none!important;position:relative!important}.v26 .v26-day-end .evening{margin:0}.v26 .story-page{min-width:0;overflow-wrap:anywhere}
+
+/* V26.4: post-ending educational feedback, inline and responsive. */
+.v26-feedback{width:100%;max-width:680px;margin:1.3rem auto;text-align:left;display:grid;gap:.75rem;box-sizing:border-box}
+.v26-feedback h3{font-size:1.15rem;margin:0;color:inherit;text-align:center}
+.v26-feedback-note{font-size:.84rem;line-height:1.65;margin:0;text-align:center;opacity:.82}
+.v26-feedback-item{border:1px solid #dcb9bd;border-radius:15px;background:rgba(255,250,245,.75);padding:.85rem 1rem;min-width:0;overflow-wrap:anywhere;color:#5d4548}
+.v26-feedback-item h4{font-size:.99rem;margin:0 0 .4rem;line-height:1.5;color:#96566b}
+.v26-feedback-item h4 span{font-size:.8rem;margin-right:.3rem;opacity:.8}
+.v26-feedback-item p{font-size:.92rem;line-height:1.65;margin:0 0 .4rem;text-align:left}
+.v26-feedback-item small{display:block;font-size:.72rem;line-height:1.4;color:#80646d}
