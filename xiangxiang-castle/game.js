@@ -552,7 +552,8 @@ else{let spots=c.curiosity>60?['park','market','cafe']:['castle','park','cafe'];
 if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');}
 relationshipTick();catMischiefTick();zhaiCatTick();hourlyLifeEvent(h,day<5);autonomousMilestones(h);celestialTick();festivalTick();worldVisitorTick();festivalVisitorTick();rewardCompletedWork(beforeWork);for(let c of S.characters)refreshFeeling(c)}
 /* V4.55: one global Bernoulli trial per game hour, never per character or event type. */
-const LIFE_EVENT_CHANCE=.30;
+const LIFE_EVENT_CHANCE=.20;
+const LIFE_EVENT_GAP=180;
 function lifeEventFree(c){return !eventOf(c)&&!kayoAttend(c)&&!kayoFunFor(c)&&!/睡觉|睡眠|熟睡|通勤|前往|实验|会议|上课|下班|放学/.test(c.action||'')}
 function hourlySocialEvent(){
  let ready=S.characters.filter(c=>lifeEventFree(c)&&S.minute-(c.lastAutoSocial??-100000)>=120),pairs=[];
@@ -567,7 +568,7 @@ function hourlyLifeEvent(h,weekday){
  let hour=Math.floor(S.minute/60);
  if(hour===Math.floor((S.minute-10)/60)||S.lastLifeEventHour===hour)return false;
  S.lastLifeEventHour=hour;
- if(Math.random()>=LIFE_EVENT_CHANCE)return false;
+ if(S.minute-(S.lastRandomLifeEventAt??-100000)<LIFE_EVENT_GAP||Math.random()>=LIFE_EVENT_CHANCE)return false;
  // Weighted order without replacement; only the first eligible successful event starts.
  let choices=[
   {w:4,run:()=>coupleTogetherTick(h,weekday)},
@@ -578,7 +579,7 @@ function hourlyLifeEvent(h,weekday){
   {w:.7,run:()=>!catLife().active&&catMischiefTick(true)},
   {w:.5,run:()=>!zhaiCatState().active&&zhaiCatTick(true)}
  ];
- while(choices.length){let r=Math.random()*choices.reduce((sum,x)=>sum+x.w,0),i=0;while(i<choices.length-1&&r>=choices[i].w){r-=choices[i++].w}let [choice]=choices.splice(i,1);if(choice.run())return true}
+ while(choices.length){let r=Math.random()*choices.reduce((sum,x)=>sum+x.w,0),i=0;while(i<choices.length-1&&r>=choices[i].w){r-=choices[i++].w}let [choice]=choices.splice(i,1);if(choice.run()){S.lastRandomLifeEventAt=S.minute;return true}}
  return false
 }
 function paidWorkAction(a){return /工作|办公|撰写|整理资料|心理学文献|研究数据|研究资料|实验|研究想法|研究伙伴|研究室.*讨论|组会|学术交流|讨论要点|课堂|上课|自习|复习课堂|完成作业|课程活动|准备资料/.test(a||'')&&!/前往|下班|放学|通勤|休息|睡觉|结束/.test(a||'')}
@@ -1540,7 +1541,7 @@ function viewTrip(id){placeView=null;roomReturn=null;let e=S.events.find(x=>x.id
 function stableStrip(el,markup){if(!el||el._castleMarkup===markup)return;let left=el.scrollLeft;el.innerHTML=markup;el._castleMarkup=markup;el.scrollLeft=left}
 function travelNav(){let active=S.events.filter(e=>e.status==='active'&&e.kind==='travel'),root=$('#travelNav'),sc=scene();if(!root)return;stableStrip(root,'<button data-view-home="1" class="'+(view!=='kayo'&&tab!=='room'&&!sc.residential&&!sc.campus&&!sc.travel?'active':'')+'">社区地图</button><button data-kayo="1" class="'+(sc.kayo&&tab!=='room'&&tab!=='awards'?'active':'')+'">火曜地图</button>'+Object.keys(CAMPUSES).map(k=>'<button data-view-campus="'+k+'" class="'+(tab!=='room'&&sc.campus===k?'active':'')+'">'+CAMPUSES[k].name+'</button>').join('')+Object.keys(HOME_CITIES).map(city=>'<button data-view-city="'+city+'" class="'+(tab!=='room'&&sc.residential&&sc.city===city?'active':'')+'">'+city+'生活地图</button>').join('')+active.map(e=>'<button class="'+(view==='follow'&&eventOf(sel())===e&&tab!=='room'?'active':'')+'" data-travel-view="'+esc(e.id)+'">'+esc(eventCity(e))+' · 第'+(e.stage+1)+'天</button>').join('')+'<button data-tab="awards">盖章册 '+bookChapters().reduce((n,p)=>n+p.items.filter(s=>s.unlocked).length,0)+'</button>')}
 
-function settings(){return (window.CastleLocale?.settings()||'')+head('城堡设置','<button data-act="guide">游戏说明</button>')+'<div class="card"><b>时间与存档</b><p class="muted">随机生活事件：每个游戏小时统一以30%的概率尝试触发一件事件；若没有合适的角色或情境，则保持日常生活。</p><p class="muted">1× 速度下，现实2分钟相当于1个游戏日；白天（5:00–20:00，含晨昏）和夜晚各1分钟。0.5× 为每4分钟1天，2× 为每1分钟1天。打开操作弹窗时暂缓自动推进；离开页面后最多补算1个游戏日，暂停时不补算。存档仅保存在当前浏览器。微信内置浏览器、无痕模式或更换浏览器可能无法保留原存档，建议定期导出或复制备份。</p><div class="actions"><button data-act="saveNow">立即保存</button><button data-act="export">导出存档</button><button data-act="import">导入存档</button><button data-act="copyBackup">复制备份</button><button data-act="pasteBackup">粘贴恢复</button><button data-act="reset">重置城堡</button></div><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="card"><b>可选 AI 故事代理</b><p class="muted">填写你自己部署的 HTTPS 代理地址（支持跨域 POST，返回 JSON：stages 字符串数组、award 字符串）。点击 AI 扩写时仅发送事件标题及类别。不要在 GitHub 或游戏内填写 API 密钥。无代理时使用本地生成器。</p><label>代理地址<input id="endpoint" type="url" value="'+esc(S.endpoint)+'" placeholder="https://你的服务/event"></label><button data-act="saveEndpoint">保存设置</button></div>'}
+function settings(){return (window.CastleLocale?.settings()||'')+head('城堡设置','<button data-act="guide">游戏说明</button>')+'<div class="card"><b>时间与存档</b><p class="muted">随机生活事件：每个游戏小时统一以20%的概率尝试触发一件事件；成功触发后至少间隔3个游戏小时。若没有合适的角色或情境，则保持日常生活。</p><p class="muted">1× 速度下，现实2分钟相当于1个游戏日；白天（5:00–20:00，含晨昏）和夜晚各1分钟。0.5× 为每4分钟1天，2× 为每1分钟1天。打开操作弹窗时暂缓自动推进；离开页面后最多补算1个游戏日，暂停时不补算。存档仅保存在当前浏览器。微信内置浏览器、无痕模式或更换浏览器可能无法保留原存档，建议定期导出或复制备份。</p><div class="actions"><button data-act="saveNow">立即保存</button><button data-act="export">导出存档</button><button data-act="import">导入存档</button><button data-act="copyBackup">复制备份</button><button data-act="pasteBackup">粘贴恢复</button><button data-act="reset">重置城堡</button></div><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="card"><b>可选 AI 故事代理</b><p class="muted">填写你自己部署的 HTTPS 代理地址（支持跨域 POST，返回 JSON：stages 字符串数组、award 字符串）。点击 AI 扩写时仅发送事件标题及类别。不要在 GitHub 或游戏内填写 API 密钥。无代理时使用本地生成器。</p><label>代理地址<input id="endpoint" type="url" value="'+esc(S.endpoint)+'" placeholder="https://你的服务/event"></label><button data-act="saveEndpoint">保存设置</button></div>'}
 
 const furniturePrices={bed:85,sofa:65,desk:45,kitchen:90,plant:15,tv:80,bath:75,toy:12,table:45,shelf:35,catbed:24,coffee:55};
 for(let [k,p] of Object.entries(premium))furniturePrices[k]=p[2];
