@@ -49,6 +49,7 @@ function missesMeeting(s){
  const chance=Math.max(.08,Math.min(.70,.12+(v-35)*.009+(45-t)*.005+(45-z)*.004));
  return t<65&&(seed(s,991)%1000)/1000<chance;
 }
+const DREAM_DETAILS=[{"wish":["以后开一家自己的小店","open a little shop of my own someday","いつか自分の小さなお店を開きたい"],"step":["周末去看看附近的店铺，顺便了解一下租金","visit a few local shops this weekend and look into rent","週末に近くのお店を見て、家賃も調べてみる"],"help":["帮你看看店铺的信息","look at shop listings with you","お店の物件情報を一緒に見る"]},{"wish":["办一次自己的作品展","put on an exhibition of my work","自分の作品展を開きたい"],"step":["周末整理几幅作品，再找找可以展出的地方","sort through a few pieces this weekend and look for a venue","週末に作品を整理して、展示できる場所を探す"],"help":["帮你看看作品怎么布置","help you think about how to display your work","作品の並べ方を一緒に考える"]},{"wish":["去很多没去过的地方旅行","travel to places I've never been","まだ行ったことのない場所をたくさん旅したい"],"step":["周末先查几个想去的地方，看看假期和预算够不够","look up a few destinations this weekend and see what my time and budget allow","週末に行きたい場所を調べて、休みや予算を確認する"],"help":["帮你看看路线和预算","look at routes and budgets with you","ルートや予算を一緒に調べる"]},{"wish":["学一项一直想学的新技能","learn a skill I've always wanted to try","前から興味のあったことを習いたい"],"step":["周末去体验一节课，看看自己是不是真的喜欢","try an introductory class this weekend and see if I enjoy it","週末に体験レッスンに行って、自分に合うか確かめる"],"help":["帮你看看附近的课程","look for classes with you","近くの講座を一緒に探す"]},{"wish":["写一本属于自己的书","write a book of my own","自分の本を書きたい"],"step":["周末先整理笔记，试着写一个开头","sort my notes this weekend and try writing an opening","週末にメモを整理して、書き出しを考える"],"help":["等你愿意时帮你读读初稿","read a draft when you feel ready to share it","よければ書きかけの原稿を読ませてもらう"]}];
 function scene(s,d=s.day){
  const st=s.story;if(!st)return null;
  if(s.history[d]?.narrativeScene)return s.history[d].narrativeScene;
@@ -81,7 +82,48 @@ function scene(s,d=s.day){
  if(d===15&&st.choices[1]===0)body=join(body,L("“上次答应过你，有变化要早点说。”","“I promised to tell you early if things change.”","「変更があったら早く言うって約束したもんね」"));
  if(d===15&&st.choices[1]===2)body=join(body,L("“你先别生气，我确认了就告诉你。”","“Please don't be angry. I'll tell you once I know.”","「怒らないで。分かったら伝えるね」"));
  if(d===9&&st.food!==null)body=join(body,st.food===2?L("“你上次说更喜欢热汤，我就记住了。”","“You said you preferred soup. I remembered.”","「スープのほうが好きって言ってたから覚えてた」"):L("袋子里还放着一小盒草莓。","A small box of strawberries is in the bag too.","袋には小さないちごのパックも入っていた。"));
- if(d===18)body=join(body,quote(L("纸上的第一行写着：%s。","The first line reads: %s.","一行目には「%s」と書いてある。"),traits[3][st.traits[3]]));
+
+ if(d===18){
+  const plan=DREAM_DETAILS[st.traits[3]],w=plan.wish,z=plan.step;
+  body=L("下午，你们在咖啡馆休息。{p}翻开自己的笔记本，指给你看刚写下的几行字。 “我一直"+w[0]+"。想了好久，打算"+z[0]+"。你觉得怎么样？”","You are taking a break at a café. {p} opens a notebook and shows you a few new lines. “I've always wanted to "+w[1]+". I've been thinking about it for a while. I'd like to "+z[1]+". What do you think?”","午後、カフェで休んでいると、{p}がノートを開いて書いたばかりのページを見せた。「"+w[2]+"んだ。前から考えていて、"+z[2]+"つもり。どう思う？」");
+  choices=[
+   ["growth",L("听起来很不错啊！你为什么一直想做这件事？","That sounds great! What made you want to do it?","いいね！前からやりたいと思っていた理由、聞かせて？"),L("{p}说起最早产生这个想法的时候，越说越开心。 “原来跟你聊这个也挺开心的。”","{p} tells you how the idea began, growing more animated. “It's really nice getting to talk about this with you.”","{p}はきっかけを楽しそうに話す。「こういう話を聞いてもらえるの、うれしいな」")],
+   ["esteem",L("你都开始想怎么实现了，真不错。先试试周末的计划吧，我支持你。","You've already thought about how to start. Give your weekend plan a try. I'm rooting for you.","もうどう始めるか考えてるんだね。週末、まず試してみたら？応援してるよ。"),L("{p}笑了，把周末的安排记进手机。 “好，先试试看。到时候再跟你讲。”","{p} smiles and notes the weekend plan on their phone. “Okay, I'll give it a try and tell you how it goes.”","{p}は笑って週末の予定をスマホに入れた。「うん、まずやってみる。あとで話すね」")],
+   ["soft",L("挺好的。不用一下子把所有事情都定下来，按你喜欢的节奏来。","That sounds nice. You don't need to work everything out now; take it at your own pace.","いいと思う。全部今決めなくてもいいし、自分のペースでやってみてね。"),L("{p}合上笔记本。 “嗯，先把第一步做好就行。谢谢你听我说。”","{p} closes the notebook. “Right, I can just focus on the first step. Thanks for listening.”","{p}はノートを閉じた。「うん、まず一歩だね。聞いてくれてありがとう」")]
+  ];
+ }
+ if(d===20){
+  const plan=DREAM_DETAILS[st.traits[3]],w=plan.wish,z=plan.step,help=plan.help,seen=Number.isInteger(st.choices[18]),route=s.moments[d]?.route??3;
+  const lead=seen?L("前两天，{p}跟你聊过自己的愿望。今天，你们坐在咖啡馆，准备商量接下来几个周末怎么过。","Two days ago, {p} told you about a dream. Today, over coffee, you discuss the next few weekends.","二日前、{p}が自分の夢を話してくれた。今日はカフェでこれからの週末の予定を相談する。"):L("你们在咖啡馆商量接下来几个周末的安排。{p}说有一件自己的事想开始做。","Over coffee, you discuss the next few weekends. {p} mentions something personal they'd like to start.","カフェでこれからの週末の予定を相談していると、{p}が自分で始めたいことがあると話した。");
+  const lines=[
+   L("我想"+z[0]+"，可能会占掉半天。可是最近我们见面的时间本来就不多，我有点拿不准。你怎么想？","I'd like to "+z[1]+". It might take half a day, and we haven't had much time together lately. What do you think?",""+z[2]+"ことにしたいんだけど、半日くらいかかりそう。最近あまり会えてないし、どうしようかな。どう思う？"),
+   L("我的愿望是"+w[0]+"，这周末想先"+z[0]+"。不过我怕你会觉得我不愿意陪你。","I really want to "+w[1]+", so this weekend I'd like to "+z[1]+". I'm worried you might think I don't want to spend time with you.",""+w[2]+"から、今週末は"+z[2]+"つもり。でも、一緒にいたくないって思われないか心配なんだ。"),
+   L("周末我想先"+z[0]+"。具体要多久我还没弄清楚，不太想现在就把时间都定死。","This weekend I'd like to "+z[1]+". I'm not sure how long it will take and don't want to lock in every plan yet.","週末は"+z[2]+"つもり。どのくらい時間がかかるか分からないから、今全部決めるのはちょっと待ちたいな。"),
+   L("这个周末我想"+z[0]+"，大概会花半天。你也可以安排自己的事。我们剩下的时间怎么过比较好？","This weekend I'd like to "+z[1]+". It'll probably take half a day. You can make your own plans too. How should we spend the rest of the time?","今週末は"+z[2]+"つもりで、半日くらいかかりそう。そっちも自分の予定を入れていいよ。残りの時間はどう過ごそうか？")
+  ];
+  body=join(lead,lines[route].map((x,i)=>["“"+x+"”","“"+x+"”","「"+x+"」"][i]));
+  if(route===0)choices=[
+   ["repair",L("那我们先看看日历吧。你忙自己的事，剩下的时间我们再约。","Let's check our calendars. You can do your thing and we'll plan around it.","カレンダーを見よう。自分の予定を入れて、空いた時間に会おう。"),L("你们各自打开日历，约好周日傍晚见面。{p}明显轻松了一些。","You open your calendars and settle on Sunday evening. {p} looks more relaxed.","カレンダーを開いて日曜の夕方に会うことにした。{p}は少しほっとした様子。")],
+   ["growth",L("想试就去吧！我也可以安排自己的周末，到时候听你讲结果。","Go for it! I'll make my own plans and hear how it went afterward.","やってみたいなら行っておいで。私も自分の予定を入れるね。あとで話を聞かせて。"),L("{p}笑着说：“好，那我先去看看。晚上联系你。”","{p} smiles. “Okay, I'll give it a try and text you that evening.”","{p}は笑った。「うん、まずやってみる。夜に連絡するね」")],
+   ["pressure",L("好不容易才有周末，你就不能先把时间留给我吗？","We finally have a weekend. Can't you put me first this time?","せっかくの週末なのに、私との時間を優先してくれないの？"),L("{p}沉默片刻，没有继续讨论自己的安排。","{p} falls silent and stops discussing their plans.","{p}は黙り込み、自分の予定について話すのをやめた。")]
+  ];
+  if(route===1)choices=[
+   ["esteem",L("你这么认真地准备，当然值得试试。忙自己的事不代表你不喜欢我。","You've put real thought into this. It's worth trying. Having your own plans doesn't mean you don't care about me.","ちゃんと考えてるんだから、試してみたらいいよ。自分の予定があるからって、気持ちがなくなるわけじゃないし。"),L("{p}松了口气：“那我就先试一次，回来跟你讲。”","{p} exhales. “Then I'll try it and tell you about it afterward.”","{p}はほっとした。「じゃあ一度やってみて、あとで話すね」")],
+   ["repair",L("我也会想见你。我们找个都方便的时间吃顿饭，好不好？","I'll miss you too. Shall we find a time that works for dinner?","私も会いたいし、二人とも都合のいい時間にご飯でもどう？"),L("你们翻开日历，暂定周日晚上一起吃饭。","You look at your calendars and pencil in Sunday dinner.","カレンダーを見て、日曜の夕食を仮に決めた。")],
+   ["soft",L("不用为了陪我勉强自己。你先考虑想怎么安排，我也看看自己的计划。","You don't need to force yourself to spend time with me. Think about what you'd like, and I'll check my plans too.","無理して私に合わせなくていいよ。どうしたいか考えてみて。私も予定を確認するね。"),L("{p}点点头，答应确定时间后告诉你。","{p} nods and agrees to let you know once the timing is clear.","{p}はうなずき、時間が決まったら知らせると言った。")]
+  ];
+  if(route===2)choices=[
+   ["soft",L("好，等你确定了再联系。我先安排自己的周末。","Okay, text me once you know. I'll make my own weekend plans.","うん、決まったら連絡してね。私は先に自分の予定を入れるよ。"),L("{p}把计划记了下来：“谢谢，那我确定后告诉你。”","{p} notes the plan. “Thanks. I'll let you know once I have it sorted.”","{p}は予定をメモした。「ありがとう。決まったら知らせるね」")],
+   ["growth",L("没问题。你准备先怎么做？我挺想听听的。","No problem. What are you going to try first? I'd love to hear.","いいよ。まず何から始めるつもり？ちょっと聞いてみたいな。"),L("{p}翻开笔记本，兴致勃勃地解释了自己的打算。","{p} opens the notebook and enthusiastically explains the plan.","{p}はノートを開き、楽しそうに計画を話した。")],
+   ["repair",L("不用现在决定全部。不过能不能先约个大概的见面时间？","We don't need to decide everything now, but could we pencil in a time to meet?","全部今決めなくていいけど、会う時間だけざっくり決めない？"),L("你们暂定周日晚上，约好有变化再联系。","You pencil in Sunday evening and agree to update each other if plans change.","日曜の夜を仮に決め、変更があれば連絡することにした。")]
+  ];
+  if(route===3)choices=[
+   ["growth",L("好呀！白天各做自己的事，晚上见面再聊聊今天过得怎么样。","Sounds good! Let's do our own things during the day and catch up in the evening.","いいね！昼はそれぞれ好きなことをして、夜に会って一日の話をしよう。"),L("{p}笑了：“好，那我们晚上见。我也想听听你今天做了什么。”","{p} smiles. “Great, see you in the evening. I'd like to hear about your day too.”","{p}は笑った。「じゃあ夜に会おう。そっちの一日の話も聞きたいな」")],
+   ["depend",L("可以啊。如果你需要，我也可以"+help[0]+"。不过你自己决定就好。","Sure. If you'd like, I can "+help[1]+". It's your decision, though.","いいよ。必要なら"+help[2]+"よ。どうするかは自分で決めてね。"),L("{p}说：“谢谢，我先自己试试。需要帮忙的时候再找你。”","{p} says, “Thanks. I'll try on my own first and ask if I need help.”","{p}は言った。「ありがとう。まず自分でやってみて、困ったら頼むね」")],
+   ["date",L("那我们周末留一个晚上一起吃饭吧。白天你就安心去做自己的事。","Let's keep one evening for dinner together. You can focus on your own plans during the day.","じゃあ週末の夜、一緒にご飯を食べよう。昼は自分の予定を楽しんでね。"),L("你们约好周日晚上去常去的餐厅，其他时间各自安排。","You agree on Sunday dinner at your usual restaurant and make your own plans for the rest of the weekend.","日曜の夜にいつものお店でご飯を食べることにして、残りはそれぞれの予定を入れた。")]
+  ];
+ }
+
  if(d===19)body=join(body,habitLines[st.traits[2]]);
  if(d===19&&st.interest==="photo")body=join(body,L("“我看到一个摄影展，想起你说想拍照。”","“I saw a photo exhibition and thought of you.”","「写真展を見つけて、撮影に行きたいって言ってたのを思い出した」"));
  if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
