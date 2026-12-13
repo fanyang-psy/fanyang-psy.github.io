@@ -168,7 +168,53 @@ function step(n){for(let i=0;i<n;i++)tick();save();renderDynamic()}
 function asset(c){return 'assets/'+(types[c.kind]?c.kind:'other')+'.svg'}
 function building(kind){let p={house:'<path d="M15 38 50 12 85 38v40H15Z" fill="#f5d3ad"/><path d="M8 39 50 8 92 39" fill="#c98170" stroke-width="8"/><rect x="43" y="54" width="15" height="24" rx="3" fill="#ae785e"/><rect x="23" y="46" width="13" height="13" rx="2" fill="#fef3be"/><rect x="64" y="46" width="13" height="13" rx="2" fill="#fef3be"/>',park:'<ellipse cx="50" cy="76" rx="40" ry="10" fill="#b3c98d" stroke="none"/><path d="M50 39v40m-26-24v20m52-28v28" stroke="#9f7653" stroke-width="6"/><circle cx="50" cy="30" r="24" fill="#90b478"/><circle cx="24" cy="48" r="16" fill="#a8c589"/><circle cx="76" cy="43" r="19" fill="#7ea16d"/><path d="M32 79h37" stroke="#f3dca3" stroke-width="5"/>',shop:'<rect x="17" y="30" width="66" height="48" rx="5" fill="#f3dbb9"/><path d="M13 34 21 17h58l8 17v10H13Z" fill="#d6a18a"/><path d="M30 18 26 43m18-25-1 25m14-25 3 25m13-25 5 25" stroke="#fff0d0" stroke-width="7"/><rect x="26" y="49" width="22" height="16" rx="3" fill="#b9d8d1"/><rect x="57" y="49" width="15" height="29" rx="3" fill="#a98063"/>',office:'<rect x="17" y="14" width="66" height="65" rx="5" fill="#e7c9a7"/><path d="M12 17h76" stroke="#a58d73" stroke-width="7"/>'+[27,46,65].map(x=>[26,44].map(y=>'<rect x="'+x+'" y="'+y+'" width="10" height="11" rx="2" fill="#c1dbd3"/>').join('')).join('')+'<rect x="43" y="60" width="15" height="19" fill="#a58d73"/>',station:'<rect x="13" y="38" width="74" height="39" rx="4" fill="#e8d0ae"/><path d="M8 40 50 14 92 40" fill="#9eb4ac" stroke-width="5"/><rect x="23" y="48" width="18" height="15" fill="#c4e0db"/><rect x="56" y="48" width="22" height="29" fill="#a68b75"/><circle cx="50" cy="30" r="7" fill="#fff8e7"/>'}[kind];return '<svg viewBox="0 0 100 90" aria-hidden="true"><g stroke="#8d705a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+p+'</g></svg>'}
 function scene(c=sel(),force=false){let e=eventOf(c);if((view==='home'&&!force)||!e)return {title:'香香城堡 · 生活社区',spots:places,travel:false};let specialized={study:[['class','教室',20,25,'office'],['library','图书馆',50,25,'office'],['tutor','辅导室',80,25,'house'],['garden','校园花园',20,75,'park'],['exam','考场',50,75,'office'],['cafe','休息区',80,75,'shop']],work:[['office','办公室',20,25,'office'],['meeting','会议室',50,25,'office'],['client','合作伙伴',80,25,'house'],['garden','休息花园',20,75,'park'],['studio','项目工作室',50,75,'office'],['cafe','茶水间',80,75,'shop']],social:[['hall','活动大厅',20,25,'house'],['shop','礼品铺',50,25,'shop'],['cafe','甜点屋',80,25,'shop'],['garden','花园',20,75,'park'],['stage','小舞台',50,75,'office'],['rest','休息室',80,75,'house']],custom:[['start','准备区',20,25,'house'],['explore','探索区',50,25,'park'],['help','交流中心',80,25,'office'],['rest','休息区',20,75,'shop'],['challenge','挑战地点',50,75,'office'],['finish','回忆角落',80,75,'house']]};let city=eventCity(e),customMap=cityMaps[city]?.map(([id,name,k],i)=>[id,name,[20,50,80][i%3],i<3?25:75,k]);let spots=customMap||specialized[e.kind]||(city==='苏州'?suzhou:[['arrival','交通枢纽',20,25,'station'],['oldtown','当地街区',50,25,'shop'],['landmark','特色景点',80,25,'office'],['garden','城市公园',20,75,'park'],['food','美食街',50,75,'shop'],['inn','旅馆',80,75,'house']]);return {title:e.kind==='travel'?eventCity(e)+' · '+(e.preset?'第 '+(e.stage+1)+'/'+e.stages.length+' 天':'旅行地图'):e.title+' · 事件地图',spots,travel:true,e}}
-function renderMap(){if(tab==='room'){renderInterior();return}let sc=scene(),c=sel(),m=$('#map');$('#sceneTitle').textContent=sc.title;let hour=S.minute%1440/60;m.className='map'+(sc.travel?' travel':'')+(hour<6||hour>=20?' night':'');let out='<div class="road h"></div><div class="road v"></div>'+(sc.travel?'<div class="water"></div>':'');for(let [id,name,x,y,k] of sc.spots)out+='<button class="place '+((sc.travel?sc.e.current:c.location)===id?'current':'')+'" data-place="'+id+'" style="left:'+x+'%;top:'+y+'%">'+building(k)+'<span>'+esc(name)+'</span></button>';let people=sc.travel?eventMembers(sc.e):S.characters.filter(p=>p.location!=='travel'&&!whiteAway(p));people.forEach((p,i)=>{let loc=sc.travel?(sc.e.current||sc.spots[0][0]):p.location,sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0];let x=sp[2]+(i%3-1)*6,y=sp[3]+11+(i%2)*4;out+='<button class="sprite '+(p.id===c.id?'selected':'')+'" data-person="'+esc(p.id)+'" style="left:'+x+'%;top:'+y+'%">'+emotionMark(p)+'<img alt="" src="'+asset(p)+'"><span>'+esc(p.name)+'</span></button>'});if(sc.travel)sc.spots.forEach((sp,i)=>{out+='<button class="sprite npc" data-npc="'+i+'" style="left:'+(sp[2]+10)+'%;top:'+(sp[3]-3)+'%"><img alt="" src="assets/other.svg"><span>？</span></button>'});m.innerHTML=out;$('#focus').textContent=c.name+' · '+activityText(c);$('#home').disabled=!sc.travel&&view==='home';}
+
+let renderedMapKey=null;
+const movingSprites=new Map();
+function walkingRoute(from,to,community){
+ let points=[from];
+ // Walk down/up to the central path for longer horizontal moves in the community.
+ if(community&&Math.abs(to.x-from.x)>15){let roadY=51;points.push({x:from.x,y:roadY},{x:to.x,y:roadY})}
+ points.push(to);
+ return points.filter((p,i)=>!i||Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y)>.1)
+}
+function animateSprite(node,to,community,map){
+ let old=node._target;
+ if(old&&Math.abs(old.x-to.x)<.01&&Math.abs(old.y-to.y)<.01)return;
+ let from=old;
+ if(node._walk){let style=getComputedStyle(node);if(map.clientWidth&&map.clientHeight)from={x:parseFloat(style.left)/map.clientWidth*100,y:parseFloat(style.top)/map.clientHeight*100};node._walk.cancel();node._walk=null}
+ node._target=to;node.style.left=to.x+'%';node.style.top=to.y+'%';
+ if(!from||!Number.isFinite(from.x)||!Number.isFinite(from.y)||typeof node.animate!=='function'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){node.classList.remove('walking');return}
+ let points=walkingRoute(from,to,community),lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));
+ let distance=lengths.at(-1);if(distance<.2){node.classList.remove('walking');return}
+ let duration=Math.min(2350,Math.max(450,distance*24));let frames=points.map((p,i)=>({left:p.x+'%',top:p.y+'%',offset:lengths[i]/distance}));
+ node.classList.add('walking');let walk=node.animate(frames,{duration,easing:'linear',fill:'none'});node._walk=walk;
+ walk.onfinish=()=>{if(node._walk===walk){node._walk=null;node.classList.remove('walking')}};
+}
+function clearMapSprites(){for(let n of movingSprites.values())if(n._walk)n._walk.cancel();movingSprites.clear();renderedMapKey=null}
+function renderMap(){
+ if(tab==='room'){clearMapSprites();renderInterior();return}
+ let sc=scene(),c=sel(),m=$('#map'),hour=S.minute%1440/60,key=sc.travel?'event:'+sc.e.id+':'+eventCity(sc.e):'community';
+ $('#sceneTitle').textContent=sc.title;m.className='map'+(sc.travel?' travel':'')+(hour<6||hour>=20?' night':'');
+ if(renderedMapKey!==key||!m.querySelector('.road.h')){
+ clearMapSprites();renderedMapKey=key;
+ let out='<div class="road h"></div><div class="road v"></div>'+(sc.travel?'<div class="water"></div>':'');
+ for(let [id,name,x,y,k] of sc.spots)out+='<button class="place" data-place="'+id+'" style="left:'+x+'%;top:'+y+'%">'+building(k)+'<span>'+esc(name)+'</span></button>';
+ if(sc.travel)sc.spots.forEach((sp,i)=>{out+='<button class="sprite npc" data-npc="'+i+'" style="left:'+(sp[2]+10)+'%;top:'+(sp[3]-3)+'%"><img alt="" src="assets/other.svg"><span>？</span></button>'});
+ m.innerHTML=out
+ }
+ for(let n of m.querySelectorAll('[data-place]'))n.classList.toggle('current',(sc.travel?sc.e.current:c.location)===n.dataset.place);
+ let people=sc.travel?eventMembers(sc.e):S.characters.filter(p=>p.location!=='travel'&&!whiteAway(p)),visible=new Set(people.map(p=>p.id));
+ for(let [id,node] of movingSprites){if(!visible.has(id)){if(node._walk)node._walk.cancel();node.remove();movingSprites.delete(id)}}
+ people.forEach(p=>{
+ let i=S.characters.indexOf(p),loc=sc.travel?(sc.e.current||sc.spots[0][0]):p.location,sp=sc.spots.find(a=>a[0]===loc)||sc.spots[0],to={x:sp[2]+(i%3-1)*6,y:sp[3]+11+(i%2)*4};
+ let node=movingSprites.get(p.id);if(!node){node=document.createElement('button');node.className='sprite resident-sprite';node.type='button';node.dataset.person=p.id;m.appendChild(node);movingSprites.set(p.id,node)}
+ node.classList.toggle('selected',p.id===c.id);
+ let content=emotionMark(p)+'<img alt="" src="'+asset(p)+'"><span>'+esc(p.name)+'</span>';if(node._content!==content){node.innerHTML=content;node._content=content}
+ animateSprite(node,to,!sc.travel,m)
+ });
+ $('#focus').textContent=c.name+' · '+activityText(c);$('#home').disabled=!sc.travel&&view==='home'
+}
 function renderResidents(){ $('#residents').innerHTML=S.characters.filter(c=>!isFriend(c)).map(c=>'<button class="resident '+(c.id===sel().id?'active':'')+'" data-person="'+esc(c.id)+'"><img src="'+asset(c)+'" alt=""><div><b>'+esc(c.name)+'</b><small>'+esc(activityText(c))+'</small></div></button>').join('')}
 function bars(c){return '<div class="stats">'+[['energy','精力'],['hunger','饱腹'],['mood','心情'],['skill','技能']].map(([k,n])=>'<div class="stat">'+n+' '+Math.round(c[k])+'<div class="meter"><i style="width:'+clamp(c[k])+'%"></i></div></div>').join('')+'</div>'}
 function head(t,extra=''){return '<div class="sectionhead"><h3>'+t+'</h3>'+extra+'</div>'}

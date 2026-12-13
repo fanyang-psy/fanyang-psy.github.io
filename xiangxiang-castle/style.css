@@ -16,3 +16,6 @@
 
 /* Seven distinct tabs and locked stamp placeholders */
 #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#tabs button{min-width:0;white-space:nowrap;padding:7px 4px}.stamp-unknown{display:grid;place-items:center;font-size:35px;font-weight:700;color:#b0a293;opacity:1!important;filter:none!important}.stamp-ticket.unstamped b{letter-spacing:1px}@media(min-width:1100px){#tabs{grid-template-columns:repeat(7,minmax(0,1fr))}#tabs button{font-size:12px;padding:7px 2px}}
+
+/* Persistent sprite nodes with distance-based walking and gentle footsteps. */
+.sprite.resident-sprite{transition:none;will-change:left,top}.sprite.resident-sprite.walking img{animation:pig-footsteps .36s ease-in-out infinite;transform-origin:50% 85%}@keyframes pig-footsteps{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.sprite.resident-sprite.walking img{animation:none}}
