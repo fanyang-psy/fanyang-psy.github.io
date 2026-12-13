@@ -29,7 +29,7 @@ const Game = (() => {
   function episode(s){const pool=episodes.slice();for(let i=pool.length-1;i>0;i--){const k=((s.cfg.luck[i]+100)*201+s.cfg.luck[29-i]+100)%(i+1);[pool[i],pool[k]]=[pool[k],pool[i]]}return pool[Math.floor(s.day/3)]}
   function afterBulletin(s){s.phase=active(s)&&(s.day+1)%3===0&&!s.episodes[s.day]?5:0}
   function init(c) {
-    if(c.rules>=3){c={...c};if(c.rules>=5)c.p=0;else if(c.p===-1)c.p=Math.floor(Math.random()*4);if(c.q===-1)c.q=Math.floor(Math.random()*4);}
+    if(c.rules>=3){c={...c};if(c.rules>=5)c.p=0;else if(c.p===-1)c.p=Math.floor(Math.random()*4);if(c.q===-1)c.q=Math.floor(Math.random()*4);if(c.rules>=8)c.style=1;}
     const [a,v]=levels[c.p], stats=[0,a,v,50];
     stats[0]=base(stats);
     const luck=c.luck??Array.from({length:30},()=>Math.floor(Math.random()*201)-100);
@@ -66,7 +66,7 @@ const Game = (() => {
     }
   }
   function milestone(s){
-    if((s.day+1)%10)return;
+    if((s.day+1)%(s.cfg.rules>=8?7:10))return;
     // Give the most recent state a stronger voice alongside the whole history.
     const rows=s.history.map(h=>h.pair);
     const now=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
@@ -74,7 +74,7 @@ const Game = (() => {
     const loss=solo(s)?pa:.42*a+.58*pa, distance=solo(s)?pv:.42*v+.58*pv;
     const threshold=51+(t-50)*.27;
     const route=t<41+(loss+distance-90)*.12?0:Math.max(loss,distance)<threshold?3:loss>=distance?1:2;
-    const id=4*Math.floor(s.day/10)+route;
+    const id=4*Math.floor(s.day/(s.cfg.rules>=8?7:10))+route;
     const u=s.stats[0];
     const impact=route===3?Math.round(2+u*.08):-Math.round([14,10,10][route]*(1.52-u*.012));
     s.moments[s.day]=solo(s)?{id,route,u,impact,pa,pv,t}:{id,route,u,impact,a,v,pa,pv,t};
@@ -85,6 +85,7 @@ const Game = (() => {
   23:[0,["esteem",["“你也帮了好多忙。我特别喜欢你想出的那些点子。”","“You contributed so much. I especially loved the ideas you came up with.”","「あなたもたくさん力を貸してくれたね。考えたアイデアが本当に好き」"],["{p}低头笑了，在纪念册空白处画了一条小鱼。“那我也给自己留个签名。”","{p} smiles and sketches a fish in the margin. “Then I’ll leave my own signature too.”","{p}は照れ笑いして、余白に小魚を描く。「じゃあ、自分のサインも残そう」"]]]
 };
 const scene=(s,d=s.day)=>{
+  if(s.cfg.rules>=8){if(s.moments[d])return WEEKLY[s.moments[d].id];if(WEEKLY_FILL[d])return WEEKLY_FILL[d];}
   if(s.cfg.rules>=6&&DAILY[d])return DAILY[d];
   const original=Month.ordinary[d]??KEY_DAYS[s.moments[d].id];
   if(!(s.cfg.rules>=2)||!additions[d])return original;
@@ -261,10 +262,11 @@ const scene=(s,d=s.day)=>{
   const destinations=[["上海","Shanghai","上海","你们把外滩散步和武康路咖啡馆写进共同的旅行清单。","You plan a Bund walk and a café on Wukang Road.","外灘の散歩と武康路のカフェを旅のリストに加えた。","{p}想逛街，你却更想看展览。","{p} wants to shop; you would rather visit an exhibition.","{p}は買い物、あなたは展覧会に行きたい。",16],["广东","Guangdong","広東","{p}兴致勃勃地列出广州早茶想吃的点心。","{p} excitedly lists dim sum to try in Guangzhou.","{p}は広州で食べたい飲茶のメニューを楽しそうに挙げる。","你们对早起赶行程的想法不同。","You disagree about getting up early.","早起きして観光するかで意見が分かれる。",20],["云南","Yunnan","雲南","你们约好看洱海日出、在喜洲吃早餐，也留出各自散步的时间。","You plan sunrise at Erhai, breakfast in Xizhou and time for separate walks.","洱海の朝日と喜洲の朝食、一人で散歩する時間も計画した。","预算超出预期，{p}担心答应了却做不到。","The budget is higher than expected; {p} worries about committing.","予算が想定を超え、{p}は約束を守れないかと心配する。",23],["苏州","Suzhou","蘇州","你们挑选园林和平江路的路线，{p}找到一家想去的苏式面馆。","You plan gardens and Pingjiang Road; {p} finds a noodle shop for two.","庭園と平江路のルートを選び、{p}が蘇州麺の店を見つけた。","想去的园林预约满了，需要重新安排。","The garden is fully booked; you need a new plan.","庭園の予約が埋まり、予定を組み直すことに。",16],["杭州","Hangzhou","杭州","你们想沿西湖慢慢走，再找一家安静的茶馆。","You plan a slow walk by West Lake and a quiet tea house.","西湖をゆっくり歩き、静かな茶館に寄る計画を立てた。","天气预报有雨，{p}想改成室内活动。","Rain is forecast; {p} suggests an indoor activity.","雨の予報で、{p}は屋内の予定に変えたい。",17],["南浔","Nanxun","南潯","看着百间楼的夜景照片，你们决定留出傍晚坐船的时间。","Looking at Baijianlou at dusk, you plan an evening boat ride.","百間楼の夜景を見て、夕方の遊覧船の時間を確保した。","游船时间和返程列车有冲突。","The boat schedule clashes with the return train.","遊覧船と帰りの列車の時間が重なる。",15],["日本","Japan","日本","你们商量去温泉小镇，{p}负责找住处，你负责查交通。","You plan a hot-spring town; {p} looks for lodging while you check transport.","温泉街への旅を相談し、{p}が宿、あなたが交通を調べる。","两个人想住的旅馆价格差很多。","Your preferred inns differ greatly in price.","泊まりたい旅館の価格に大きな差がある。",26],["维也纳","Vienna","ウィーン","你们想一起听音乐会，再在咖啡馆分享一块蛋糕。","You plan a concert and a slice of cake together at a café.","コンサートを聴き、カフェでケーキを分け合う計画を立てた。","音乐会门票比预想贵，{p}想比较其他场次。","Concert tickets cost more than expected; {p} wants to compare dates.","演奏会のチケットが高く、{p}は別の日程も調べたい。",31],["澳大利亚","Australia","オーストラリア","你们一起查海边步道和自然保护区，{p}提议留出休息时间。","You look up coastal walks and nature reserves; {p} suggests a relaxed itinerary.","海岸の散歩道と自然保護区を調べ、{p}はゆとりのある日程を提案した。","假期长度不够，必须决定哪些地方留到下次。","Your holiday is too short; some places must wait.","休みが足りず、次回に回す場所を決める。",32],["德国","Germany","ドイツ","你们挑选老城、博物馆和火车路线，{p}找到一家很想去的面包店。","You plan old towns, museums and trains; {p} finds a bakery to visit.","旧市街、博物館、列車を調べ、{p}が行きたいパン屋を見つけた。","你们对转车次数和旅行节奏有不同意见。","You disagree about transfers and the pace of the trip.","乗り換えの回数と旅のペースで意見が分かれる。",30]];
   destinations.forEach(d=>dates.push([...d,2,3]));
   dates.push(...[["一起做饭","Cook together","一緒に料理","你切番茄，{p}负责调味。尝第一口时，两个人都笑了：居然比想象中好吃。","You chop tomatoes while {p} seasons the dish. At the first bite, you both laugh: it's better than expected.","あなたがトマトを切り、{p}が味付けする。一口食べて、予想以上のおいしさに笑い合った。","锅里的菜有点焦了，{p}放下锅铲，担心自己把晚饭搞砸了。","Dinner starts to burn. {p} puts down the spatula, worried about ruining the meal.","料理が少し焦げて、{p}はへらを置き、夕食を台無しにしたと心配する。",6,2,2],["一起拜访朋友","Visit friends together","一緒に友人を訪ねる","朋友端出茶和点心。{p}讲起你们认识时的小故事，你也听到了恋人以前有趣的一面。","Friends serve tea and snacks. {p} tells the story of how you met, and you discover another side of your partner.","友人がお茶とお菓子を出す。{p}が出会った頃の話をし、あなたも恋人の意外な一面を知った。","朋友问起你们的恋爱计划，{p}突然安静下来，似乎不太想公开谈论私事。","A friend asks about your future as a couple. {p} goes quiet, seemingly uncomfortable discussing private matters.","友人が二人の今後を尋ねると、{p}は黙り込み、私的な話をしたくなさそうだ。",11,1,2],["一起看剧","Watch a series together","一緒にドラマを観る","你们窝在沙发上，分着吃一袋零食。看到反转时，{p}惊讶地转过头，和你交换了一个眼神。","You share snacks on the sofa. At the plot twist, {p} turns to you in surprise and you exchange a look.","ソファでお菓子を分け合う。意外な展開に{p}が驚いて振り向き、目が合った。","你想继续看下一集，{p}却有点困了，想早点休息。","You want another episode, but {p} is tired and wants to sleep.","次の話も観たいあなたに対し、{p}は眠そうで早く休みたがっている。",3,2,1]]);
+  dates.push(...[["和恋人谈心","Have a heart-to-heart","恋人とじっくり話す","{p}放下手机，认真听你说最近的烦恼，也慢慢说起自己的心事。","{p} puts their phone down, listens to your worries and shares their own.","{p}はスマホを置き、あなたの悩みを聞き、自分の気持ちも話す。","聊到一个敏感话题，{p}突然不知道该怎么回答。","A sensitive topic comes up; {p} is unsure how to respond.","繊細な話題になり、{p}は返事に迷う。",5,1,3],["让恋人帮忙按摩","Ask for a massage","恋人にマッサージをお願いする","{p}轻轻帮你揉肩，问力度是否合适。你们笑着聊起今天的事情。","{p} gently massages your shoulders and asks if the pressure feels right.","{p}が肩を優しくもみ、力加減を聞く。今日のことを話しながら笑い合う。","{p}揉了一会儿，手有点累，想先休息一下。","After a while, {p}'s hands get tired and they ask for a break.","しばらくして{p}の手が疲れ、少し休みたいと言う。",3,1,3]]);
   // Deterministic daily draw: immutable across clicks, language switches and reloads.
   function travelChoices(s){const pool=destinations.map((_,i)=>i+8);for(let i=pool.length-1;i>0;i--){const k=Math.floor(roll(s,200+i)*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]]}return pool.slice(0,3)}
   function invite(s,i){
-    if(s.phase!==4||!Number.isInteger(i)||i< -1||i>=dates.length||(i>=8&&i<18&&!travelChoices(s).includes(i)))return;
+    if(s.phase!==4||!Number.isInteger(i)||i< -1||i>=dates.length||(s.cfg.rules<8&&i>=21)||(i>=8&&i<18&&!travelChoices(s).includes(i)))return;
     const prev=s.stats.slice(),h=s.history[s.day];
     if(i===-1){s.dates[s.day]={i,accepted:false,delta:[0,0,0,0],reason:"skip"};s.phase=1;return}
     const d=dates[i],a=tier(s.partner[0]),v=tier(s.partner[1]),u=tier(s.partnerSecurity),me=tier(prev[0]);
@@ -278,7 +280,7 @@ const scene=(s,d=s.day)=>{
     if(!solo(s)&&!accepted&&tier(prev[1])>=3)sat=-1;if(twist){sat-=1;if(solo(s))sec-=2*threatGain(prev[1]);}
     s.stats[0]=clamp(prev[0]+sec);s.stats[3]=clamp(prev[3]+sat);
     s.load=clamp(s.load+(accepted?cost*.5:-4));if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(accepted?3:-1));
-    if(accepted&&!twist){if([3,4,7,18].includes(i))partnerPractice(s,1,0);if([2,4,18,19].includes(i))partnerPractice(s,0,1);if(i===19)s.load=clamp(s.load-3)}
+    if(accepted&&!twist){if([3,4,7,18].includes(i))partnerPractice(s,1,0);if([2,4,18,19].includes(i))partnerPractice(s,0,1);if(i===19)s.load=clamp(s.load-3);if(i===21){partnerPractice(s,1,1);s.stats[0]=clamp(s.stats[0]+3)}if(i===22){partnerPractice(s,1,0);s.load=clamp(s.load-5)}}
     s.dates[s.day]={i,accepted,twist,reason,delta:diff(s.stats,prev),prob};
     h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=!accepted||twist?6:1;
   }
@@ -346,6 +348,16 @@ const scene=(s,d=s.day)=>{
   }
   function ending(s) {
     const [u,a,v,t]=s.stats;
+    if(s.cfg.rules>=8){
+      const recent=s.ledger.filter(e=>e.day>=21),conflict=s.ledger.filter(e=>e.delta.satisfaction<=-4).length;
+      const unresolved=recent.filter(e=>e.delta.satisfaction<=-4).length>=2;
+      if(t<=45&&u<=50&&conflict>=4&&unresolved&&a>=80&&a>=v)return 4;
+      if(t<=45&&u<=50&&conflict>=4&&unresolved&&v>=80)return 5;
+      if(t<38)return 1;
+      if(t>=90&&u>=85&&a<35&&v<35)return 2;
+      if(t<65||u<40||Math.max(a,v)>=65)return 3;
+      return 0;
+    }
     const modern=s.cfg.rules===4,aa=modern?Math.round((a+s.partner[0])/2):a,vv=modern?Math.round((v+s.partner[1])/2):v,uu=modern?Math.round((u+s.partnerSecurity)/2):u;
     if(t<35)return 5;
     if(t<56||uu<39)return 4;
@@ -376,7 +388,7 @@ const scene=(s,d=s.day)=>{
   function replay(c,turns) {
     if(!c||!["p","q","g","pg","style"].every(k=>Number.isInteger(c[k])&&c[k]>=0&&c[k]<(k.length===1&&"pq".includes(k)?4:3))||
       ![c.name,c.pname].every(v=>typeof v==="string"&&v.length<=28)||
-      !Array.isArray(c.days)||c.days.length!==30||!c.days.every((n,d)=>Number.isInteger(n)&&n>=-1&&n<EVENTS.length&&((d+1)%10||n===-1))||
+      !Array.isArray(c.days)||c.days.length!==30||!c.days.every((n,d)=>Number.isInteger(n)&&n>=-1&&n<EVENTS.length&&(c.rules>=8||(d+1)%10||n===-1))||
       !Array.isArray(c.luck)||c.luck.length!==30||!c.luck.every(n=>Number.isInteger(n)&&Math.abs(n)<=100)||
       !Array.isArray(turns)||turns.length>(c.rules>=3?150:66))throw Error();
     const s=init(c);
