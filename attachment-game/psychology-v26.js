@@ -9,10 +9,20 @@ const Psychology26=(()=>{
  const threat=(s,d=s.day)=>[1,11,15,17,26].includes(d)||!!s.moments[d]&&s.moments[d].route!==3;
  const ordinary=new Set([0,2,3,4,5,8,10,12,14,16,19,21,23,24,25,28]);
  function init(s){s.psych26={initial:s.partner.slice(),credit:[0,0],daily:{},stability:50,settled:[],growthEvidence:[],trustEvidence:[]};}
- function evidence(s,self,trust,d=s.day){
+ function dynamicTraits(s,d=s.day){return Number.isInteger(s.cfg.traits274From)&&d>=s.cfg.traits274From;}
+ function evidence(s,self,trust,d=s.day,immediate=true){
   const p=s.psych26;if(!p||d>=29)return;
   const day=p.daily[d]||(p.daily[d]=[[0,0],[0,0]]);
-  [self,trust].forEach((v,j)=>{const weight=s.cfg.traits269?Math.min(2,Math.abs(v)):1;if(v>0)day[j][0]=Math.max(day[j][0],weight);if(v<0)day[j][1]=Math.max(day[j][1],weight);});
+  [self,trust].forEach((v,j)=>{
+    if(!v)return;
+    const weight=s.cfg.traits269||dynamicTraits(s,d)?Math.min(2,Math.abs(v)):1,side=v>0?0:1;
+    day[j][side]=Math.max(day[j][side],weight);
+    if(dynamicTraits(s,d)&&immediate){
+      const shifts=p.immediate||(p.immediate={}),today=shifts[d]||(shifts[d]=[[0,0],[0,0]]);
+      const increase=Math.max(0,weight-today[j][side]);today[j][side]=Math.max(today[j][side],weight);
+      if(increase)s.stats[j+1]=clamp(s.stats[j+1]-Math.sign(v)*increase,Math.max(0,p.initial[j]-24),Math.min(100,p.initial[j]+24));
+    }
+  });
  }
  function settle(s,d=s.day){
   const p=s.psych26;if(!p||p.settled.includes(d))return;p.settled.push(d);
@@ -20,10 +30,10 @@ const Psychology26=(()=>{
   daily.forEach(([good,bad],j)=>{
     if(good&&!bad)(j===0?p.growthEvidence:p.trustEvidence).push(d);
     p.credit[j]+=good-bad;
-    const threshold=s.cfg.traits269?3:4,limit=s.cfg.traits269?18:14;
+    const dynamic=dynamicTraits(s,d),threshold=dynamic?4:s.cfg.traits269?3:4,limit=dynamic?24:s.cfg.traits269?18:14;
     if(Math.abs(p.credit[j])>=threshold){
       const sign=Math.sign(p.credit[j]);p.credit[j]-=sign*threshold;
-      s.stats[j+1]=clamp(s.stats[j+1]-sign*2,Math.max(0,p.initial[j]-limit),Math.min(100,p.initial[j]+limit));
+      s.stats[j+1]=clamp(s.stats[j+1]-sign*(dynamic?1:2),Math.max(0,p.initial[j]-limit),Math.min(100,p.initial[j]+limit));
     }
   });
  }
@@ -85,6 +95,7 @@ const Psychology26=(()=>{
   if(d===29&&s.episodes[d]?.restDay&&!base.absent){remote=true;body=L("恋人今天还在家休息。你把鱼灯和自己的想法拍成照片，准备通过消息一起读完那行秘密。","Your partner is resting at home. You photograph the lantern and your thoughts so you can read the secret together by message.","恋人は家で休んでいる。魚灯と自分の気持ちを写真に撮り、メッセージで秘密の言葉を一緒に読もうとする。");choices=choices.map(x=>[x[0],x[1],L("你把自己的想法发给恋人，等待回应。","You send your thoughts and wait for a reply.","自分の気持ちを送り、返事を待つ。")]);}
   return {...base,body,choices,remote};
  }
+ function statedPromise(s){return s.story.choices[1]===0;}
  function choose(s,i,sc){
   const d=s.day,key=sc.choices[i][0],prev=s.stats.slice(),[u,a,v,t]=prev,stress=s.load;
   let sec=0,sat=0,work=0,self=0,trust=0;
@@ -133,6 +144,20 @@ const Psychology26=(()=>{
         if(d===27&&["repair","safe"].includes(key))trust=Math.max(trust,1);
       }
     }
+    if(dynamicTraits(s,d)){
+      if(!harmful(key)){
+        if(key==="esteem")self=Math.max(self,1);
+        if([10,18,20].includes(d)&&["growth","esteem"].includes(key))self=2;
+        if(key==="depend")trust=Math.max(trust,1);
+        if(d===7&&key==="medium"&&v>=55)trust=-1;
+        if(d===7&&statedPromise(s)&&trust>=0)trust=Math.max(trust,1);
+        if(d===15&&key==="repair"&&s.story.choices[1]===0)trust=Math.max(trust,2);
+        if(d===11&&key==="soft")trust=Math.max(trust,1);
+        if([1,11,15,17,27].includes(d)&&["safe","repair","clear"].includes(key)){self=Math.max(self,1);if(d!==1)trust=Math.max(trust,1);}
+        if(s.moments[d]&&["growth","esteem"].includes(key))self=Math.max(self,1);
+        if(s.moments[d]&&["repair","depend","clear"].includes(key))trust=Math.max(trust,1);
+      }
+    }
     evidence(s,self,trust,d);
   }
   s.history.push({i,extra:"",prev,load:stress,delta:s.stats.map((n,j)=>n-prev[j]),after:s.stats.slice(),pair:[s.stats[1],s.stats[2],...s.partner,s.stats[3]]});
@@ -179,14 +204,14 @@ const Psychology26=(()=>{
   if(ctx.mode===0){
     const k=ctx.sc.choices[ctx.i][0];
     if(harmful(k))changeStability(s,-3);
-    if(d===7&&st.choices[1]===0){changeStability(s,2);if(s.cfg.traits269)evidence(s,0,1,d);}
-    if(d===15&&st.choices[1]===0&&ctx.i===0){changeStability(s,3);if(s.cfg.traits269)evidence(s,0,1,d);}
-    if(st.repaired.length>(ctx.repairedBefore??st.repaired.length)){changeStability(s,3);evidence(s,0,1,d);}
+    if(d===7&&st.choices[1]===0){changeStability(s,2);if(s.cfg.traits269)evidence(s,0,1,d,false);}
+    if(d===15&&st.choices[1]===0&&ctx.i===0){changeStability(s,3);if(s.cfg.traits269)evidence(s,0,1,d,false);}
+    if(st.repaired.length>(ctx.repairedBefore??st.repaired.length)){changeStability(s,3);evidence(s,0,1,d,false);}
     if(d===13&&["repair","depend","date"].includes(k))changeStability(s,2);
     if(d===26&&ctx.sc.remote){changeStability(s,-6);if(!st.unresolved.includes(d))st.unresolved.push(d);}
   }
   if(ctx.mode===6&&ctx.i===2)changeStability(s,-2);
-  if(s.cfg.traits269&&ctx.mode===6&&ctx.i===0){const date=s.dates[d];if(date?.twist&&[3,18].includes(date.i))evidence(s,1,0,d);if(date?.twist&&[0,2,4,7].includes(date.i))evidence(s,0,1,d);}
+  if(s.cfg.traits269&&ctx.mode===6&&ctx.i===0){const date=s.dates[d];if(date?.twist&&[3,18].includes(date.i))evidence(s,1,0,d,false);if(date?.twist&&[0,2,4,7].includes(date.i))evidence(s,0,1,d,false);}
   if(ctx.mode===5&&ctx.i===2)changeStability(s,-1);
   if(ctx.mode===4&&entry.initiative===3)changeStability(s,1); // clear scheduling information, not rejection penalty
  }
@@ -285,5 +310,5 @@ const Psychology26=(()=>{
   const picked=ranked.filter(x=>x.head[0]!==duplicate).slice(0,strength?4:5);
   return strength?[strength,...picked]:picked;
  }
- return {init,evidence,settle,calendar,episodeDay,morningLoad,decorate,choose,bulletin,observe,ending,threat,feedback,careTrust};
+ return {init,evidence,settle,calendar,episodeDay,morningLoad,decorate,choose,bulletin,observe,ending,threat,feedback,careTrust,dynamicTraits};
 })();
