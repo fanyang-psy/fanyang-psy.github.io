@@ -496,3 +496,11 @@ dialog{max-width:min(580px,calc(100vw - 24px));width:100%;max-height:calc(100dvh
  #placeDirectory:not([hidden]){display:block;margin:4px 0}
  .place-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 }
+
+/* Open-air barbecue garden, distinct from the two indoor buildings. */
+#map.kayo-world .place[data-place="bbq"]{width:27%;height:15%}
+#map.kayo-world .place[data-place="bbq"] svg{max-height:100%}
+#map.kayo-interior.detail-outdoor .bbq-smoke{animation:kayo-smoke 3s ease-in-out infinite}
+@keyframes kayo-smoke{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:.75;transform:translateY(-5px)}}
+@media(max-width:859px){#map.kayo-world .place[data-place="bbq"]{width:30%;height:16%}}
+@media(prefers-reduced-motion:reduce){#map.kayo-interior.detail-outdoor .bbq-smoke{animation:none}}
