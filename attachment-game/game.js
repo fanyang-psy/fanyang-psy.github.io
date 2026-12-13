@@ -755,8 +755,8 @@ function handle(e){
   if(["style","g","pg"].includes(k))c[k]=+x;
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
-  if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.traits274From)){s.cfg.traits274From=turns.length===0?0:s.day+1;sync();}c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,short15:true,cutSeen270:[]});c={...s.cfg};sync()}
+  if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.traits274From)){s.cfg.traits274From=turns.length===0?0:s.day+1;sync();}if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.newsRelevanceFrom)){s.cfg.newsRelevanceFrom=turns.length===0?0:s.day+1;sync();}c={...s.cfg}}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,short15:true,newsRelevanceFrom:0,cutSeen270:[]});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
