@@ -377,7 +377,7 @@ function emotionOf(c){
  let f=dailyFeelings[key]||dailyFeelings.content;
  return {label:f[0],icon:f[1],kind:key}
 }
-function activityText(c){let e=emotionOf(c);return e.label+' · '+c.action}
+function activityText(c){let e=emotionOf(c),v=visitorEncounter(c);return e.label+' · '+(v?VISITOR_SPEC[v.kind][1]:c.action)}
 function emotionMark(c){let e=emotionOf(c);return e.icon?'<i class="emotion-mark '+e.kind+'" aria-hidden="true">'+e.icon+'</i>':''}
 function coupleCard(c){let [a,b]=couple();if(!a||!b||![a.id,b.id].includes(c.id))return '';let s=coupleState(),t=s.active,u=t&&S.characters.find(p=>p.id===t.upset),v=t&&S.characters.find(p=>p.id===t.comfort),sc=t&&everydayFriction[t.scenario],recent=s.last;let label=t?'小情绪 · '+(sc?.[1]||'生活琐事'):recent&&S.minute-recent.minute<90?'已经和好啦':'温暖的日常';let details=t&&u&&v?esc(u.name)+'有点不开心，'+esc(v.name)+(t.stage==='comfort'?'正在认真倾听。':t.stage==='space'?'在给对方一点空间。':'准备安慰对方。'):recent?'最近1次和好：'+esc(S.characters.find(p=>p.id===recent.comfort)?.name||'猪猪')+'主动哄哄，'+esc(recent.gesture)+'。':'两只猪猪有时也会闹别扭，之后会互相理解、主动和好。';return '<div class="card couple-card"><div class="couple-heading"><b>两只猪猪的感情</b><span>'+esc(label)+'</span></div><div class="couple-affection">亲密度 '+Math.round(a.relations[b.id]??50)+' / 100</div><div class="meter"><i style="width:'+clamp(a.relations[b.id]??50)+'%"></i></div><p>'+details+'</p>'+(t&&u&&v&&sameMoment(u,v)&&c.id===v.id?'<div class="actions"><button data-act="comfortPig">主动哄哄</button></div>':'')+'</div>'}
 
@@ -509,7 +509,7 @@ else if(isFamily(c)&&c.familyRole==='cat'&&c.personality.includes('调皮')&&Mat
 else if(Math.random()<(c.order+30)/260||c.energy<40){c.location='castle';let choices=c.room.filter(f=>canUse(c,f)&&(!coffeeFurniture(f)||coffeeReady(c,h))&&Math.random()<Math.min(1,pref(c,f).freq/100*(coffeeFurniture(f)?coffeePreference(c):1)));if(choices.length){let score=f=>pref(c,f).love+Math.random()*45+(coffeeFurniture(f)?(coffeePreference(c)-1)*24:0)+((/阅读|学习|书/.test(c.preference)&&['desk','shelf'].includes(f.type))||(/睡觉|休息/.test(c.preference)&&['bed','catbed','sofa'].includes(f.type))||(/美食|吃|烹饪/.test(c.preference)&&['kitchen','table'].includes(f.type))?25:0);let f=choices.map(f=>({f,s:score(f)})).sort((a,b)=>b.s-a.s)[0].f;use(c,f)}else{c.action='独处休息';c.energy=clamp(c.energy+3)}}
 else{let spots=c.curiosity>60?['park','market','cafe']:['castle','park','cafe'];if(/散步|自然|运动/.test(c.preference))spots.push('park','park');if(/咖啡|美食|吃/.test(c.preference))spots.push('cafe','market');if(/宅|独处|阅读/.test(c.preference))spots.push('castle','castle');if(coffeeReady(c,h)&&coffeePreference(c)>1)spots.push('cafe','cafe','cafe');if(!coffeeReady(c,h))spots=spots.filter(s=>s!=='cafe');c.location=pick(weatherChoices(spots.length?spots:['castle'],'community'));c.action=({park:'在花园散步',market:'买生活用品',cafe:'喝咖啡',castle:'在家放松'})[c.location];c.mood=clamp(c.mood+2+(c.location==='cafe'?coffeePreference(c):0));if(c.location==='cafe')c.lastCoffee=S.minute;if(c.location==='market')c.coins=Math.max(0,c.coins-2)}
 if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');if(Math.random()<.008*(.5+c.curiosity/100)){let t=pick(['收到一张意外的明信片','发现社区的新活动','帮助迷路的小朋友','找到很久没见的旧物']);log(c.name+t+'。');c.mood=clamp(c.mood+7);award(c,'生活小惊喜',t)}}
-for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&sameSite(a,b)&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();catMischiefTick();zhaiCatTick();malaiFriendshipTick(h,day<5);coupleTogetherTick(h,day<5);autonomousMilestones(h);celestialTick();rewardCompletedWork(beforeWork);for(let c of S.characters)refreshFeeling(c)}
+for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&sameSite(a,b)&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();catMischiefTick();zhaiCatTick();malaiFriendshipTick(h,day<5);coupleTogetherTick(h,day<5);autonomousMilestones(h);celestialTick();worldVisitorTick();rewardCompletedWork(beforeWork);for(let c of S.characters)refreshFeeling(c)}
 function paidWorkAction(a){return /工作|办公|撰写|整理资料|心理学文献|研究数据|研究资料|实验|研究想法|研究伙伴|研究室.*讨论|课堂|上课|自习|复习课堂|完成作业|课程活动|准备资料/.test(a||'')&&!/前往|下班|放学|通勤|休息|睡觉|结束/.test(a||'')}
 function rewardCompletedWork(before){for(let c of S.characters){let p=before.get(c.id);if(!p)continue;let working=paidWorkAction(c.action),was=paidWorkAction(p.action);if(working&&(!was||p.action!==c.action||!Number.isFinite(c.workStarted)))c.workStarted=S.minute;
  if(was&&(!working||p.action!==c.action)){let start=Number.isFinite(c.workStarted)?c.workStarted:S.minute-10;if(working&&p.action!==c.action)start=c.previousWorkStart??S.minute-10;
@@ -560,6 +560,7 @@ function motionFor(c){
  return 'idle'
 }
 function shortActionText(c){
+ let v=visitorEncounter(c);if(v)return VISITOR_SPEC[v.kind][1];
  let a=c.action||'休息中',e=emotionOf(c);
  if(e?.kind==='upset')return '小情绪';if(e?.kind==='comfort')return '哄哄中';if(e?.kind==='happy')return e.label;if(e.kind==='hungry')return '肚子饿了';
  let rules=[[/睡觉|睡眠/,'睡觉中'],[/上课|学习|复习|作业/,'学习中'],[/心理学|研究|实验|论文|数据/,'做研究'],[/工作|上班/,'工作中'],[/通勤|搭车|去学校|放学|下班/,'通勤中'],[/做饭|料理/,'做饭中'],[/吃|用餐/,'吃饭中'],[/咖啡|喝茶/,'喝咖啡/茶'],[/散步/,'散步中'],[/玩具|玩耍|打滚|跳|捉迷藏|拨弄/,'玩耍中'],[/购物|买东西|逛街|商店/,'逛街中'],[/聊天|相聚|拜访|见面|做客/,'和朋友相聚'],[/休息|放松/,'休息中'],[/探索/,'探索中']];
@@ -979,6 +980,26 @@ function renderPlaceScene(){
 function openPlaceScene(sc,spot,historical=false){placeView={sc:{...sc},spot:[...spot],historical,key:(historical?'archive:':'')+(sc.e?.id||sc.campus||sc.city||(sc.kayo?'kayo':'community'))+':'+(sc.city||'')+':'+spot[0]};roomReturn=null;clearMapSprites();if(!historical)tab='life';render()}
 
 function renderPlaceDirectory(sc){let root=$('#placeDirectory');if(!root)return;root.hidden=!sc;if(!sc)return;let markup='<summary>全部地点</summary><div class="place-directory-grid">'+sc.spots.map(([id,name])=>'<button type="button" data-place="'+esc(id)+'">'+esc(name)+'</button>').join('')+'</div>';if(root._markup!==markup){root.innerHTML=markup;root._markup=markup}}
+const VISITOR_SPEC={monkey:['小猴子','和小猴子挥手','wave',1,2],butterfly:['蝴蝶群','看蝴蝶翩翩起舞','flutter',3,5],dog:['小狗','和小狗玩抛球','ball',1,2],panda:['熊猫宝宝','看熊猫抱竹子','bamboo',1,2],dragon:['小中国龙','跟着小龙转圈圈','spiral',1,1],elephant:['小象','看小象喷水花','splash',1,2],penguin:['企鹅','跟企鹅摇摇摆摆','waddle',2,3],rabbit:['小兔子','和小兔子跳跳','hop',1,3],duck:['小鸭子','看小鸭子排队','waddle',2,4]};
+function visitorSchedule(week){let duration=1+worldRoll(week,19)%2,day=week*7+worldRoll(week,41)%(7-duration),start=day*1440+480,keys=Object.keys(VISITOR_SPEC),kind=keys[worldRoll(week,55)%keys.length],p=VISITOR_SPEC[kind];return {week,start,end:start+duration*1440,kind,count:p[3]+worldRoll(week,63)%(p[4]-p[3]+1)}}
+function visitorMapId(sc){return sc.kayo?'kayo':sc.campus||(sc.residential?'home:'+sc.city:sc.travel?'travel':'community')}
+function visitorScenes(){return [{title:'香香城堡',spots:places},...Object.entries(CAMPUSES).map(([campus,w])=>({title:w.name,campus,spots:w.spots})),...Object.entries(HOME_CITIES).map(([city,w])=>({title:city,city,residential:true,spots:w.spots})),{title:'火曜心理学术交流会',kayo:true,spots:KAYO_MAP}]}
+function visitorRoute(v,leg){let scenes=visitorScenes(),offset=worldRoll(v.week,87)%scenes.length,stride=[1,3,5,7][worldRoll(v.week,89)%4];return scenes[(offset+leg*stride)%scenes.length]}
+function visitorActive(){let v=S.weeklyVisitor;return v&&S.minute>=v.start&&S.minute<v.end&&VISITOR_SPEC[v.kind]?v:null}
+function visitorEligible(c,sc,spot){return !eventOf(c)&&!kayoFunFor(c)&&!/睡觉|睡眠|实验|研究报告|工作|上课|通勤|会议|写论文|烤肉|烤蔬菜|刷酱|翻动烤串/.test(c.action||'')&&sceneLocation(sc,c)===spot}
+function visitorEncounter(c){let v=visitorActive(),e=v?.encounters?.[c.id];if(!e||e.until<=S.minute||e.leg!==v.leg)return null;let sc=visitorScenes().find(a=>visitorMapId(a)===v.map);return sc&&scenePeople(sc).includes(c)&&visitorEligible(c,sc,v.spot)?v:null}
+function worldVisitorTick(){
+ let day=Math.floor(S.minute/1440),week=Math.floor(day/7),plan=visitorSchedule(week),v=S.weeklyVisitor;
+ if(v&&S.minute>=v.end){log((VISITOR_SPEC[v.kind]?.[0]||'小动物')+'结束了旅行，和大家道别。');S.weeklyVisitor=null;v=null}
+ if(S.minute<plan.start||S.minute>=plan.end)return;
+ if(!v||v.week!==week){v=S.weeklyVisitor={...plan,leg:-1,map:'',spot:'',seen:{},encounters:{}};log(VISITOR_SPEC[v.kind][0]+'来香香城堡的世界旅行啦！')}
+ let leg=Math.floor((S.minute-v.start)/360),sc=visitorRoute(v,leg);
+ if(leg!==v.leg||!v.spot){v.leg=leg;v.map=visitorMapId(sc);let spots=sc.spots.filter(p=>spotOutdoors(sc,p)&&p[4]!=='station');if(!spots.length)spots=sc.spots.filter(p=>p[4]==='park');if(!spots.length){v.spot='';return}
+ let people=scenePeople(sc),rank=spots.map(p=>({p,n:people.filter(c=>visitorEligible(c,sc,p[0])).length})).sort((a,b)=>b.n-a.n);let top=rank.filter(a=>a.n===rank[0].n);v.spot=top[worldRoll(v.week*12+leg,91)%top.length].p[0];v.encounters={};log(VISITOR_SPEC[v.kind][0]+'来到'+sc.title+'。')}
+ if(S.minute%1440/60<7||S.minute%1440/60>=22)return;
+ let active=Object.values(v.encounters).filter(e=>e.until>S.minute&&e.leg===v.leg).length,people=scenePeople(sc).filter(c=>visitorEligible(c,sc,v.spot)&&!v.seen[c.id]);
+ for(let c of people.slice(0,Math.max(0,3-active))){v.seen[c.id]=true;v.encounters[c.id]={leg:v.leg,until:Math.min(S.minute+20,v.end)};c.mood=clamp(c.mood+3);log(c.name+'：'+VISITOR_SPEC[v.kind][1]+'。')}
+}
 function renderMap(){
  if(placeView){renderPlaceDirectory(null);renderPlaceScene();return}
  $('#home').textContent=roomReturn&&tab==='room'?'返回地图':'返回城堡';
