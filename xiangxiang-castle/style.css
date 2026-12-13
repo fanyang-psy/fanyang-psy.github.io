@@ -112,3 +112,5 @@
 @keyframes rainfall{from{transform:translate(0,-15px) rotate(14deg)}to{transform:translate(-90px,680px) rotate(14deg)}}
 .map.interior[data-weather="drizzle"] .room-sky{fill:#bacfd8}.map.interior[data-weather="downpour"] .room-sky,.map.interior[data-weather="thunderstorm"] .room-sky{fill:#9dacc1}.map.interior[data-weather="light-snow"] .room-sky,.map.interior[data-weather="heavy-snow"] .room-sky{fill:#dbe7ea}.map.interior[data-weather="heavy-snow"] .room-hills{fill:#fff9ef}.map.interior:not([data-weather="sunny"]) .room-sun{opacity:.12}
 @media(prefers-reduced-motion:reduce){.weather-particle,.world-lightning{display:none;animation:none}}
+
+.premium-item{background:linear-gradient(150deg,#fff9e9,#f2e6d2);border-color:#d7bd91}.premium-item .shop-art{width:94px;height:80px}.premium-item small{font-size:10px;color:#92785e}.premium-item b{overflow-wrap:anywhere}.shop-catalog .shop-item{min-width:0}
