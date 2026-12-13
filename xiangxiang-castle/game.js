@@ -311,6 +311,23 @@ const everydayFriction=[
 ["travel","行李收拾","出门前还没收拾好东西，有些急躁","我想先把东西确认清楚再走。","不着急，一起检查一遍吧。","互相帮忙收拾好了行李","any"],
 ["travel","天气打乱行程","原本期待的室外活动不适合现在的天气","有点可惜，不过我们可以换个地方。","好，找个舒服的室内地方吧。","重新商量了当天的安排","wet"],
 ["travel","喜欢的照片","对照片的选择有不同意见","我喜欢这张自然一点的。","那我们各留一张自己喜欢的。","选好了各自珍惜的旅行照片","any"]
+,
+["home","空调温度不同","觉得房间有点冷，另一只却觉得热","我们能调到都舒服的温度吗？","好，我再找条毯子。","调整了空调，又找来一条小毯子","any"],
+["home","咖啡的最后一口","舍不得最喜欢的饮品被喝完","我还想再喝一点呢。","下次先问你，这次给你再泡一杯。","重新泡了一杯咖啡","any"],
+["home","说话被打断","讲到一半就被抢了话","我还没说完，想让你听一听。","我太急着回应了，你继续。","耐心听完了对方的故事","any"],
+["home","手机看得太久","难得相处却各自看手机","我们能留一点时间只聊聊天吗？","好，我先把手机放一边。","放下手机，认真陪伴彼此","any"],
+["home","想被安慰","本来只是想倾诉，却听到了太多建议","我现在更想让你听我说说。","明白了，我先陪着你，不急着解决。","靠在一起聊了聊心事","any"],
+["home","开玩笑过了头","一句玩笑让自己有点难过","刚才那句我听着不太舒服。","我没想到会让你难受，以后会注意。","解释了误会，也尊重了彼此的界限","any"],
+["home","东西找不到","找不到常用的东西，着急时语气重了","我先冷静一下，我们一起找吧。","好，别急着怪谁。","在柜子里找到了东西","any"],
+["home","周末起床时间","一个已经醒了，另一个还想休息","我想再休息一下，晚点一起吃饭吧。","好，我先做自己的事。","各自休息后一起准备了早餐","rest"],
+["home","游戏输掉一局","连续失误后有点泄气","我想先停一局，不想越玩越急。","好，我们先喝点水再决定要不要继续。","暂停游戏，一起放松了一会儿","game"],
+["home","电影选片困难","喜欢不同类型的电影","我今天更想看轻松一点的。","那今天看你选的，下次换我来选。","轮流选好了想看的电影","movie"],
+["home","房间太吵","需要安静时听到了对方的声音","我有点难集中，能小声一点吗？","好，我换个地方。","给彼此留出了舒适的空间","any"],
+["home","购物预算","喜欢的小物件超出了预算","我有点担心这次花得太多。","我们先看看钱包，再决定吧。","一起挑选了更合适的小物件","shopping"],
+["travel","排队太久","想去的小店排了很长的队","我站得有点累了，想换一家。","好，我们找个地方坐坐。","发现了另一家舒服的小店","any"],
+["travel","忘带小物件","出门后发现忘记带常用物品","我有点懊恼，先想想怎么解决吧。","没关系，我们一起想办法。","互相帮忙解决了出门的小麻烦","any"],
+["travel","拍照与看风景","一个忙着拍照，另一个想安静欣赏","我想先好好看看眼前的风景。","好，拍完这张就陪你慢慢看。","收起相机，一起欣赏风景","any"],
+["travel","想早点回酒店","玩了一天，体力和期待不太一致","我想早点回去休息。","好，没去的地方以后还有机会。","回到住处，舒服地休息了一晚","any"]
 ];
 function couple(){return S.characters.filter(c=>isFamily(c)&&c.familyRole==='pig').slice(0,2)}
 function coupleState(){return S.coupleLife??={active:null,last:null,cooldownUntil:0,history:[]}}
@@ -322,7 +339,7 @@ function coupleActivityKey(e){return e&&e.kind==='local'?Object.keys(localActivi
 function availableFriction(a,b){
  let e=eventOf(a),travel=e?.kind==='travel',context=e&&e===eventOf(b)?coupleActivityKey(e):/休息|放松|独处|疲惫/.test(a.action+' '+b.action)?'rest':'',s=coupleStoryState(),weather=environment(S.minute,travel?eventCity(e):'community').weather;
  let opts=everydayFriction.filter(x=>x[0]===(travel?'travel':'home')&&(!x[6]||x[6]==='any'||x[6]===context||x[6]==='wet'&&weather!=='sunny'||x[6]==='rest'&&!e));
- let fresh=opts.filter(x=>S.minute-(s.lastTopics[x[1]]??-100000)>5*1440);return fresh.length?fresh:opts
+ let fresh=opts.filter(x=>S.minute-(s.lastTopics[x[1]]??-100000)>5*1440);if(fresh.length)return fresh;let last=coupleState().history?.[0]?.topic,other=opts.filter(x=>x[1]!==last);return other.length?other:opts
 }
 function recordCoupleJoy(e,members){
  let [a,b]=couple();if(!a||!b||!members.includes(a)||!members.includes(b)||coupleState().active)return;
@@ -347,6 +364,15 @@ const catMischief=[
  ['把桌上的东西弄掉了','西西拨弄桌上的东西，把一个小物件碰到了地上。','两只猪猪收拾好桌面，把容易掉落的东西放稳。'],
  ['踩乱了研究笔记','西西跳到书桌上，把香香猪整理好的纸张弄乱了。','香香猪整理好笔记，给西西准备了可以玩的玩具。'],
  ['打扰了香香猪休息','西西在香香猪想休息时突然蹦跳起来。','口水猪陪西西玩了一会儿，让香香猪安静休息。']
+,
+["钻进购物袋","西西钻进购物袋，把东西挤出来了。","两只猪猪收好袋子，给西西准备了安全的纸箱。"],
+["抢占毯子","西西把香香猪的毯子占得满满当当。","香香猪拿来另一条毯子，西西安心趴下。"],
+["叼走袜子","西西叼着袜子钻到沙发下。","口水猪用玩具引开西西，香香猪找回了袜子。"],
+["拨弄纸巾","西西好奇地拨弄纸巾盒，纸巾散了一地。","两只猪猪收好纸巾盒，陪西西玩了一会儿。"],
+["挡住屏幕","西西跳到电脑前面，挡住了香香猪的视线。","香香猪在旁边铺了小垫子，西西坐在那里陪伴。"],
+["衣服上打滚","西西在叠好的衣服上滚来滚去。","两只猪猪重新叠好衣服，给西西留出休息处。"],
+["玩具掉进缝隙","西西把玩具推到沙发下，急得一直伸爪子。","香香猪帮西西取出玩具，大家又开心起来。"],
+["抢占沙发","西西在香香猪想坐下时抢先躺在沙发中央。","香香猪挪出一点空间，与西西一起休息。"]
 ];
 function catLife(){return S.catLife??={active:null,last:null,cooldownUntil:0}}
 function catAtHome(p){return p&&p.location==='castle'&&!eventOf(p)&&!(/睡觉/.test(p.action))}
@@ -356,7 +382,7 @@ function catMischiefTick(){
  let item=catMischief[s.active.index],repair=catAtHome(b)?item[2]:'香香猪处理好小意外，等西西安静下来后，又温柔地摸了摸它。';
  a.mood=clamp(a.mood+9);c.mood=clamp(c.mood+3);relation(a,c,3);s.last={index:s.active.index,minute:S.minute};s.active=null;s.cooldownUntil=S.minute+1440+Math.floor(Math.random()*1440);log(repair+' 香香猪和西西又亲近起来。','repair');return}
  if(S.minute<s.cooldownUntil||coupleState().active||!catAtHome(a)||!catAtHome(c)||!(/玩具|蹦蹦跳跳|拨弄|捉迷藏|打滚/.test(c.action))||Math.random()>=.016)return;
- let index=c.action.includes('拨弄')&&Math.random()<.65?1:Math.floor(Math.random()*catMischief.length);s.active={index,until:S.minute+40,person:a.id,cat:c.id};a.mood=clamp(a.mood-8);relation(a,c,-2);log(catMischief[index][1]+' 香香猪有点不开心。','conflict')
+ let choices=catMischief.map((_,i)=>i).filter(i=>i!==s.last?.index&&!(s.recent||[]).includes(i));if(!choices.length){s.recent=[];choices=catMischief.map((_,i)=>i).filter(i=>i!==s.last?.index)}let index=pick(choices);s.recent=[index,...(s.recent||[])].slice(0,5);s.active={index,until:S.minute+40,person:a.id,cat:c.id};a.mood=clamp(a.mood-8);relation(a,c,-2);log(catMischief[index][1]+' 香香猪有点不开心。','conflict')
 }
 
 function emotionOf(c){
