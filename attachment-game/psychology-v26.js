@@ -57,7 +57,7 @@ const Psychology26=(()=>{
   for(let i=0;i<10;i++){let candidates=[3*i,3*i+1].filter(d=>d!==0&&![6,13,20,27].includes(d));days[candidates[(luck[20+i]+100)%candidates.length]]=chosen[i];}
   return days;
  }
- function episodeDay(s,d=s.day){return (d+1)%3===0;}
+ function episodeDay(s,d=s.day){return Story15.compact(s.cfg)?Story15.episodes.includes(d):(d+1)%3===0;}
  function morningLoad(s){return clamp(s.load*.64+10+(s.cfg.luck[s.day]+100)*.07+(s.day===13?10:0));}
  function decorate(s,d,base){
   if(!base||s.history[d]?.narrativeScene)return base;
@@ -93,6 +93,7 @@ const Psychology26=(()=>{
   if(d===27&&s.story.unresolved.length===0&&s.story.promises>0&&s.story.recalls.length>0)body=join(body,L("“有变化就早点告诉彼此，这一点我们现在好像比以前做得好。”","“I think we've got better at telling each other when plans change.”","「予定が変わったら早めに伝えること、前よりできるようになった気がする」"));
   if(d===29&&!base.absent&&s.psych26.stability>=63)body=join(body,L("恋人把日历翻到下个月，留出一个尚未写上安排的周末。","Your partner turns the calendar to next month, leaving one weekend unplanned.","恋人は来月のカレンダーを開き、予定のない週末を残した。"));
   if(d===29&&s.episodes[d]?.restDay&&!base.absent){remote=true;body=L("恋人今天还在家休息。你把鱼灯和自己的想法拍成照片，准备通过消息一起读完那行秘密。","Your partner is resting at home. You photograph the lantern and your thoughts so you can read the secret together by message.","恋人は家で休んでいる。魚灯と自分の気持ちを写真に撮り、メッセージで秘密の言葉を一緒に読もうとする。");choices=choices.map(x=>[x[0],x[1],L("你把自己的想法发给恋人，等待回应。","You send your thoughts and wait for a reply.","自分の気持ちを送り、返事を待つ。")]);}
+  if(d===7&&Story15.compact(s.cfg))choices=choices.map(x=>[x[0],x[1],join(x[2],L("整理好材料后，你们一起搭好骨架、贴上纸，约好下次检查鱼灯。","After sorting the materials, you build the frame and cover it with paper, agreeing to check the lantern next time.","材料を整え、二人で骨組みを作って紙を貼り、次に魚灯を確認することにした。"))]);
   return {...base,body,choices,remote};
  }
  function statedPromise(s){return s.story.choices[1]===0;}
@@ -160,7 +161,7 @@ const Psychology26=(()=>{
     }
     evidence(s,self,trust,d);
   }
-  s.history.push({i,extra:"",prev,load:stress,delta:s.stats.map((n,j)=>n-prev[j]),after:s.stats.slice(),pair:[s.stats[1],s.stats[2],...s.partner,s.stats[3]]});
+  s.history[d]={i,extra:"",prev,load:stress,delta:s.stats.map((n,j)=>n-prev[j]),after:s.stats.slice(),pair:[s.stats[1],s.stats[2],...s.partner,s.stats[3]]};
   s.aware=false;s.phase=d===29?1:4;
  }
  function bulletin(s,i,event){
@@ -221,10 +222,10 @@ const Psychology26=(()=>{
    if(st.absent)return 5;
    if(st.future===3)return 1;
    const conflictChance=Math.max(.08,Math.min(.85,.30+(a-35)*.009+(40-t)*.008+(40-z)*.006));
-   if(st.hurt>=4&&recent>=2&&t<45&&z<48&&(s.cfg.luck[29]+100)/201<conflictChance)return 4;
+   if(st.hurt>=(Story15.compact(s.cfg)?3:4)&&recent>=2&&t<45&&z<48&&(s.cfg.luck[29]+100)/201<conflictChance)return 4;
    if(t<28&&z<45)return 1;
    if(st.future===2||t<48||z<42||u<30||st.unresolved.length>=3&&z<54)return 3;
-   if(st.future===1&&t>=75&&u>=60&&z>=56&&st.unresolved.length<=1&&st.growth>=1&&(a+v<=105||t>=88))return 2;
+   if(st.future===1&&t>=(Story15.compact(s.cfg)?69:75)&&u>=60&&z>=56&&st.unresolved.length<=1&&st.growth>=1&&(a+v<=105||t>=88))return 2;
    return 0;
   }
   if(st.absent)return 9;
@@ -280,7 +281,7 @@ const Psychology26=(()=>{
   const strengths=[];
   const addStrength=(priority,d,choice,head,explanation,ref,duplicate)=>{
    if(!choice||choice.length!==3)return;
-   strengths.push({priority,head,body:L("第"+(d+1)+"天，你选择了「"+choice[0]+"」。"+explanation[0],"On day "+(d+1)+", you chose “"+choice[1]+"”. "+explanation[1],(d+1)+"日目、あなたは「"+choice[2]+"」を選びました。"+explanation[2]),ref,duplicate});
+   strengths.push({priority,head,body:L("第"+(Story15.number(d,s.cfg))+"天，你选择了「"+choice[0]+"」。"+explanation[0],"On day "+(Story15.number(d,s.cfg))+", you chose “"+choice[1]+"”. "+explanation[1],(Story15.number(d,s.cfg))+"日目、あなたは「"+choice[2]+"」を選びました。"+explanation[2]),ref,duplicate});
   };
   const asem="Arriaga et al. (2018)";
   const specific=(d,allowed,priority,head,explanation,ref,duplicate)=>{
@@ -298,7 +299,7 @@ const Psychology26=(()=>{
    if(ep.id==="wallpaper")addStrength(94,d,choice,L("值得肯定：你表达喜欢，也尊重隐私","Well done: affection with respect for privacy","良かった点：愛情とプライバシーの尊重"),L("你分享了照片带来的珍贵回忆，却没有要求恋人用同样的方式证明爱。真正值得肯定的是你的表达和尊重，而不是设置壁纸本身。","You shared a treasured memory without requiring your partner to prove love in the same way. What deserves recognition is your expression and respect, not the wallpaper itself.","写真の思い出を伝え、同じ形で愛情を証明するよう求めませんでした。評価したいのは壁紙そのものではなく、気持ちの伝え方と尊重です。"),"Conroy & Fraley (2026); "+asem,"日常里的关系象征");
    if(ep.id==="cold")addStrength(88,d,choice,L("值得肯定：你照顾了恋人的身体和选择","Well done: care without pressure","良かった点：体調と本人の選択を尊重した"),L("恋人不舒服时，你提供力所能及的帮助，同时让对方休息，不把取消见面视为不爱。这体现了伴侣回应性，而不是通过牺牲自己的需要来讨好对方。","When your partner felt unwell, you offered help and let them rest rather than treating a cancelled meeting as rejection. This is partner responsiveness, not a demand for self-sacrifice.","恋人の体調が悪い時、援助を申し出て休息を尊重し、会えないことを拒絶と決めつけませんでした。これは相手の状態に応じた関わりであり、自己犠牲を求めるものではありません。"),asem,null);
   }
-  const journalDay=s.history.findIndex(h=>h.action==="journal");
+  const journalDay=s.history.findIndex(h=>h?.action==="journal");
   if(journalDay>=0)addStrength(70,journalDay,L("写手账","Write in my journal","手帳を書く"),L("值得肯定：你给自己留了觉察时间","Well done: making time for awareness","良かった点：自分に気づく時間を作った"),L("你选择停下来观察自己的感受和需要。这提供了练习有觉知地行动的机会，而不是只围绕恋人的反应做决定。","You chose to pause and notice your feelings and needs. This offers a chance to practice acting with awareness instead of basing every decision on your partner's reaction.","立ち止まって自分の感情や望みに気づく時間を選びました。相手の反応だけで決めず、自覚的に行動する練習の機会になります。"),"Yang & Oshio (2024)","看见感受，也看见自己的需要");
   const strength=strengths.sort((a,b)=>b.priority-a.priority)[0]||null;
   push(2,L("把情绪和事实分开","Separate feelings from facts","感情と事実を分ける"),L("感到不安并不意味着关系真的有危险。下次遇到模糊的消息，先问自己：我知道什么？我猜测什么？我希望对方怎样回应？然后再提出具体请求。","Feeling uneasy does not establish that a relationship is in danger. Ask: What do I know? What am I assuming? What response would I like? Then make a concrete request.","不安を感じても、関係が危険だと決まったわけではありません。何を知っているか、何を推測しているか、どんな応答を望むかを整理して、具体的に伝えましょう。"),"Arriaga et al. (2018); Yang & Oshio (2024)");
