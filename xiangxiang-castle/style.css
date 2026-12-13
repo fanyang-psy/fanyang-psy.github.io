@@ -504,3 +504,21 @@ dialog{max-width:min(580px,calc(100vw - 24px));width:100%;max-height:calc(100dvh
 @keyframes kayo-smoke{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:.75;transform:translateY(-5px)}}
 @media(max-width:859px){#map.kayo-world .place[data-place="bbq"]{width:30%;height:16%}}
 @media(prefers-reduced-motion:reduce){#map.kayo-interior.detail-outdoor .bbq-smoke{animation:none}}
+
+/* V4.23: one scene viewport across city, campus, community, travel and room maps.
+   Memory books are deliberately excluded: they are scrollable content, not scenes. */
+:root{--scene-height:clamp(440px,calc(100dvh - 215px),850px);--scene-ratio:auto;--scene-min-height:0px}
+body.immersive{--scene-height:clamp(470px,calc(100dvh - 155px),920px)}
+@media(max-width:859px){
+ :root{--scene-height:auto;--scene-ratio:0.70;--scene-min-height:410px}
+ body.immersive{--scene-height:auto;--scene-ratio:0.70;--scene-min-height:410px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ :root{--scene-height:clamp(310px,calc(100dvh - 106px),450px);--scene-ratio:auto;--scene-min-height:0px}
+ body.immersive{--scene-height:clamp(310px,calc(100dvh - 92px),460px);--scene-ratio:auto;--scene-min-height:0px}
+}
+body #map.map:not(.memory-book),body.immersive #map.map:not(.memory-book){
+ box-sizing:border-box;width:100%!important;max-width:100%!important;
+ height:var(--scene-height)!important;min-height:var(--scene-min-height)!important;
+ max-height:none!important;aspect-ratio:var(--scene-ratio)!important;
+}
