@@ -170,6 +170,7 @@ const scene=(s,d=s.day)=>{
     const opt=scene(s)?.choices[i];
     if(s.phase!==0||!opt||i===3&&!s.aware&&s.cfg.rules<10)return;
     const key=opt[0],prev=s.stats.slice(),[pa,pv]=s.partner;
+    if(s.cfg.rules>=10&&s.day===29){s.history.push({i,extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]});s.phase=1;return;}
     let [security,satisfaction,work,self,trust]=effects[key];
     let extra=""; const v2=s.cfg.rules>=2; const defensive=defense(s,s.day);
     if(s.day===0)s.lamp=i;
