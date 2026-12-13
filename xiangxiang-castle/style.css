@@ -175,3 +175,13 @@ body.immersive .map.community-world:not(.interior):not(.memory-book){aspect-rati
 .shop-cycle-progress{height:4px;border-radius:5px;background:#e3d5c1;margin-top:9px;overflow:hidden}.shop-cycle-progress i{height:100%;background:#a7b59a;display:block;border-radius:5px}
 .shop-item{position:relative;padding-top:17px}.shop-number{position:absolute;top:4px;left:8px;font-size:9px;letter-spacing:.09em;color:#9d8266}.shop-item .shop-art{width:95px;height:79px}.shop-item small{min-height:2.4em;font-size:10px;line-height:1.2;display:grid;place-items:center}.shop-item b{font-size:13px;line-height:1.35}.shop-item button{align-self:end}.shop-catalog{align-items:stretch}
 @media(max-width:480px){.shop-item .shop-art{width:90px;height:75px}}
+
+.map:not(.place-detail) .sprite.resident-sprite{width:clamp(49px,10.2%,96px)}
+@media(max-width:480px){.map:not(.place-detail) .sprite.resident-sprite{width:clamp(48px,12.2%,74px)}}
+.map.place-detail,.map.place-detail.detail-indoor{aspect-ratio:800/570;min-height:0;background:#f3e6cf;border-color:#d6c1a0;overflow:hidden}
+.detail-backdrop,.detail-props{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.detail-backdrop{z-index:0}.detail-props{z-index:2}
+.detail-caption,.detail-presence{position:absolute;top:2%;z-index:7;background:#fff9e9ee;border:1px solid #dfc8a7;border-radius:10px;padding:4px 9px;color:#725b45;pointer-events:none}.detail-caption{left:2%;max-width:64%}.detail-caption b,.detail-caption small{display:block;line-height:1.4}.detail-caption b{font-size:clamp(12px,1.7vw,18px)}.detail-caption small{font-size:clamp(9px,1.05vw,12px);letter-spacing:0}.detail-presence{right:2%;font-size:clamp(9px,1.2vw,12px);max-width:33%}
+.detail-landmark{position:absolute;right:2%;top:12%;width:16%;height:18%;padding:3px;background:#fff4deba;border:1px solid #ddc6a4;border-radius:11px;z-index:3;pointer-events:none}.detail-landmark svg{width:100%;height:100%}
+.map.place-detail .detail-resident{width:clamp(58px,15%,130px);z-index:5;transition:none}.detail-outdoor .world-environment{z-index:1}.detail-outdoor .world-sky-icon{top:17%;right:4%}
+.map.place-detail.detail-outdoor[data-period="night"] .detail-backdrop{filter:brightness(.94) saturate(.9)}
+@media(max-width:480px){.map.place-detail,.map.place-detail.detail-indoor{aspect-ratio:1.05}.map.place-detail .detail-resident{width:clamp(48px,16%,86px)}.detail-caption,.detail-presence{padding:3px 5px}.detail-caption small{font-size:9px}.detail-presence{font-size:9px}}
