@@ -1045,3 +1045,11 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
  #map.landscape-world.campus-world .place{width:22%;height:17%}
  #map.landscape-world.campus-world .place>span{font-size:clamp(9px,2.4vw,11px);padding:1px 2px}
 }
+
+
+/* Creator attribution: visible on the title even on narrow phones. */
+.brand .creator-credit{display:block!important;font-size:clamp(10px,2.5vw,12px);font-weight:500;color:#806d59;line-height:1.4;letter-spacing:.025em;margin-top:3px}
+footer .footer-creator{display:inline-block;font-weight:600;color:#806d59;margin-inline:8px}
+.intro-creator{margin:5px 0 0;text-align:center;color:#806d59;font-size:11px}
+.creator-card p{margin:6px 0}
+@media(max-width:480px){footer .footer-creator{display:block;margin:5px 0}.brand .creator-credit{white-space:normal}.brand h1{overflow-wrap:anywhere}}
