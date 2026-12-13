@@ -406,9 +406,9 @@ const V25_EPISODES={
     "「昨日イベントの準備を一緒にした友達だよ。普段からハートを使う人なんだ。紛らわしく見えるのは分かる。お互いにどんな距離感なら納得できるか話そう」"
   ],
   [
-    "“好，我们先喝点东西。等你准备好了，我愿意告诉你。” 你们约好晚些时候再聊。",
-    "“Okay, let's have our drinks first. I'll tell you when you're ready.” You agree to talk later.",
-    "「うん、まず飲み物を飲もう。気持ちが整ったら話すよ」あとで話す約束をした。"
+    "“好，我们先喝点东西。等你准备好了，我愿意告诉你。” 晚些时候，你们重新聊起这件事。恋人解释那是一起准备活动的朋友，你们也谈了彼此能接受的交往边界。",
+    "“Okay, let's have our drinks first. I'll tell you when you're ready.” Later, you return to the conversation. Your partner explains that the message came from a friend preparing an event, and you discuss mutually acceptable boundaries.",
+    "「うん、まず飲み物を飲もう。気持ちが整ったら話すよ」その後、改めて話し合う。恋人はイベントの準備を一緒にした友達だと説明し、お互いに納得できる境界線についても話した。"
   ],
   [
     "“我可以解释那条消息，但我不想被当作犯人审问。手机里还有朋友的隐私。” 对话暂时停住，误会没有解决。",
