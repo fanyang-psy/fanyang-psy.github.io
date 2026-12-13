@@ -135,9 +135,9 @@ const V25_EPISODES={
       "温かい飲み物を持っていくね。自分のペースで勉強して。"
     ],
     [
-      "今天见一小会儿就好，剩下的时间留给你复习。",
-      "Let's just meet briefly today so you have time to study.",
-      "今日は少しだけ会って、あとは勉強の時間にしよう。"
+      "那我们今天就见一小会儿，之后你安心复习。",
+      "Let's keep our meeting short today so you can get back to studying.",
+      "じゃあ今日は少しだけ会って、そのあとは勉強に集中してね。"
     ],
     [
       "你复习得也太慢了。",
@@ -150,9 +150,9 @@ const V25_EPISODES={
       "「よかった。コーヒーはもう冷めてた」"
     ],
     [
-      "“好，稍微休息一下，等会儿再继续。”",
-      "“Okay, a little break and then I'll get back to studying.”",
-      "「うん、少し休憩してからまた勉強するね」"
+      "“好，见一小会儿就行。考完再好好玩！”",
+      "“Great, a short break is enough. Let's do something fun after the exam!”",
+      "「うん、少し会えれば十分。試験が終わったらゆっくり遊ぼう！」"
     ],
     [
       "{p}把笔记往自己身边拉了一点。",
@@ -231,9 +231,9 @@ const V25_EPISODES={
       "友達に会ってきて。今度近況を聞かせてね。"
     ],
     [
-      "那咱们另约个时间，我今天也有事。",
-      "Let's find another time. I have things to do too.",
-      "別の日にしよう。私も今日は用事がある。"
+      "那我们把额外的约会改天吧，我也有想做的事。",
+      "Let's save the extra outing for another day. I have things I'd like to do too.",
+      "じゃあ追加のデートは別の日にしよう。私もやりたいことがあるし。"
     ],
     [
       "我和朋友之间，你选谁？",
@@ -263,9 +263,9 @@ const V25_EPISODES={
       "無理しないで。昼寝できたらしてね。"
     ],
     [
-      "今天不用安排太多事，累了就早点休息。",
-      "Let's keep today light. Rest early if you're tired.",
-      "今日は予定を詰め込まず、疲れたら早めに休もう。"
+      "今天就轻松一点吧，晚上各自早点休息。",
+      "Let's take it easy today and both get an early night.",
+      "今日は無理せず、夜はお互い早めに休もう。"
     ],
     [
       "你昨晚怎么不好好睡？",
@@ -278,9 +278,9 @@ const V25_EPISODES={
       "「眠りたいのに眠れなくて……今日はゆっくりする」"
     ],
     [
-      "“嗯，今天慢慢来，晚上早点睡。”",
-      "“Okay, let's take it easy today and get an early night.”",
-      "「うん、今日はゆっくり過ごして、夜は早めに寝よう」"
+      "“好，今天慢慢来，晚上我早点睡。”",
+      "“Sounds good. I'll take it slow today and get to bed early.”",
+      "「うん、今日はゆっくり過ごして早めに寝るね」"
     ],
     [
       "{p}只回了一个省略号。",
@@ -431,4 +431,4 @@ const V28_CARE_LOW=[
 ];
 
 
-const V272_WORKTRIP=[["先准备行李吧，明天路上注意安全，有空再联系。","Get packed first. Travel safely tomorrow and text when you have time.","先に荷造りしてね。明日は気をつけて、時間がある時に連絡して。"],["那我今晚自己安排，你准备好了早点休息。","I'll make my own plans tonight. Rest once you're ready.","今夜は自分の予定を入れるね。準備ができたら早めに休んで。"],["为什么总是临时变动？","Why do plans always change at the last minute?","どうしていつも急に予定が変わるの？"],["谢谢你，今天我们还能见一会儿，晚饭就下次吧。","Thanks. We can still meet briefly today, and have dinner another time.","ありがとう。今日は少し会えるし、夕食はまた今度ね。"],["好啊，我先把行李收拾好。今天见面时再聊。","Okay, I'll get my packing ready. Let's talk when we meet today.","うん、荷物をまとめるね。今日会った時にまた話そう。"],["对不起，通知来得太突然了。我也没来得及安排。","Sorry, the notice was so sudden. I haven't had time to plan either.","ごめん、急な連絡で、私もまだ予定を立てられていないんだ。"]];
+const V272_WORKTRIP=[["那你晚上路上注意安全，忙完有空再联系。","Travel safely this evening. Message me when you're free.","今夜は気をつけてね。用事が済んで余裕があったら連絡して。"],["好呀，那我晚上自己安排。白天见面时再聊。","Sure. I'll make my own plans tonight. We can catch up when we meet earlier.","うん、夜は自分の予定を入れるね。昼に会った時に話そう。"],["怎么又临时改？你就不能提前安排好吗？","Why change plans again? Can't you arrange things in advance?","また急に変更？もっと早く決められなかったの？"],["谢谢，白天我们还是可以见一会儿。晚饭就改天吧。","Thanks. We can still see each other during the day. Let's have dinner another time.","ありがとう。昼は少し会えるし、夕食はまた今度ね。"],["好，白天见！晚上不用等我。","Okay, see you during the day! Don't wait for me tonight.","うん、昼に会おう！夜は待たなくていいよ。"],["对不起，这次是刚收到的通知，我也没办法提前确定。","Sorry, I only just got the notice. I couldn't confirm it earlier either.","ごめん、今連絡が来たばかりで、前もって分からなかったんだ。"]];
