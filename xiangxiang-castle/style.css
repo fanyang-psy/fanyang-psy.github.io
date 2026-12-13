@@ -582,3 +582,22 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 #map.kayo-world .resident-sprite[data-outdoors="true"] .character-umbrella{display:block;width:66%;right:-29%;top:16%}
 #map.kayo-world .resident-sprite[data-outdoors="true"]:has(.character-umbrella) .sprite-bubble{bottom:108%}
 #map.kayo-world .resident-sprite[data-outdoors="true"]:has(.character-umbrella) .emotion-mark{top:-5%}
+
+/* V4.36: quieter ground composition and hand-painted celestial artwork. */
+#map .ground-pencil{opacity:.66}
+#map .sky-scene{background-image:var(--pencil-paper),linear-gradient(172deg,#a1c6ce 0%,#c2dbd9 46%,#e9e6cf 86%,#dce1c5 100%);background-size:128px 128px,auto}
+#map .sky-scene[data-sky-period="day"]{background:var(--pencil-paper),linear-gradient(172deg,#a1c6ce,#c2dbd9 47%,#e9e6cf 87%,#dce1c5)}
+#map .sky-scene[data-sky-period="dawn"]{background:var(--pencil-paper),linear-gradient(170deg,#a7b9c6,#d9c3c1 50%,#f1dcb5 83%,#dce1c5)}
+#map .sky-scene[data-sky-period="dusk"]{background:var(--pencil-paper),linear-gradient(170deg,#979ebd,#d6b1af 50%,#ebd2aa 83%,#cbd4b7)}
+#map .sky-scene[data-sky-period="night"]{background:var(--pencil-paper),linear-gradient(170deg,#3b4d69,#576981 53%,#8e9ba8 86%,#929f9b)}
+#map .sky-scene[data-sky-wet="true"]{background:var(--pencil-paper),linear-gradient(170deg,#98aab6,#bccbd0 52%,#d6ded8 86%,#c9d5be)}
+#map .sky-scene[data-sky-period="night"][data-sky-wet="true"]{background:var(--pencil-paper),linear-gradient(170deg,#405066,#627389 56%,#8f9ea5 86%,#939f9a)}
+#map .sky-scene::after{display:none}
+#map .sky-pencil-wash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map svg.sky-sun,#map svg.sky-moon,#map .sky-scene[data-sky-period="dawn"] svg.sky-sun,#map .sky-scene[data-sky-period="dusk"] svg.sky-sun{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;width:clamp(43px,10%,104px);height:auto;aspect-ratio:1;filter:none}
+#map svg.sky-star,#map svg.sky-star.bright-star{background:none;border:0;box-shadow:none;clip-path:none;overflow:visible;opacity:.85}
+#map .sky-cloud{filter:none;color:#fff7e8;opacity:.93}
+#map .sky-scene[data-sky-wet="true"] .sky-cloud{color:#d7dfdf;opacity:.9}
+#map .sky-scene[data-sky-period="night"] .sky-cloud{color:#b3c1cc;opacity:.24}
+#map .sky-scene[data-sky-period="night"][data-sky-wet="true"] .sky-cloud{color:#a7b5c0;opacity:.64}
+@media(prefers-reduced-motion:reduce){#map svg.sky-star{animation:none!important}}
