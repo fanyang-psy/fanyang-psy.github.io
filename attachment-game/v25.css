@@ -34,3 +34,6 @@
 body.playing main.vn-main .paper .v25-town,body.playing main.vn-main .paper .v25-lamp-editor{overflow:visible!important}
 @media(max-width:650px){.v25-place-list{display:flex}.v25-map .v25-pin{font-size:9px!important;min-height:20px!important;padding:1px 3px!important}.v25-fish svg{max-height:165px}.v25-lamp-editor,.v25-town{padding:9px}.v25-immersive{padding:4px 7px!important}}
 @media(max-width:900px){body.landing main.setup-main{grid-template:minmax(210px,30svh) auto/minmax(0,1fr)!important}}
+
+/* V26: optional activities and shorter everyday reading flow. */
+.v26-day-end{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%;box-sizing:border-box;margin:12px 0}.v26-day-end>button{width:100%;box-sizing:border-box}.v26-optional{border:1px solid #e6cfc7;border-radius:12px;padding:10px;background:#fffaf3;min-width:0;overflow-wrap:anywhere}.v26-optional>summary{cursor:pointer;color:#795462;font-weight:600;line-height:1.6}.v26-optional[open]>summary{margin-bottom:8px}.v26 .v25-initiative{margin:0 0 3px}.v26 .story-page>.vn-dialog+.vn-dialog{margin-top:10px}.v26 .story-page>.choice-panel{margin-top:12px}.v26 .story-page>.outcome-page{margin-top:12px}.v26 .v26-day-end .place-board{max-height:none!important;position:relative!important}.v26 .v26-day-end .evening{margin:0}.v26 .story-page{min-width:0;overflow-wrap:anywhere}
