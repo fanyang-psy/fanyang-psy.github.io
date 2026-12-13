@@ -85,6 +85,7 @@ const Game = (() => {
   23:[0,["esteem",["“你也帮了好多忙。我特别喜欢你想出的那些点子。”","“You contributed so much. I especially loved the ideas you came up with.”","「あなたもたくさん力を貸してくれたね。考えたアイデアが本当に好き」"],["{p}低头笑了，在纪念册空白处画了一条小鱼。“那我也给自己留个签名。”","{p} smiles and sketches a fish in the margin. “Then I’ll leave my own signature too.”","{p}は照れ笑いして、余白に小魚を描く。「じゃあ、自分のサインも残そう」"]]]
 };
 const scene=(s,d=s.day)=>{
+  if(s.cfg.rules>=6&&DAILY[d])return DAILY[d];
   const original=Month.ordinary[d]??KEY_DAYS[s.moments[d].id];
   if(!(s.cfg.rules>=2)||!additions[d])return original;
   const [i,choice]=additions[d],choices=original.choices.slice();choices[i]=choice;return {...original,choices};
@@ -206,6 +207,7 @@ const scene=(s,d=s.day)=>{
       self+=hurt?-3:1;trust+=hurt?-3:1;
     }
     if(s.day===17)self+=key==="pressure"?-3:1;
+    if(s.cfg.rules>=6&&[1,7,17,22].includes(s.day)&&["repair","clear"].includes(key)){satisfaction-=1;security-=1;}
     if(s.day===20)self+=key==="withdraw"?-4:-2;
     const [da,dv]=({esteem:[-3,0],reliable:[0,-3],growth:[0,-1],safe:[-3,0],date:[-1,-1],soft:[0,-3],
       depend:[-1,-2],repair:[-2,-2],clear:[-2,-1],withdraw:[4,2],
@@ -215,11 +217,11 @@ const scene=(s,d=s.day)=>{
       // ASEM: buffering and changing the working model are separate processes.
       if(security<0)security=Math.round(security*threatGain(prev[1]));
       if(satisfaction<0)satisfaction=Math.round(satisfaction*threatGain((prev[1]+pa)/2));
-      if(threatDay(s.day)&&prev[1]>=52)entry.sensitivity=true;
+      if(threatDay(s.day)&&prev[1]>=52&&(! (s.cfg.rules>=6&&[17,23].includes(s.day))||["pressure","withdraw"].includes(key)))entry.sensitivity=true;
       if(key==="esteem")partnerPractice(s,3,0);
       if(solo(s)&&key==="growth")partnerPractice(s,2,0);
       if(solo(s)&&key==="soft")partnerPractice(s,1,0);
-      if(key==="reliable")s.carryLantern=true;
+      if(key==="reliable"){if(s.cfg.rules>=6&&s.day===15)partnerPractice(s,0,2);else s.carryLantern=true;}
       if(key==="full")partnerPractice(s,0,2);
       if(key==="depend")partnerPractice(s,1,0);
       if(key==="pressure"||key==="withdraw")partnerPractice(s,-1,-2);
@@ -229,6 +231,7 @@ const scene=(s,d=s.day)=>{
         partnerPractice(s,0,3);s.carryLantern=false;entry.reliable=true;
       }
       if(s.day===23&&key==="esteem")partnerPractice(s,1,0);
+      if(s.cfg.rules>=6&&[1,7,17,20,22,24].includes(s.day)&&["repair","clear","soft"].includes(key))partnerPractice(s,0,1);
     }
     s.stats[0]=clamp(prev[0]+security);
     s.stats[3]=clamp(prev[3]+satisfaction);
