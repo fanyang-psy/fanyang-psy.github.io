@@ -736,3 +736,10 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 .map[data-plant-festival="christmas"][data-period="night"] .plant-christmas circle{filter:drop-shadow(0 0 2px #f9dda1)}
 .map[data-plant-festival="eve"] .season-flowerbed,.map[data-plant-festival="spring"] .season-flowerbed{opacity:1}
 .map[data-plant-festival="eve"] .season-flowerbed circle,.map[data-plant-festival="spring"] .season-flowerbed circle{fill:#dc9eae}
+
+/* V4.43: snow sculptures stay below residents and map controls. */
+.map .snowmen-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.map .snowman-decoration{display:block;position:absolute;width:clamp(18px,5.8%,48px);height:auto;transform:translate(-50%,-93%) scale(var(--snow-size,100%));transform-origin:50% 92%;pointer-events:none;filter:drop-shadow(0 1px 1px #71889922)}
+.map .snowman-decoration svg{width:100%;height:auto;display:block}
+.map.sky-detail .snowman-decoration{width:clamp(24px,8%,68px)}
+.map[data-period="night"] .snowman-decoration{filter:brightness(.82) saturate(.8) drop-shadow(0 1px 1px #71889922)}
