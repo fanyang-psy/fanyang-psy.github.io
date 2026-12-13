@@ -114,3 +114,5 @@
 @media(prefers-reduced-motion:reduce){.weather-particle,.world-lightning{display:none;animation:none}}
 
 .premium-item{background:linear-gradient(150deg,#fff9e9,#f2e6d2);border-color:#d7bd91}.premium-item .shop-art{width:94px;height:80px}.premium-item small{font-size:10px;color:#92785e}.premium-item b{overflow-wrap:anywhere}.shop-catalog .shop-item{min-width:0}
+
+.book-seal.empty-seal{opacity:.65}.book-seal.ink-seal{color:var(--stamp-ink);width:min(100%,116px)}.book-stamp.unlocked .book-seal{filter:none}.book-stamp.unlocked b{color:#765744}.book-seal svg{overflow:visible}.book-stamp .seal-landmark{inset:20% 21% 25%}.sprite img[src*="hamster.svg"],.room-character img[src*="hamster.svg"]{width:78%;margin:auto}
