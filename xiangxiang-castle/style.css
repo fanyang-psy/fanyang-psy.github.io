@@ -574,3 +574,11 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 #map .kayo-dialogue{border-radius:10px 14px 12px 9px;background:#fffae9f2}
 #map .sprite .sprite-bubble,.room-bubble{background-color:#fff9ecef;border-color:#ddc5a7}
 @media(max-width:859px){#map.map:not(.memory-book)::after{opacity:.48}.world,.panel{border-radius:16px 20px 19px 16px}}
+
+/* V4.35: ground washes fade naturally into the painted horizon. */
+#map.landscape-world{--horizon-blend:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.68) 10%,#000 21%);background-color:#dce1c3}
+#map .ground-pencil{opacity:.8}
+#map[data-period="night"] .city-backdrop,#map[data-period="night"] .detail-backdrop,#map[data-period="night"].detail-outdoor .kayo-room-art{filter:brightness(.82) saturate(.84) contrast(.97)}
+#map.kayo-world .resident-sprite[data-outdoors="true"] .character-umbrella{display:block;width:66%;right:-29%;top:16%}
+#map.kayo-world .resident-sprite[data-outdoors="true"]:has(.character-umbrella) .sprite-bubble{bottom:108%}
+#map.kayo-world .resident-sprite[data-outdoors="true"]:has(.character-umbrella) .emotion-mark{top:-5%}
