@@ -199,8 +199,10 @@ function weatherFx(kind,mood){
 // Never insert a vector doll or an alternative portrait while an image is loading.
 function portraitCanvas(st,n,i,mood="calm"){
  const selected=Number(n),gender=[0,1,2].includes(selected)?selected:1,role=i===0?0:1;
- const file="modern-"+gender+"-"+role+".webp",base="assets/"+file+"?v=14";
- return '<div class="manga-portrait manga-'+mood+'" data-role="'+role+'"><img class="manga-sprite" src="'+base+'" data-base="'+base+'" data-rig="'+gender+'-'+role+'" alt="" draggable="false" decoding="async" loading="eager" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.dataset.base;}"></div>';
+ // Swap only the two male artworks; keep the speaker role unchanged.
+ const artRole=gender===1?1-role:role;
+ const file="modern-"+gender+"-"+artRole+".webp",base="assets/"+file+"?v=14";
+ return '<div class="manga-portrait manga-'+mood+'" data-role="'+role+'"><img class="manga-sprite" src="'+base+'" data-base="'+base+'" data-rig="'+gender+'-'+artRole+'" alt="" draggable="false" decoding="async" loading="eager" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.dataset.base;}"></div>';
 }
 function actorCards(mood,solo=false){
  const ns=names(),def=beat?.reaction||((s&&s.phase!==2&&s.cfg.rules>=2)?Game.defense(s,beat?beat.day:s.day):"");
