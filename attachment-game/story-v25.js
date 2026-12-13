@@ -2,53 +2,53 @@
 const V25_DAILY={
   "0": {
     "title": [
-      "第一盏灯",
-      "Our first lantern",
-      "最初の魚灯"
+      "第一盏鱼灯",
+      "Our first fish lantern",
+      "ふたりの魚灯"
     ],
     "body": [
-      "交往第一天，你们来到告白地点附近的鱼灯工坊，想做一盏纪念鱼灯。趁你找颜料，{p}在纸鱼内侧写了一句话，赶紧把那一面转了过去。“我写了个秘密。等满一个月的时候再一起看，好不好？”",
-      "On your first day as a couple, you visit a lantern workshop near where you confessed to make a keepsake. While you look for paint, {p} writes a note inside the paper fish and turns it away. “I've written a secret. Shall we read it together in a month?”",
-      "付き合って初日、告白した場所の近くの魚灯工房で記念の灯りを作ることにした。絵の具を探す間に、{p}は紙の魚の内側に一言書いて隠した。「秘密を書いたよ。一か月たったら一緒に読まない？」"
+      "昨天，你在河边的长椅旁向{p}告白。今天第一次正式约会，你们走进附近的工坊，打算为小镇灯会做一盏鱼灯。趁你挑颜料，{p}在灯纸背面写了一行字，飞快地把纸翻了过来。“先别看！等我们交往满一个月，再一起读，好不好？”",
+      "Yesterday you told {p} how you felt by the riverside bench. Today, on your first date, you stop at a workshop to make a fish lantern for the town festival. While you pick out paints, {p} writes a line on the back of the paper and flips it over. “No peeking! Can we read it together when we’ve been dating for a month?”",
+      "昨日、川沿いのベンチで{p}に告白した。初デートの今日は、近くの工房で町のお祭りに飾る魚灯を作ることに。絵の具を選んでいる間に、{p}は紙の裏に一行書き、さっと紙を裏返した。「まだ見ちゃだめだよ。付き合って一か月たったら、一緒に読もうよ」"
     ],
     "choices": [
       [
         "growth",
         [
-          "给鱼灯取个名字，一起设计吧。",
-          "Let's name and design it together.",
-          "名前をつけて一緒に作ろう。"
+          "好！你帮我扶住纸，咱们从鱼鳞开始画吧。",
+          "Deal! Hold the paper for me? Let’s start with the scales.",
+          "うん！ 紙を押さえてくれる？ うろこから描こうよ。"
         ],
         [
-          "{p}把笔递给你：“我负责扶，你负责画。画歪了也算我的。”",
-          "{p} hands you the brush. “I'll hold it. Crooked lines are my fault.”",
-          "{p}が筆を渡す。「持つ係は私。線が曲がっても私のせいね」"
+          "{p}按住纸角，笑着把笔递给你。“要是画歪了，就怪我没扶稳。”",
+          "{p} pins down the corners and hands you the brush with a grin. “If the lines come out crooked, blame me.”",
+          "{p}が紙の端を押さえ、笑いながら筆を渡してくれた。「曲がったら、押さえ方のせいにしていいよ」"
         ]
       ],
       [
         "date",
         [
-          "好，我不偷看。拉钩。",
-          "Okay, no peeking. Pinky promise.",
-          "分かった。指切りしよう。"
+          "说好了，我不偷看。拉钩。",
+          "Pinky promise. I won’t peek.",
+          "のぞかないって約束する。指切りしよう。"
         ],
         [
-          "小指碰在一起，{p}偷偷笑了。",
-          "Your pinkies meet; {p} smiles.",
-          "小指が触れ、{p}が笑う。"
+          "你们勾住小指。松开时，{p}的小指上也沾了一点你手上的颜料。",
+          "You link pinkies. When you let go, a little of your paint has rubbed off on {p}’s hand.",
+          "小指を絡めて指切りした。指を離すと、{p}の小指にも絵の具が少しついていた。"
         ]
       ],
       [
         "soft",
         [
-          "先按你喜欢的样子画一块。",
-          "Paint a part however you like first.",
-          "まず好きなように一か所描いて。"
+          "好啊。你先画一边，我来画另一边。",
+          "Sure. You paint one side, I’ll paint the other.",
+          "いいよ。片側ずつ描いてみようか。"
         ],
         [
-          "{p}认真挑了一支笔。",
-          "{p} carefully chooses a brush.",
-          "{p}が真剣に筆を選ぶ。"
+          "{p}画完第一片鱼鳞，把纸推到你面前。“换你啦。”",
+          "{p} paints the first scale and slides the paper over. “Your turn.”",
+          "{p}がうろこを一枚描いて、紙をすっと差し出した。「次はそっちの番ね」"
         ]
       ]
     ]
@@ -56,105 +56,105 @@ const V25_DAILY={
   "1": {
     "title": [
       "多等了十分钟",
-      "Ten more minutes",
-      "十分遅れ"
+      "Ten minutes late",
+      "待ち合わせから十分"
     ],
     "body": [
-      "河边咖啡馆，杯子里的冰已经化了一半。{p}跑来：“对不起，车堵住了。忘了发消息。”",
-      "Half the ice has melted. {p} rushes into the café. “Sorry, traffic. I forgot to text.”",
-      "カフェで氷が半分溶けた頃、{p}が駆け込む。「ごめん、渋滞で。連絡を忘れた」"
+      "离约好的时间已经过去十分钟。你在河边的咖啡馆里看了好几次手机，正想打电话，{p}气喘吁吁地推门进来。“对不起，公交车堵在桥上了。我光顾着着急，忘了给你发消息。”",
+      "It’s ten minutes past the time you agreed to meet at the riverside café. You’re about to call when {p} rushes in, out of breath. “I’m sorry! The bus got stuck on the bridge. I was so worried about being late that I forgot to text.”",
+      "川沿いのカフェで待つこと十分。何度もスマホを見て、電話をかけようとしたところに、{p}が息を切らして飛び込んできた。「ごめん！ 橋の上でバスが渋滞に巻き込まれて。焦って連絡するの忘れてた」"
     ],
     "choices": [
       [
         "repair",
         [
-          "我有点着急。下次有变化提前说一声吧。",
-          "I was worried. Please text me next time plans change.",
-          "少し心配した。次は早めに連絡してね。"
+          "一直没消息，我有点担心。下次可能迟到，先跟我说一声好吗？",
+          "I got worried when I didn’t hear from you. Could you text if you think you’ll be late next time?",
+          "連絡がなくて心配したよ。今度から遅れそうなときは一言もらえる？"
         ],
         [
-          "“好，我记住了。”{p}把手机放到桌上。",
-          "“I'll remember.” {p} sets down the phone.",
-          "「うん、覚えておく」スマホを置いた。"
+          "{p}点点头。“下次就算还不知道会晚多久，我也先告诉你。”",
+          "{p} nods. “Next time I’ll text right away, even if I don’t know how late I’ll be.”",
+          "{p}がうなずいた。「今度はどのくらい遅れるか分からなくても、先に連絡するね」"
         ]
       ],
       [
         "soft",
         [
-          "先坐下喝点水，等会儿再说。",
-          "Sit and have some water. We can talk later.",
-          "まず座って水を飲もう。話はあとで。"
+          "先坐下来喝口水吧。缓过来我们再聊。",
+          "Sit down and have some water. We can talk once you’ve caught your breath.",
+          "まず座ってお水飲もうよ。落ち着いたら話そう。"
         ],
         [
-          "{p}喘了口气，点了自己那杯饮料。",
-          "{p} catches a breath and orders a drink.",
-          "{p}は息を整えて飲み物を頼む。"
+          "你把水杯往前推了推。{p}喝了两口，终于喘匀了气。“你等了很久吧？”",
+          "You slide a glass over. After a couple of sips, {p} catches their breath. “Were you waiting long?”",
+          "水を差し出すと、{p}は二口飲んで息を整えた。「ずいぶん待ったよね？」"
         ]
       ],
       [
         "pressure",
         [
-          "你就不能把我的时间当回事吗？",
-          "Can't you take my time seriously?",
-          "私の時間も大事にしてくれないの？"
+          "发条消息能花多久？我的时间就这么不值钱吗？",
+          "How long does it take to text? Is my time worth that little to you?",
+          "一言送るくらいすぐでしょ？ こっちの時間はどうでもいいの？"
         ],
         [
-          "{p}想解释，又停了下来。",
-          "{p} starts explaining, then stops.",
-          "{p}が説明しかけて黙る。"
+          "{p}刚拉开椅子，手就停住了。隔着桌子，你们谁也没再开口。",
+          "{p} stops halfway through pulling out a chair. Neither of you knows what to say next.",
+          "椅子を引きかけた{p}の手が止まった。テーブルを挟んで、二人とも黙り込んだ。"
         ]
       ]
     ]
   },
   "2": {
     "title": [
-      "第一次牵手",
-      "The first handhold",
-      "初めての手つなぎ"
+      "可以牵手吗？",
+      "Can I hold your hand?",
+      "手、つないでもいい？"
     ],
     "body": [
-      "散步时，{p}的手背碰到了你的手。第三次，终于轻轻问：“现在牵手，不用找理由了吧？”",
-      "Your hands brush three times. “We don't need an excuse to hold hands now, do we?”",
-      "散歩中、手の甲が三度触れる。「もう手をつなぐ理由はいらないよね？」"
+      "沿着河往前走，{p}的手背轻轻碰到了你的手。走了几步，又碰了一下。这回，{p}干脆停了下来。“以前一起去图书馆，我就想问了。现在，可以牵你的手吗？”",
+      "As you walk along the river, the back of {p}’s hand brushes yours. A few steps later it happens again. This time, {p} stops. “I used to want to ask you this on our walks to the library. Can I hold your hand?”",
+      "川沿いを歩いていると、{p}の手の甲があなたの手に触れた。少し歩くと、もう一度。今度は{p}が足を止めた。「昔、一緒に図書館に行くときから聞きたかったんだ。手、つないでもいい？」"
     ],
     "choices": [
       [
         "date",
         [
-          "把手伸过去。",
-          "Offer your hand.",
-          "手を差し出す。"
+          "当然可以。其实我也想牵。",
+          "Yes. I’ve been wanting to, too.",
+          "うん。私もつなぎたかった。"
         ],
         [
-          "{p}扣住你的手指，步子放慢了。",
-          "{p} takes your fingers and slows down.",
-          "{p}が指を絡め、歩幅をゆるめる。"
+          "你伸出手，{p}轻轻握住了。走到桥头，你们又默契地绕了个远路。",
+          "You hold out your hand and {p} takes it. At the bridge you both turn toward the longer way home.",
+          "差し出した手を{p}がそっと握った。橋のたもとで、どちらからともなく遠回りの道を選んだ。"
         ]
       ],
       [
         "soft",
         [
-          "今天先并肩走吧。",
-          "Let's just walk side by side today.",
-          "今日は並んで歩こう。"
+          "我还有点害羞，今天先并肩走吧。",
+          "I’m still a little shy. Can we just walk side by side today?",
+          "まだちょっと照れるな。今日はこのまま並んで歩こう。"
         ],
         [
-          "“好啊。”{p}把手放进口袋，继续走在旁边。",
-          "“Sure.” {p} pockets a hand and stays beside you.",
-          "「いいよ」ポケットに手を入れ、隣を歩く。"
+          "“好啊。”{p}把手揣进口袋，放慢了脚步，和你并肩走到桥边。",
+          "“Sure.” {p} slips both hands into their pockets and matches your pace all the way to the bridge.",
+          "「いいよ」{p}は両手をポケットに入れ、橋まであなたの歩幅に合わせてくれた。"
         ]
       ],
       [
         "growth",
         [
-          "先不着急牵手，我想问问你平时喜欢怎么和我相处。",
-          "Before we hold hands, I'd like to ask how you enjoy spending time together.",
-          "手をつなぐ前に、普段どんなふうに一緒に過ごすのが好きか聞きたいな。"
+          "牵手的事慢慢来吧。我想听听，你还喜欢我们一起做什么？",
+          "Let’s take it slow. What else makes you feel close to me?",
+          "手をつなぐのはもう少し先にしよう。ほかにどんなときに二人の距離が縮まったって感じる？"
         ],
         [
-          "你们聊起了各自觉得舒服的相处方式。",
-          "You talk about what feels comfortable to each of you.",
-          "心地よい過ごし方を話した。"
+          "你说，像现在这样沿河散步，你就觉得很亲近。{p}也认真想了想。",
+          "You explain that even a walk like this makes you feel close. {p} thinks it over for a moment.",
+          "こうして川沿いを歩くだけでも親しくなれた気がすると伝えると、{p}も少し考えた。"
         ]
       ]
     ]
@@ -320,8 +320,8 @@ const V25_DAILY={
   },
   "7": {
     "title": [
-      "纸鱼的骨架",
-      "The lantern frame",
+      "给鱼灯搭骨架",
+      "Building the frame",
       "魚灯の骨組み"
     ],
     "body": [
@@ -537,48 +537,48 @@ const V25_DAILY={
       "それぞれの午後"
     ],
     "body": [
-      "你们刚吃完午饭，正商量下午去哪儿。{p}看了看时间：“我下午想留两个小时，自己看看书或者散散步。晚点再一起吃饭，可以吗？”",
-      "You have just finished lunch and are discussing the afternoon. {p} checks the time. “I'd like two hours to myself to read or take a walk. Can we meet for dinner later?”",
-      "昼食を終えて午後の予定を相談していると、{p}が時間を確認した。「午後は二時間くらい、一人で本を読んだり散歩したりしたいな。夕食は一緒でもいい？」"
+      "午饭后，你正低头查附近有什么好玩的，{p}却把刚买的书从包里拿了出来。“这本书我盼了好久。下午我想一个人看上两小时，晚饭再见，好吗？”",
+      "After lunch you look up things to do nearby. {p} pulls a new book out of their bag. “I’ve waited ages for this one. Could I have a couple of hours to read on my own? We could meet up again for dinner.”",
+      "昼食のあと、あなたが近くの遊び場を探していると、{p}が買ったばかりの本を取り出した。「これ、ずっと楽しみにしてたんだ。午後は二時間くらい一人で読んでいい？ 晩ご飯はまた一緒にどう？」"
     ],
     "choices": [
       [
         "soft",
         [
-          "可以，我也有想做的事。",
-          "Sure, I have things to do too.",
-          "いいよ。私もしたいことがある。"
+          "好呀，我也想去附近随便逛逛。",
+          "Sure. I’d like to explore the neighborhood anyway.",
+          "いいよ。私もこの辺りを歩いてみたかったんだ。"
         ],
         [
-          "你们约好晚饭时间，各自出门。",
-          "You agree on dinner and go your separate ways.",
-          "夕食の時間を決め、それぞれ出かける。"
+          "{p}挑了个靠窗的位置坐下。你走到街对面，回头一看，{p}已经读得入了迷。",
+          "{p} settles into a window seat. By the time you reach the other side of the street and glance back, they’re lost in the book.",
+          "{p}は窓際の席に腰を下ろした。通りを渡って振り返ると、もう本に夢中だ。"
         ]
       ],
       [
         "repair",
         [
-          "我会想你，晚饭几点见？",
-          "I'll miss you. What time for dinner?",
-          "会いたくなるけど、何時に会う？"
+          "我会有点想你。咱们先约好晚饭几点见吧？",
+          "I’ll miss you a little. Can we pick a time for dinner first?",
+          "ちょっと寂しいな。先に夕飯の時間を決めておかない？"
         ],
         [
-          "{p}打开日历，挑了一个时间。",
-          "{p} opens the calendar and picks a time.",
-          "カレンダーを開き、時間を決める。"
+          "你们约好六点在面馆门口见。{p}把书翻到第一页，又抬头喊住你。“记得留点肚子，我想和你分一份煎饺。”",
+          "You agree to meet at the noodle shop at six. {p} opens the book, then calls after you. “Save room for dumplings! We can split a plate.”",
+          "六時に麺屋の前で待ち合わせることに。本を開いた{p}が顔を上げた。「お腹すかせて来てね。餃子も半分こしようよ」"
         ]
       ],
       [
         "pressure",
         [
-          "都在谈恋爱了，为什么还要分开？",
-          "Why be apart when we're dating?",
-          "付き合ってるのに、どうして別々に？"
+          "我们好不容易才见面，你就这么想一个人待着？",
+          "We finally get to see each other and you’d rather be alone?",
+          "せっかく会えたのに、そんなに一人になりたいの？"
         ],
         [
-          "{p}把原本准备好的话咽了回去。",
-          "{p} swallows the words they had prepared.",
-          "用意していた言葉を飲み込む。"
+          "{p}把书放回包里。你们接着往前走，可刚才还兴冲冲要去的几家店，谁也没再提。",
+          "{p} puts the book away. You keep walking, but neither of you mentions the shops you were excited to visit a minute ago.",
+          "{p}は本を鞄にしまった。二人でまた歩き出したけれど、さっきまで行きたいと話していた店のことは、どちらも口にしなかった。"
         ]
       ]
     ]
@@ -691,53 +691,53 @@ const V25_DAILY={
   },
   "15": {
     "title": [
-      "提前来的消息",
-      "A message in advance",
-      "早めの連絡"
+      "这次，消息先到了",
+      "A text before the wait",
+      "今日は先に届いた連絡"
     ],
     "body": [
-      "下午，你收到{p}的消息。原本约好晚些时候见面，但临时有件事需要处理，结束时间还不确定。“可能要晚一点才能见你，我先跟你说一声。等确定时间再联系，可以吗？”",
-      "In the afternoon, {p} texts. You had planned to meet later, but something unexpected needs attention and the timing is uncertain. “I might be late. I wanted to tell you now. Can I message again when I know the time?”",
-      "午後、{p}から連絡が来た。あとで会う約束だったが、急な用事で終わる時間が分からない。「少し遅くなりそう。先に伝えておくね。時間が分かったらまた連絡していい？」"
+      "下午，你正准备出门去见{p}，手机亮了。想起上次在咖啡馆等消息的那十分钟，你赶紧点开对话框。“临时有件事要处理，我可能会晚一点。还不知道要多久，等我忙完再跟你定时间，行吗？”",
+      "You’re about to head out to meet {p} when your phone lights up. Remembering those ten minutes at the café, you check right away. “Something came up and I might be late. I’m not sure how long I’ll be. Can we pick a time when I’m done?”",
+      "午後、{p}に会いに出かけようとしたところでスマホが光った。カフェで待ったあの十分間が頭をよぎり、すぐ画面を開いた。「急な用事で少し遅れそう。まだどれくらいかかるか分からないんだ。終わってから時間を決めてもいい？」"
     ],
     "choices": [
       [
         "repair",
         [
-          "谢谢你提前告诉我，我先安排自己的事。",
-          "Thanks for telling me. I'll make my own plans for now.",
-          "早めにありがとう。先に自分の用事をするね。"
+          "谢谢你提前跟我说一声。我先去忙自己的事，等你消息。",
+          "Thanks for letting me know. I’ll get a few things done in the meantime.",
+          "早めに教えてくれてありがとう。こっちも先に用事を済ませておくね。"
         ],
         [
-          "{p}发来一个点头的贴纸。",
-          "{p} sends a nodding sticker.",
-          "うなずくスタンプが届く。"
+          "你把手机放下。这次，你知道不用急着出门了。",
+          "You put your phone down. This time you know there’s no rush to leave.",
+          "スマホを置いた。今日は慌てて家を出なくて済みそうだ。"
         ]
       ],
       [
         "soft",
         [
-          "今天不急着见，改天也好。",
-          "No rush to meet today. Another day works.",
-          "今日は急がなくていい。また今度でも。"
+          "要是忙到太晚，我们就改天见吧。",
+          "If it gets late, we can always meet another day.",
+          "遅くなりそうなら、別の日でもいいよ。"
         ],
         [
-          "“那我晚点给你回消息。”",
-          "“I'll text you later.”",
-          "「あとで連絡するね」"
+          "“那先不让你等了。等我忙完，咱们再挑个时间。”你把钥匙挂回门边。",
+          "“I don’t want to keep you waiting. Let’s pick another day when I’m done.” You hang your keys back up by the door.",
+          "「じゃあ、今日は待たせたくないし、終わったらまた日を決めよう」玄関に鍵を戻した。"
         ]
       ],
       [
         "pressure",
         [
-          "又要改？你到底有没有认真安排？",
-          "Again? Did you even plan properly?",
-          "また変更？ちゃんと考えてるの？"
+          "怎么又要改？跟我见面的事，你到底有没有放在心上？",
+          "Changing plans again? Does seeing me even matter to you?",
+          "また予定変更？ 会う約束、ちゃんと大事にしてくれてる？"
         ],
         [
-          "对话框安静了一阵。",
-          "The chat goes quiet for a while.",
-          "しばらく返信が来ない。"
+          "对话框上方的输入提示亮了又灭。过了一会儿，{p}只回了三个字。“对不起。”",
+          "The typing dots appear, then disappear. After a while, all {p} sends is “I’m sorry.”",
+          "入力中の表示がついては消えた。しばらくして、{p}から一言だけ届いた。「ごめんね」"
         ]
       ]
     ]
@@ -850,9 +850,9 @@ const V25_DAILY={
   },
   "18": {
     "title": [
-      "小小的梦想",
-      "A small dream",
-      "小さな夢"
+      "写在笔记本里的愿望",
+      "A wish in the margins",
+      "ノートに書いた夢"
     ],
     "body": [
       "{p}拿出一张写满想法的纸。“有件事一直想试试。”",
@@ -1168,62 +1168,62 @@ const V25_DAILY={
   },
   "25": {
     "title": [
-      "没电的手机",
-      "A dead phone",
-      "充電切れ"
+      "最后一格电",
+      "One bar left",
+      "残りわずかのバッテリー"
     ],
     "body": [
-      "你的手机没电了，{p}递来移动电源。“猜到你可能忘记带。”",
-      "Your phone dies. {p} offers a power bank. “Thought you might forget.”",
-      "スマホの電池が切れ、充電器を差し出す。「忘れるかと思って」"
+      "走到半路，你想用手机查查回去的公交车，屏幕一闪，黑了。{p}拉开背包，递来一只充电宝。“刚才看你手机只剩一格电，就猜你一会儿得用这个。”",
+      "You go to check the bus schedule on the way home. Your screen flickers, then goes black. {p} unzips a backpack and offers you a power bank. “You were down to one bar earlier. I thought you might need this.”",
+      "帰りのバスを調べようとしたら、画面が一瞬光って消えた。{p}がリュックからモバイルバッテリーを取り出した。「さっき電池が残りわずかだったでしょ。そろそろ必要かなって」"
     ],
     "choices": [
       [
         "depend",
         [
-          "救命，借我一会儿。",
-          "You saved me. Can I borrow it?",
-          "助かった。少し借りてもいい？"
+          "来得正好！借我充几分钟。",
+          "Perfect timing! Can I borrow it for a few minutes?",
+          "助かった！ ちょっと借りてもいい？"
         ],
         [
-          "{p}把线插好：“下次还我就行。”",
-          "{p} plugs it in. “Return it next time.”",
-          "線をつなぐ。「次に返してね」"
+          "插上线，屏幕终于亮了。你们凑过去一看，下一班车正好还有十分钟。",
+          "You plug it in and the screen comes back to life. You lean in together to check. Ten minutes until the next bus.",
+          "ケーブルをつなぐと、ようやく電源が入った。二人で画面をのぞき込む。次のバスまであと十分だ。"
         ]
       ],
       [
         "esteem",
         [
-          "你准备得好周全。",
-          "You're well prepared.",
-          "準備がいいね。"
+          "连这个都注意到了？你可真细心。",
+          "You noticed? That’s so thoughtful.",
+          "気づいてたの？ よく見てくれてるね。"
         ],
         [
-          "{p}笑着晃了晃备用线。",
-          "{p} grins and waves a spare cable.",
-          "笑って予備の線を振る。"
+          "{p}笑着从包里又摸出一根线。“上次只带了充电宝，忘了带线。这回我可记住了。”",
+          "{p} laughs and fishes out a spare cable. “Last time I brought the charger but forgot the cable. Not today!”",
+          "{p}は笑いながら予備のケーブルも取り出した。「前はバッテリーだけ持ってきて、ケーブルを忘れちゃったんだ。今日は大丈夫！」"
         ]
       ],
       [
         "soft",
         [
-          "谢谢，不过今天不用手机也没关系。你先留着吧。",
-          "Thanks, but I can manage without my phone today. Keep it for now.",
-          "ありがとう。でも今日はスマホなしでも大丈夫。自分のために取っておいて。"
+          "谢谢，先留着吧。咱们去站牌那儿看一眼就好。",
+          "Thanks, but save it. We can check the timetable at the stop.",
+          "ありがとう。取っておいて。バス停で時刻表を見ればいいよ。"
         ],
         [
-          "{p}也把手机放进口袋。",
-          "{p} pockets their phone too.",
-          "スマホをしまう。"
+          "{p}收起充电宝，和你一起找站牌。走了几步，两个人才发现，车站就在背后。",
+          "{p} puts it away. A few steps later you both realize the bus stop was right behind you.",
+          "{p}がバッテリーをしまった。何歩か進んでから、二人はバス停がすぐ後ろにあったことに気づいた。"
         ]
       ]
     ]
   },
   "26": {
     "title": [
-      "一条没有发出的消息",
-      "An unsent message",
-      "送らなかったメッセージ"
+      "没来得及说的话",
+      "What we meant to say",
+      "言いそびれたこと"
     ],
     "body": [
       "你们坐在河边长椅上休息。{p}拿起手机，又放回口袋，像是有话想说。“最近有件事挺在意的，可我怕自己说得不好，让你误会。能听我慢慢讲吗？”",
@@ -1274,91 +1274,91 @@ const V25_DAILY={
   },
   "28": {
     "title": [
-      "明天就能看了",
-      "Tomorrow you can read it",
-      "明日読めるね"
+      "再等一天",
+      "One more day",
+      "あと一日"
     ],
     "body": [
-      "明天就是交往满一个月的日子。{p}把鱼灯从盒子里拿出来，确认纸面没有损坏：“里面那句话终于可以让你看了。明天想在哪儿见？”",
-      "Tomorrow marks a month together. {p} takes the lantern out of its box and checks the paper. “You can finally read the message inside tomorrow. Where should we meet?”",
-      "明日で付き合って一か月。{p}が箱から魚灯を取り出し、紙が破れていないか確認する。「明日なら中の言葉を見せられるね。どこで会う？」"
+      "明天就是约好读秘密的日子了。{p}打开盒子，摸了摸鱼灯上补过的地方，又把灯转了半圈，藏好那行字。“忍了这么久，总算能告诉你了。明天在哪儿见？”",
+      "Tomorrow you finally get to read the secret. {p} opens the box, runs a finger over the patch and turns the lantern to keep the writing out of sight. “I’ve been dying to tell you. Where shall we meet tomorrow?”",
+      "明日はいよいよ秘密を読む日だ。{p}は箱を開け、繕ったところを指でなぞると、文字が見えないように魚灯をくるりと回した。「ずっと言いたくて我慢してたんだ。明日、どこで会おうか？」"
     ],
     "choices": [
       [
         "date",
         [
-          "那明天回告白的长椅吧。",
-          "Then let's go back to the confession bench.",
-          "明日は告白したベンチへ行こう。"
+          "回河边那张长椅吧。上次是我先开口，明天轮到你了。",
+          "Back at our bench by the river? I went first last time. Tomorrow it’s your turn.",
+          "川沿いのあのベンチは？ 前は私から言ったから、明日はそっちの番ね。"
         ],
         [
-          "{p}在日历上标了时间。",
-          "{p} marks a time on the calendar.",
-          "カレンダーに時間を書く。"
+          "{p}一下笑了。“行，那我今晚得先练习一下。”",
+          "{p} laughs. “All right. I’d better rehearse tonight.”",
+          "{p}が吹き出した。「分かった。今夜のうちに練習しておかなきゃ」"
         ]
       ],
       [
         "repair",
         [
-          "明天想把这个月的话都说清楚。",
-          "Tomorrow I'd like to talk about this month.",
-          "明日はこの一か月のことを話したい。"
+          "找个能慢慢说话的地方吧。我也有些心里话想告诉你。",
+          "Somewhere we can take our time. I’ve got things to tell you, too.",
+          "ゆっくり話せる場所がいいな。私も伝えたいことがあるんだ。"
         ],
         [
-          "“好，我们留出时间。”",
-          "“Okay, let's make time.”",
-          "「うん、時間を取ろう」"
+          "{p}合上盒盖。“好，明天我也想听听你的想法。”",
+          "{p} closes the lid. “I’d like to hear what’s on your mind.”",
+          "{p}が箱のふたを閉じた。「うん、私も聞きたいな」"
         ]
       ],
       [
         "soft",
         [
-          "明天见面就好，不必准备什么。",
-          "Seeing you is enough. No need to prepare.",
-          "会えればいいよ。何も準備しなくていい。"
+          "不用特意准备，找个安静的地方坐坐就好。",
+          "No special plans. Somewhere quiet where we can sit together would be nice.",
+          "特別な準備はいらないよ。静かな場所で二人で座れたらいいな。"
         ],
         [
-          "{p}把鱼灯放回盒子。",
-          "{p} returns the lantern to its box.",
-          "魚灯を箱に戻す。"
+          "“那就带上它，咱俩轻轻松松地见个面。”{p}把鱼灯小心地放回盒里。",
+          "“Just the two of us and this little fish, then.” {p} gently puts the lantern back in its box.",
+          "「じゃあ、二人とこの子だけでのんびりしよう」{p}は魚灯をそっと箱に戻した。"
         ]
       ]
     ]
   },
   "29": {
     "title": [
-      "第三十个明天",
-      "The thirtieth tomorrow",
-      "三十回目の明日"
+      "明天，还一起走吗？",
+      "What about tomorrow?",
+      "明日も一緒に歩く？"
     ],
     "body": [
-      "河畔长椅，第一盏鱼灯静静亮着。你想起一个月前的告白。今天，你希望怎样继续自己的生活与这段关系？",
-      "The first lantern glows by the riverside bench. You remember your confession a month ago. What do you want for your life and this relationship now?",
-      "川辺のベンチで最初の魚灯が光る。一か月前の告白を思い出す。これから自分の生活と関係をどうしたい？"
+      "你们回到告白时的那张长椅，点亮鱼灯。光从补过的地方透出来，里面那行字隐约可见。拆开灯纸前，{p}递给你一支笔。“那天我写下了对以后的期待。现在轮到你了。往后的日子，你想怎么过？”",
+      "Back at the bench where you first confessed, you light the fish lantern. A line of writing shows faintly through the patched paper. Before you unfold it, {p} hands you a pen. “That day, I wrote down what I hoped for. Now it’s your turn. What do you want for us?”",
+      "告白したベンチに戻り、魚灯に明かりをともした。繕った紙に、うっすらと文字が浮かぶ。紙を開く前に、{p}がペンを差し出した。「あの日、これからどうしたいかを書いたんだ。今度はそっちの番。二人のこれから、どうしたい？」"
     ],
     "choices": [
       [
         "date",
         [
-          "我想继续恋爱，明天也见面。",
-          "I'd like to keep dating. See each other tomorrow.",
-          "恋人として続けたい。明日も会いたい。"
+          "我想继续和你在一起。明天也来这儿散步，好吗？",
+          "I want to keep seeing you. Another walk here tomorrow?",
+          "これからも付き合っていきたい。明日もここを一緒に歩かない？"
         ],
         [
-          "你把自己的想法写在纸上，等待对方的回答。",
-          "You write your wish and wait for their answer.",
-          "自分の希望を書き、相手の答えを待つ。"
+          "你在纸上画了张小小的长椅，把写好的邀请递给{p}。",
+          "You draw a tiny bench beside your invitation and pass the note to {p}.",
+          "手紙の隅に小さなベンチを描き、{p}に手渡した。"
         ]
       ],
       [
         "growth",
         [
-          "我想认真规划更长远的未来，但也想听你的意见。",
+          "我想和你谈谈更远的将来，也想听听你的打算。",
           "I'd like to plan a longer future, if you want that too.",
           "長い未来を考えたい。あなたの希望も聞きたい。"
         ],
         [
-          "你把空白的另一张纸留给恋人。",
+          "你把想说的话写在纸的一边，给{p}留了另一半。",
           "You leave a second blank slip for your partner.",
           "もう一枚の白紙を相手に残す。"
         ]
@@ -1366,14 +1366,14 @@ const V25_DAILY={
       [
         "soft",
         [
-          "我想慢一点，先给彼此一些时间。",
-          "I'd like to slow down and give us time.",
-          "少しゆっくり、時間を取りたい。"
+          "我还没想好以后。我们能不能慢一点，给彼此一些时间？",
+          "I’m still figuring out what I want. Could we slow down and give each other a little time?",
+          "まだ先のことは分からない。もう少しゆっくり、お互いに考える時間をとってもいい？"
         ],
         [
-          "你把纸折好，准备坦诚说出自己的需要。",
-          "You fold the paper, ready to say what you need.",
-          "紙を折り、自分の希望を伝える準備をする。"
+          "你写了几行，又划掉一句勉强许下的承诺。最后，你把这张纸递给{p}。",
+          "You cross out a promise you aren’t ready to make and hand the note to {p}.",
+          "まだ自信のない約束を一行消してから、{p}に紙を渡した。"
         ]
       ]
     ]

@@ -2,98 +2,98 @@
 const V25_EPISODES={
   "cold": [
     [
-      "我把粥放门口，需要什么再告诉我。",
-      "I'll leave some porridge at the door. Tell me if you need anything.",
-      "お粥を玄関に置くね。必要な物があれば教えて。"
+      "那我们改天。我把粥放你门口，放好了给你发消息。",
+      "Let’s reschedule. I’ll leave some porridge at your door and text when it’s there.",
+      "別の日にしよう。玄関にお粥を置いて、置いたら連絡するね。"
     ],
     [
-      "好好睡觉，改天再见。",
-      "Get some sleep. We'll meet another day.",
+      "好，今天先休息，等你舒服点我们再约。",
+      "Get some sleep. We’ll meet another day.",
       "ゆっくり寝て。また今度会おう。"
     ],
     [
-      "都约好了，你不能坚持一下吗？",
-      "We had plans. Can't you push through?",
+      "可是我好不容易才空出今天，你不能坚持一下吗？",
+      "We had plans. Can’t you push through?",
       "約束したんだから、少し我慢できない？"
     ],
     [
-      "“谢谢，我喝完就去睡。”",
-      "“Thanks. I'll sleep after eating.”",
-      "「ありがとう。食べたら寝るね」"
+      "“谢谢，我正愁没力气做饭。要是睡着了没回消息，你别担心。”",
+      "“Thanks. I was wondering how to manage lunch. If I fall asleep and don’t reply, don’t worry.”",
+      "「ありがとう。ごはんを作る元気もなくて困ってたんだ。寝ちゃって返事がなくても心配しないでね」"
     ],
     [
-      "“嗯，等好一点我联系你。”",
-      "“I'll text when I feel better.”",
-      "「元気になったら連絡するね」"
+      "“好。刚才还怕你白等，听你这么说我就放心了。”",
+      "“Okay. I was worried about letting you down. That’s a relief.”",
+      "「うん。待たせちゃったらどうしようって思ってた。そう言ってくれてほっとしたよ」"
     ],
     [
-      "“我真的不太舒服……”",
-      "“I really don't feel well…”",
-      "「本当に体調が悪いんだ……」"
+      "过了一会儿，{p}才回了消息。“我知道你很期待。可我连起床都费劲，今天真的去不了。”",
+      "A reply comes a little later. “I know you were looking forward to it, but I can barely get out of bed. I really can’t make it.”",
+      "しばらくして返事が届く。「楽しみにしてくれてたのは分かるよ。でも起き上がるのもつらいんだ。今日は行けそうにない」"
     ]
   ],
   "boss": [
     [
-      "今天那个人说了什么？想讲的话我听。",
-      "What did they say? I'm here if you want to talk.",
-      "何て言われたの？話したかったら聞くよ。"
+      "那几天你一直在改图，我记得。组会上发生了什么？我想听听。",
+      "I remember how hard you worked on that chart. Do you want to tell me what happened?",
+      "あの図、何日も直してたよね。ゼミでどんなことがあったか、よかったら聞かせて。"
     ],
     [
-      "先去吃点东西，工作等明天再想。",
-      "Get something to eat. Work can wait till tomorrow.",
-      "何か食べよう。仕事のことは明日考えよう。"
+      "先歇会儿吧。要不要去吃点东西，换换心情？",
+      "Want to get a bite and take your mind off it for a bit?",
+      "少し休もう。何か食べに行って、気分転換しない？"
     ],
     [
-      "你是不是没准备好？",
-      "Maybe you weren't prepared?",
+      "是不是你准备得还不够充分？",
+      "Maybe you weren’t prepared?",
       "準備が足りなかったんじゃない？"
     ],
     [
-      "“我想把事情从头说一下。”",
-      "“I'd like to tell you from the beginning.”",
-      "「最初から少し話したい」"
+      "“大家都转过来看我的时候，我脑子一下就空了。其实我知道那张图该怎么讲的。”",
+      "“When everyone turned to look at me, my mind went blank. I knew exactly how to explain that chart.”",
+      "「みんなが一斉にこっちを見たら、頭が真っ白になって。図の説明はちゃんと考えてあったのに」"
     ],
     [
-      "“也好，今天先不想了。”",
-      "“Good idea. I'll leave it for today.”",
-      "「そうだね。今日は考えるのをやめよう」"
+      "“好。早上光顾着练汇报，连早饭都忘了吃。”",
+      "“Yeah. I was so busy rehearsing I forgot breakfast.”",
+      "「うん。朝から発表の練習ばかりで、朝ごはんも忘れてたよ」"
     ],
     [
-      "{p}低头看了看手机，不再讲了。",
-      "{p} looks at the phone and stops talking.",
-      "スマホを見て、話をやめる。"
+      "聊天框里的输入提示亮了几次，最后只等来一句回复。“可能吧。”",
+      "The typing dots appear and disappear a few times. “Maybe.”",
+      "入力中の表示が何度か点いたり消えたりした後、ひと言だけ届いた。「そうかもね」"
     ]
   ],
   "parents": [
     [
-      "我坐你旁边就好，想说再说。",
-      "I'll sit beside you. Talk whenever you want.",
+      "我陪你坐一会儿吧。想说什么，我都听着。",
+      "I’ll sit beside you. Talk whenever you want.",
       "隣にいるね。話したくなったら話して。"
     ],
     [
-      "我先回去，晚点发条消息给你。",
-      "I'll head home first and text later.",
-      "先に帰るね。あとで連絡する。"
+      "那我先走一圈，给你留点时间。晚点给你发消息，好吗？",
+      "I’ll go for a walk and give you some time. Can I text you in a bit?",
+      "少し散歩してくるね。あとでメッセージを送ってもいい？"
     ],
     [
-      "家里的事有什么好烦的？",
+      "又不是你在吵架，有什么好烦的？",
       "Why worry about family stuff?",
       "家のことで何をそんなに悩むの？"
     ],
     [
-      "{p}往旁边挪出一小块位置。",
-      "{p} makes room beside them.",
-      "隣に少し場所を空ける。"
+      "{p}往旁边挪了挪，给你让出半级台阶。坐了一会儿，紧绷的肩膀慢慢松了下来。",
+      "{p} slides over to make room. You sit quietly together. After a while, their shoulders begin to relax.",
+      "{p}が隣を空けてくれた。しばらく黙って座っていると、こわばっていた肩の力が少しずつ抜けていった。"
     ],
     [
-      "“好，我想在这里再坐会儿。”",
-      "“Okay. I'll sit here a little longer.”",
-      "「うん、もう少し座ってる」"
+      "“好，我想自己静一静。等会儿我去找你。”",
+      "“Okay. I could use a little quiet. I’ll come find you in a while.”",
+      "「うん。少しひとりで落ち着きたい。あとでそっちに行くね」"
     ],
     [
-      "{p}把眼神移回地面。",
-      "{p} looks back at the ground.",
-      "視線を地面に戻す。"
+      "“嗯，你不用管了。”{p}低头盯着脚下的台阶，没再往下说。",
+      "“Right. Don’t worry about it.” {p} looks down at the steps and says nothing more.",
+      "「うん、もういいよ」{p}は足元の階段を見つめたまま、話をやめた。"
     ]
   ],
   "worktrip": [
@@ -104,7 +104,7 @@ const V25_EPISODES={
     ],
     [
       "那我今晚自己安排，明天见。",
-      "I'll make my own plans tonight. See you tomorrow.",
+      "I’ll make my own plans tonight. See you tomorrow.",
       "今夜は自分で予定を立てるね。また明日。"
     ],
     [
@@ -114,12 +114,12 @@ const V25_EPISODES={
     ],
     [
       "“收到！我上车了。”",
-      "“Got it! I'm on the train.”",
+      "“Got it! I’m on the train.”",
       "「了解！電車に乗ったよ」"
     ],
     [
       "“好啊，给你拍点车窗外的风景。”",
-      "“Okay, I'll send a view from the train.”",
+      "“Okay, I’ll send a view from the train.”",
       "「うん、車窓の写真を送るね」"
     ],
     [
@@ -130,77 +130,77 @@ const V25_EPISODES={
   ],
   "exam": [
     [
-      "我带杯热饮来，你按自己的进度学。",
-      "I'll bring a hot drink. Study at your own pace.",
-      "温かい飲み物を持っていくね。自分のペースで勉強して。"
+      "我去给你换杯热的。你想让我帮你抽背，还是先歇会儿？",
+      "I’ll get you something warm. Want me to quiz you, or would you rather take a break?",
+      "温かいのを買ってくるよ。問題を出そうか？ それとも、まずひと休みする？"
     ],
     [
-      "那我们今天就见一小会儿，之后你安心复习。",
-      "Let's keep our meeting short today so you can get back to studying.",
-      "じゃあ今日は少しだけ会って、そのあとは勉強に集中してね。"
+      "咱们就按说好的，出去透十分钟气，我再陪你走回来。",
+      "Let’s take those ten minutes outside. I’ll walk back with you.",
+      "予定どおり10分だけ外の空気を吸おう。帰りもここまで一緒に戻ろうよ。"
     ],
     [
-      "你复习得也太慢了。",
-      "You're studying far too slowly.",
+      "怎么才到这儿？你复习得也太慢了。",
+      "You’re studying far too slowly.",
       "勉強の進みが遅すぎるよ。"
     ],
     [
-      "“太好了，咖啡早就凉了。”",
-      "“Perfect. My coffee went cold ages ago.”",
-      "「よかった。コーヒーはもう冷めてた」"
+      "“那就帮我抽背这一页吧。你把答案遮住，我试着说一遍。”{p}把笔记推了过来。",
+      "“Could you quiz me on this page? Cover the answers and I’ll give it a go.” {p} slides the notes over.",
+      "「このページから問題を出してくれる？ 答えを隠して、言えるか試してみたい」{p}がノートを差し出した。"
     ],
     [
-      "“好，见一小会儿就行。考完再好好玩！”",
-      "“Great, a short break is enough. Let's do something fun after the exam!”",
-      "「うん、少し会えれば十分。試験が終わったらゆっくり遊ぼう！」"
+      "“行。我盯着这页看了半天，也没看进去。”{p}合上笔记，跟你走出了自习室。",
+      "“Okay. I’ve been staring at this page forever and nothing’s going in.” {p} closes the notebook and heads outside with you.",
+      "「うん。ずっと同じページを見てても頭に入らないしね」{p}はノートを閉じ、一緒に自習室を出た。"
     ],
     [
-      "{p}把笔记往自己身边拉了一点。",
-      "{p} pulls the notes closer.",
-      "ノートを少し手元に寄せる。"
+      "{p}把笔记拉回自己面前。“那我还是接着看吧。”",
+      "{p} pulls the notes back. “I’d better keep studying, then.”",
+      "{p}がノートを引き寄せる。「じゃあ、もう少し勉強しようかな」"
     ]
   ],
   "achievement": [
     [
-      "太好了！给我看看你最满意的部分。",
-      "Amazing! Show me your favorite part.",
-      "やったね！一番気に入ってる所を見せて。"
+      "太好了！海报最后改成什么样了？给我讲讲你最喜欢的地方吧。",
+      "That’s fantastic! Can I see the final poster? Tell me about your favorite part.",
+      "やったね！ 完成したポスター、見せて。いちばん気に入ってるのはどこ？"
     ],
     [
-      "今晚想吃什么？庆祝一下吧。",
-      "What shall we eat tonight? Let's celebrate.",
-      "今夜は何食べたい？お祝いしよう。"
+      "这可得庆祝一下！想吃什么，我请客。",
+      "We have to celebrate! What do you fancy? My treat.",
+      "お祝いしよう！ 何が食べたい？ ごちそうするよ。"
     ],
     [
-      "哦，这不是很正常吗？",
-      "Oh. Isn't that normal?",
-      "そう。それって普通じゃない？"
+      "哦，这个展不是挺容易入选的吗？",
+      "Oh. Isn’t that exhibition pretty easy to get into?",
+      "ああ、あの展示って割と簡単に入選できるんじゃない？"
     ],
     [
-      "{p}兴奋地讲了好几分钟，连手机都忘了放下。",
-      "{p} excitedly talks for minutes, forgetting to put the phone down.",
-      "スマホを置くのも忘れて、何分も楽しそうに話す。"
+      "{p}发来海报的原图。“看右下角！我把咱们常走的那座桥也画进去了。”",
+      "{p} sends the full poster. “Look in the bottom right! I drew the bridge we always walk across.”",
+      "{p}からポスターの画像が届いた。「右下、見て！ いつもふたりで渡る橋も描いたんだ」"
     ],
     [
-      "“那就吃一直想去的那家！”",
-      "“Let's go to that place I've been wanting to try!”",
-      "「じゃあ、ずっと行きたかったお店に！」"
+      "“那就去桥头那家面馆吧。等开展了，我再请你去看！”",
+      "“Let’s try the noodle shop by the bridge. And when the exhibition opens, I’m taking you!”",
+      "「じゃあ、橋のそばの麺屋さん！ 展示が始まったら、今度は私が案内するね」"
     ],
     [
-      "{p}的笑容淡了一点，把截图收回。",
-      "{p}'s smile fades a little; the screenshot is put away.",
-      "笑顔が少し薄れ、画像をしまう。"
+      "“是吗？我还挺紧张的。”你问起海报时，{p}只又发来那张名单的截图。",
+      "“Really? I was pretty nervous.” When you ask about the poster, {p} just sends the same screenshot again.",
+      "「そう？ けっこう緊張してたんだけどな」ポスターのことを聞くと、同じスクリーンショットがもう一度送られてきた。"
     ]
   ],
   "lost": [
     [
-      "先想想最后在哪儿用过钥匙，我帮你找。",
-      "Where did you last use the keys? I'll help look.",
-      "最後に鍵を使った場所は？一緒に探すね。"
+      "咱们倒着想。昨天开完门，外套放哪儿了？我也帮你找找。",
+      "Let’s work backward. Where did you put your jacket when you got in? I’ll help look.",
+      "昨日、鍵を開けたあと上着をどこに置いたっけ？ 一緒に探すよ。"
     ],
     [
-      "你慢慢找，我在楼下等。",
-      "Take your time. I'll wait downstairs.",
+      "你慢慢找，别着急。我在楼下等你。",
+      "Take your time. I’ll wait downstairs.",
       "ゆっくり探して。下で待ってるね。"
     ],
     [
@@ -209,190 +209,190 @@ const V25_EPISODES={
       "どうして鍵までなくすの？"
     ],
     [
-      "“啊！外套内袋还没找。”",
-      "“Ah! I haven't checked the inside pocket.”",
-      "「あ！上着の内ポケットを見てない」"
+      "“对了，昨天穿的是另一件！”屋里响起一阵翻找声。没多久，{p}就举着钥匙跑了下来。",
+      "“Wait, I wore a different jacket yesterday!” You hear rummaging, then {p} comes running down, keys in hand.",
+      "「そうだ、昨日は違う上着だった！」中でごそごそ音がして、すぐに{p}が鍵を手に駆け下りてきた。"
     ],
     [
-      "“找到再告诉你，别一直站着等。”",
-      "“I'll tell you when I find them. Don't stand waiting.”",
-      "「見つかったら連絡するから、ずっと立って待たないで」"
+      "“好。楼下有张长椅，你先坐会儿。我再看看昨天穿的衣服。”",
+      "“Thanks. There’s a bench downstairs. Have a seat while I check yesterday’s clothes.”",
+      "「うん。下のベンチに座っててね。昨日着てた服を探してみる」"
     ],
     [
-      "{p}把包又翻了一遍，没说话。",
-      "{p} searches the bag again without a word.",
-      "無言でもう一度鞄を探す。"
+      "{p}没接话，转身又把刚刚翻空的包检查了一遍。",
+      "Without a word, {p} turns back to check the empty bag again.",
+      "{p}は何も答えず、空にしたばかりの鞄の中をもう一度確かめた。"
     ]
   ],
   "friend": [
     [
-      "去见朋友吧，下次跟我讲讲近况。",
-      "Go see your friend. Tell me about it next time.",
-      "友達に会ってきて。今度近況を聞かせてね。"
+      "去吧，难得碰上。夜市又不会跑，咱们改天再逛。",
+      "Go catch up! The market isn’t going anywhere. We can go another night.",
+      "せっかくだから会ってきて。夜市は逃げないし、また今度行こうよ。"
     ],
     [
-      "那我们把额外的约会改天吧，我也有想做的事。",
-      "Let's save the extra outing for another day. I have things I'd like to do too.",
-      "じゃあ追加のデートは別の日にしよう。私もやりたいことがあるし。"
+      "白天照常见，晚上咱们各自安排吧。我也正好想去趟书店。",
+      "Let’s keep our daytime plans and do our own thing tonight. I’ve been meaning to visit the bookshop.",
+      "昼は予定どおり会って、夜はそれぞれ好きなことをしよう。ちょうど本屋にも行きたかったんだ。"
     ],
     [
-      "我和朋友之间，你选谁？",
-      "Choose between me and your friend.",
-      "私と友達、どっちを選ぶの？"
+      "你更想见老同学，还是更想跟我去夜市？",
+      "Who would you rather spend tonight with, your friend or me?",
+      "今夜、会いたいのは友達？ それとも私と夜市に行きたい？"
     ],
     [
-      "“好久不见了，我想听听对方最近过得怎么样。”",
-      "“It's been ages. I want to hear how they're doing.”",
-      "「久しぶりだから、最近どうしてるか聞きたい」"
+      "“谢谢！我一直想知道我们那支毕业短片后来剪完没有。今晚终于能问了。”",
+      "“Thanks! I’ve always wondered if they finished editing our graduation film. Now I can ask.”",
+      "「ありがとう！ 卒業のときに撮った短編、編集が終わったかずっと気になってたんだ。今夜やっと聞けるよ」"
     ],
     [
-      "{p}把新的约会时间发给你确认。",
-      "{p} sends a new date time for you to confirm.",
-      "別の日時を送って確認する。"
+      "“好。你上次想看的书要是到了，记得拍给我看看。”",
+      "“Okay. If that book you wanted is in, send me a photo.”",
+      "「うん。こないだ言ってた本が入ってたら、写真見せてね」"
     ],
     [
-      "“为什么一定要选一个呢？”",
-      "“Why must I choose?”",
-      "「どうしてどちらか選ばなきゃいけないの？」"
+      "“我两个都想去啊。夜市能换一天，可老同学明早就走了。”",
+      "“I’d love to do both. We could go to the market another night, but my friend leaves tomorrow morning.”",
+      "「どっちも行きたいよ。夜市は別の日にも行けるけど、友達は明日の朝には帰っちゃうんだ」"
     ]
   ],
   "sleep": [
     [
-      "今天别硬撑，能午睡就睡会儿。",
-      "Don't push yourself. Nap if you can.",
-      "無理しないで。昼寝できたらしてね。"
+      "肯定很难受吧。中午有空就眯一会儿，我醒着，帮你看时间。",
+      "That sounds rough. If you nap at lunch, I can wake you up on time.",
+      "それはつらいね。お昼に少し寝るなら、時間になったら起こすよ。"
     ],
     [
-      "今天就轻松一点吧，晚上各自早点休息。",
-      "Let's take it easy today and both get an early night.",
+      "那今天咱们别把时间排太满，晚上都早点休息吧。",
+      "Let’s take it easy today and both get an early night.",
       "今日は無理せず、夜はお互い早めに休もう。"
     ],
     [
-      "你昨晚怎么不好好睡？",
-      "Why didn't you sleep properly last night?",
+      "昨晚怎么又没好好睡觉？",
+      "Why didn’t you sleep properly last night?",
       "どうして昨日ちゃんと寝なかったの？"
     ],
     [
-      "“想睡又睡不着……今天先慢一点。”",
-      "“I wanted to sleep but couldn't. I'll slow down today.”",
-      "「眠りたいのに眠れなくて……今日はゆっくりする」"
+      "“那午休时能给我打个电话吗？刚才还怕一睡就错过下午的课。”",
+      "“Could you call me at the end of lunch? I was worried I’d sleep through my afternoon class.”",
+      "「じゃあ、お昼休みが終わる頃に電話してくれる？ 寝過ごして午後の授業に遅れそうで心配だったんだ」"
     ],
     [
-      "“好，今天慢慢来，晚上我早点睡。”",
-      "“Sounds good. I'll take it slow today and get to bed early.”",
+      "“好。今晚我就不熬夜了，咱们也早点说晚安。”",
+      "“Sounds good. I’ll take it slow today and get to bed early.”",
       "「うん、今日はゆっくり過ごして早めに寝るね」"
     ],
     [
-      "{p}只回了一个省略号。",
-      "{p} replies with an ellipsis.",
-      "三点リーダーだけ返ってくる。"
+      "“我也想睡啊。”过了好一会儿，{p}才又发来一句。“就是睡不着。”",
+      "“I wanted to sleep.” A long pause. “I just couldn’t.”",
+      "「寝たかったよ」しばらくして、もう一通届く。「でも眠れなかったんだ」"
     ]
   ],
   "family": [
     [
-      "先回去吧，需要改时间再告诉我。",
-      "Go home first. Tell me if plans need to change.",
-      "先に帰って。時間が変わるなら教えてね。"
+      "好，先回去帮忙。晚饭不急，要我顺路带点吃的吗？",
+      "Go help out. Dinner can wait. Want me to drop off something to eat?",
+      "手伝ってきて。夕食は急がなくていいし、何か買って届けようか？"
     ],
     [
-      "那我先吃饭，等你有空再聊。",
-      "I'll eat first. We can talk when you're free.",
+      "那我今晚先吃，等你忙完再聊。",
+      "I’ll eat first. We can talk when you’re free.",
       "先にご飯を食べるね。空いたら話そう。"
     ],
     [
-      "怎么每次家里一有事就改我们的计划？",
+      "怎么家里一有事，我们的计划就得改？",
       "Why does every family issue change our plans?",
       "家の用事があるたびに予定を変えるの？"
     ],
     [
-      "“好，我到了先看看情况。”",
-      "“Okay. I'll see what's going on when I arrive.”",
-      "「うん、着いたら様子を見るね」"
+      "“那就麻烦你帮我带两个饭团吧。还好你问了，我都忘了晚上得吃饭。”",
+      "“Could you bring me a couple of rice balls? Good thing you asked. I’d forgotten about dinner.”",
+      "「じゃあ、おにぎりを二つお願いしてもいい？ 聞いてくれて助かった。夕食のこと、頭から抜けてたよ」"
     ],
     [
-      "“好，你先吃，别等饿了。”",
-      "“Eat first. Don't get hungry waiting.”",
+      "“好，你别饿着。等家里收拾好了，我给你发消息。”",
+      "“Eat first. Don’t get hungry waiting.”",
       "「先に食べて。お腹を空かせて待たないで」"
     ],
     [
-      "{p}在电话那头沉默了几秒。",
-      "{p} is quiet on the phone for a few seconds.",
-      "電話の向こうで数秒黙る。"
+      "{p}把菜单翻回了第一页。“我也想和你吃饭。可家里还在漏水，我实在放心不下。”",
+      "{p} turns back to the first page of the menu. “I want to have dinner with you, too. But the water’s still leaking at home.”",
+      "{p}がメニューの最初のページに戻った。「一緒に食べたいよ。でもまだ水が漏れてると思うと、心配で」"
     ]
   ],
   "wallpaper": [
     [
-      "前几天换的。看到你就会想起我们一起度过的时光。你介意的话，我也可以换掉。",
-      "A few days ago. Seeing you reminds me of our time together. If you're uncomfortable with it, I can change it.",
-      "数日前だよ。見ると一緒に過ごした時間を思い出すんだ。気になるなら変えるよ。"
+      "前几天换的。每次看见你笑，就想起咱俩在河边吹风的那天。你要是介意，我就换掉。",
+      "A few days ago. That smile takes me back to our windy walk by the river. If you’d rather I didn’t use it, I’ll change it.",
+      "何日か前だよ。その笑顔を見ると、風の強い日に川辺を歩いたことを思い出すんだ。気になるなら替えるよ。"
     ],
     [
-      "哈哈，被你发现了！我很喜欢这张照片。",
-      "Haha, you caught me! I really like this photo.",
-      "あ、見つかった！ この写真が好きなんだ。"
+      "前几天。被你发现啦！你笑起来这么好看，我就选了这张。",
+      "A few days ago. You caught me! I love your smile in this one.",
+      "何日か前だよ。見つかっちゃった！ この笑顔が好きで選んだんだ。"
     ],
     [
-      "你也要把锁屏换成我的照片才行，不然就是没那么喜欢我。",
-      "You have to use my photo too, or you don't like me as much.",
+      "你也得换成我的照片吧？不然显得只有我这么喜欢你。",
+      "You have to use my photo too, or you don’t like me as much.",
       "そっちも私の写真にしてよ。じゃないと同じくらい好きじゃないってことだよ。"
     ],
     [
-      "{p}看着照片，轻轻笑了：“原来你会这样想起我啊。谢谢你也考虑我的感受。”",
-      "{p} looks at the photo and smiles softly. “So that's how you think of me. Thanks for caring how I feel, too.”",
-      "{p}は写真を見て微笑んだ。「そんなふうに思い出してくれるんだね。私の気持ちも考えてくれてありがとう」"
+      "{p}又凑近看了一眼。“我那天连眼睛都睁不开了。你喜欢就留着吧，下次也给我选张你的。”",
+      "{p} leans closer. “I could barely open my eyes that day. Keep it if you like it. Help me pick one of you sometime.”",
+      "{p}がもう一度のぞき込んだ。「あの日、目も開けられなかったね。気に入ってるならそのままでいいよ。今度はそっちの写真も一緒に選んで」"
     ],
     [
-      "{p}忍不住笑了：“这张啊？我还记得那天。下次再拍一张好看的吧。”",
-      "{p} laughs. “That one? I remember that day. Let's take another nice photo sometime.”",
-      "{p}は思わず笑った。「この写真？ あの日覚えてるよ。今度またいい写真を撮ろうね」"
+      "“你还真会挑，偏偏选了风最大的那一张！”{p}笑着伸手把照片放大了。",
+      "“Of course you picked the windiest moment!” {p} laughs and zooms in.",
+      "「よりによっていちばん風が強かったときの写真！」{p}は笑って写真を拡大した。"
     ],
     [
-      "{p}的笑容慢慢收了起来：“我很高兴你喜欢这张照片，但我想自己决定手机上放什么。”",
-      "{p}'s smile fades. “I'm glad you like the photo, but I'd like to choose what's on my own phone.”",
-      "{p}の笑顔が少し消えた。「この写真が好きなのはうれしいけど、自分のスマホは自分で決めたいな」"
+      "“你喜欢这张，我挺开心的。”{p}把手机递还给你。“但我想自己选锁屏。没换就代表我不喜欢你吗？”",
+      "“I’m glad you like the picture.” {p} hands the phone back. “But I’d like to choose my own lock screen. Why does that have to say how I feel about you?”",
+      "「この写真を気に入ってくれたのはうれしいよ」{p}がスマホを返す。「でも自分の画面は自分で決めたいな。替えなきゃ、好きって伝わらないの？」"
     ]
   ],
   "daycare": [
     [
-      "早呀！昨天过得怎么样？有没有什么有意思的事？",
-      "Morning! How was your day yesterday? Anything interesting happen?",
-      "おはよう！ 昨日はどうだった？ 何か面白いことあった？"
+      "早呀，正准备出门呢。昨晚没顾上问你，昨天过得怎么样？",
+      "Morning! Just heading out. I didn’t get to ask last night. How was your day?",
+      "おはよう、今から出るよ。夕べ聞けなかったけど、昨日はどんな一日だった？"
     ],
     [
-      "早呀！我昨天回家路上发现一家新面包店，下次带你去。",
-      "Morning! I found a new bakery on my way home yesterday. Let's go sometime.",
+      "早！对了，昨天回去的路上我发现一家新面包店，下次一起去吧。",
+      "Morning! I found a new bakery on my way home yesterday. Let’s go sometime.",
       "おはよう！ 昨日帰り道で新しいパン屋を見つけたよ。今度一緒に行こう。"
     ],
     [
-      "昨晚怎么都没跟我说你在做什么？以后记得告诉我。",
-      "Why didn't you tell me what you were doing last night? Make sure you tell me next time.",
+      "昨晚在忙什么，怎么也没说一声？下次记得告诉我。",
+      "Why didn’t you tell me what you were doing last night? Make sure you tell me next time.",
       "昨日の夜、何をしてたか全然教えてくれなかったね。次からちゃんと教えてよ。"
     ],
     [
-      "“昨天挺平常的。回家时看见一只猫在窗台晒太阳，拍了张照片。发给你看看。”",
-      "“Pretty ordinary. I saw a cat sunning itself on a windowsill on my way home and took a photo. I'll send it.”",
-      "「普通だったよ。帰り道で窓辺の猫が日向ぼっこしてたから写真撮った。送るね」"
+      "“忙了一天，回家路上倒是碰见个小家伙。”{p}发来一张照片，橘猫趴在窗边，脑袋枕在自己的爪子上。",
+      "“Busy, but look who I met on the way home.” A photo arrives. A ginger cat is asleep in a window, head on its paws.",
+      "「忙しかったけど、帰り道にこんな子に会ったよ」届いた写真には、窓辺で前足を枕に眠る茶トラが写っていた。"
     ],
     [
-      "“好呀！下次试试。昨天我回家路上还看见一只晒太阳的猫呢。”",
-      "“Sounds good! Let's try it. I saw a cat sunning itself on my way home yesterday, too.”",
-      "「いいね！ 今度行こう。昨日は帰り道で日向ぼっこしてる猫も見かけたよ」"
+      "“好呀！是不是窗边有只橘猫的那家？我昨天回去也路过了。”",
+      "“Yes! Is it the one with a ginger cat in the window? I walked past it yesterday, too.”",
+      "「いいね！ 窓辺に茶トラがいるお店？ 昨日、帰りにそこを通ったよ」"
     ],
     [
-      "“昨天只是有点忙……我不是每天都能把所有事情告诉你。”",
-      "“I was just a bit busy yesterday… I can't tell you everything every day.”",
-      "「昨日はちょっと忙しかっただけ……毎日全部話せるわけじゃないよ」"
+      "“昨天赶进度，一抬头就很晚了。我愿意跟你说说白天的事，可不想每天都得交代。”",
+      "“I looked up from my work and it was already late. I like telling you about my day, but I don’t want to have to report in.”",
+      "「作業が終わらなくて、気づいたら夜遅くて。一日のことを話すのは好きだけど、毎日報告する決まりにはしたくないな」"
     ]
   ],
   "jealousy": [
     [
-      "刚才那条消息让我有点不安。那位朋友是谁？你们是约了什么事吗？",
-      "That message made me a little uneasy. Who's that friend, and what were you planning to meet for?",
-      "さっきの通知が少し気になった。あの友達は誰？何か会う予定があるの？"
+      "我刚好看见那条消息了，心里有点不安。是谁发来的？你们昨天一起做什么了？",
+      "I saw the message pop up and it made me a little uneasy. Who was it? What did you do together yesterday?",
+      "通知が目に入って、少し不安になったんだ。誰から？ 昨日は一緒に何をしてたの？"
     ],
     [
-      "我现在有点乱，想先冷静一下。等会儿我们再聊那条消息，可以吗？",
-      "I'm a bit unsettled. I'd like a moment to calm down. Could we talk about the message later?",
+      "刚才那条消息让我有点乱。我想先缓一缓，等会儿再聊，可以吗？",
+      "I’m a bit unsettled. I’d like a moment to calm down. Could we talk about the message later?",
       "今ちょっと気持ちが乱れてる。少し落ち着いてから、あの通知について話してもいい？"
     ],
     [
@@ -401,34 +401,34 @@ const V25_EPISODES={
       "ほかに好きな人がいるの？ スマホを見せてよ。じゃないと信じられない。"
     ],
     [
-      "“那是昨天一起准备活动的朋友，发消息一向喜欢加爱心。我知道那句话看起来会让人误会。我们可以聊聊彼此觉得合适的交往边界。”",
-      "“That's a friend I was preparing an event with yesterday. They often use hearts in messages. I understand why it looked ambiguous. We can talk about what boundaries feel right to both of us.”",
-      "「昨日イベントの準備を一緒にした友達だよ。普段からハートを使う人なんだ。紛らわしく見えるのは分かる。お互いにどんな距離感なら納得できるか話そう」"
+      "“是一起筹备活动的同学。昨天大家走了，我们俩留下来对流程。那颗心我也没想到。”{p}把饮料往你这边推了推。“你最在意的是哪一句？”",
+      "“A classmate from the event team. We stayed behind to go over the schedule. The heart surprised me, too.” {p} slides your drink over. “Which part worried you most?”",
+      "「一緒にイベントを準備してる人だよ。昨日はふたりで残って進行を確認してたんだ。ハートには私も驚いたよ」{p}が飲み物を差し出す。「どの言葉がいちばん気になった？」"
     ],
     [
-      "“好，我们先喝点东西。等你准备好了，我愿意告诉你。” 晚些时候，你们重新聊起这件事。恋人解释那是一起准备活动的朋友，你们也谈了彼此能接受的交往边界。",
-      "“Okay, let's have our drinks first. I'll tell you when you're ready.” Later, you return to the conversation. Your partner explains that the message came from a friend preparing an event, and you discuss mutually acceptable boundaries.",
-      "「うん、まず飲み物を飲もう。気持ちが整ったら話すよ」その後、改めて話し合う。恋人はイベントの準備を一緒にした友達だと説明し、お互いに納得できる境界線についても話した。"
+      "“好，先喝点东西，我等你。”喝了几口，你主动问起昨天的事。原来{p}和同学留下来核对活动流程。你们又聊了一会儿，各自说了和朋友单独见面时会在意什么。",
+      "“Of course. Take your time.” A few sips later, you ask about yesterday. {p} stayed late with a classmate to check an event schedule. You talk about what matters to each of you when meeting friends one-on-one.",
+      "「うん。まず飲もう。待ってるね」少し飲んで、あなたから昨日のことを聞いた。{p}は同級生と残ってイベントの進行を確認していたそうだ。友達とふたりで会うとき、何が気になるかも話し合った。"
     ],
     [
-      "“我可以解释那条消息，但我不想被当作犯人审问。手机里还有朋友的隐私。” 对话暂时停住，误会没有解决。",
-      "“I can explain the message, but I don't want to be interrogated like I've done something wrong. My phone also contains my friends' private messages.” The conversation stops without resolving the misunderstanding.",
-      "「説明はできるけど、犯人みたいに問い詰められたくない。友達のプライバシーもあるから」会話は止まり、誤解は解けなかった。"
+      "“昨天的事我愿意说。可手机里还有朋友私下跟我说的话，我不能都给你看。”{p}收起手机。饮料端上来了，你们还没把误会说开。",
+      "“I’ll tell you about yesterday. But friends share things with me in confidence. I can’t show you everything.” {p} puts the phone away. The drinks arrive, and the misunderstanding hangs between you.",
+      "「昨日のことなら話すよ。でも友達から内緒で聞いた話もあるから、全部は見せられない」{p}はスマホをしまった。飲み物が届いても、誤解は解けないままだった。"
     ]
   ]
 };
 const V28_CARE_LOW=[
   [
-    "{p}隔了一会儿才回复：“你居然还记得问我昨天过得怎么样。其实没什么大事，就是忙完路过一家店，看到窗边有只猫。还拍了照片，想给你看看。”",
-    "After a moment, {p} replies: “You remembered to ask about yesterday. Nothing big happened, really. I passed a shop and saw a cat in the window. I took a photo; want to see?”",
-    "少しして{p}から返事が来た。「昨日のこと聞いてくれるんだ。大したことはないけど、帰り道のお店の窓に猫がいてね。写真撮ったから、見てみる？」"
+    "隔了片刻，{p}才回复。“我还以为这种小事你不会想听呢。昨天路过一家店，窗边有只橘猫在打瞌睡。我拍了张照片，想看吗？”",
+    "After a pause, {p} writes back. “I wasn’t sure you’d want to hear the little things. There was a sleepy ginger cat in a shop window yesterday. I got a photo. Want to see?”",
+    "しばらくして返事が届いた。「こんな小さな話、興味ないかと思ってた。昨日、お店の窓辺で茶トラがうとうとしててね。写真撮ったんだけど、見る？」"
   ],
   [
-    "“好呀，下次去。” {p}回了一个笑脸，没有再提起昨天的事。",
-    "“Sounds good, let's go sometime.” {p} sends a smile and doesn't mention yesterday.",
+    "“好啊，下次去。”{p}发来一个笑脸。昨晚的事，你们谁也没再提。",
+    "“Sounds good, let’s go sometime.” {p} sends a smile and doesn’t mention yesterday.",
     "「いいね、今度行こう」{p}は笑顔のスタンプを返し、昨日のことには触れなかった。"
   ]
 ];
 
 
-const V272_WORKTRIP=[["那你晚上路上注意安全，忙完有空再联系。","Travel safely this evening. Message me when you're free.","今夜は気をつけてね。用事が済んで余裕があったら連絡して。"],["好呀，那我晚上自己安排。白天见面时再聊。","Sure. I'll make my own plans tonight. We can catch up when we meet earlier.","うん、夜は自分の予定を入れるね。昼に会った時に話そう。"],["怎么又临时改？你就不能提前安排好吗？","Why change plans again? Can't you arrange things in advance?","また急に変更？もっと早く決められなかったの？"],["谢谢，白天我们还是可以见一会儿。晚饭就改天吧。","Thanks. We can still see each other during the day. Let's have dinner another time.","ありがとう。昼は少し会えるし、夕食はまた今度ね。"],["好，白天见！晚上不用等我。","Okay, see you during the day! Don't wait for me tonight.","うん、昼に会おう！夜は待たなくていいよ。"],["对不起，这次是刚收到的通知，我也没办法提前确定。","Sorry, I only just got the notice. I couldn't confirm it earlier either.","ごめん、今連絡が来たばかりで、前もって分からなかったんだ。"]];
+const V272_WORKTRIP=[["好啊，路上注意安全，忙完再联系。晚饭咱们改天吃。","Sure, dinner can wait. Travel safe and text when you’re free.","夕食は別の日でいいよ。気をつけてね。用事が済んだら連絡して。"],["那我晚上自己安排，白天还是老时间见吧。","Sure. I’ll make my own plans tonight. We can catch up when we meet earlier.","うん、夜は自分の予定を入れるね。昼に会った時に話そう。"],["怎么又临时改？你就不能提前安排好吗？","Why change plans again? Can’t you arrange things in advance?","また急に変更？もっと早く決められなかったの？"],["好，谢谢你。其实我刚才一直在犹豫，怕你听了会失望。","Thanks. I hesitated to tell you. I was worried you’d be disappointed.","ありがとう。がっかりさせそうで、さっきから言い出せなかったんだ。"],["好，白天见！那我晚上就不用赶着回来了。","Okay, see you during the day! Don’t wait for me tonight.","うん、昼に会おう！夜は待たなくていいよ。"],["我也是刚接到通知。要是早知道，我肯定早就跟你说了。","I only just found out. I’d have told you sooner if I’d known.","今、連絡が来たばかりなんだ。分かってたらもっと早く伝えたよ。"]];

@@ -47,7 +47,7 @@ travelTogether:["共同旅行","Travel together","一緒に旅行"],travelWhere:
 });
 Object.assign(W,{
 scoreYou:["你的心理状态","Your psychological state","あなたの心理状態"],
-scorePartner:["恋人的心理状态","Your partner's psychological state","恋人の心理状態"],
+scorePartner:["恋人的感受与依恋倾向","Your partner's psychological state","恋人の心理状態"],
 scoreShared:["关系满意度（共同指标）","Relationship satisfaction (shared score)","関係満足度（ふたりの共通指標）"],
 scoreBefore:["变化前","Before","変化前"],scoreAfter:["变化后","After","変化後"],scoreDelta:["本次变化","Change","今回の変化"],
 scoreNoChange:["没有变化","Unchanged","変化なし"],scoreLegacy:["旧版存档未记录恋人的一时安心感。","This older save does not track the partner’s felt security.","旧バージョンのセーブでは恋人の一時的な安心感を記録していません。"],
@@ -111,11 +111,121 @@ Object.assign(W,{
  exploreTown:["逛逛小镇","Explore the town","町を散歩する"],chooseDate:["安排约会或旅行","Choose a date or trip","デートや旅行を考える"],
  optionalBed:["正念时刻","Mindful moment","マインドフルネスのひととき"],
  openBed:["睡前时光","Before bed","眠る前のひととき"],
- flow26:["每天体验一段故事、作出回应。想继续相处时，可以逛小镇、约会或在睡前聊聊；也可以直接进入下一天。","Experience a story and choose a response each day. Explore, go on a date, or talk before bed if you wish; you can also go straight to the next day.","毎日一つの物語を体験し、返答を選びます。町の散歩、デート、寝る前の会話は自由です。そのまま翌日へ進むこともできます。"],
+ flow26:["每天读一段故事，选一句你想说的话。你们可以相约出门，在睡前聊一聊，也可以早点休息。","Experience a story and choose a response each day. Explore, go on a date, or talk before bed if you wish; you can also go straight to the next day.","毎日一つの物語を体験し、返答を選びます。町の散歩、デート、寝る前の会話は自由です。そのまま翌日へ進むこともできます。"],
  note26:["一时的安心感会随生活起伏；忧虑被弃和回避亲密的倾向通常随多次有意义的经历缓慢变化。所有数值都可随时查看。","Felt security fluctuates with daily life; attachment anxiety and avoidance usually change slowly through meaningful repeated experiences. You can view all scores at any time.","一時的な安心感は日々変動し、愛着不安と親密性回避は意味のある経験を重ねてゆっくり変化します。数値はいつでも確認できます。"]
 });
-const INTRO=[{"who":"narrator","chapter":"introPast","scene":"past","text":["你和{p}曾经是同学。那时候，你们常在下课后一起去图书馆，偶尔在回家的路上买杯奶茶。你记得对方爱喝什么，也记得那个人笑起来的样子。","You and {p} used to be classmates. After class, you often went to the library together, sometimes stopping for milk tea on the way home. You remember their favorite drink and the way they smile.","あなたと{p}はかつてのクラスメイト。授業のあとによく図書館へ行き、帰り道にミルクティーを買うこともあった。好きな飲み物も、笑った時の顔も覚えている。"]},{"who":"narrator","chapter":"introPast","scene":"past","text":["其实，你已经喜欢{p}很久了。后来各自有了新的生活，你们却始终保持联系。每次见面，你都想把那句藏在心里的话说出来，却又担心连朋友都做不成。","You've liked {p} for a long time. Even as your lives took different paths, you stayed in touch. Each time you met, you wanted to say how you felt, but worried you might lose the friendship.","実はずっと前から{p}が好きだった。それぞれの生活が始まっても連絡は続いた。会うたびに気持ちを伝えたかったけれど、友達でいられなくなるのが怖かった。"]},{"who":"narrator","chapter":"introConfession","scene":"sunset","text":["昨天傍晚，你们沿着河边散步。夕阳映在水面上。走到熟悉的长椅旁，你停下来，深吸一口气，终于决定不再把喜欢藏起来。","Yesterday evening, you walked together by the river. The setting sun reflected on the water. At a familiar bench, you stopped, took a deep breath, and decided not to hide your feelings anymore.","昨日の夕方、二人で川沿いを散歩した。夕日が水面に映る。見慣れたベンチのそばで立ち止まり、深呼吸して、もう気持ちを隠さないと決めた。"]},{"who":"player","chapter":"introConfession","scene":"sunset","text":["{p}，其实我喜欢你很久了。不只是朋友的那种喜欢。你愿意和我在一起吗？","{p}, I've liked you for a long time. More than as a friend. Would you like to be together?","{p}、実はずっと好きだったんだ。友達としてじゃなくて。付き合ってくれない？"]},{"who":"narrator","chapter":"introConfession","scene":"sunset","text":["{p}愣了一下，低头笑了笑。你紧张得连手都不知道该往哪里放，直到对方轻轻开口。","{p} pauses, then smiles shyly. You are so nervous that you hardly know what to do with your hands, until they finally speak.","{p}は一瞬驚いて、それから照れくさそうに笑った。手の置き場にも困るほど緊張していると、相手がそっと口を開いた。"]},{"who":"partner","chapter":"introTogether","scene":"warm","text":["……真的？其实，每次和你分开之后，我也会期待下一次见面。好啊，我们在一起吧。","…Really? Actually, every time we part, I look forward to seeing you again, too. Okay. Let's be together.","……本当に？ 実は会うたび、別れたあとも次に会うのを楽しみにしてた。うん、付き合おう。"]},{"who":"partner","chapter":"introTogether","scene":"warm","text":["{me}，从今天起，我们就是恋人了。以后可能会有不开心的时候，也会有很多很棒的回忆。希望我们能一直走下去。","{me}, from today on, we're a couple. There may be difficult days, and lots of wonderful memories too. I hope we can keep going together.","{me}、今日から恋人同士だね。うまくいかない日も、素敵な思い出もたくさんあると思う。これからも一緒に歩んでいけたらいいな。"]},{"who":"narrator","chapter":"introTogether","scene":"warm","text":["你们约好了今天的第一次正式约会。回到家，你躺在床上，想起刚才的对话，忍不住笑了起来。属于你们的第一个月，就要开始了。","You arrange your first official date for today. Back home, lying in bed, you can't help smiling at the conversation. Your first month together is about to begin.","今日、恋人として初めてのデートをする約束をした。家に帰り、ベッドの上でさっきの会話を思い出すと、自然と笑みがこぼれた。二人の最初の一か月が始まる。"]}];
-const coverPick=Math.floor(Math.random()*6);
+const INTRO=[
+ {
+  "who": "narrator",
+  "chapter": "introPast",
+  "scene": "past",
+  "text": [
+   "大学里，你和{p}上过同一门课。下课去图书馆，路上总要绕到奶茶店。后来，你们谁先到，谁就帮另一个人点好。",
+   "You and {p} took a class together at university. On the way to the library you’d stop for milk tea. Before long, whoever got there first ordered for both of you.",
+   "大学で同じ授業を取っていたあなたと{p}。図書館に行く前に、いつもミルクティーを買った。そのうち先に着いた方が二人分頼むようになった。"
+  ]
+ },
+ {
+  "who": "narrator",
+  "chapter": "introPast",
+  "scene": "past",
+  "text": [
+   "那门课早就结束了，你们却还常约着见面。有几次送{p}到路口，你都想多走一段，好让自己有时间说出那句话。",
+   "The class ended, but you kept meeting up. At the corner where you usually parted, you often wished for one more block to work up the courage to speak.",
+   "授業が終わっても、二人はよく会っていた。いつもの分かれ道に着くたび、もう少し歩けばあの一言が言えるのに、と思った。"
+  ]
+ },
+ {
+  "who": "narrator",
+  "chapter": "introConfession",
+  "scene": "sunset",
+  "text": [
+   "昨天傍晚，你们沿河散步。走到长椅旁，{p}问你今天怎么走得这么慢。你停下来，把手里的奶茶换到另一只手。",
+   "Yesterday evening you walked beside the river. By a bench, {p} asked why you were walking so slowly. You stopped and switched your drink to the other hand.",
+   "昨日の夕方、川辺のベンチの前で、どうして今日はそんなにゆっくり歩くの、と{p}に聞かれた。あなたは立ち止まり、ミルクティーを持ち替えた。"
+  ]
+ },
+ {
+  "who": "player",
+  "chapter": "introConfession",
+  "scene": "sunset",
+  "text": [
+   "因为我有句话，一直想跟你说。{p}，我喜欢你。你愿意和我在一起吗？",
+   "There’s something I’ve wanted to tell you. {p}, I like you. Could we go out, just the two of us, as a couple?",
+   "ずっと言いたいことがあって。{p}のことが好きなんだ。付き合ってくれる？"
+  ]
+ },
+ {
+  "who": "narrator",
+  "chapter": "introConfession",
+  "scene": "sunset",
+  "text": [
+   "{p}低下头，吸管在杯子里轻轻转了两圈。你正想再说点什么，就听见一声笑。",
+   "{p} looked down, turning the straw twice. Just as you were about to fill the silence, you heard a little laugh.",
+   "{p}がうつむいてストローをくるくる回した。何か言おうとしたそのとき、小さな笑い声がした。"
+  ]
+ },
+ {
+  "who": "partner",
+  "chapter": "introTogether",
+  "scene": "warm",
+  "text": [
+   "你知道吗？从教学楼到图书馆，走奶茶店那条路要多绕十分钟。",
+   "You know it takes ten minutes longer to get to the library if we go by the tea shop, right?",
+   "ねえ、図書館まであのお店を通ると、十分も遠回りだって知ってた？"
+  ]
+ },
+ {
+  "who": "partner",
+  "chapter": "introTogether",
+  "scene": "warm",
+  "text": [
+   "我也想和你多待一会儿。{me}，我也喜欢你。好啊，我们在一起吧。",
+   "I wanted those extra ten minutes too. I like you too, {me}. Yes, let’s make it official.",
+   "私も、もう少し一緒にいたかったんだ。{me}のこと、私も好きだよ。うん、付き合おう。"
+  ]
+ },
+ {
+  "who": "narrator",
+  "chapter": "introTogether",
+  "scene": "warm",
+  "text": [
+   "那天晚上，你们约好了第一次正式约会。回到家，你翻出以前的聊天记录，才发现，每次提议绕路的人，原来不止你一个。",
+   "That evening you made plans for your first date. At home, scrolling through old messages, you realized you hadn’t been the only one suggesting the long way around.",
+   "その夜、初デートの約束をした。家に帰って前のやり取りを読み返すと、遠回りを提案していたのは自分だけじゃなかった。"
+  ]
+ }
+];
+// Player-facing terms for the current story. These do not change saved scores.
+Object.assign(W,{
+ name:["你的名字","Your name","あなたの名前"],pname:["恋人的名字","Partner’s name","恋人の名前"],
+ stat0:["当下安全感","Felt security","今の安心感"],
+ stat1:["依恋焦虑","Attachment anxiety","愛着不安"],
+ stat2:["依恋回避","Attachment avoidance","愛着回避"],
+ q:["恋人起初的相处倾向","Your partner’s starting tendencies","恋人の最初の傾向"],
+ type0:["容易亲近，也愿意依靠对方","Comfortable with closeness and support","親しくなることも頼ることも自然にできる"],
+ type1:["想靠近，也容易担心被拒绝","Seeks closeness but worries about rejection","近づきたいけれど、拒まれないか不安"],
+ type2:["喜欢自己处理，较少向人求助","Usually handles things alone","一人で解決することが多い"],
+ type3:["担心被拒绝，也不太敢依赖别人","Worries about rejection and hesitates to rely on others","拒まれるのが心配で、人にも頼りにくい"],
+ profileHint:["这只决定故事从哪里开始。相处中会发生什么，还要看你们接下来的经历。","This sets a starting point. What happens next depends on your experiences together.","ここで決めるのは出発点だけ。ふたりの過ごし方で物語は変わります。"],
+ opening:["昨天，你们在河边说出了喜欢。今天，第一次约会要从一盏鱼灯开始。","Yesterday, you told each other how you felt. Today, your first date begins with a paper lantern.","昨日、川辺で気持ちを伝え合ったふたり。初デートは、魚の形の灯り作りから。"],
+ enter:["选择角色","Choose characters","ふたりを設定する"],
+ setup:["故事里的你们","The two of you","ふたりのこと"],
+ researchCredit:["故事取材于依恋研究。每次选择都会留下回忆。","Inspired by attachment research. Scores and endings are fictional.","愛着研究をもとにした物語です。数値と結末はゲーム上の設定です。"],
+ bookIntro:["从一件你们遇到的小事读起。每篇手记都会说明研究发现了什么、游戏怎样借用这个想法，以及哪些事不能靠分数判断。","Each note starts with a scene you may encounter, explains the research behind it and shows where the game takes creative liberties.","ふたりの出来事を手がかりに、研究で分かったことと、ゲームのために脚色した部分を紹介します。"],
+ bookExample:["故事里的一刻","In the story","物語のひとこま"],
+ bookFinding:["从研究看这段相处","What the research suggests","研究から読み解くと"],
+ bookCaution:["读到这里，别急着下结论","What we can’t conclude","解釈するときの注意点"],
+ mindful:["回忆与想象","Remembering and imagining","思い出と想像"],
+ optionalBed:["聊聊天、做练习或写手账","Talk, try an exercise or write","話す・思い描く・手帳を書く"],
+ recallShare:["一起回想被支持的时刻","Recall a time you felt supported","支えてもらった時を思い出す"],
+ imagineShare:["一起想象被支持的场景","Imagine a moment of support","支えてもらえる場面を想像する"],
+ reflectGain:["这次，{p}也试着回想或想象了被支持的情景。这样的练习可能让人暂时更安心，和长期的依恋倾向是两回事。","{p} tried the exercise too. It can briefly lift felt security. Lasting patterns take longer to change.","{p}も支えてもらう場面を思い描いた。一時的な安心感と、長く続く愛着の傾向は区別して考えよう。"],
+ reflectNoGain:["{p}今晚想休息。你自己的体验可以留给自己，不会直接改变对方的安全感。","{p} chose to sit this one out. Your own reflection doesn’t directly change how secure they feel.","今夜は{p}が参加を見送った。あなたの体験が相手の安心感を直接変えることはない。"],
+ closer:["这一刻，你们比刚才自在了一些。","You feel a little more at ease together.","さっきより、ふたりの空気が少し和らいだ。"],
+ quiet:["你们把这一刻留在了手账里。","You’ve saved this moment in your journal.","このひとときを手帳に残した。"],
+ developerCredit:["杨帆（Fan Yang）设计 · AI 辅助制作","Designed by Fan Yang with AI assistance","企画・設計　楊帆（Fan Yang）／AI 制作支援"],
+});
 const previous=["classic.html","story-v2.html","novel.html"];
 const archive=()=>'<div class="archives">'+previous.map((p,i)=>`<a href="${p}">${i?t("stage"):t("classic")} · v${i+1}</a>`).reverse().join("")+"</div>";
 const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
@@ -124,15 +234,16 @@ function names(){
   const defaults=[["小杨","小谭"],["Xiao Yang","Xiao Tan"],["楊ちゃん","譚ちゃん"]];
   return [c.name||defaults[l][0],c.pname||defaults[l][1]];
 }
-function txt(line,preserve=false){return esc((preserve?line[l]:Story15.copy(line[l],l,s?.cfg||{short15:true})).replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]))}
+function typography(value){return l===1?value.replace(/([A-Za-z])\x27(?=[a-z]|\s|$)/g,"$1’"):value}
+function txt(line,preserve=false){return esc(typography(preserve?line[l]:Story15.copy(line[l],l,s?.cfg||{short15:true})).replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]))}
 
 // Story-specific name substitution. Generic relationship labels and research remain unchanged.
 function storyRaw(line){
  let raw=Story15.copy(Array.isArray(line)?line[l]:String(line??""),l,s?.cfg||{short15:true});
- if(l===0)raw=raw.replace(/(?:成为|变成|作为|不再是|不是|是|继续做|继续当|做|当|还算|算是)恋人|恋人(?:关系|身份|角色|之间|的身份|的角色|们)|(?:你的|我的)?恋人/g,m=>["恋人","你的恋人","我的恋人"].includes(m)?"{p}":m);
+ if(l===0)raw=raw.replace(/(?:成为|变成|作为|不再是|不是|是|继续做|继续当|做|当|还算|算是)恋人|恋人(?:关系|身份|角色|之间|的身份|的角色|们|时|以来|后|之前|以后|了|吧|吗|啊|同士)|(?:你的|我的)?恋人/g,m=>["恋人","你的恋人","我的恋人"].includes(m)?"{p}":m);
  else if(l===1)raw=raw.replace(/\b(?:as|be|being|become|becoming|remain|remaining) (?:your|my) partner\b|\b(?:your|the) partner\b/gi,m=>/^(?:as|be|being|become|becoming|remain|remaining) /i.test(m)?m:"{p}");
  else raw=raw.replace(/恋人(?:として|にな|でなく|でいる|である|関係|同士|を続け|ができ)|恋人/g,m=>m==="恋人"?"{p}":m);
- return raw.replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]);
+ return typography(raw).replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]);
 }
 function storyTxt(line){return esc(storyRaw(line))}
 const storyT=k=>storyTxt(W[k]);
@@ -180,10 +291,9 @@ function credit(){
 }
 function faces(style){return [c.g,c.pg].map((n,i)=>portraitCanvas(style,n,i)).join("")}
 function cover(){
- if(setupStep===0)return '<section class="welcome"><p class="kicker">15 DAYS · 6 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
+ if(setupStep===0)return '<section class="welcome">'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
  const gender=(k,title,f,i)=>'<div class="row"><label><span>'+t(f)+'</span><input autocomplete="off" maxlength="14" data-name="'+f+'" value="'+esc(names()[i])+'"></label><div class="gender"><span>'+t(title)+'</span><div class="genders">'+["woman","man","other"].map((key,j)=>toggle(k+":"+j,icon(key)+t(key),Number(c[k])===j)).join("")+'</div></div></div>';
- if(false){const art=[0,1,2].map(i=>toggle("style:"+i,'<div class="art">'+faces(i)+'</div><span>'+t("art"+i)+'</span>',c.style===i,"style opt"+i)).join("");return '<div class="setup"><div class="tag">01 / 02</div><h2>'+t("look")+'</h2><div class="styles">'+art+'</div>'+button("roles",t("roleNext")+icon("next"),"primary")+'</div>'}
- return '<div class="setup"><div class="tag">01 / 01</div><h2>'+t("setup")+'</h2>'+gender("g","you","name",0)+gender("pg","partner","pname",1)+'<div class="mode-cards">'+toggle("mode:random",'<b>'+t("randomMode")+'</b><small>'+t("randomHint")+'</small>',relationshipMode==="random","mode-card")+toggle("mode:custom",'<b>'+t("customMode")+'</b><small>'+t("customHint")+'</small>',relationshipMode==="custom","mode-card")+'</div>'+(relationshipMode==="custom"?button("edit",t("edit"),"primary mode-edit"):"")+button("start",t("start")+icon("next"),"primary")+button("roleback",t("back"),"text-link")+'</div>'
+ return '<div class="setup"><h2>'+t("setup")+'</h2>'+gender("g","you","name",0)+gender("pg","partner","pname",1)+'<div class="mode-cards">'+toggle("mode:random",'<b>'+t("randomMode")+'</b><small>'+t("randomHint")+'</small>',relationshipMode==="random","mode-card")+toggle("mode:custom",'<b>'+t("customMode")+'</b><small>'+t("customHint")+'</small>',relationshipMode==="custom","mode-card")+'</div>'+(relationshipMode==="custom"?button("edit",t("edit"),"primary mode-edit"):"")+button("start",t("start")+icon("next"),"primary")+button("roleback",t("back"),"text-link")+'</div>'
 }
 function pageTitle(){
   return `<div class="logo"><span class="cover-kicker">${t("coverTag")}</span><h1>${t("title")}</h1><p class="cover-subtitle">${t("subtitle")}</p><div class="cover-rule" aria-hidden="true">♡</div><span class="cover-line">${t("coverLine")}</span></div>`;
@@ -228,12 +338,11 @@ function fishArt(){return '<svg viewBox="0 0 180 105" aria-hidden="true"><path d
 function left(){
   if(s&&intro>=0)return introStage();
   if(!s){
- const home=setupStep===0;
- if(home)return '<section class="stage title-stage scrapbook-cover">'+coverArt()+'<img class="home-landscape" src="assets/cover-scene.svg" alt="" onerror="this.hidden=true">'+weatherFx("","warm")+'<div class="home-veil"></div><div class="home-cast">'+portraitCanvas(1,Math.floor(coverPick/2),coverPick%2,"happy")+'</div><div class="home-title">'+pageTitle()+'</div><div class="home-books">'+button("book",'<span class="cover-book-art">✎</span><b>'+t("book")+'</b>',"cover-book research-book")+button("stamps",'<span class="cover-book-art">♡</span><b>'+t("stampBook")+'</b>',"cover-book stamp-book")+'</div></section>';
- const art=home&&l===0?'<img class="illustrated-cover" src="assets/cover-zh.webp?v=14" alt="'+esc(t("title"))+'" onload="this.parentElement.classList.add(\'illustration-loaded\');this.closest(\'main\').classList.add(\'illustrated-main\')" onerror="this.hidden=true">':home?'<img class="localized-landscape" src="assets/cover-scene.svg?v=14" alt="" onerror="this.hidden=true">':"";
- return '<section class="stage title-stage '+(home&&l!==0?"localized-cover":"")+'">'+coverArt()+art+weatherFx("","warm")+(setupStep===2?actorCards("warm"):pageTitle())+'</section>';
+ const scene=coverArt()+'<img class="home-landscape" src="assets/cover-scene.svg" alt="" onerror="this.hidden=true">'+weatherFx("","warm")+'<div class="home-veil"></div>';
+ const books=setupStep===0?'<div class="home-books">'+button("book",'<span class="cover-book-art">'+icon("book")+'</span><b>'+t("book")+'</b>',"cover-book research-book")+button("stamps",'<span class="cover-book-art">♡</span><b>'+t("stampBook")+'</b>',"cover-book stamp-book")+'</div>':"";
+ const sub=setupStep===0?'<p>'+t("subtitle")+'</p>':"";
+ return '<section class="stage title-stage scrapbook-cover quiet-cover">'+scene+'<div class="daylight-title"><h1>'+t("title")+'</h1>'+sub+'</div>'+books+'</section>';
  }
-
   if(s.phase===2&&!beat&&s.cfg.rules>=8)return endingStage();
   let d=beat?beat.day:s.day,idx=[6,7,6,0,0,6,5,4,0,7,2,3,4,0,1,3,6,3,4,1,2,5,2,6,5,3,4,3,0,1][d]??0;
   let event=EVENTS[s.cfg.days[d]],isNews=beat?beat.mode===3:s.phase===3;
@@ -261,29 +370,29 @@ function introStage(){
 }
 
 const GUIDE_PAGES=[
- {icon:"♡",title:["你们的第一个月","Your first month together","ふたりの最初の一か月"],lines:[
+ {icon:"♡",title:["从第一次约会开始","Your first date","ふたりの最初の一か月"],lines:[
   ["每天读一段故事，选择你想说的话或想做的事。","Read a story each day and choose what to say or do.","毎日、物語を読んで、言葉や行動を選びます。"],
   ["有空就约会、逛小镇；累了也可以直接休息，进入下一天。","Go on dates or explore town if you like. Or rest and move on to tomorrow.","デートや町の散歩は自由です。疲れたら休んで翌日へ。"]
  ],steps:[["日常剧情","Daily story","日々の物語"],["自由活动","Free time","自由時間"],["睡前时光","Before bed","眠る前"],["下一天","Next day","翌日"]]},
  {icon:"✧",title:["读懂恋人的四项指标","Understand your partner's four scores","恋人の4つの指標"],lead:["所有指标均为恋人的游戏数值（0–100）。","All scores describe your partner in the game (0–100).","すべて恋人のゲーム上の指標（0～100）です。"],metrics:true},
  {icon:"☀",title:["每一天都可能不一样","Every day can be different","毎日が少しずつ違う"],lines:[
-  ["每局有10则小镇消息和10次生活插曲，生活中的意外也会影响恋人的心情。","Each playthrough has 10 town news events and 10 life episodes. Unexpected events can affect your partner's feelings.","毎回、町のニュース10件と生活の出来事10回。思いがけないことも恋人の気持ちに影響します。"],
-  ["第7、14、21、28天是关系转折点，剧情会随此前的相处经历而变化。","Days 7, 14, 21 and 28 are turning points shaped by your experiences together.","7・14・21・28日目は関係の節目。これまでの経験で展開が変わります。"]
+  ["每局有10则小镇消息和10次生活插曲。渡船停航，约会可能就得改。恋人生病时，原定的见面也会取消。","Each playthrough has 10 town news events and 10 life episodes. Unexpected events can affect your partner's feelings.","毎回、町のニュース10件と生活の出来事10回。思いがけないことも恋人の気持ちに影響します。"],
+  ["第7、14、21、28天是关系转折点。恋人现在和此前的依恋焦虑、依恋回避和关系满意度，会影响那天谈起的话题。","Days 7, 14, 21 and 28 are turning points shaped by your experiences together.","7・14・21・28日目は関係の節目。これまでの経験で展開が変わります。"]
  ],note:["恋人也有自己的安排、喜好和情绪，拒绝邀约不一定代表不喜欢你。","Your partner has plans, preferences and feelings of their own. Declining an invitation need not mean rejection.","恋人にも予定や好み、気持ちがあります。誘いを断ることは、嫌いという意味とは限りません。"]},
  {icon:"☾",title:["安全感，慢慢建立","Security grows over time","安心感は少しずつ育つ"],lines:[
-  ["一时的安心感会起伏；有意义的互动可能使依恋倾向小幅变化，长期改变还需要累积经验。","Felt security fluctuates. Meaningful interactions may shift attachment tendencies slightly; lasting changes require accumulated experience.","一時的な安心感は変動します。意味のあるやり取りで愛着傾向が少し変わることがあり、長期的な変化には経験の積み重ねが必要です。"],
-  ["睡前可以写手账，也可邀请恋人回忆或想象安心的关系情境。恋人自愿参与时，可能短暂提升其安心感。","At night, journal or invite your partner to recall or imagine a secure relationship experience. Their voluntary participation may briefly boost felt security.","夜は手帳を書いたり、安心できる関係の記憶や未来を思い描くよう恋人を誘えます。本人が参加すると一時的な安心感が高まることがあります。"]
+  ["当下安全感每天都会起伏。游戏用依恋焦虑和依恋回避表示较稳定的倾向。一次互动可能让数值小幅变化，反复发生的事也会累积。","Felt security fluctuates. Meaningful interactions may shift attachment tendencies slightly; lasting changes require accumulated experience.","一時的な安心感は変動します。意味のあるやり取りで愛着傾向が少し変わることがあり、長期的な変化には経験の積み重ねが必要です。"],
+  ["睡前，你可以邀请恋人回想一次被支持的经历，或想象未来有人愿意倾听。对方愿意参与时，可能会暂时更安心。","At night, journal or invite your partner to recall or imagine a secure relationship experience. Their voluntary participation may briefly boost felt security.","夜は手帳を書いたり、安心できる関係の記憶や未来を思い描くよう恋人を誘えます。本人が参加すると一時的な安心感が高まることがあります。"]
  ],note:["不需要每天练习，也不用强迫对方参与。","There is no need to practice daily or pressure your partner to join.","毎日行う必要も、参加を強いる必要もありません。"]},
  {icon:"♡",title:["写下属于你们的结局","Write your own ending","ふたりらしい結末へ"],lines:[
-  ["30天后，你们将迎来六种结局之一，并获得5条根据本局选择生成的心理学建议。","After 30 days, discover one of six endings and five personalized psychology reflections.","30日後、6種類の結末の一つと、選択に応じた心理学の振り返り5件が表示されます。"],
-  ["没有唯一正确的选择。亲密与自主可以并存，分开也不一定意味着失败。","There is no single correct choice. Closeness and autonomy can coexist; parting is not necessarily failure.","唯一の正解はありません。親密さと自律は両立し、別れも必ずしも失敗ではありません。"]
- ],note:["本游戏基于依恋理论及相关研究创作。数值与30天内的变化属于虚构模拟，不是心理测验、诊断或现实关系预测。","Inspired by attachment theory and research. Scores and changes across 30 days are fictional simulations, not tests, diagnoses or real-life predictions.","愛着理論と関連研究に基づく創作です。数値と30日間の変化は架空のシミュレーションであり、心理検査・診断・現実の予測ではありません。"]}
+  ["第30天，读完鱼灯里的秘密，你会看到六种结局中的一种，还有五则根据这局经历写成的回顾。","After 30 days, discover one of six endings and five personalized psychology reflections.","30日後、6種類の結末の一つと、選択に応じた心理学の振り返り5件が表示されます。"],
+  ["最后的选择很重要。之前能不能兑现约定、怎样处理分歧，也会影响恋人对未来的信心。","There is no single correct choice. Closeness and autonomy can coexist; parting is not necessarily failure.","唯一の正解はありません。親密さと自律は両立し、別れも必ずしも失敗ではありません。"]
+ ],note:["游戏把长期变化压缩进故事，不能用来测量依恋类型或预测现实中的关系。","Inspired by attachment theory and research. Scores and changes across 30 days are fictional simulations, not tests, diagnoses or real-life predictions.","愛着理論と関連研究に基づく創作です。数値と30日間の変化は架空のシミュレーションであり、心理検査・診断・現実の予測ではありません。"]}
 ];
 const GUIDE_METRICS=[
- ["此刻有多安心、被理解和支持。","How safe, understood and supported they feel now.","今、どれほど安心し、理解され支えられていると感じるか。"],
- ["依恋焦虑：有多担心被拒绝或抛弃。","Attachment anxiety: fear of rejection or abandonment.","愛着不安：拒絶や見捨てられることへの不安。"],
- ["依恋回避：有多不自在于亲密或依赖他人。","Attachment avoidance: discomfort with intimacy or depending on others.","愛着回避：親密さや人に頼ることへの抵抗感。"],
- ["对当前恋爱关系有多满意。","How satisfied they are with the current relationship.","今の恋愛関係にどれほど満足しているか。"]
+ ["此刻能否感到被理解、有依靠。等不到消息时可能下降，听到解释后又会回升。","How safe and supported your partner feels right now. Waiting for a reply can shake that feeling.","今、理解され、頼れると感じられるか。返信を待つ間にも揺れ動きます。"],
+ ["有多容易担心自己不被重视、会被拒绝或抛下。例如，消息没回，就怕自己说错了话。","How readily a delayed reply can stir fears of rejection or abandonment.","返信がない時などに、拒まれたり見捨てられたりすることをどの程度心配するか。"],
+ ["有多容易在亲近或依赖别人时感到不自在。想一个人看书，本身说明不了回避程度。","Discomfort with closeness or relying on others. Wanting an afternoon alone is only a preference.","愛着回避：親密さや人に頼ることへの抵抗感。"],
+ ["对这段关系整体有多满意。今天心里有点慌，仍然可能喜欢两个人相处的日子。","How satisfied they are with the current relationship.","今の恋愛関係にどれほど満足しているか。"]
 ];
 const guideCount=()=>s?.cfg.rules>=11||!s?GUIDE_PAGES.length:1;
 const guideLast=()=>INTRO.length+guideCount()-1;
@@ -399,7 +508,7 @@ function eventPage(){
   const clue=Game.clue(s);if(clue&&s.cfg.rules<10)cues.push(t(clue));
   if(!ticker&&s.day===5&&s.cfg.rules<6)cues.push(t(s.load>=49?"hands":"company"));
   if(!ticker&&s.day===14&&s.cfg.rules<8)cues.push(txt(LAMPS[s.lamp][1]));
-  return '<div class="vn-event">'+(ticker?'<div class="tag">'+icon("news")+t("news")+'</div>':s.moments[s.day]?'<div class="tag">'+icon("heart")+t("turn")+'</div>':"")+'<h2>'+txt(scene.title)+'</h2>'+main+reveal((speech||"")+(cues.length?'<p class="story-tail">'+cues.join(" ")+'</p>':""),650)+reveal((!ticker&&s.cfg.rules>=10&&[13,14,28,29].includes(s.day)?Town25.fish(s.story.lamp,s.day===13||s.story.patched):"")+(task?s.cfg.rules>=10?Town25.lampEditor():ritual():"")+'<div class="choice-panel" '+(task?'hidden':'')+'><div class="tag">'+t("respond")+'</div><div class="answers">'+list+'</div></div>',speech?1550:950)+(ticker?'<small>'+t("fiction")+'</small>':"")+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
+  return '<div class="vn-event">'+(ticker?'<div class="tag">'+icon("news")+t("news")+'</div>':s.moments[s.day]?'<div class="tag">'+icon("heart")+t("turn")+'</div>':"")+'<h2>'+txt(scene.title)+'</h2>'+main+reveal((speech||"")+(cues.length?'<p class="story-tail">'+cues.join(" ")+'</p>':""),650)+reveal((!ticker&&s.cfg.rules>=10&&[13,14,28,29].includes(s.day)?Town25.fish(s.story.lamp,s.story.patched):"")+(task?s.cfg.rules>=10?Town25.lampEditor():ritual():"")+'<div class="choice-panel" '+(task?'hidden':'')+'><div class="tag">'+t("respond")+'</div><div class="answers">'+list+'</div></div>',speech?1550:950)+(ticker?'<small>'+t("fiction")+'</small>':"")+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
 }
 function outcome(d){
   const h=s.history[d];
@@ -407,7 +516,7 @@ function outcome(d){
 }
 function evening(){
   const d=s.day,last=d===29;
-  if(last&&s.cfg.rules>=10)return '<div class="night-view"><h2>'+Town25.tr("鱼灯里的秘密","The lantern’s secret","魚灯の秘密")+'</h2>'+Town25.fish(s.story.lamp,s.story.patched)+'<p>'+Town25.tr("一个月前写下的那句话，今天终于可以读了。","The words written a month ago are finally ready to be read.","一か月前に書いた言葉を、ようやく読める。")+'</p>'+button("act:finish",icon("heart")+Town25.tr("揭晓秘密与结局","Reveal the secret and ending","秘密と結末を読む"),"primary")+'</div>';
+  if(last&&s.cfg.rules>=10)return '<div class="night-view"><h2>'+Town25.tr("鱼灯里的秘密","The lantern’s secret","魚灯の秘密")+'</h2>'+Town25.fish(s.story.lamp,s.story.patched)+'<p>'+Town25.tr("你慢慢展开灯纸。第一次约会那天，藏在背面的到底是哪句话？","You unfold the note from your first date. What did your partner write?","初デートの日、魚灯にしまった言葉をようやく読める。")+'</p>'+button("act:finish",icon("heart")+Town25.tr("揭晓秘密与结局","Reveal the secret and ending","秘密と結末を読む"),"primary")+'</div>';
   if(s.cfg.rules>=11&&Game.sickDay(s))return '<div class="night-view"><h2>'+t("nightV25")+'</h2><p>'+storyTxt(["今天就让恋人好好休息吧，不再安排其他活动。","Let your partner rest tonight. No more plans today.","今日は恋人にゆっくり休んでもらおう。ほかの予定は入れない。"])+'</p><div class="v26-day-end">'+button("act:goodnight",t("goodnight"),"primary")+button("act:sleep",t("quickDay"),"pill")+'</div></div>';
   if(s.cfg.rules>=11)return '<div class="night-view"><h2>'+t("nightV25")+'</h2><div class="v26-day-end">'+button("act:goodnight",t("goodnight"),"primary")+button("act:sleep",t("quickDay"),"pill")+'<details class="v26-optional"><summary>'+t("optionalBed")+'</summary><div class="evening">'+["chat","recallShare","imagineShare","journal"].map(k=>button("act:"+k,t(k),"action")).join("")+'</div></details></div></div>';
   const nightActions=s.cfg.rules>=10?["chat","goodnight","recallShare","imagineShare","journal","sleep",...(s.due?["promise"]:[])]:s.cfg.rules>=7?["recallShare","imagineShare",...(s.due?["promise"]:[])]:Game.actions.filter(key=>!["recallShare","imagineShare"].includes(key));
@@ -458,7 +567,7 @@ function extraPage(){
 function extraBeat(b){
  if(s.cfg.rules>=10&&(b.record.town||Number.isInteger(b.record.initiative))){
   const place=Narrative25.places.find(p=>p[0]===b.record.town),i=b.record.initiative;
-  return '<div class="vn-response">'+(place?dialogue(t("narrator"),storyTxt(place[4]),"narration")+(b.record.joined?dialogue(esc(names()[1]),Town25.tr("刚好路过这里，陪你走一段吧。","I happened to be nearby. I’ll walk with you for a bit.","ちょうど近くにいたよ。少し一緒に歩こう。"),"spoken"):""):dialogue(esc(names()[1]),storyTxt(Narrative25.initiativeResponse(s,b)),"spoken"))+'<div class="afterglow"><p>'+Town25.tr("今天的小小片段，已经收进手账。","A little moment, saved in your journal.","今日の小さな思い出を手帳に残した。")+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div></div>';
+  return '<div class="vn-response">'+(place?dialogue(t("narrator"),storyTxt(place[4]),"narration")+(b.record.joined?dialogue(esc(names()[1]),Town25.tr("刚好路过这里，陪你走一段吧。","I happened to be nearby. I’ll walk with you for a bit.","ちょうど近くにいたよ。少し一緒に歩こう。"),"spoken"):""):storyPassages(storyRaw(Narrative25.initiativeResponse(s,b)),true))+'<div class="afterglow"><p>'+Town25.tr("今天的小小片段，已经收进手账。","A little moment, saved in your journal.","今日の小さな思い出を手帳に残した。")+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div></div>';
  }
  const r=s.dates?.[b.day],d=r&&r.i>=0?Game.dates[r.i]:null,e=b.mode===5?Game.episode(s):null;
  let player="",partner="",narration="",ds=[0,0,0,0];
@@ -481,6 +590,36 @@ function sharedReflectionPage(b){
  const plan=h.plan?dialogue(t("narrator"),t(h.plan),"narration"):"";
  return '<div class="vn-response"><h2>'+t("mindful")+'</h2>'+plan+dialogue(t("narrator"),storyT(kind+"Text"),"narration")+reveal(dialogue(esc(names()[0]),t(kind+"Invite"),"spoken"),650)+reveal(dialogue(esc(names()[1]),t(accepted?kind+"Reply":h.reflection?.reason==="tired"?"reflectTired":"reflectLater"),"spoken reaction"),1100)+reveal(dialogue(t("narrator"),storyT(accepted?"reflectAccepted":"reflectRespect"),"reaction"),1500)+reveal('<div class="afterglow"><p>'+storyT(accepted?"reflectGain":"reflectNoGain")+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div>',2100)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>';
 }
+function sceneNote(b){
+ if(!s?.cfg.short15||!b)return null;
+ const d=b.day,h=s.history[d];
+ if(b.mode===5)return ({wallpaper:10,daycare:11,jealousy:12,achievement:0,cold:8,exam:3,friend:3})[s.episodes[d]?.id]??8;
+ if(b.mode===3)return [6,6,7,6,7,7,5,5,7,7,5,5][s.cfg.days[d]];
+ if(b.mode===1)return b.action==="journal"?3:["recallShare","imagineShare"].includes(b.action)?4:null;
+ if(b.mode===0){
+  if(h?.narrativeScene?.body[0].includes("恋人飞快地看"))return 1;
+  return ({1:8,6:0,7:b.i===3?0:2,11:3,13:7,15:8,18:0,20:0,26:8,27:8})[d]??null;
+ }
+ return null;
+}
+function noteButton(i){
+ if(!Number.isInteger(i)||!RESEARCH[i])return "";
+ return button("book:"+i,icon("book")+txt(RESEARCH[i].title,true),"note-jump");
+}
+function responseText(b,tone){
+ if(!s.cfg.short15)return t(tone);
+ const pick=(zh,en,ja)=>txt([zh,en,ja],true),d=b.day;
+ if(b.mode===3)return pick("消息本身可能影响心情。你们怎么回应彼此，会另外影响相处的感受。","The news can affect how your partner feels. Your response matters too.","ニュースの影響と、ふたりのやり取りの影響が重なっています。");
+ if(b.mode!==0)return t(tone);
+ const key=s.history[d]?.narrativeScene?.choices[b.i]?.[0];
+ if(d===1&&key==="repair")return pick("你说清了希望收到怎样的消息。下次计划有变时，看看这个约定会怎样。","You’ve made a concrete request. Watch what happens the next time plans change.","お願いを具体的に伝えました。次に予定が変わった時を覚えておきましょう。");
+ if(d===7&&key!=="growth")return pick("搬材料和量尺寸是两件事。留意一下，{p}希望自己做哪一件，又想把哪一件交给你？","Moving bamboo and measuring it are two jobs. Which did {p} want to keep, and which did they ask you to take?","運ぶことと測ること。{p}が自分でやりたかったのはどちらで、頼みたかったのはどちらでしたか？");
+ if(d===11)return pick("想自己看会儿书和想晚上见你，可以同时是真的。","Wanting time to read and wanting to see you tonight can both be true.","一人で本を読みたい気持ちと、夜に会いたい気持ちは両立します。");
+ if(d===15&&s.story.choices[1]===0)return pick("这次，你出门前就收到了消息。等人时少了一点猜测，这就是上次约定带来的变化。","This time the message came before you left. The agreement took some uncertainty out of waiting.","今回は出かける前に連絡が届きました。あの日の約束で、待つ間にあれこれ想像せずに済みました。");
+ if(d===18&&key!=="soft")return pick("把还没做成的事告诉你，也需要勇气。你给了{p}一个继续试下去的理由。","It can take courage to share an unfinished plan. You gave {p} a reason to keep trying.","まだ途中の計画を話すには勇気がいります。あなたの言葉が{p}の次の一歩を支えました。");
+ if(d===29)return pick("最后的决定已经写下。接下来，打开第一次约会时藏好的那行字。","Your decision is made. Now read the line hidden on your first date.","気持ちが決まりました。初デートの日に隠した一言を読みましょう。");
+ return t(tone);
+}
 function beatPage(){
   if(s.cfg.rules>=10&&beat.mode===1&&Narrative25.nightMessages[beat.action]){
    const msg=Game.sickDay(s,beat.day)&&beat.action==="goodnight"?(s.episodes[beat.day].i===2?["“今天真的不太舒服，先睡了。晚安。”","“I really don’t feel well today. I’m going to sleep. Goodnight.”","「今日は本当に体調が悪いから、先に寝るね。おやすみ」"]:["“我先睡啦，谢谢你。晚安。”","“I’m going to sleep now. Thank you. Goodnight.”","「先に寝るね。ありがとう。おやすみ」"]):Narrative25.bedtime(s,beat.day,beat.action),privateNight=["journal","sleep"].includes(beat.action);
@@ -489,11 +628,11 @@ function beatPage(){
   if(beat.mode===1&&["recallShare","imagineShare"].includes(beat.action))return sharedReflectionPage(beat);
   if(beat.mode>=4)return extraBeat(beat);
   const b=beat,h=s.history[b.day];
-  const response=b.mode===0?outcome(b.day):b.mode===3?txt(EVENTS[s.cfg.days[b.day]].choices[b.i][2]):b.action==="finish"?t("endGlow"):past(h)||t("tomorrow");
-  const spoken=b.mode===0?storyTxt(Game.scene(s,b.day).choices[b.i][1]):b.mode===3?txt(EVENTS[s.cfg.days[b.day]].choices[b.i][1]):b.action==="finish"?t("light"):t(b.action);
+  const response=b.mode===0?outcome(b.day):b.mode===3?storyTxt(EVENTS[s.cfg.days[b.day]].choices[b.i][2]):b.action==="finish"?t("endGlow"):past(h)||t("tomorrow");
+  const spoken=b.mode===0?storyTxt(Game.scene(s,b.day).choices[b.i][1]):b.mode===3?storyTxt(EVENTS[s.cfg.days[b.day]].choices[b.i][1]):b.action==="finish"?t("light"):t(b.action);
   const ds=[...b.record.delta.partner.map(n=>n??0),b.record.delta.satisfaction];
   const tone=b.mode===1&&s.cfg.rules>=7&&["recall","imagine"].includes(b.action)&&ds.every(x=>x===0)?"privateReflection":ds[3]>0||ds[0]>0?"closer":ds[3]<0||ds[0]<0?"distance":"quiet";
-  return '<div class="vn-response"><h2>'+t(b.mode===1&&b.action!=="finish"?"mindful":"reply")+'</h2>'+dialogue(b.mode===1&&b.action!=="finish"?t("narrator"):esc(names()[0]),spoken,b.mode===1&&b.action!=="finish"?"narration":"spoken")+reveal((h?.reaction&&b.mode===0?dialogue(esc(names()[1]),t(h.reaction),"spoken defensive"):"")+(h?.sensitivity&&b.mode===0?dialogue(t("narrator"),t("sensitivity"),"narration"):"")+renderReaction(response,b),850)+reveal('<div class="afterglow"><div class="tag">'+t("after")+'</div><p>'+t(tone)+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+(b.mode===0?reason(b.day):"")+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div>',2100)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
+  return '<div class="vn-response"><h2>'+t(b.mode===1&&b.action!=="finish"?"mindful":"reply")+'</h2>'+dialogue(b.mode===1&&b.action!=="finish"?t("narrator"):esc(names()[0]),spoken,b.mode===1&&b.action!=="finish"?"narration":"spoken")+reveal((h?.reaction&&b.mode===0?dialogue(esc(names()[1]),t(h.reaction),"spoken defensive"):"")+(h?.sensitivity&&b.mode===0?dialogue(t("narrator"),t("sensitivity"),"narration"):"")+renderReaction(response,b),850)+reveal('<div class="afterglow"><div class="tag">'+t("after")+'</div><p>'+responseText(b,tone)+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+(b.mode===0?reason(b.day):"")+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div>',2100)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
 }
 function stopShow(){for(const timer of showTimers)clearTimeout(timer);showTimers=[]}
 function showAll(){stopShow();app.querySelectorAll("[data-reveal]").forEach(e=>{e.hidden=false;e.classList.add("shown")});app.querySelector(".cue-button")?.setAttribute("hidden","");focusSpeaker()}
@@ -531,7 +670,8 @@ function paginateStory(){
      Array.from(n.children).filter(x=>x!==details&&x!==done).forEach(x=>body.append(x));
      if(!body.textContent.trim()){const p=document.createElement("p");p.textContent=t("quiet");body.append(p)}
      body.querySelector(".tag")?.remove();const title=document.createElement("h3");title.className="result-title";title.textContent=t("resultHeading");body.prepend(title);
-     if(beat&&!immersive){const compact=document.createElement("div");compact.className="doodle-deltas";compact.innerHTML=resultCards(beat.record);body.append(compact);if(s.cfg.traits269&&beat.record.delta.partner.slice(1).some(n=>n!==0)){const note=document.createElement("p");note.className="trait-settle-note";note.textContent=beat.mode===1?storyRaw(["此前积累的关系经历，让恋人的依恋倾向发生了一点变化。","Accumulated relationship experiences have slightly shifted your partner’s attachment tendencies.","これまでの関係経験の積み重ねで、恋人の愛着傾向が少し変化しました。"]):storyRaw(["这次互动涉及自我价值或对彼此的信任，因此依恋倾向也有了小幅变化。","This interaction touched on self-worth or confidence in the relationship, so an attachment tendency shifted slightly.","今回のやり取りは自己価値や相手への信頼に関わり、愛着傾向も少し変化しました。"]);body.append(note)}}
+     if(beat&&!immersive){const compact=document.createElement("div");compact.className="doodle-deltas";compact.innerHTML=resultCards(beat.record);body.append(compact);if(s.cfg.traits269&&beat.record.delta.partner.slice(1).some(n=>n!==0)){const note=document.createElement("p");note.className="trait-settle-note";note.textContent=beat.mode===1?storyRaw(["此前积累的关系经历，让恋人的依恋倾向发生了一点变化。","Accumulated relationship experiences have slightly shifted your partner’s attachment tendencies.","これまでの関係経験の積み重ねで、恋人の愛着傾向が少し変化しました。"]):storyRaw(["游戏也会记录恋人对自己是否值得被爱、能否依靠你的感受。这些体验会让依恋倾向的数值小幅变化。","This interaction touched on self-worth or confidence in the relationship, so an attachment tendency shifted slightly.","今回のやり取りは自己価値や相手への信頼に関わり、愛着傾向も少し変化しました。"]);body.append(note)}}
+     if(!immersive&&beat)body.insertAdjacentHTML("beforeend",noteButton(sceneNote(beat)));
      const controls=document.createElement("div");controls.className="result-controls";
      if(details)controls.innerHTML=button("pageInfo",t("pageResults"),"text-link");
      if(done)controls.append(done);body.append(controls);
@@ -543,7 +683,11 @@ function paginateStory(){
    segments.push([n]);
  }
  Array.from(root.children).forEach(take);if(!segments.length)return;
- if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0&&!root.querySelector(".v25-lamp-editor")){const reading=[],results=[];for(const part of segments){if(part.some(n=>n.classList.contains("outcome-page")||n.classList.contains("score-page")))results.push(part);else reading.push(...part);}segments.length=0;if(reading.length)segments.push(reading);segments.push(...results);}}
+ if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0||beat||!root.querySelector(".v25-lamp-editor")){const reading=[],results=[];for(const part of segments){if(part.some(n=>n.classList.contains("outcome-page")||n.classList.contains("score-page")))results.push(part);else reading.push(...part);}segments.length=0;if(reading.length)segments.push(reading);segments.push(...results);}}
+ if(s.cfg.rules>=11&&s.day===0&&!beat&&root.querySelector(".v25-lamp-editor")){
+   const editor=segments.findIndex(group=>group.some(x=>x.matches(".v25-lamp-editor")));
+   if(editor>1)segments.splice(0,editor,segments.slice(0,editor).flat());
+ }
  const pages=segments.map((items,i)=>{const p=document.createElement("div");p.className="story-page";p.hidden=i!==0;for(const n of items)p.append(n);if(i===segments.length-1)for(const n of notes)p.append(n);return p});
  root.replaceChildren(...heading,...pages);
  const nav=document.createElement("div");nav.className="story-nav";
@@ -571,7 +715,16 @@ function startShow(){stopShow();paginateStory()}
 function endingFeedback(){
  if(s.cfg.rules<11||!s.psych26||typeof Psychology26.feedback!=="function")return "";
  const rows=Psychology26.feedback(s);
- return '<section class="v26-feedback" aria-label="'+esc(Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り"))+'"><h3>'+Town25.tr("一个月的恋爱回顾","Your month in review","一か月の恋愛の振り返り")+'</h3><p class="v26-feedback-note">'+Town25.tr("以下根据你本局的选择和互动生成，是依恋理论科普，不是人格测验或心理诊断。30天中的长期变化是压缩模拟，不代表现实中会以同样速度发生。","Based on your choices in this playthrough. Educational reflections, not a personality test or diagnosis. Long-term changes are compressed into 30 fictional days.","今回の選択に基づく愛着理論の解説です。性格検査や心理診断ではありません。長期的な変化を架空の30日間に圧縮しています。")+'</p>'+rows.map((r,i)=>'<article class="v26-feedback-item'+(r.head[0].startsWith("值得肯定")?' v27-strength':'')+'"><h4><span>'+String(i+1).padStart(2,"0")+'</span> '+txt(r.head)+'</h4><p>'+txt(r.body)+'</p><small>'+esc(r.ref)+'</small></article>').join("")+'</section>';
+ return '<section class="v26-feedback" aria-label="'+esc(Town25.tr("回看你们的故事","Your month in review","一か月の恋愛の振り返り"))+'"><h3>'+Town25.tr("回看你们的故事","Your month in review","一か月の恋愛の振り返り")+'</h3><p class="v26-feedback-note">'+Town25.tr("下面选了五个角度，陪你回看这段故事。游戏把长期变化压缩到短短几天里，不能据此判断你或现实中恋人的依恋类型。","Based on your choices in this playthrough. Educational reflections, not a personality test or diagnosis. Long-term changes are compressed into 30 fictional days.","今回の選択に基づく愛着理論の解説です。性格検査や心理診断ではありません。長期的な変化を架空の30日間に圧縮しています。")+'</p>'+rows.map((r,i)=>'<article class="v26-feedback-item'+(r.head[0].startsWith("值得肯定")?' v27-strength':'')+'"><h4><span>'+String(i+1).padStart(2,"0")+'</span> '+txt(r.head)+'</h4><p>'+txt(r.body)+'</p><small>'+esc(r.ref)+'</small></article>').join("")+'</section>';
+}
+function finaleMessage(index,desc){
+ const choice=s.story?.future;
+ if(!Story15.compact(s.cfg)||!s.cfg.finale270)return storyTxt(desc);
+ let extra="";
+ if(index===0&&choice===1)extra=storyTxt(["{p}在你的纸上写下了“以后”。“结婚这件事，我还想多花点时间。可我想和你继续走下去。”","{p} writes “someday” on the page. “I need more time to think about marriage. I do want to keep seeing you.”","{p}は紙に「いつか」と書いた。「結婚はもう少し考えたい。でも、これからも一緒にいたいよ」"]);
+ if(index===1&&choice!==3)extra=storyTxt(["{p}把纸还给你。“谢谢你跟我说这些。我想了很久，还是觉得我们该停在这里了。”","{p} hands the paper back. “Thank you for telling me. I’ve thought about it, and I think this is where we should part.”","{p}が紙を返した。「話してくれてありがとう。ずっと考えたんだけど、ここでお別れしたい」"]);
+ if(index===5&&choice===3)extra=storyTxt(["你已经决定结束这段关系。","You’ve decided to end the relationship.","あなたは別れを決めた。"]);
+ return (extra?extra+" ":"")+storyTxt(desc);
 }
 function game(){
   if(intro>=0)return introPanel();
@@ -580,7 +733,7 @@ function game(){
     const index=Game.ending(s),ends=s.cfg.finale270?Narrative25.sixEndings:s.cfg.rules>=10?Narrative25.endings:s.cfg.rules>=8?NEW_ENDINGS:ENDINGS,[name,desc]=ends[index],found=s.cfg.finale270?sixUnlocked:s.cfg.rules>=10?v25Unlocked:s.cfg.rules>=8?newUnlocked:unlocked;
     return `<div class="final"><div class="tag">${t("end")} · ${String(index+1).padStart(2,"0")}</div>
       <h2>${txt(name)}</h2>${icon("heart")}
-      <p class="prose">${storyTxt(desc)}</p>${s.cfg.rules>=10?Town25.fish(s.story.lamp,s.story.patched)+'<blockquote class="v25-secret">“'+txt(Narrative25.secret)+'”</blockquote>':""}
+      <p class="prose">${finaleMessage(index,desc)}</p>${s.cfg.rules>=10?Town25.fish(s.story.lamp,s.story.patched)+'<blockquote class="v25-secret">“'+txt(Narrative25.secret)+'”</blockquote>':""}
       ${s.cfg.finale270?button("replayFinale",Town25.tr("重看结局动画","Replay ending animation","結末の演出をもう一度"),"text-link"):""}${endingFeedback()}<p>${t("collected")} ${found.size} / ${ends.length}</p>
       <div class="marks">${ends.map((a,i)=>`<span class="${found.has(i)?"found":""}" title="${found.has(i)?txt(a[0]):"？？？"}">${found.has(i)?stampSymbols[i%stampSymbols.length]:"?"}</span>`).join("")}</div>
       ${button("stamps",icon("diary")+t("stampBook"),"text-link")}${button("diary",icon("diary")+t("curve"),"text-link")}
@@ -618,13 +771,8 @@ function diary(){
 function edit(){
  return heading(t("profile"))+'<p>'+t("profileHint")+'</p><div class="fields"><label>'+t("name")+'<input maxlength="14" autocomplete="off" id="name" value="'+esc(c.name)+'" placeholder="'+esc(names()[0])+'"></label><label>'+t("pname")+'<input maxlength="14" autocomplete="off" id="pname" value="'+esc(c.pname)+'" placeholder="'+esc(names()[1])+'"></label><label>'+t("q")+'<select id="q">'+[0,1,2,3].map(j=>'<option value="'+j+'" '+(j===c.q?"selected":"")+'>'+t("type"+j)+'</option>').join("")+'</select></label></div>'+ok()
 }
-function researchForVersion(r){
- const a={...r};
- for(const k of ["title","text","example","explain","caution"])if(a[k])a[k]=a[k].map((v,j)=>j===0?v.replaceAll("伴侣","恋人"):v);
- return a;
-}
 function researchBook(){
- return heading(t("book"))+'<p class="book-intro">'+t("researchCredit")+'</p><p><a href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p><p class="book-intro">'+t("bookIntro")+'</p>'+RESEARCH.map(researchForVersion).map((r,i)=>'<details class="research-article"><summary><span class="article-number">'+String(i+1).padStart(2,"0")+'</span><span>'+txt(r.title,true)+(/^Yang, F\./.test(r.ref)?'<small class="own-study">'+t("ownStudy")+'</small>':"")+'</span></summary><div class="article-body">'+(r.example?'<h3>'+t("bookExample")+'</h3><p>'+txt(r.example)+'</p>':"")+'<h3>'+t("bookFinding")+'</h3><p>'+txt(r.text,true)+'</p>'+(r.explain?'<p>'+txt(r.explain)+'</p>':"")+(r.caution?'<h3>'+t("bookCaution")+'</h3><p>'+txt(r.caution)+'</p>':"")+'<details class="paper-ref"><summary>'+t("bookSource")+'</summary><p class="ref" lang="en">'+r.ref+' <a href="https://doi.org/'+r.doi+'" target="_blank" rel="noopener noreferrer">DOI: '+r.doi+'</a></p></details></div></details>').join("")
+ return heading(t("book"))+'<p class="book-intro">'+t("researchCredit")+'</p><p><a href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p><p class="book-intro">'+t("bookIntro")+'</p>'+RESEARCH.map((r,i)=>'<details class="research-article"><summary><span class="article-number">'+String(i+1).padStart(2,"0")+'</span><span>'+txt(r.title,true)+(/^Yang, F\./.test(r.ref)?'<small class="own-study">'+t("ownStudy")+'</small>':"")+'</span></summary><div class="article-body">'+(r.example?'<h3>'+t("bookExample")+'</h3><p>'+txt(r.example,true)+'</p>':"")+'<h3>'+t("bookFinding")+'</h3><p>'+txt(r.text,true)+'</p>'+(r.explain?'<h3>'+Town25.tr('游戏里的对应情节','Back in the game','ゲームでの描き方')+'</h3><p>'+txt(r.explain,true)+'</p>':"")+(r.caution?'<h3>'+t("bookCaution")+'</h3><p>'+txt(r.caution,true)+'</p>':"")+'<details class="paper-ref"><summary>'+t("bookSource")+'</summary><p class="ref" lang="en">'+r.ref+' <a href="https://doi.org/'+r.doi+'" target="_blank" rel="noopener noreferrer">DOI: '+r.doi+'</a></p></details></div></details>').join("")
 }
 function modal(key,focus){
   let body;
@@ -644,6 +792,10 @@ function modal(key,focus){
   sheet.innerHTML=button("close",icon("close"),"round cross",`aria-label="${t("close")}"`)+body;
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
+  if(key==="book"&&focus!==undefined&&focus!==""){
+   const note=sheet.querySelectorAll("details.research-article")[Number(focus)];
+   if(note){note.open=true;note.querySelector("summary").focus({preventScroll:true});sheet.scrollTop+=note.getBoundingClientRect().top-sheet.getBoundingClientRect().top-56;}
+  }
   if(key==="edit")sheet.querySelector(focus==="1"?"#pname":"#name").focus();
 }
 const existing=get("endings",[]);

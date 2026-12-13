@@ -101,3 +101,57 @@ body.playing main.vn-main .paper .v25-town,body.playing main.vn-main .paper .v25
 
 /* V27.2: persistent context on all playable story phases. */
 .c27-context{margin:7px 0 12px;padding:9px 12px;border-left:3px solid #c78c9c;background:#f8eae5;border-radius:0 9px 9px 0;overflow-wrap:anywhere;flex-shrink:0}.c27-context-label{font-size:12px;letter-spacing:.03em;color:#98617a;font-weight:700;line-height:1.4}.c27-context p{font-size:13px;line-height:1.6;color:#6b5156;margin:5px 0 0}.c27-context+.vn-event h2,.c27-context+.night-view h2{margin-top:4px!important}@media(max-width:480px){.c27-context{padding:7px 9px;margin:5px 0 8px}.c27-context p{font-size:12px;line-height:1.5}}
+
+/* A daylight title illustration. Portraits enter with the prologue. */
+body.landing main .stage.quiet-cover{isolation:isolate;position:relative;overflow:hidden;background:#d0eff6;container-type:size}
+.quiet-cover .home-landscape,.quiet-cover .daylight-title{position:absolute;inset:0;overflow:hidden}
+.quiet-cover .home-landscape{width:100%;height:100%;object-fit:cover}
+.quiet-cover .home-veil{position:absolute;inset:0;pointer-events:none}
+.quiet-cover .daylight-title{display:flex;justify-content:center;align-items:center;padding:0 2% 12%;z-index:2}
+.quiet-cover h1{font:700 clamp(36px,14.2cqw,116px)/1.18 "STKaiti","KaiTi","Kaiti SC","Yu Mincho",serif;color:#9d3059;text-shadow:0 3px 1px #fff5e9,0 0 16px #fff5e9;letter-spacing:.02em;transform:rotate(-3deg);text-align:center;margin:0}
+html[lang=en] .quiet-cover h1{font-size:min(12cqw,96px);letter-spacing:-.04em;font-style:italic}
+html[lang=ja] .quiet-cover h1{font-size:min(11.3cqw,96px);letter-spacing:0}
+body.landing .welcome .lead{font-size:clamp(17px,1.55vw,23px);line-height:1.85;text-wrap:pretty}
+@media(max-width:800px){body.landing main .stage.quiet-cover{height:clamp(170px,32svh,330px);min-height:170px;display:block}body.landing .setup-main .stage.quiet-cover{height:clamp(108px,21svh,175px);min-height:108px}.quiet-cover .daylight-title{padding:0}.quiet-cover h1{font-size:min(14cqw,36cqh)}}
+
+body.landing .setup-main .stage.quiet-cover{aspect-ratio:auto}
+body.landing .setup-main .daylight-title{padding:0}
+@media(min-width:801px){body.landing .cover-main .daylight-title{padding:0 10% 18% 0}}
+
+/* Keep all title controls inside the same illustration at every width. */
+body.landing #app main.cover-main{grid-template:minmax(520px,calc(100svh - 143px))/minmax(0,1fr)!important;min-height:0!important}
+body.landing #app .cover-main .paper{grid-area:1/1!important;align-self:end!important;justify-self:end!important;width:min(32vw,390px)!important;min-width:250px;margin:0 8vw 8vh 0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;z-index:9}
+body.landing #app .cover-main .paper:before,body.landing #app .cover-main .paper:after,body.landing #app .cover-main .tape,body.landing #app .cover-main+footer .links button:not([data-go=archive]){display:none!important}
+body.landing #app .cover-main .paper .welcome{padding:0!important;background:none!important;text-align:center}
+body.landing #app .cover-main .paper .welcome button{font-weight:700;box-shadow:0 6px 18px #86355f55;border:2px solid #fff4eb;margin:10px auto 0!important}
+body.landing #app .cover-main .paper .welcome .primary{background:linear-gradient(100deg,#d45577,#b94d79);font-size:19px;min-height:54px}
+body.landing #app .cover-main .paper .welcome .continue{background:#fff8ecf5;color:#803354;min-height:46px}
+body.landing #app .cover-main .home-books{left:8%!important;right:auto!important;bottom:8vh!important;width:clamp(260px,25vw,390px);gap:20px}
+body.landing #app .cover-main .home-books .cover-book{min-width:110px;padding:12px 15px!important;gap:8px;border-left:6px double #bb7b8f!important;box-shadow:2px 5px 0 #ffeadb,3px 9px 9px #773b5960!important}
+body.landing #app .cover-main .home-books .cover-book b{font-size:15px}
+body.landing #app .cover-main .daylight-title{padding:0;flex-direction:column;inset:3% 0 40%}
+body.landing #app .cover-main .daylight-title p{font-size:clamp(16px,1.6vw,22px);font-weight:bold;letter-spacing:.11em;color:#7b3656;text-shadow:0 0 5px #fff9eb,0 0 10px #fff,0 0 15px white;margin:18px 0 0}
+body.landing #app .setup-main .daylight-title{right:48%}
+body.landing #app .setup-main .daylight-title h1{font-size:min(7vw,92px)}
+body.landing #app .cover-main+footer .links:empty{display:none}
+@media(max-width:850px){
+ body.landing #app main.cover-main{grid-template:minmax(515px,calc(100svh - 168px))/minmax(0,1fr)!important}
+ body.landing #app .cover-main .paper{align-self:end!important;justify-self:center!important;margin:0 0 30px!important;width:min(80vw,360px)!important}
+ body.landing #app .cover-main .daylight-title{inset:0 0 57%}
+ body.landing #app .cover-main .daylight-title p{margin-top:10px}
+ body.landing #app .cover-main .home-books{left:50%!important;transform:translateX(-50%);bottom:calc(19% + 78px)!important;justify-content:space-between;width:min(70vw,300px)}
+ body.landing #app .cover-main .home-books .cover-book{padding:8px 9px!important;min-width:min(31vw,110px)}
+ body.landing #app .cover-main .home-books .cover-book b{font-size:13px}
+ body.landing #app .setup-main .daylight-title{right:0}
+ body.landing #app .setup-main .daylight-title h1{font-size:min(12vw,60px)}
+}
+
+#app .outcome-page .note-jump{align-self:center;color:#7a364f;background:#fff1e8;border:1px solid #edb6b6;margin:12px auto 2px;display:flex;gap:.6em;align-items:center;line-height:1.55;padding:9px 14px;font-size:14px;max-width:100%;border-radius:12px;white-space:normal}
+.note-jump .ic{flex:none;width:18px}
+#sheet .research-article p{overflow-wrap:anywhere;text-wrap:pretty}
+@media(max-width:480px){body.playing #app header{gap:4px;padding-inline:6px}body.playing #app header .pill,body.playing #app header .lang button{white-space:nowrap;padding-inline:5px;font-size:12px}body.playing #app header [data-go=back] span{display:none}}
+
+#sheet:has(.research-article) .cross{position:sticky!important;float:right;top:0!important;right:0!important;width:36px;min-height:36px;z-index:5;background:#fffaf6!important;border-radius:50%;box-shadow:0 1px 8px #79365433!important}
+body.landing #app .cover-main .paper{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.landing #app .cover-main .paper .welcome .continue{border-radius:22px!important;width:100%;padding:8px 12px;justify-content:center;align-items:center;gap:8px;line-height:1.45}
+@media(max-width:360px){body.landing #app .cover-main .home-books{bottom:196px!important}}
