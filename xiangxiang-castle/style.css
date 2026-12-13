@@ -780,3 +780,21 @@ button.primary:hover,button.active:hover{background-color:#627c57}
   border: 0;
   box-shadow: none;
 }
+
+/* V4.47: actual rotating stock is the illustrated shop's interactive shelf. */
+#map.shop-scene .map-shop-shelf{position:absolute;left:6.5%;right:6.5%;top:14%;height:53%;z-index:6;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+#map.shop-scene .map-shop-products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px 6px;height:100%;min-height:0}
+#map.shop-scene button.map-shop-product{display:flex;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#fff9ea9c;border:1px solid transparent;border-radius:8px;padding:1px 2px;color:#735842;box-shadow:none;cursor:pointer;pointer-events:auto;overflow:hidden}
+#map.shop-scene button.map-shop-product:hover,#map.shop-scene button.map-shop-product:focus-visible{background:#fff8e8;border-color:#b28f65;outline:2px solid #86a57a;outline-offset:-2px}
+#map.shop-scene button.map-shop-product:disabled{cursor:default;opacity:1}
+#map.shop-scene .map-shop-art{display:block;flex:1 1 0;min-height:0;width:88%;max-width:100px}
+#map.shop-scene .map-shop-art svg{display:block;width:100%;height:100%;overflow:visible}
+#map.shop-scene .map-shop-product b{font-size:clamp(8px,1.2vw,12px);line-height:1.18;text-align:center;overflow-wrap:anywhere;flex-shrink:0}
+#map.shop-scene .map-shop-product small{font-size:clamp(8px,1.1vw,11px);line-height:1.15;color:#97672d;flex-shrink:0}
+#map.shop-scene .map-shop-hint{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:clamp(9px,1.2vw,12px);line-height:1.4;color:#6b5038;background:#fff3d8e8;border-radius:6px;padding:2px}
+#map.shop-scene .detail-resident{width:clamp(38px,9%,78px);z-index:5}
+.shop-item button.shop-preview-button{display:block;background:transparent;border:0;box-shadow:none;padding:0;margin:auto;width:min(95px,100%);height:75px}
+.shop-preview-button:hover,.shop-preview-button:focus-visible{outline:2px solid #a7bd90;outline-offset:2px}
+.product-detail .shop-art{width:120px;height:108px}
+.product-detail p{text-align:center;margin:6px 0}
+@media(max-width:560px){#map.shop-scene .map-shop-shelf{left:5%;right:5%;top:15%;height:51%}#map.shop-scene .map-shop-products{gap:3px}#map.shop-scene .map-shop-product b{font-size:9px}#map.shop-scene .map-shop-product small{font-size:9px}}
