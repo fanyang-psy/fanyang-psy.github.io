@@ -64,6 +64,7 @@ const Psychology26=(()=>{
   if(d===18&&s.stats[1]>=45)choices[0][2]=join(choices[0][2],L("“以前总想知道别人会不会失望。这次，我想先看看自己真正想做什么。”","“I used to worry about disappointing people. This time I want to find out what I actually want.”","「前は人をがっかりさせないか気になってた。今回は自分が本当にしたいことを考えたい」"));
   if(d===27&&s.story.unresolved.length===0&&s.story.promises>0&&s.story.recalls.length>0)body=join(body,L("“有变化就早点告诉彼此，这一点我们现在好像比以前做得好。”","“I think we've got better at telling each other when plans change.”","「予定が変わったら早めに伝えること、前よりできるようになった気がする」"));
   if(d===29&&!base.absent&&s.psych26.stability>=63)body=join(body,L("恋人把日历翻到下个月，留出一个尚未写上安排的周末。","Your partner turns the calendar to next month, leaving one weekend unplanned.","恋人は来月のカレンダーを開き、予定のない週末を残した。"));
+  if(d===29&&s.cfg.restDay263&&s.episodes[d]?.id==="cold"&&!base.absent){remote=true;body=L("恋人今天还在家休息。你把鱼灯和自己的想法拍成照片，准备通过消息一起读完那行秘密。","Your partner is resting at home. You photograph the lantern and your thoughts so you can read the secret together by message.","恋人は家で休んでいる。魚灯と自分の気持ちを写真に撮り、メッセージで秘密の言葉を一緒に読もうとする。");choices=choices.map(x=>[x[0],x[1],L("你把自己的想法发给恋人，等待回应。","You send your thoughts and wait for a reply.","自分の気持ちを送り、返事を待つ。")]);}
   return {...base,body,choices,remote};
  }
  function choose(s,i,sc){
