@@ -451,7 +451,7 @@ const scene=(s,d=s.day)=>{
     if(s.phase===phase&&s.day===day)return null;
     const current=snapshot(s),after=k===1&&s.day!==day&&s.nightSnapshot?s.nightSnapshot:current;
     const entry={day,mode:k,i,before,after,delta:changes(before,after),morning:s.day!==day?{before:after,after:current,delta:changes(after,current)}:null};
-    if(ctx){Narrative25.after(s,ctx,entry);if(s.cfg.rules>=11)Psychology26.observe(s,ctx,entry);}
+    if(ctx){if(s.cfg.rules>=11)ctx.repairedBefore=s.story.repaired.length;Narrative25.after(s,ctx,entry);if(s.cfg.rules>=11)Psychology26.observe(s,ctx,entry);}
     s.ledger.push(entry);s.nightSnapshot=null;return entry;
   }
   // Rebuild from an append-only list of decisions so saved JSON cannot inject markup.
