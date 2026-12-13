@@ -522,3 +522,5 @@ body #map.map:not(.memory-book),body.immersive #map.map:not(.memory-book){
  height:var(--scene-height)!important;min-height:var(--scene-min-height)!important;
  max-height:none!important;aspect-ratio:var(--scene-ratio)!important;
 }
+
+#save-status{display:block;font-size:10px;line-height:1.25;color:var(--green);margin-top:2px}#save-status[data-state="failed"]{color:#ac4237;font-weight:700}
