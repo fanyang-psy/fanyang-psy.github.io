@@ -39,7 +39,7 @@ function isFriend(c){return isXiaobai(c)||isXiaozhai(c)||isMoli(c)}
 function whiteTripAllowed(e){return e?.preset==='shanghai'||e?.preset==='nanxun'}
 function whiteAway(c){return (isXiaobai(c)&&c.location==='shanghai')||(isXiaozhai(c)&&c.location==='nagoya')||(isMoli(c)&&c.location==='moli-away')}
 function returnWhite(p){p.location='shanghai';p.citySpot='home';p.action='在上海生活';p.visitUntil=0;}
-function ensureXiaobai(){let p=S.characters.find(c=>c.specialRole==='xiaobai');if(!p){p=S.characters.find(c=>!isFamily(c)&&c.name==='猪小白');if(!p){let n=104;while(S.characters.some(c=>c.home===String(n)))n++;p=defaults('猪小白','whitepig','白领',20,85,String(n));p.personality='开朗、热情、细心';p.preference='旅行、美食、拍照、聊天';p.curiosity=85;p.order=58;S.characters.push(p)}p.specialRole='xiaobai';p.kind='whitepig';p.gender='女';p.family=false;p.home='上海';if(!p.remoteResident){p.remoteResident=true;let e=S.events.find(e=>e.id===p.event&&e.status==='active');if(e&&!whiteTripAllowed(e)){e.participants=(e.participants||[e.person]).filter(id=>id!==p.id);if(e.person===p.id)e.person=e.participants[0];if(!e.participants.length)e.status='cancelled';p.event=null}if(!p.event)returnWhite(p)}for(let q of S.characters.filter(isFamily)){p.relations[q.id]??=70;q.relations[p.id]??=70}}return p}
+function ensureXiaobai(){let p=S.characters.find(c=>c.specialRole==='xiaobai');if(!p){p=S.characters.find(c=>!isFamily(c)&&c.name==='猪小白');if(!p){let n=104;while(S.characters.some(c=>c.home===String(n)))n++;p=defaults('猪小白','whitepig','白领',60,85,String(n));p.personality='开朗、热情、细心';p.preference='旅行、美食、拍照、聊天';p.curiosity=85;p.order=58;S.characters.push(p)}p.specialRole='xiaobai';p.kind='whitepig';p.gender='女';p.family=false;p.home='上海';if(!p.remoteResident){p.remoteResident=true;let e=S.events.find(e=>e.id===p.event&&e.status==='active');if(e&&!whiteTripAllowed(e)){e.participants=(e.participants||[e.person]).filter(id=>id!==p.id);if(e.person===p.id)e.person=e.participants[0];if(!e.participants.length)e.status='cancelled';p.event=null}if(!p.event)returnWhite(p)}for(let q of S.characters.filter(isFamily)){p.relations[q.id]??=70;q.relations[p.id]??=70}}return p}
 ensureXiaobai();
 const ZHAI_INTERVAL=45*1440,ZHAI_VISIT=7*1440;
 function ensureXiaozhai(){
@@ -96,11 +96,11 @@ function remoteRoutine(p,h){
  let spot='home',action='在家休息';
  if(h>=23||h<7){p.energy=clamp(p.energy+7);action='在家睡觉'}
  else if(h<8){p.hunger=clamp(p.hunger+5);action='在家吃早餐'}
- else if(weekday&&(student||working)&&h>=9-commute&&h<9){spot='station';action='出门通勤'}
+ else if(weekday&&(student||working)&&h>=9-commute&&h<9){spot='station';action=isXiaobai(p)?'坐车去上班':'出门通勤'}
  else if(weekday&&(student||working)&&h>=9&&h<end){
   if(h>=12&&h<13){spot='cafe';action='午休、吃午饭';p.hunger=clamp(p.hunger+6);p.energy=clamp(p.energy+1)}
   else{spot=city==='上海'?'office':'school';action=student?'上课学习':'认真工作';p.skill=clamp(p.skill+.15);if(working&&S.minute%60===0)p.coins+=2}
- }else if(weekday&&(student||working)&&h>=end&&h<end+commute){spot='station';action='搭车回家'}
+ }else if(weekday&&(student||working)&&h>=end&&h<end+commute){spot='station';action=isXiaobai(p)?'下班坐车回家':'搭车回家'}
  else if(p.hunger<45||h>=18&&h<19){spot='cafe';action='吃一顿好吃的';p.hunger=clamp(p.hunger+8)}
  else if(p.energy<35||h>=21){action=student?'在家复习、休息':'在家放松';p.energy=clamp(p.energy+4)}
  else{
@@ -200,7 +200,7 @@ function zhaiCatTick(){
  let index=Math.floor(Math.random()*zhaiCatScenes().length);s.active={index,pig:p.id,cat:c.id,until:S.minute+40};relation(p,c,-3);p.mood=clamp(p.mood-6);c.mood=clamp(c.mood-2);log(zhaiCatScenes()[index][0],'conflict')
 }
 function applyCharacterProfiles(){
- ensurePengpeng();ensureSalt();setupZhaiCat();
+ ensurePengpeng();ensureSalt();setupZhaiCat();let whiteCommuter=ensureXiaobai();if(whiteCommuter.commuteProfileVersion!==1){whiteCommuter.commute=60;whiteCommuter.commuteProfileVersion=1}
  assignCampuses();
  if(S.profileVersion>=2)return;
  let moli=ensureMoli();moli.job='学生';moli.personality='体贴';
