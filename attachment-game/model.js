@@ -299,7 +299,16 @@ const scene=(s,d=s.day)=>{
     s.stats[0]=clamp(prev[0]+(positive?4:-e[10]*.22*threatGain(prev[1]))+[4,2,-3][i]);
     s.stats[3]=clamp(prev[3]+[2,1,-3][i]);
     if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(positive?5:-e[10]*.33*threatGain(s.partner[0]))+[6,3,-5][i]);
-    if(s.cfg.rules>=11){if(i===0&&positive)partnerPractice(s,s.cfg.traits269?2:1,0);if(s.cfg.traits269&&i===0&&["cold","parents","lost"].includes(e[0]))partnerPractice(s,0,1);}
+    if(s.cfg.rules>=11){
+      if(i===0&&positive)partnerPractice(s,s.cfg.traits269?2:1,0);
+      if(s.cfg.traits269&&i===0&&["cold","parents","lost"].includes(e[0]))partnerPractice(s,0,1);
+      if(Psychology26.dynamicTraits(s)){
+        if(i===0&&["boss","exam"].includes(e[0]))partnerPractice(s,1,0);
+        if(i===0&&["cold","parents","lost","family"].includes(e[0]))partnerPractice(s,0,1);
+        if(i<2&&e[0]==="friend")partnerPractice(s,0,1);
+        if(i<2&&e[0]==="worktrip")partnerPractice(s,0,1);
+      }
+    }
     else if(i===0)partnerPractice(s,positive||["boss","exam"].includes(e[0])?2:0,positive?0:1);
     if(i===2)partnerPractice(s,-1,-1);
     s.episodes[s.day]={id:e[0],i,delta:diff(s.stats,prev)};if(s.cfg.rules>=11&&restDay&&e[0]==="cold")s.episodes[s.day].restDay=true;s.phase=0;
@@ -358,6 +367,11 @@ const scene=(s,d=s.day)=>{
       const satisfaction=i===2?-3:i===1&&boundary?2:1;
       s.stats[0]=clamp(prev[0]+security);s.stats[3]=clamp(prev[3]+satisfaction);
       if(i===2)partnerPractice(s,-1,-1);
+      else if(Psychology26.dynamicTraits(s)){
+        if(i===0&&r.twist&&[3,7,18].includes(r.i))partnerPractice(s,1,0);
+        if(i===1&&boundary)partnerPractice(s,0,1);
+        if(i===0&&r.twist&&[0,2,4,12,13].includes(r.i))partnerPractice(s,0,1);
+      }
       s.load=clamp(s.load+[0,-2,4][i]);
     }else if(s.cfg.rules>=9){
       const failure=r.twist&&[3,7,18].includes(r.i),boundary=!r.twist&&["space","tired","ill"].includes(r.reason)||r.twist&&[19,20,21,22].includes(r.i);
