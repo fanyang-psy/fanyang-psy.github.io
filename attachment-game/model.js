@@ -276,20 +276,41 @@ const scene=(s,d=s.day)=>{
     const prob=Math.max(.12,Math.min(.94,.72+.05*(u-2)+.035*(a-2)+(solo(s)?0:.035*(me-2))+(prev[3]-50)*.004-.065*(v-2)*closeness/2+.025*(v-2)*autonomy-.004*(fatigue-25)-cost*.007-.06*repeat));
     const accepted=roll(s,i+20)<prob,twist=accepted&&roll(s,i+90)<.23+.045*Math.max(a,v)+.04*(4-u);
     let reason=accepted?"yes":fatigue>55?"busy":v>=3&&closeness>=2?"space":a>=3?"worry":"other";
+    if(!accepted&&s.cfg.rules>=9){
+      const ep=s.episodes[s.day]?.id,travel=i>=4&&i<=6||i>=8&&i<18;
+      const weights=[["tired",2+Math.max(0,fatigue-20)*.13],["busy",2+Math.max(0,s.load-35)*.07],["other",2],["space",1+v*closeness*.7],["worry",.4+a*.65]];
+      if(travel)weights.push(["budget",5]);
+      if([0,1,2,3,7,18,19,20].includes(i))weights.push(["preference",3]);
+      if(ep==="cold")weights.push(["ill",14]);if(ep==="exam"||ep==="worktrip"||ep==="boss")weights.push(["busy",7]);
+      if(i===22||i===20)weights.push(["tired",5]);
+      let pick=roll(s,500+i)*weights.reduce((n,x)=>n+x[1],0);
+      for(const [k,w] of weights){pick-=w;if(pick<0){reason=k;break}}
+    }
     let sec=accepted?2+u*.55:solo(s)?0:-2*threatGain(prev[1]),sat=accepted?Math.max(1,4-repeat*2+(u-2)*.5):0;
     if(!solo(s)&&!accepted&&tier(prev[1])>=3)sat=-1;if(twist){sat-=1;if(solo(s))sec-=2*threatGain(prev[1]);}
     s.stats[0]=clamp(prev[0]+sec);s.stats[3]=clamp(prev[3]+sat);
     s.load=clamp(s.load+(accepted?cost*.5:-4));if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+(accepted?3:-1));
     if(accepted&&!twist){if([3,4,7,18].includes(i))partnerPractice(s,1,0);if([2,4,18,19].includes(i))partnerPractice(s,0,1);if(i===19)s.load=clamp(s.load-3);if(i===21){partnerPractice(s,1,1);s.stats[0]=clamp(s.stats[0]+3)}if(i===22){partnerPractice(s,1,0);s.load=clamp(s.load-5)}}
-    s.dates[s.day]={i,accepted,twist,reason,delta:diff(s.stats,prev),prob};
+    s.dates[s.day]={i,accepted,twist,reason,delta:diff(s.stats,prev),prob,...(s.cfg.rules>=9?{context:{a:prev[1],v:prev[2],u:prev[0],load:fatigue}}:{})};
     h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=!accepted||twist?6:1;
   }
   function dateReply(s,i){
     if(s.phase!==6||![0,1,2].includes(i))return;
     const r=s.dates[s.day],prev=s.stats.slice(),h=s.history[s.day],v=tier(s.partner[1]);
+    if(s.cfg.rules>=9){
+      const failure=r.twist&&[3,7,18].includes(r.i),boundary=!r.twist&&["space","tired","ill"].includes(r.reason)||r.twist&&[19,20,21,22].includes(r.i);
+      const security=i===2?-4*threatGain(prev[1]):i===0?(boundary?2:4):(boundary?4:2);
+      const satisfaction=i===2?-(3+v*.65):i===0?(boundary?1:3):(boundary?3:1);
+      s.stats[0]=clamp(prev[0]+security);s.stats[3]=clamp(prev[3]+satisfaction);
+      if(i===0&&failure)partnerPractice(s,2,0);
+      if(i===0&&r.twist&&[0,4,11,12,13,18].includes(r.i))partnerPractice(s,0,1);
+      if(i===2)partnerPractice(s,-1,-2);
+      s.load=clamp(s.load+[-2,-5,6][i]);
+    }else{
     s.stats[0]=clamp(prev[0]+[4,2,-4*threatGain(prev[1])][i]);s.stats[3]=clamp(prev[3]+[3,1,-(3+v*.65)][i]);
     if(!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+[4,2,-5][i]);s.load=clamp(s.load+[-3,-5,6][i]);
     if(i===0)partnerPractice(s,r.twist&&[3,18].includes(r.i)?2:0,1);else if(i===2)partnerPractice(s,-1,-2);
+    }
     r.reply=i;r.replyDelta=diff(s.stats,prev);h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=1;
   }
   function closeDay(s,action,postpone) {
