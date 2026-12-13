@@ -18,9 +18,9 @@ const RESEARCH = [
       "恋人が面接でうまくいかなかった日、代わりに進路を決めるのではなく、努力を認め、自分で道を見つけられると伝えます。別の日には駅まで迎えに行く約束を守ります。"
     ],
     "explain": [
-      "依恋焦虑可以理解为“我值得被爱吗”的忧虑，依恋回避则常与“依靠别人可靠吗”的疑问有关。ASEM 区分短期的安心与长期的工作模型改变：增强自我价值和能力的经验有望减轻忧虑被弃的倾向，而可靠的依赖经验有望减轻回避亲密的倾向。游戏只追踪恋人的四项指标。",
-      "Anxiety can involve doubts about being worthy of love, and avoidance can involve doubts about relying on others. ASEM distinguishes immediate reassurance from longer-term changes in expectations. Experiences of competence and self-worth may ease anxiety; dependable experiences may ease avoidance. The game tracks your partner's four scores only.",
-      "見捨てられ不安には自分が愛される価値があるかという心配が、親密性回避には他者に頼れるかという疑問が関わることがあります。ASEMは一時的な安心と長期的な期待の変化を区別します。自己価値や能力の経験は不安、信頼できる依存経験は回避を和らげ得ます。ゲームは恋人の四指標だけを記録します。"
+      "依恋焦虑可以理解为“我值得被爱吗”的忧虑，依恋回避则常与“依靠别人可靠吗”的疑问有关。ASEM 区分短期的安心与长期的工作模型改变：增强自我价值和能力的经验有望减轻忧虑被弃的倾向，而可靠的依赖经验有望减轻回避亲密的倾向。游戏只追踪恋人的四项指标。新版将自我价值、能力肯定与可靠依赖的经历分别累积；多个有意义的经历之后，相关依恋倾向才小幅改变，并在睡前结果中显示。",
+      "Anxiety can involve doubts about being worthy of love, and avoidance can involve doubts about relying on others. ASEM distinguishes immediate reassurance from longer-term changes in expectations. Experiences of competence and self-worth may ease anxiety; dependable experiences may ease avoidance. The game tracks your partner's four scores only. The revised game separately accumulates self-worth, competence and dependable-support experiences; after several meaningful experiences, the relevant tendency may shift slightly and appear in the nightly results.",
+      "見捨てられ不安には自分が愛される価値があるかという心配が、親密性回避には他者に頼れるかという疑問が関わることがあります。ASEMは一時的な安心と長期的な期待の変化を区別します。自己価値や能力の経験は不安、信頼できる依存経験は回避を和らげ得ます。ゲームは恋人の四指標だけを記録します。新版では自己価値・能力の承認と信頼できる支援経験を別々に蓄積し、意味のある経験が重なると関連する愛着傾向が少し変化し、夜の結果に表示されます。"
     ],
     "caution": [
       "这是理论模型，不是保证有效的恋爱技巧。对方有权拒绝帮助，改变需要时间和双方意愿；不能用游戏分数诊断现实中的恋人。",
