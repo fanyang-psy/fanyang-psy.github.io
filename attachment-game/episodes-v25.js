@@ -430,3 +430,5 @@ const V28_CARE_LOW=[
   ]
 ];
 
+
+const V272_WORKTRIP=[["先准备行李吧，明天路上注意安全，有空再联系。","Get packed first. Travel safely tomorrow and text when you have time.","先に荷造りしてね。明日は気をつけて、時間がある時に連絡して。"],["那我今晚自己安排，你准备好了早点休息。","I'll make my own plans tonight. Rest once you're ready.","今夜は自分の予定を入れるね。準備ができたら早めに休んで。"],["为什么总是临时变动？","Why do plans always change at the last minute?","どうしていつも急に予定が変わるの？"],["谢谢你，今天我们还能见一会儿，晚饭就下次吧。","Thanks. We can still meet briefly today, and have dinner another time.","ありがとう。今日は少し会えるし、夕食はまた今度ね。"],["好啊，我先把行李收拾好。今天见面时再聊。","Okay, I'll get my packing ready. Let's talk when we meet today.","うん、荷物をまとめるね。今日会った時にまた話そう。"],["对不起，通知来得太突然了。我也没来得及安排。","Sorry, the notice was so sudden. I haven't had time to plan either.","ごめん、急な連絡で、私もまだ予定を立てられていないんだ。"]];
