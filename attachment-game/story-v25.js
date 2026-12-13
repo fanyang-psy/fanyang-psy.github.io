@@ -227,14 +227,14 @@ const V25_DAILY={
       [
         "date",
         [
-          "那你为什么不先回去？",
-          "Why didn't you leave first?",
-          "先に帰らなかったのはどうして？"
+          "谢谢你以前愿意陪我。下次想先回去，也可以直接告诉我。",
+          "Thanks for keeping me company back then. Next time, you can just tell me if you'd rather head home.",
+          "あの時は付き合ってくれてありがとう。次は先に帰りたくなったら言ってね。"
         ],
         [
-          "“……现在还要我解释吗？”{p}移开视线。",
-          "“Do I really have to explain now?” {p} looks away.",
-          "「……今さら説明いる？」目をそらす。"
+          "{p}笑了：“好啊。下次我困了就先回去，你也不用为了陪我硬撑。”",
+          "{p} smiles. “Okay. Next time I'll head home if I'm tired, and you don't have to stay up for me either.”",
+          "{p}が笑う。「うん。次は眠くなったら先に帰るね。そっちも無理して付き合わなくていいからね」"
         ]
       ],
       [
@@ -1258,16 +1258,16 @@ const V25_DAILY={
         ]
       ],
       [
-        "pressure",
+        "withdraw",
         [
-          "现在就说，不要让我猜。",
-          "Say it now. Don't make me guess.",
-          "今言って。推測させないで。"
+          "算了，不想说就别说了。我也不想知道了。",
+          "Forget it. If you don't want to talk, I don't want to know either.",
+          "もういいよ。話したくないなら、私も聞きたくない。"
         ],
         [
-          "{p}握住手机，没有继续。",
-          "{p} grips the phone and stops.",
-          "スマホを握り、続けなかった。"
+          "{p}把手机放回口袋。两个人都说没事，却一直想着刚才那句话，谁也没有再提起。",
+          "{p} puts the phone away. You both say it's fine, yet neither brings up the words that are still on your minds.",
+          "{p}はスマホをしまった。ふたりとも大丈夫と言ったが、気になったまま、その話には触れなかった。"
         ]
       ]
     ]
