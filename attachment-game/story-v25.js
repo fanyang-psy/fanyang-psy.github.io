@@ -147,9 +147,9 @@ const V25_DAILY={
       [
         "growth",
         [
-          "问问恋人平时喜欢怎样相处。",
-          "Ask what kind of closeness feels nice.",
-          "普段どんな距離感が好きか聞く。"
+          "先不着急牵手，我想问问你平时喜欢怎么和我相处。",
+          "Before we hold hands, I'd like to ask how you enjoy spending time together.",
+          "手をつなぐ前に、普段どんなふうに一緒に過ごすのが好きか聞きたいな。"
         ],
         [
           "你们聊起了各自觉得舒服的相处方式。",
@@ -200,9 +200,9 @@ const V25_DAILY={
       [
         "soft",
         [
-          "你吃吧，我更喜欢热汤。",
-          "You have it. I prefer warm soup.",
-          "食べて。私は温かいスープのほうが好き。"
+          "你吃吧。我今天其实更想喝点热汤。",
+          "You have it. I'm actually craving some warm soup today.",
+          "食べていいよ。今日は温かいスープが飲みたい気分なんだ。"
         ],
         [
           "{p}吃掉草莓，问你喜欢哪家汤店。",
@@ -240,9 +240,9 @@ const V25_DAILY={
       [
         "growth",
         [
-          "问问最近在读什么。",
-          "Ask what they've been reading lately.",
-          "最近何を読んでいるか聞く。"
+          "说起来，你最近在看什么书？",
+          "Speaking of books, what have you been reading lately?",
+          "そういえば、最近は何を読んでるの？"
         ],
         [
           "{p}翻出手机里的收藏清单。",
@@ -537,9 +537,9 @@ const V25_DAILY={
       "それぞれの午後"
     ],
     "body": [
-      "{p}说：“今天想留两个小时给自己。晚点再一起吃饭，可以吗？”",
-      "“I'd like two hours to myself today. Dinner later?”",
-      "「今日は二時間くらい一人で過ごしたい。あとでご飯でもいい？」"
+      "你们刚吃完午饭，正商量下午去哪儿。{p}看了看时间：“我下午想留两个小时，自己看看书或者散散步。晚点再一起吃饭，可以吗？”",
+      "You have just finished lunch and are discussing the afternoon. {p} checks the time. “I'd like two hours to myself to read or take a walk. Can we meet for dinner later?”",
+      "昼食を終えて午後の予定を相談していると、{p}が時間を確認した。「午後は二時間くらい、一人で本を読んだり散歩したりしたいな。夕食は一緒でもいい？」"
     ],
     "choices": [
       [
@@ -749,9 +749,9 @@ const V25_DAILY={
       "コントローラーを飛ばす前に"
     ],
     "body": [
-      "游戏终于通关，{p}举起双手。“我们果然是最强搭档！”下一关十秒就输了。",
-      "You clear the level. “We're the best team!” Ten seconds later you lose the next.",
-      "クリアして両手を上げる。「最強のコンビ！」次は十秒で負けた。"
+      "你们在家玩双人合作游戏，终于打过卡了很久的一关。{p}举起双手：“我们果然是最强搭档！”结果下一关才开始十秒，两个人就一起掉进陷阱。",
+      "You're playing a co-op game at home and finally clear a level that had you stuck. {p} raises both hands. “We really are the best team!” Ten seconds into the next level, you both fall into a trap.",
+      "家で協力ゲームをして、ずっと苦戦していたステージをクリアした。{p}が両手を上げる。「やっぱり最強コンビ！」次のステージでは開始十秒で二人とも罠に落ちた。"
     ],
     "choices": [
       [
@@ -802,9 +802,9 @@ const V25_DAILY={
       "好みと違う贈り物"
     ],
     "body": [
-      "{p}拿出一个很夸张的挂饰。“店员说最近很流行。”你其实更喜欢简单的款式。",
-      "{p} shows you an extravagant charm. “The shop says it's trendy.” You prefer simple designs.",
-      "派手な飾りを出す。「流行ってるって」あなたはシンプルな物が好きだ。"
+      "见面时，{p}拿出一个颜色鲜艳、挂满小装饰的钥匙扣：“昨天逛店时看到的，店员说最近很流行。送给你！”你知道对方是好心，只是自己平时更喜欢简单的款式。",
+      "When you meet, {p} takes out a colorful key ring covered in charms. “I saw this yesterday. The shopkeeper said it's popular. It's for you!” You appreciate the thought, though you usually prefer simple designs.",
+      "会うと、{p}が飾りのたくさんついたカラフルなキーホルダーを出した。「昨日お店で見つけたんだ。最近流行ってるって。あげる！」気持ちはうれしいが、普段はシンプルなものが好みだ。"
     ],
     "choices": [
       [
@@ -1207,9 +1207,9 @@ const V25_DAILY={
       [
         "soft",
         [
-          "不用急，今天也可以不看手机。",
-          "No rush. We can put phones away today.",
-          "急がなくていい。今日はスマホなしでも。"
+          "谢谢，不过今天不用手机也没关系。你先留着吧。",
+          "Thanks, but I can manage without my phone today. Keep it for now.",
+          "ありがとう。でも今日はスマホなしでも大丈夫。自分のために取っておいて。"
         ],
         [
           "{p}也把手机放进口袋。",
@@ -1279,9 +1279,9 @@ const V25_DAILY={
       "明日読めるね"
     ],
     "body": [
-      "{p}拿出那盏第一天做的鱼灯，轻轻拂过边缘。“明天就可以看了。”",
-      "{p} brings out the first lantern and brushes its edge. “Tomorrow you can read it.”",
-      "最初の魚灯を出し、縁をなでる。「明日なら読めるよ」"
+      "明天就是交往满一个月的日子。{p}把鱼灯从盒子里拿出来，确认纸面没有损坏：“里面那句话终于可以让你看了。明天想在哪儿见？”",
+      "Tomorrow marks a month together. {p} takes the lantern out of its box and checks the paper. “You can finally read the message inside tomorrow. Where should we meet?”",
+      "明日で付き合って一か月。{p}が箱から魚灯を取り出し、紙が破れていないか確認する。「明日なら中の言葉を見せられるね。どこで会う？」"
     ],
     "choices": [
       [
