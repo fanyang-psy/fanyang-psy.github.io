@@ -981,3 +981,15 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 #map .sprite.resident-sprite > .character-umbrella{width:116%;left:-59%;right:auto;top:-19%;transform:rotate(-13deg);transform-origin:48% 85%}
 #map.kayo-world .resident-sprite[data-outdoors="true"] > .character-umbrella{width:132%;left:-67%;right:auto;top:-30%;transform:rotate(-13deg)}
 #map .sprite.resident-sprite:has(.character-umbrella) .sprite-bubble{z-index:6}
+
+
+/* V4.67: compact live transformation gallery in friend and resident cards. */
+.friend-morph-strip{margin:10px 0;padding:9px;background:#fbf5e9;border:1px solid #e4d9c7;border-radius:12px}
+.friend-morph-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem}
+.friend-morph-heading small{color:#796a59;font-size:.7rem}
+.friend-morph-strip .morph-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0 0}
+.friend-morph-strip .morph-choice{position:relative;min-width:0;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.friend-morph-strip .morph-choice img{width:100%;max-width:76px;aspect-ratio:1;object-fit:contain}
+.friend-morph-strip .morph-choice small{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25;font-size:.69rem}
+.friend-morph-strip .morph-choice.current{border:2px solid #78986e;background:#eaf1dd}
+.friend-morph-current{font-size:.65rem;color:#476540;font-weight:bold;margin-top:3px}
