@@ -539,31 +539,88 @@ function isMemoryTitle(t){return Object.values(memoryStamps).some(m=>m[3].test(t
 
 function autonomousMilestones(h){
  if(S.minute%60!==0||h<9||h>=22)return;
- let day=Math.floor(S.minute/1440),[a,b]=couple();if(!a||!b)return;
+ let day=Math.floor(S.minute/1440),a=doctoratePig(),b=couple().find(p=>p.id!==a?.id);if(!a||!b)return;
  // Old completed stories and pending/active plans must not trigger a duplicate.
  let available=(key)=>!memories()[key]&&!S.events.some(e=>e.status!=='cancelled'&&memoryStamps[key][3].test(e.title))&&!activityQueue().some(q=>q.status==='pending'&&memoryStamps[key][3].test(q.title));
  if(day>=14&&available('doctorate')&&a.skill>=60&&a.location==='castle'&&!eventOf(a)&&a.energy>=35&&h>=17&&Math.random()<.15){
   let ids=[a.id];if(b.location==='castle'&&!eventOf(b))ids.push(b.id);
   let e=eventStart(a,'香香猪取得博士学位',{kind:'local',place:'castle',stages:['收到博士学位授予的好消息'],duration:60,award:'博士学位纪念',participants:ids},true);
-  if(e)log('今天是值得珍藏的日子：'+a.name+'取得博士学位，香香城堡迎来新的篇章。','milestone');return
+  if(e){log('今天是值得珍藏的日子：'+a.name+'取得博士学位，香香城堡迎来新的篇章。','milestone');unlockMemory('doctorate',[a.id]);memories().doctorate.owner=a.id;memories().doctorate.celebrants=ids.filter(id=>id!==a.id)}return
  }
  if(day>=3&&available('dabai')&&Math.random()<.07){
   let lead=[a,b].find(p=>p.location==='park'&&!eventOf(p)&&p.energy>=30);if(!lead)return;
   let e=eventStart(lead,'偶遇大白',{kind:'local',place:'park',stages:['偶遇大白，开心地聊了起来'],duration:30,award:'意外的相遇',participants:[lead.id]},true);
-  if(e)log(lead.name+'在散步时意外遇见了大白！','milestone')
+  if(e){log(lead.name+'在散步时意外遇见了大白！','milestone');unlockMemory('dabai',[lead.id])}
  }
 }
 
-function memoryFromEvent(e){if(e.status!=='done')return;for(let [k,m] of Object.entries(memoryStamps))if(m[3].test(e.title)){let ids=k==='doctorate'?[couple()[0]?.id].filter(Boolean):e.participants||[e.person];unlockMemory(k,ids,e.completed??null)}}
-function restoreMemories(){if(memories().doctorate&&couple()[0])memories().doctorate.participants=[couple()[0].id];for(let e of S.events){memoryFromEvent(e);if(e.kind==='travel'&&travelCities(e).includes('丽江')&&hasStamp(e,'丽江','baisha'))unlockMemory('mural',e.participants||[e.person],e.stampTimes?.['丽江:baisha']??null)}}
+function memoryFromEvent(e){if(e.status!=='done')return;for(let [k,m] of Object.entries(memoryStamps))if(m[3].test(e.title)){let ids=k==='doctorate'?[doctoratePig()?.id].filter(Boolean):e.participants||[e.person];unlockMemory(k,ids,e.completed??null);if(k==='doctorate')normalizeDoctorateMemory()}}
+function restoreMemories(){normalizeDoctorateMemory();for(let e of S.events){memoryFromEvent(e);if(e.kind==='travel'&&travelCities(e).includes('丽江')&&hasStamp(e,'丽江','baisha'))unlockMemory('mural',e.participants||[e.person],e.stampTimes?.['丽江:baisha']??null)}}
+
+const stampSketches={
+ heart:'<path d="M50 82Q10 59 15 35Q20 15 39 25L50 37 61 25Q80 15 85 35Q90 59 50 82Z M16 15l5 6m63-6-5 6 M50 8v10"/>',
+ hands:'<path d="M12 49 32 30 49 40 62 32 88 51 72 74 61 78 54 70 44 76 34 68 25 65Z M32 30l-9-8-14 18 4 9m75 2 5-9-15-20-16 10 M49 40l-11 13q-4 8 5 8l14-10 15 12m-20-1 9 10m-18-4 7 7"/>',
+ home:'<path d="M10 43 50 13 90 43 M20 38v46h60V38 M42 84V59h16v25 M29 48h12v13H29Zm31 0h12v13H60Z M13 86h74"/><path d="M65 24V15h11v17"/>',
+ cat:'<path d="M22 37 18 14 42 29Q50 26 58 29L82 14 78 37Q95 58 76 75Q50 92 24 75 5 58 22 37Z M35 53q4-5 8 0m14 0q4-5 8 0 M46 60h8l-4 4Z M50 64v6 M25 62l-12-3m12 9-12 4m62-10 12-3m-12 9 12 4"/>',
+ spark:'<path d="M50 10 58 39 87 50 58 60 50 89 42 60 13 50 42 39Z M20 13v15m-7-7h14 M81 73v14m-7-7h14"/>',
+ compass:'<circle cx="50" cy="50" r="34"/><path d="M50 10v8m0 64v8M10 50h8m64 0h8 M35 65l9-21 21-9-9 21Z M44 44l12 12"/>',
+ chat:'<path d="M12 20h52q11 0 11 12v23q0 12-11 12H38L20 80l5-13H12Q5 67 5 55V32q0-12 7-12Z M77 41h9q9 0 9 10v20q0 8-9 8h-6l3 10-16-10H54 M23 43h1m16 0h1m16 0h1" stroke-width="3.5"/>',
+ train:'<rect x="24" y="14" width="52" height="60" rx="12"/><rect x="31" y="23" width="38" height="24" rx="3"/><circle cx="38" cy="61" r="4"/><circle cx="62" cy="61" r="4"/><path d="M35 74 22 90m43-16 13 16M29 81h42M50 23v24"/>',
+ book:'<path d="M10 23q20-7 40 6 20-13 40-6v57q-20-7-40 6-20-13-40-6Z M50 29v57 M19 39q12-3 23 3m-23 9q12-3 23 3m-23 9q12-3 23 3m16-24q12-6 23-3m-23 15q12-6 23-3m-23 15q12-6 23-3"/>',
+ music:'<path d="M35 21v47q-10-4-17 2-7 8 3 13 13 3 20-8V34l34-9v34q-9-4-17 2-7 8 3 13 13 3 20-8V12Z"/>',
+ cup:'<path d="M19 37h58v23q-2 20-29 20T19 60Z M77 43h7q18 0 9 15-6 9-19 7 M13 85h74 M32 28q-8-9 1-17m18 17q-8-9 1-17m18 17q-8-9 1-17"/>',
+ meal:'<circle cx="50" cy="50" r="27"/><circle cx="50" cy="50" r="19"/><path d="M12 17v31m-5-31v18q5 9 10 0V17m-5 31v34M88 18Q74 29 82 48h6v34Z"/>',
+ plant:'<path d="M33 59h34l-5 25H38Z M29 59h42 M50 59V27 M50 44Q14 44 20 19 48 18 50 44ZM50 36Q56 10 81 12 85 37 50 36Z"/>',
+ cinema:'<rect x="15" y="35" width="70" height="46" rx="3"/><path d="M15 35 10 20 78 8 83 23 15 35Z M25 17l10 12m9-15 10 12m9-15 10 12M42 47l22 13-22 13Z"/>',
+ shopping:'<path d="M19 35h62l6 50H13Z M35 35V24Q35 10 50 10t15 14v11 M32 55q18 15 36 0"/>',
+ gift:'<path d="M15 39h70v15H15Z M21 54h58v30H21Z M50 39v45 M50 39Q17 38 27 22 38 10 50 39ZM50 39Q83 38 73 22 62 10 50 39Z"/>',
+ toy:'<circle cx="50" cy="36" r="20"/><circle cx="33" cy="18" r="9"/><circle cx="67" cy="18" r="9"/><path d="M34 55Q12 76 25 85l12-4h26l12 4q13-9-9-30 M41 35h1m16 0h1m-12 8h6"/>'
+};
+function awardSketch(a){
+ let t=a.title||'',style;
+ if(t.startsWith('最熟悉的')){
+  let kind=Object.keys(furniture).find(k=>t==='最熟悉的'+furniture[k][0]);if(kind)return {ink:'#9b795c',shape:1,art:furnitureDrawing(kind)};
+ }
+ let rules=[
+ [/温柔的哄哄|重新靠近|双向奔赴/,'heart','#b06976',0],
+ [/心有灵犀|友谊|同行的相遇/,'hands','#78947b',1],
+ [/特别的相遇|相遇/,'chat','#a98259',1],
+ [/城堡小管家/,'cat','#9c8876',0],
+ [/新的家/,'home','#9d795c',2],
+ [/探索达人|旅行|旅程|学会|ISSID/,'compass','#648895',0],
+ [/生活小惊喜/,'spark','#bf9858',3],
+ [/古琴|音乐/,'music','#85729c',1],
+ [/学习|研究|读书/,'book','#778b77',2],
+ [/咖啡|喝茶/,'cup','#9d765c',1],
+ [/吃饭|做饭|料理|美食/,'meal','#ab8259',0],
+ [/电影/,'cinema','#82728e',3],
+ [/购物|商店/,'shopping','#a68b61',2],
+ [/玩耍|玩具/,'toy','#b0816f',1],
+ [/散步|花园/,'plant','#789375',2],
+ [/送礼|礼物/,'gift','#a67876',1]];
+ style=rules.find(r=>r[0].test(t));
+ if(style)return {ink:style[2],shape:style[3],icon:stampSketches[style[1]]};
+ let keys=['spark','gift','chat','plant','book','compass','heart','home'],hash=Array.from(t).reduce((n,c)=>(Math.imul(n,31)+c.codePointAt(0))>>>0,0);
+ return {ink:['#94755e','#8d7896','#6e8d81','#b18459'][hash%4],shape:hash%4,icon:stampSketches[keys[(hash>>>3)%keys.length]]}
+}
+function doctoratePig(){return S.characters.find(c=>isFamily(c)&&c.familyRole==='pig'&&c.kind==='pig1')||S.characters.find(c=>isFamily(c)&&c.name==='香香猪')||couple()[0]}
+function normalizeDoctorateMemory(){
+ let m=memories().doctorate,p=doctoratePig();if(!m||!p)return;
+ let e=S.events.find(e=>e.status==='done'&&memoryStamps.doctorate[3].test(e.title));
+ let all=e?.participants||m.participants||[];
+ m.celebrants=[...new Set([...(m.celebrants||[]),...all])].filter(id=>id!==p.id);
+ m.owner=p.id;m.participants=[p.id];
+}
+
 function bookChapters(){
- let pages=[{key:'memories',title:'生活里的小故事',subtitle:'把日子过成故事',items:Object.entries(memoryStamps).map(([key,m],i)=>({key:'memory:'+key,name:m[0],ink:m[1],shape:i%4,icon:m[4],unlocked:!!memories()[key],record:memories()[key],caption:m[2]}))}];
+ normalizeDoctorateMemory();
+ let pages=[{key:'memories',title:'生活里的小故事',subtitle:'把日子过成故事',items:Object.entries(memoryStamps).map(([key,m],i)=>({key:'memory:'+key,name:m[0],ink:m[1],shape:key==='qin'?1:i%4,icon:m[4],unlocked:!!memories()[key],record:memories()[key],caption:m[2]}))}];
  for(let e of S.events.filter(e=>e.kind==='travel').slice().reverse())for(let city of travelCities(e)){
  let items=archiveSpots(city).filter(s=>s[0]!=='inn'||hasStamp(e,city,s[0])).map((s,i)=>({key:'trip:'+e.id+':'+city+':'+s[0],name:s[1],ink:cityInk[city]||'#9a8064',shape:i%4,art:landmark(city,s[0],s[4]),unlocked:hasStamp(e,city,s[0]),record:{minute:e.stampTimes?.[city+':'+s[0]]??null,participants:e.participants||[e.person]},caption:'在'+city+'的旅途中到访'+s[1]+'，收藏了这段旅行回忆。'}));
  pages.push({key:e.id+':'+city,title:city+' · 旅行小记',subtitle:e.title,event:e,city,items})}
  let grouped=new Map();
  for(let a of S.awards.slice().reverse()){if(isMemoryTitle(a.title))continue;let old=grouped.get(a.title);if(old){if(!old.record.participants.includes(a.person))old.record.participants.push(a.person);continue}
- grouped.set(a.title,{key:'award:'+a.title,name:a.title,ink:'#94755e',shape:0,icon:'<path d="M50 15 58 40 85 40 63 56 71 83 50 66 29 83 37 56 15 40 42 40Z M14 23l8 7m56-7-8 7M12 72l8-3m68 3-8-3"/>',unlocked:true,record:{minute:a.minute,participants:[a.person]},caption:a.desc})}
+ grouped.set(a.title,{key:'award:'+a.title,name:a.title,...awardSketch(a),unlocked:true,record:{minute:a.minute,participants:[a.person]},caption:a.desc})}
  let all=[...grouped.values()];for(let i=0;i<all.length;i+=6)pages.push({key:'ordinary:'+i,title:'日常收藏',subtitle:'生活中的小小积累',items:all.slice(i,i+6)});return pages
 }
 function stampArt(s){
@@ -580,7 +637,7 @@ function renderBook(){
  let half=Math.ceil(page.items.length/2);
  m.innerHTML='<div class="book-volume"><div class="book-topline"><span>XIANGXIANG CASTLE</span><span>MEMORY BOOK</span></div><div class="book-spread"><section class="book-leaf left-leaf"><div class="book-heading"><small>CHAPTER '+String(bookPage+1).padStart(2,'0')+'</small><h3>'+esc(page.title)+'</h3><p>'+esc(page.subtitle)+'</p></div><div class="book-stamp-grid">'+page.items.slice(0,half).map(bookSlot).join('')+'</div></section><section class="book-leaf right-leaf"><div class="book-heading"><small>COLLECTED MEMORIES</small><h3>'+count+' / '+page.items.length+' 枚</h3><p>每个小故事，都值得珍藏。</p></div><div class="book-stamp-grid">'+page.items.slice(half).map((s,i)=>bookSlot(s,i+half)).join('')+'</div><div class="book-doodle"><img src="assets/pig1.svg" alt=""><img src="assets/pig2.svg" alt=""><img src="assets/cat.svg" alt=""></div></section></div><div class="book-controls"><button data-book-page="'+(bookPage-1)+'" '+(bookPage===0?'disabled':'')+'>‹ 上一章</button><small>'+(bookPage+1)+' / '+pages.length+'</small><button data-book-page="'+(bookPage+1)+'" '+(bookPage===pages.length-1?'disabled':'')+'>下一章 ›</button></div></div>'
 }
-function showStamp(key){let s=bookChapters().flatMap(p=>p.items).find(s=>s.key===key&&s.unlocked);if(!s)return;let names=(s.record?.participants||[]).map(id=>S.characters.find(c=>c.id===id)?.name).filter(Boolean);openDialog('<div class="stamp-detail">'+stampArt(s)+'<h2>'+esc(s.name)+'</h2><p>'+esc(s.caption)+'</p><p class="muted">'+(s.record?.minute!=null?'游戏记录：'+time(s.record.minute):'旧回忆 · 具体时间未记录')+(names.length?' · '+esc(names.join('、')):'')+'</p></div><button id="closeStamp">合上回忆</button>');$('#closeStamp').onclick=()=>$('#dialog').close()}
+function showStamp(key){let s=bookChapters().flatMap(p=>p.items).find(s=>s.key===key&&s.unlocked);if(!s)return;let names=(s.record?.participants||[]).map(id=>S.characters.find(c=>c.id===id)?.name).filter(Boolean),celebrants=(s.record?.celebrants||[]).map(id=>S.characters.find(c=>c.id===id)?.name).filter(Boolean),who=s.key==='memory:doctorate'?'<p>学位获得者：'+esc(names[0]||'香香猪')+'</p>'+(celebrants.length?'<p class="muted">陪伴庆祝：'+esc(celebrants.join('、'))+'</p>':''):names.length?'<p class="muted">参与角色：'+esc(names.join('、'))+'</p>':'';openDialog('<div class="stamp-detail">'+stampArt(s)+'<h2>'+esc(s.name)+'</h2><p>'+esc(s.caption)+'</p><p class="muted">'+(s.record?.minute!=null?'游戏记录：'+time(s.record.minute):'旧回忆 · 具体时间未记录')+'</p>'+who+'</div><button id="closeStamp">合上回忆</button>');$('#closeStamp').onclick=()=>$('#dialog').close()}
 function awards(){let pages=bookChapters(),total=pages.reduce((n,p)=>n+p.items.filter(s=>s.unlocked).length,0),max=pages.reduce((n,p)=>n+p.items.length,0);return head('回忆盖章册','<span class="tag">'+total+' / '+max+'</span>')+'<div class="card book-summary"><b>香香城堡的回忆</b><p class="muted">点击上方已盖印章查看回忆。特殊故事只收藏1次；普通家具使用、重复日常活动累计66次才获得印章。</p></div>'+head('章节目录')+pages.map((p,i)=>'<div class="card book-index"><button data-book-page="'+i+'" class="'+(i===bookPage?'active':'')+'"><b>'+esc(p.title)+'</b><small>'+p.items.filter(s=>s.unlocked).length+' / '+p.items.length+' 枚</small></button>'+(p.event?'<button data-archive="'+esc(p.event.id)+'" data-city="'+esc(p.city)+'">旅行地图</button>':'')+'</div>').join('')}
 function showArchive(id,city){let e=S.events.find(x=>x.id===id&&x.kind==='travel');if(!e||!travelCities(e).includes(city))return;let spots=archiveSpots(city);let map='<div class="map archive-map'+(cityWorlds[city]?' city-world city-'+cityWorlds[city].id:'')+'">'+mapBackdrop(city,true)+spots.map(([id,name,x,y,k])=>'<div class="place archive-place '+(hasStamp(e,city,id)?'archived-visited':'')+'" style="left:'+x+'%;top:'+y+'%">'+landmark(city,id,k)+'<span>'+esc(name)+(hasStamp(e,city,id)?' ✓':'')+'</span></div>').join('')+'</div>';openDialog('<h2>'+esc(city)+' · 旅行地图</h2><p class="muted">纪念地图 · ✓ 表示已经盖章。仅查看，不改变居民位置。</p>'+map+'<div class="actions">'+(e.status==='active'&&eventCity(e)===city?'<button class="primary" data-travel-view="'+esc(e.id)+'">查看实时旅行</button>':'')+'<button id="archiveClose">关闭</button></div>');$('#archiveClose').onclick=()=>$('#dialog').close()}
 function viewTrip(id){let e=S.events.find(x=>x.id===id&&x.status==='active');let p=e&&eventMembers(e)[0];if(!p)return notify('这段旅行已经结束，请在盖章册查看。');if($('#dialog').open)$('#dialog').close();tab='life';view='follow';S.selected=p.id;moving=false;save();render()}

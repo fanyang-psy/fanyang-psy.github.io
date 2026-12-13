@@ -95,3 +95,6 @@
 .sprite.resident-sprite img[src$="/hamster.svg"]{width:75%;margin:auto}.room-character img[src$="/hamster.svg"]{width:75%;margin:auto}
 
 #tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.shop-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop-item{display:grid;justify-items:center;gap:4px;margin:0;min-width:0;padding:9px}.shop-art{width:90px;max-width:100%;height:70px;margin:auto}.shop-art svg,.stock-art svg{width:100%;height:100%}.shop-item button{font-size:12px;width:100%;padding:6px 2px}.stock-item{display:flex;align-items:center;gap:7px;border-bottom:1px dashed #e5d7c3;padding:6px 0}.stock-item>div:nth-child(2){flex:1;min-width:0}.stock-item small{display:block}.stock-art{width:48px;height:42px;flex:none}.gift-record{background:#fff0dc}
+
+/* Monochrome hand-inked landscape and furniture illustrations. */
+.seal-landmark svg{filter:none;opacity:.95;color:var(--stamp-ink)}.seal-landmark svg [fill]:not([fill="none"]){fill:currentColor;fill-opacity:.16}.seal-landmark svg [stroke]:not([stroke="none"]){stroke:currentColor}.seal-landmark svg path,.seal-landmark svg rect,.seal-landmark svg circle,.seal-landmark svg ellipse,.seal-landmark svg polygon{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.book-stamp.unlocked .ink-seal{filter:none;opacity:.92}.stamp-detail .ink-seal{filter:none}
