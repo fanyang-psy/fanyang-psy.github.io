@@ -27,7 +27,7 @@ const tails=[L("扇尾","Fan","扇尾"),L("双尾","Twin","二股"),L("飘带","
 const defaultLamp={body:0,scale:1,tail:0,motif:0,name:""};
 const cleanLamp=x=>({body:[0,1,2,3,4,5].includes(x?.body)?x.body:0,scale:[0,1,2,3,4,5].includes(x?.scale)?x.scale:1,tail:[0,1,2].includes(x?.tail)?x.tail:0,motif:Number.isInteger(x?.motif)&&x.motif>=0&&x.motif<10?x.motif:0,name:typeof x?.name==="string"?x.name.slice(0,24):""});
 function seed(s,n){let x=s.cfg.luck.reduce((a,b)=>Math.imul(a,31)+b|0,19)^Math.imul(n+1,2654435761);x=Math.imul(x^(x>>>16),0x7feb352d);return (x^(x>>>15))>>>0}
-function init(s){if(s.cfg.rules<10)return;s.story={traits:traits.map((list,i)=>seed(s,81+i)%list.length),known:[],mem:[],unresolved:[],repaired:[],collections:[],visits:[],plans:[],choices:{},lamp:cleanLamp(s.cfg.fishLamp),future:null,space:0,growth:0,promises:0,hurt:0,missed:0,initiative:[],recalls:[],food:null,interest:null};}
+function init(s){if(s.cfg.rules<10)return;s.story={traits:traits.map((list,i)=>seed(s,81+i)%list.length),known:[],mem:[],unresolved:[],repaired:[],collections:[],visits:[],plans:[],choices:{},lamp:cleanLamp(s.cfg.fishLamp),future:null,space:0,growth:0,promises:0,hurt:0,missed:0,initiative:[],recalls:[],journal:[],food:null,interest:null};}
 const add=(a,x)=>{if(!a.includes(x))a.push(x)};
 const known=(st,i)=>add(st.known,i);
 const join=(a,b)=>a.map((x,i)=>x+" "+b[i]);
@@ -77,7 +77,7 @@ function scene(s,d=s.day){
  if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
  if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
  if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
- if(d===26&&st.choices[25]!==undefined&&st.unresolved.length>=3&&seed(s,991)%3===0){body=join(body,L("前一天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。今天手机上终于出现一条未说完的消息。","Yesterday's agreed meeting time passed without {p} arriving or replying. Today an unfinished message finally appears.","昨日の約束の時間に{p}は現れず、連絡もなかった。今日、ようやく言いかけのメッセージが届く。"));}
+ if(d===26&&st.choices[25]!==undefined&&st.unresolved.length>=3&&seed(s,991)%3===0){body=join(body,L("昨天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。后来手机上终于出现一条未说完的消息。","The meeting time you agreed yesterday passes without {p} arriving or replying. Later an unfinished message finally appears.","昨日決めた待ち合わせに{p}は現れず、連絡もなかった。あとになって言いかけのメッセージが届く。"));}
  if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
  if(d===23&&st.food===1)body=join(body,L("纸袋旁还放着一小盒草莓。","A little box of strawberries sits beside the bag.","紙袋の隣に小さないちごの箱もある。"));
  if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&seed(s,992)%2===0){
@@ -124,11 +124,11 @@ function after(s,ctx,entry){
   if(d===29){st.future=i;st.absent=!!ctx.sc.absent;}
  }
  if(mode===4&&i>=0&&s.dates[d]?.accepted){if(i>=8&&i<18)add(st.plans,i);else add(st.collections,"date-"+i);}
- if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("town:")){const id=aux.slice(5);if(validVisit(s,id,d)){st.visits.push({day:d,id});entry.town=id;if(id==="souvenir"){const items=["pig1","pig2","cat"];const item=items.find(x=>!st.collections.includes(x));if(item){add(st.collections,item);entry.souvenir=item;}}}}
- if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("initiative:")){let n=+aux.slice(11);if([0,1,2,3].includes(n)&&initiativeDay(d)){st.initiative.push({day:d,i:n});entry.initiative=n;if(n===0)add(st.collections,"initiative");if(n===1||n===3)st.space++;}}
+ if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("town:")){const id=aux.slice(5);if(validVisit(s,id,d)){const joined=(s.load<50&&seed(s,810+d)%3===0&&["cafe","bridge","bench","park","art","book","souvenir","noodle"].includes(id));st.visits.push({day:d,id,joined});entry.town=id;entry.joined=joined;if(id==="souvenir"){const items=["pig1","pig2","cat"];const item=items.find(x=>!st.collections.includes(x));if(item){add(st.collections,item);entry.souvenir=item;}}}}
+ if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("initiative:")){let n=+aux.slice(11);if([0,1,2,3].includes(n)&&initiativeDay(d)){st.initiative.push({day:d,i:n});entry.initiative=n;if(n===0||n===2)add(st.collections,"initiative");if(n===1||n===3)st.space++;entry.initiativeTone=s.stats[1]>=65&&n!==0?"uncertain":s.load>=55&&n!==0?"relieved":"ordinary";}}
  if(mode===6&&i===2){st.hurt++;add(st.unresolved,d);}
  if(mode===6&&i===0&&st.unresolved.length&&s.dates[d]?.twist){/* a date-specific reply does not resolve an unrelated argument */}
- if(mode===1&&["chat","goodnight","journal","sleep"].includes(i)){entry.night=i;}
+ if(mode===1&&["chat","goodnight","journal","sleep"].includes(i)){entry.night=i;if(i==="journal"&&typeof aux==="string"&&aux.trim())st.journal.push({day:d,text:aux.slice(0,180)});}
 }
 const places=[
  ["bench",L("告白长椅","Confession bench","告白のベンチ"),110,190,L("你在长椅上坐了一会儿，想起第一次告白时的风。","You sit on the bench and remember the breeze during your confession.","ベンチに座り、告白した日の風を思い出す。")],
@@ -162,6 +162,36 @@ const nightMessages={
  journal:L("你写下今天最想记住的片段，合上手账。","You write down the moment you most want to remember and close the journal.","今日覚えていたいことを書いて手帳を閉じた。"),
  sleep:L("你把手机调成静音，安心休息。","You silence your phone and rest.","スマホを消音にして休んだ。")
 };
+const initiativeFollow=[
+ L("你们在小店看了看菜单，挑了一份两个人都没吃过的点心。","You browse the little shop and choose a snack neither has tried.","小さな店でメニューを見て、二人とも初めてのおやつを選ぶ。"),
+ L("两个人分着吃一碗热汤，把今天的事留到以后再慢慢讲。","You share something warm and leave the day's story for later.","温かいものを分け、今日の話はあとでゆっくりする。"),
+ L("你们又开了一局，最后谁也没记得刚才是谁赢了。","You play another round and forget who won the last one.","もう一戦して、さっき誰が勝ったか忘れてしまう。"),
+ L("你们挑了一枚小鱼形状的书签，留作今天的纪念。","You choose a little fish bookmark to remember the day.","魚の形のしおりを今日の記念に選ぶ。"),
+ L("你们沿着河岸慢慢走，直到路灯一盏盏亮起来。","You walk by the river as the streetlights come on.","川沿いをゆっくり歩き、街灯が一つずつともる。")
+];
+function initiativeLine(s){
+ const j=[4,9,16,23,26].indexOf(s.day),st=s.story;
+ if(j<0)return initiativeText[0];
+ if(j===2&&st.traits[1]!==3){return quote(L("“有一点空，想一起看看%s相关的东西吗？”","“I have a little time. Want to look at something about %s together?”","「少し時間がある。%sに関するものを一緒に見ない？」"),traits[1][st.traits[1]]);}
+ return initiativeText[j];
+}
+function initiativeResponse(s,b){
+ const i=b.record.initiative,j=[4,9,16,23,26].indexOf(b.day);
+ let msg=initiativeReplies[i];
+ if(i!==0&&b.record.initiativeTone==="uncertain")msg=L("“有点可惜……那下次我们提前约，好吗？”","“That's a little disappointing… can we plan earlier next time?”","「少し残念……次は早めに約束してもいい？」");
+ if(i!==0&&b.record.initiativeTone==="relieved")msg=L("“其实我也有点累，今天先轻松一点吧。”","“I'm actually a bit tired too. Let's keep today easy.”","「実は私も少し疲れてる。今日は気楽にしよう」");
+ if(i===0&&j>=0)msg=join(msg,j===2&&s.story.traits[1]!==3?L("你们找了一些相关的资料，交换了各自感兴趣的内容。","You look up a few things and share what interests you.","関連するものを探し、興味のあることを話す。"):initiativeFollow[j]);
+ if(i===2)msg=join(msg,L("你们改成了在河边走一小段。","You settle on a short walk by the river.","川辺を少し歩くことにした。"));
+ return msg;
+}
+function bedtime(s,d,action){
+ if(!["chat","goodnight"].includes(action))return nightMessages[action];
+ if(s.story.unresolved.includes(d))return L("“今天有些话没说好。我们明天再聊吧。晚安。”","“Some things didn't come out right today. Let's talk tomorrow. Goodnight.”","「今日はうまく言えなかったね。明日また話そう。おやすみ」");
+ if(d===12&&s.story.collections.includes("photo"))return L("“刚才翻了一遍照片。最丑的那张……不许删。晚安。”","“I just looked at the photos. Don't delete the ridiculous one. Goodnight.”","「写真を見返した。変な顔のやつ……消さないでね。おやすみ」");
+ if(d===10)return L("“太阳和云，下次还要交换。晚安。”","“Let's swap sun and cloud again next time. Goodnight.”","「太陽と雲、また交換しよう。おやすみ」");
+ return nightMessages[action];
+}
+
 const endings=[
  [L("明天也想见到你","See you tomorrow","明日も会いたい"),L("恋人笑着收好鱼灯：“明天一起吃早饭，怎么样？”你们约定了一个普通的早晨。","Your partner smiles, putting the lantern away. “Breakfast tomorrow?” You plan an ordinary morning.","魚灯をしまって笑う。「明日、一緒に朝ご飯はどう？」普通の朝を約束した。")],
  [L("世界很大，我们慢慢走","A world to explore","広い世界をゆっくり歩こう"),L("“你去做你想做的事。我也有好多想做的事。见面时再讲给对方听。”你们分别收好各自的计划。","“Do the things you want to do. I have plenty to try too. We'll tell each other when we meet.” You keep your own plans.","「したいことをしてね。私もたくさんある。会った時に話そう」それぞれの計画をしまう。")],
@@ -189,5 +219,5 @@ function ending(s){const st=s.story,[u,a,v,t]=s.stats;
  if(st.space>=2&&t>=58)return 4;
  return 0;
 }
-return {traits,labels,secret,colors,motifs,motifNames,tails,defaultLamp,cleanLamp,init,scene,before,after,places,validVisit,initiativeDay,initiativeText,initiativeChoices,initiativeReplies,nightMessages,endings,ending};
+return {traits,labels,secret,colors,motifs,motifNames,tails,defaultLamp,cleanLamp,init,scene,before,after,places,validVisit,initiativeDay,initiativeText,initiativeChoices,initiativeReplies,initiativeLine,initiativeResponse,nightMessages,bedtime,endings,ending};
 })();
