@@ -10,7 +10,7 @@ const Game = (() => {
     // Changes in felt security, satisfaction, load, evidence of competence, trust.
     growth:[3,2,5,2,0], depend:[6,4,-6,0,2],safe:[9,3,-3,0,0],
     soft:[3,3,-5,1,0],date:[5,6,1,0,0],repair:[5,5,-5,0,1],
-    pressure:[-8,-5,8,-2,0], withdraw:[-6,-4,6,0,-2],clear:[7,5,-4,1,1],
+    esteem:[5,4,1,0,0],reliable:[4,3,4,0,0],pressure:[-8,-5,8,-2,0], withdraw:[-6,-4,6,0,-2],clear:[7,5,-4,1,1],
     little:[1,2,-3,0,0],medium:[2,3,2,0,0],full:[5,4,18,0,0]
   };
   // One random bulletin in each window between milestones. The spread of topics is
@@ -47,7 +47,7 @@ const Game = (() => {
     s.mornings.push(s.stats[0]-before);
     if(shocks[s.day]){
       const at=s.stats[0];
-      s.stats[0]=clamp(at+shocks[s.day]);
+      s.stats[0]=clamp(at+(s.cfg.rules===2&&shocks[s.day]<0?shocks[s.day]*threatGain(a):shocks[s.day]));
       s.life[s.day]=s.stats[0]-at;
     }
   }
@@ -65,12 +65,35 @@ const Game = (() => {
     const impact=route===3?Math.round(2+u*.08):-Math.round([14,10,10][route]*(1.52-u*.012));
     s.moments[s.day]={id,route,u,impact,a,v,pa,pv,t};
   }
-  const scene=(s,d=s.day)=>Month.ordinary[d]??KEY_DAYS[s.moments[d].id];
+  const additions={
+  8:[2,["esteem",["“你这个绳结系得真好。你怎么想到的？”","“That knot is brilliant. How did you come up with it?”","「その結び方、すごいね。どう思いついたの？」"],["{p}眼睛一亮，拿起另一根线，试着做了一个更漂亮的结。“原来我也挺有办法的嘛。”","{p} brightens and makes an even neater knot. “Maybe I’m quite good at this after all.”","{p}の目が輝く。もう一本のひもで、さらにきれいな結び目を作った。「意外と得意なのかも」"]]],
+  13:[2,["reliable",["“明晚我负责带灯和油纸，你只管放心来。”","“I’ll bring the lantern and its rain cover tomorrow. You can count on me.”","「明日は灯りと雨よけの紙を持っていくよ。任せて」"],["{p}把灯交到你手里。“那就拜托你了。”你仔细包好，放在出门一定能看见的地方。","{p} hands you the lantern. “I’ll leave it with you.” You wrap it carefully and put it by the door.","{p}が灯りを渡す。「じゃあ、お願いね」丁寧に包んで、玄関に置いた。"]]],
+  23:[0,["esteem",["“你也帮了好多忙。我特别喜欢你想出的那些点子。”","“You contributed so much. I especially loved the ideas you came up with.”","「あなたもたくさん力を貸してくれたね。考えたアイデアが本当に好き」"],["{p}低头笑了，在纪念册空白处画了一条小鱼。“那我也给自己留个签名。”","{p} smiles and sketches a fish in the margin. “Then I’ll leave my own signature too.”","{p}は照れ笑いして、余白に小魚を描く。「じゃあ、自分のサインも残そう」"]]]
+};
+const scene=(s,d=s.day)=>{
+  const original=Month.ordinary[d]??KEY_DAYS[s.moments[d].id];
+  if(s.cfg.rules!==2||!additions[d])return original;
+  const [i,choice]=additions[d],choices=original.choices.slice();choices[i]=choice;return {...original,choices};
+};
   function clue(s) {
     if(![4,12].includes(s.day)||s.stats[2]<50)return "";
     return s.load>=55?"stuck":"shift";
   }
   function strain(day) {return [3,7,10,12].includes(day)}
+  function partnerPractice(s,self,trust){
+    const credits=s.partnerCredit||(s.partnerCredit=[0,0]);
+    [self,trust].forEach((n,i)=>{credits[i]+=n;while(Math.abs(credits[i])>=3){const sign=Math.sign(credits[i]);s.partner[i]=clamp(s.partner[i]-sign*4);credits[i]-=sign*3}});
+  }
+  const threatGain=a=>.70+a*.013;
+  const threatDay=d=>[1,4,5,7,11,12,15,17,20,21,22,25].includes(d);
+  function defense(s,day){
+    if(s.cfg.rules!==2)return "";
+    if(threatDay(day)||s.moments[day]?.route===0||s.moments[day]?.route===1||s.moments[day]?.route===2){
+      if(s.partner[1]>=52)return s.load>=55?"guarded":"selfReliant";
+      if(s.partner[0]>=55)return "reassurance";
+    }
+    return "";
+  }
   function practice(s,a,v){
     [a,v].forEach((n,j)=>{
       s.credit[j]+=n;
@@ -90,6 +113,7 @@ const Game = (() => {
     s.primed=0;
     s.load=clamp(s.load*.72+load[d]);
     experience(s);
+    if(s.cfg.rules===2&&threatDay(d))s.stats[0]=clamp(s.stats[0]-Math.round(2*threatGain(s.stats[1])));
     if(strain(d)){
       practice(s,-1,0);
       s.stats[0]=clamp(s.stats[0]-(s.stats[1]>=50?5:2));
@@ -107,7 +131,7 @@ const Game = (() => {
     }[event.choices[i][0]];
     const v=event.val;
     const social=["law","queer","love"].includes(event.kind);
-    s.stats[0]=clamp(prev[0]+security+v*(social?6:5));
+    s.stats[0]=clamp(prev[0]+security+v*(social?6:5)*(s.cfg.rules===2&&v<0?threatGain(prev[1]):1));
     s.stats[3]=clamp(prev[3]+Math.round(sat*.65));
     s.load=clamp(s.load+work-v*(event.kind==="weather"?15:8));
     practice(s,self+v,trust);
@@ -126,7 +150,7 @@ const Game = (() => {
     if(s.phase!==0||!opt||i===3&&!s.aware)return;
     const key=opt[0],prev=s.stats.slice(),[pa,pv]=s.partner;
     let [security,satisfaction,work,self,trust]=effects[key];
-    let extra="";
+    let extra=""; const v2=s.cfg.rules===2; const defensive=defense(s,s.day);
     if(s.day===0)s.lamp=i;
     if(["little","medium","full"].includes(key)){
       const j=["little","medium","full"].indexOf(key);
@@ -137,7 +161,7 @@ const Game = (() => {
       }else extra="hintEasy";
     }
     if(key==="safe"&&prev[1]>=50)security+=3;
-    if(key==="pressure")security-=Math.floor(prev[1]/24);
+    if(key==="pressure"&&!v2)security-=Math.floor(prev[1]/24);
     if(key==="withdraw"&&s.load>=55)security-=Math.floor(prev[2]/24);
     if(s.day===5&&key===(s.load>=49?"depend":"safe")){
       satisfaction+=3;
@@ -166,10 +190,27 @@ const Game = (() => {
     }
     if(s.day===17)self+=key==="pressure"?-3:1;
     if(s.day===20)self+=key==="withdraw"?-4:-2;
-    const [da,dv]=({growth:[0,-1],safe:[-3,0],date:[-1,-1],soft:[0,-3],
+    const [da,dv]=({esteem:[-3,0],reliable:[0,-3],growth:[0,-1],safe:[-3,0],date:[-1,-1],soft:[0,-3],
       depend:[-1,-2],repair:[-2,-2],clear:[-2,-1],withdraw:[4,2],
       pressure:[2,5],little:[0,0],medium:[0,pv>=50?3:-1],full:[-1,-3]})[key];
-    s.partner=[clamp(pa+da),clamp(pv+dv)];
+    if(!v2)s.partner=[clamp(pa+da),clamp(pv+dv)];
+    else{
+      // ASEM: buffering and changing the working model are separate processes.
+      if(security<0)security=Math.round(security*threatGain(prev[1]));
+      if(satisfaction<0)satisfaction=Math.round(satisfaction*threatGain((prev[1]+pa)/2));
+      if(threatDay(s.day)&&prev[1]>=52)entry.sensitivity=true;
+      if(key==="esteem")partnerPractice(s,3,0);
+      if(key==="reliable")s.carryLantern=true;
+      if(key==="full")partnerPractice(s,0,2);
+      if(key==="depend")partnerPractice(s,1,0);
+      if(key==="pressure"||key==="withdraw")partnerPractice(s,-1,-2);
+      if(key==="repair"||key==="clear")partnerPractice(s,0,1);
+      if(defensive&&["pressure","withdraw","medium"].includes(key)){entry.reaction=defensive; if(pv>=52)satisfaction-=2;}
+      if(s.day===14&&s.carryLantern){
+        partnerPractice(s,0,3);s.carryLantern=false;entry.reliable=true;
+      }
+      if(s.day===23&&key==="esteem")partnerPractice(s,1,0);
+    }
     s.stats[0]=clamp(prev[0]+security);
     s.stats[3]=clamp(prev[3]+satisfaction);
     practice(s,self,trust);
@@ -198,10 +239,12 @@ const Game = (() => {
         h.pattern=dir;
       }
       if(h.plan==="kept"){
+        if(s.cfg.rules===2)partnerPractice(s,0,2);
         s.stats[0]=clamp(s.stats[0]+5);
         s.stats[3]=clamp(s.stats[3]+3);
         s.load=clamp(s.load+8);
       }else if(h.plan==="missed"){
+        if(s.cfg.rules===2)partnerPractice(s,0,-2);
         s.stats[0]=clamp(s.stats[0]-6);
         s.stats[3]=clamp(s.stats[3]-7);
       }else s.load=clamp(s.load+4);
@@ -257,5 +300,5 @@ const Game = (() => {
     }
     return s;
   }
-  return {init,choose,closeDay,ending,replay,actions,clue,strain,bulletin,scene};
+  return {init,choose,closeDay,ending,replay,actions,clue,strain,bulletin,scene,defense,threatGain};
 })();
