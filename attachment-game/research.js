@@ -289,4 +289,33 @@ const RESEARCH = [
       "論文が直接調べたのは週ごとのマインドフルネスと友人への愛着で、恋人の日々の安心感ではありません。日々の揺れや回復速度、数値区分は創作です。"
     ]
   }
+  ,{
+  "title": [
+    "手机锁屏与依恋：被珍视的日常线索",
+    "Phone lock screens and attachment: everyday reminders of being valued",
+    "ロック画面と愛着：日常のつながりの手がかり"
+  ],
+  "text": [
+    "Conroy 与 Fraley（2026）的研究1（N = 4,741）发现，以恋人为锁屏照片的人报告更高的依恋安全感。研究2（N = 306）随机要求参与者添加恋人照片，未发现安全感启动效应；研究3（N = 249）随机要求移除已有的恋人照片，发现依恋安全感随时间下降。",
+    "Study 1 (N = 4,741) found greater attachment security among people with partner photos on their lock screens. In Study 2 (N = 306), randomly assigning people to add partner photos did not produce a security-priming effect. In Study 3 (N = 249), randomly assigning people to remove existing partner photos led to declines in attachment security over time.",
+    "研究1（N = 4,741）では、恋人の写真をロック画面に設定している人の愛着の安心感が高かった。研究2（N = 306）で写真の追加を無作為に割り当てても、安心感プライミング効果は確認されなかった。研究3（N = 249）で既存の写真の削除を無作為に割り当てると、時間とともに愛着の安心感が低下した。"
+  ],
+  "ref": "Conroy, K. E., &amp; Fraley, R. C. (2026). Security priming in everyday life: How do symbols of close others support attachment in adulthood? <i>Journal of Personality and Social Psychology, 130</i>(6), 1229–1247.",
+  "doi": "10.1037/pspp0000590",
+  "example": [
+    "在随机插曲《锁屏里的你》中，恋人偶然发现自己的照片出现在你的手机锁屏。你可以自然地表达珍惜，也可以轻松分享这张照片的回忆，或把更换壁纸变成要求对方证明爱情的条件。",
+    "In the random episode “You on my lock screen,” your partner notices their photo on your phone. You can express affection, share the memory lightly, or demand a matching photo as proof of love.",
+    "ランダムイベント「ロック画面のきみ」では、恋人があなたのスマホに自分の写真を見つけます。大切な気持ちを伝える、思い出を気軽に共有する、または愛情の証明として相手にも同じ設定を求めることができます。"
+  ],
+  "explain": [
+    "研究提示，已有的亲密关系象征可能成为日常心理功能中不易察觉的支持（invisible infrastructure）。游戏将照片被发现后的互动解释为被珍视和尊重的关系体验：温暖回应小幅提升当下安心感与满意度，不直接降低依恋焦虑或回避；要求对方证明爱则可能引发压力。",
+    "Existing relational symbols may be part of the invisible infrastructure supporting everyday psychological functioning. The game treats the conversation after the photo is noticed as an experience of being valued and respected: warm responses modestly improve felt security and satisfaction, not attachment anxiety or avoidance directly. Demands for proof of love may create pressure.",
+    "既存の関係の象徴は、日常の心理的機能を支える目に見えにくい基盤（invisible infrastructure）かもしれません。ゲームでは写真を見つけた後の会話を、大切にされ尊重される経験として扱います。温かな応答は一時的な安心感と満足度を少し高めますが、愛着不安・回避を直接低下させません。愛情の証明を求めると負担になり得ます。"
+  ],
+  "caution": [
+    "研究并未证明新增壁纸能改善依恋，也没有直接考察照片中的恋人发现壁纸后的反应。移除既有照片的结果不意味着换壁纸必然伤害关系。游戏对互动的反应和数值是结合依恋理论的虚构设计，不是该论文的实验效应。",
+    "Adding a photo was not shown to enhance attachment security, and the photographed partner's reaction to discovering the photo was not directly studied. Removal effects do not mean changing a wallpaper always harms relationships. The game dialogue and scores are fictional theory-informed design, not experimental effect estimates.",
+    "写真の追加で愛着の安心感が高まることは示されず、写っている恋人が写真に気づいた際の反応も直接検討されていません。削除の結果は壁紙の変更が必ず関係を損なうことを意味しません。会話と数値は理論に基づく創作であり、実験効果の推定値ではありません。"
+  ]
+}
 ];
