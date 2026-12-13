@@ -1,0 +1,146 @@
+/* V25 narrative state: deterministic, replayable, independent of attachment scores.
+ * All values are fictional story flags, not personality or psychological measures.
+ */
+const Narrative25=(()=>{
+const L=(...x)=>x;
+const traits=[
+ [L("活泼","Lively","活発"),L("温柔","Gentle","穏やか"),L("调皮","Playful","お茶目"),L("害羞","Shy","照れ屋"),L("理性","Practical","理性的"),L("慢热","Slow to warm","ゆっくり打ち解ける")],
+ [L("摄影","Photography","写真"),L("绘画","Art","絵"),L("旅行","Travel","旅行"),L("游戏","Games","ゲーム"),L("音乐","Music","音楽"),L("烘焙","Baking","お菓子作り"),L("阅读","Reading","読書")],
+ [L("赖床","Sleeping in","朝寝坊"),L("甜食","Sweet treats","甘いもの"),L("容易迷路","Getting lost","道に迷いやすい"),L("收集纪念品","Collecting souvenirs","記念品集め"),L("随手拍照","Taking photos","写真をよく撮る"),L("提前计划","Planning ahead","事前に計画する"),L("偶尔忘带东西","Forgetting things","時々忘れ物をする")],
+ [L("开一家小店","Open a little shop","小さな店を開く"),L("举办作品展","Hold an exhibition","作品展を開く"),L("去很多地方旅行","Travel widely","各地を旅する"),L("学习新技能","Learn a new skill","新しい技術を学ぶ"),L("写一本书","Write a book","本を書く")],
+ [L("拥抱","Hugs","ハグ"),L("聊天","Conversation","おしゃべり"),L("共同活动","Shared activities","一緒の活動"),L("安静陪伴","Quiet company","静かに過ごす"),L("小礼物","Thoughtful gifts","小さな贈り物")]
+];
+const labels=[L("性格","Personality","性格"),L("兴趣","Interest","趣味"),L("习惯","Habit","習慣"),L("梦想","Dream","夢"),L("相处偏好","Preferred closeness","好きな過ごし方")];
+const rain=[
+ L("“比赛吧，谁先跑到屋檐下？”","“Race you to the eaves?”","「軒下まで競争しよう」"),
+ L("“往里面一点，别淋湿。”","“Move closer so you stay dry.”","「もう少し中に入って。濡れるよ」"),
+ L("“今天有理由贴着你走了。”","“An excuse to walk close today.”","「今日はくっついて歩く理由ができた」"),
+ L("恋人悄悄把伞往你这边倾斜。","Your partner tilts the umbrella toward you.","恋人がそっと傘をあなたの方へ傾ける。"),
+ L("“前面有家咖啡馆，等雨小了再走。”","“There's a café ahead. Let's wait out the rain.”","「先にカフェがある。小降りになるまで待とう」"),
+ L("“在这里等一会儿吧。”","“Let's wait here a little.”","「少しここで待とう」")
+];
+const secret=L("希望以后有很多个明天，可以和你一起度过。","I hope there will be many tomorrows we can spend together.","これからも、あなたと過ごせる明日がたくさんありますように。");
+const colors=["#e88c91","#f4c66d","#8fcdbd","#92b9dc","#baa0db","#f4e3c2"];
+const motifs=["star","moon","flower","heart","wave","cloud","rainbow","cat","pig","geo"];
+const motifNames=[L("星星","Star","星"),L("月亮","Moon","月"),L("小花","Flower","花"),L("爱心","Heart","ハート"),L("水波","Wave","波"),L("云朵","Cloud","雲"),L("彩虹","Rainbow","虹"),L("小猫","Cat","猫"),L("小猪","Pig","豚"),L("几何","Geometry","幾何学")];
+const tails=[L("扇尾","Fan","扇尾"),L("双尾","Twin","二股"),L("飘带","Ribbon","リボン")];
+const defaultLamp={body:0,scale:1,tail:0,motif:0,name:""};
+const cleanLamp=x=>({body:[0,1,2,3,4,5].includes(x?.body)?x.body:0,scale:[0,1,2,3,4,5].includes(x?.scale)?x.scale:1,tail:[0,1,2].includes(x?.tail)?x.tail:0,motif:Number.isInteger(x?.motif)&&x.motif>=0&&x.motif<10?x.motif:0,name:typeof x?.name==="string"?x.name.slice(0,24):""});
+function seed(s,n){let x=s.cfg.luck.reduce((a,b)=>Math.imul(a,31)+b|0,19)^Math.imul(n+1,2654435761);x=Math.imul(x^(x>>>16),0x7feb352d);return (x^(x>>>15))>>>0}
+function init(s){if(s.cfg.rules<10)return;s.story={traits:traits.map((list,i)=>seed(s,81+i)%list.length),known:[],mem:[],unresolved:[],repaired:[],collections:[],visits:[],plans:[],choices:{},lamp:cleanLamp(s.cfg.fishLamp),future:null,space:0,growth:0,promises:0,hurt:0,missed:0,initiative:[],recalls:[],food:null,interest:null};}
+const add=(a,x)=>{if(!a.includes(x))a.push(x)};
+const known=(st,i)=>add(st.known,i);
+const join=(a,b)=>a.map((x,i)=>x+" "+b[i]);
+const quote=(a,b)=>a.map((x,i)=>x.replace("%s",b[i]));
+function scene(s,d=s.day){
+ const st=s.story;if(!st)return null;
+ if(s.history[d]?.narrativeScene)return s.history[d].narrativeScene;
+ const base=s.moments[d]?V25_WEEKLY[s.moments[d].id]:V25_DAILY[d];if(!base)return null;
+ let body=base.body.slice(),choices=base.choices.map(x=>[x[0],x[1].slice(),x[2].slice()]);
+ if(d===5)body=join(body,rain[st.traits[0]]);
+ if(d===7&&st.choices[1]===0)body=join(body,L("来工坊前收到消息：公交车堵了，可能晚十分钟。这次提前告诉你啦。","Before the workshop, a text: traffic again, ten minutes late. Telling you early this time!","工房に来る前に連絡が来た。渋滞で十分遅れる。今回は早めに伝えるね。"));
+ if(d===15&&st.choices[1]===0)body=join(body,L("“上次答应过你，有变化要早点说。”","“I promised to tell you early if things change.”","「変更があったら早く言うって約束したもんね」"));
+ if(d===15&&st.choices[1]===2)body=join(body,L("“你先别生气，我确认了就告诉你。”","“Please don't be angry. I'll tell you once I know.”","「怒らないで。分かったら伝えるね」"));
+ if(d===9&&st.food!==null)body=join(body,st.food===2?L("“你上次说更喜欢热汤，我就记住了。”","“You said you preferred soup. I remembered.”","「スープのほうが好きって言ってたから覚えてた」"):L("袋子里还放着一小盒草莓。","A small box of strawberries is in the bag too.","袋には小さないちごのパックも入っていた。"));
+ if(d===18)body=join(body,quote(L("纸上的第一行写着：%s。","The first line reads: %s.","一行目には「%s」と書いてある。"),traits[3][st.traits[3]]));
+ if(d===19&&st.interest==="photo")body=join(body,L("“我看到一个摄影展，想起你说想拍照。”","“I saw a photo exhibition and thought of you.”","「写真展を見つけて、撮影に行きたいって言ってたのを思い出した」"));
+ if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
+ if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
+ if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
+ if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1),topics={1:L("那次迟到","the late arrival","遅刻した日"),11:L("独处的时间","our time apart","一人の時間"),13:L("鱼灯破损","the broken lantern","魚灯が破れた日"),15:L("临时改计划","the changed plans","予定を変えた日"),17:L("那份礼物","the gift","あの贈り物"),20:L("个人计划","our own plans","個人の計画"),26:L("没说完的话","the unfinished conversation","言いかけた話")};if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
+ if(d===29){choices.push(["soft",L("我想结束恋爱，认真道别。","I'd like to end the relationship and say goodbye properly.","恋人としては終わりにして、きちんと別れたい。"),L("你把这份决定写下来，没有替恋人决定感受。","You write down your decision without deciding your partner's feelings for them.","自分の決断を書き、相手の気持ちまで決めつけない。")]);}
+ return {title:base.title,body,choices};
+}
+function before(s,turn,sc){if(s.cfg.rules<10)return;return {sc,day:s.day,mode:turn[0],i:turn[1],aux:turn[2]};}
+function after(s,ctx,entry){
+ if(!ctx||!s.story)return;const st=s.story,{day:d,mode,i,aux}=ctx;
+ if(mode===0){
+  const h=s.history[d];h.narrativeScene=ctx.sc;st.choices[d]=i;
+  const key=ctx.sc.choices[i][0],harm=key==="pressure"||key==="withdraw";
+  if(harm){st.hurt++;add(st.unresolved,d);}
+  if(key==="repair"&&st.unresolved.length){const old=st.unresolved.pop();add(st.repaired,old);}
+  if([2,11,20,27].includes(d)&&!harm&&key==="soft")st.space++;
+  if([4,7,18,20].includes(d)&&!harm&&["growth","esteem","depend"].includes(key))st.growth++;
+  if(d===0)add(st.collections,"lamp");
+  if(d===1&&i===0){st.promises++;add(st.mem,"early-message");}
+  if(d===2){known(st,4);if(i===0)add(st.collections,"handhold")}
+  if(d===3){st.food=i;add(st.mem,"food")}
+  if(d===4)known(st,1);
+  if(d===5)known(st,0);
+  if(d===7&&st.choices[1]===0)add(st.recalls,"early-message");
+  if(d===10)add(st.collections,"sun");
+  if(d===12){add(st.collections,"photo");if(i===2)st.interest="photo";}
+  if(d===13){st.patched=true;add(st.collections,"patch");}
+  if(d===14)add(st.collections,"festival");
+  if(d===15&&st.choices[1]===0&&i!==2){st.promises++;add(st.recalls,"advance");}
+  if(d===16)add(st.collections,"game");
+  if(d===18)known(st,3);
+  if(d===19)known(st,2);
+  if(d===24)add(st.collections,"route17");
+  if(d===29)st.future=i;
+ }
+ if(mode===4&&i>=0&&s.dates[d]?.accepted){if(i>=8&&i<18)add(st.plans,i);else add(st.collections,"date-"+i);}
+ if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("town:")){const id=aux.slice(5);if(validVisit(s,id,d)){st.visits.push({day:d,id});entry.town=id;if(id==="souvenir"){const items=["pig1","pig2","cat"];const item=items.find(x=>!st.collections.includes(x));if(item){add(st.collections,item);entry.souvenir=item;}}}}
+ if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("initiative:")){let n=+aux.slice(11);if([0,1,2,3].includes(n)&&initiativeDay(d)){st.initiative.push({day:d,i:n});entry.initiative=n;if(n===0)add(st.collections,"initiative");if(n===1||n===3)st.space++;}}
+ if(mode===6&&i===2){st.hurt++;add(st.unresolved,d);}
+ if(mode===6&&i===0&&st.unresolved.length&&s.dates[d]?.twist){/* a date-specific reply does not resolve an unrelated argument */}
+ if(mode===1&&["chat","goodnight","journal","sleep"].includes(i)){entry.night=i;}
+}
+const places=[
+ ["bench",L("告白长椅","Confession bench","告白のベンチ"),110,190,L("你在长椅上坐了一会儿，想起第一次告白时的风。","You sit on the bench and remember the breeze during your confession.","ベンチに座り、告白した日の風を思い出す。")],
+ ["bridge",L("石桥","Stone bridge","石橋"),335,180,L("桥下的水映着灯影。你拍了一张河面的照片。","Lights ripple below the bridge. You photograph the water.","橋の下に灯りが映る。川の写真を撮った。")],
+ ["workshop",L("鱼灯工坊","Lantern workshop","魚灯工房"),120,60,L("工坊的窗边晾着彩纸。你挑了一小张留作书签。","Colored paper dries at the workshop window. You keep a little piece as a bookmark.","工房の窓辺に色紙が乾いている。一枚しおりにした。")],
+ ["art",L("画铺","Art shop","画材店"),270,65,L("画铺展出新的水彩小画。你在橱窗前站了一会儿。","New watercolors fill the art-shop window. You linger.","画材店の窓に新しい水彩画。しばらく眺めた。")],
+ ["cafe",L("咖啡馆","Café","カフェ"),470,65,L("咖啡馆新出了草莓蛋糕。你把菜单拍下来，留待下次一起吃。","The café has strawberry cake. You save a photo of the menu for next time.","新しいいちごケーキ。次のためにメニューを撮った。")],
+ ["stage",L("小戏台","Little theatre","小さな劇場"),610,75,L("小戏台正在排练。你听了一小段走调的歌，忍不住笑。","A rehearsal is underway. An off-key song makes you smile.","劇場で稽古中。音の外れた歌に笑った。")],
+ ["flower",L("花店","Florist","花屋"),100,290,L("店门口的小花开得很盛。你带走一张免费的花语卡。","Flowers bloom outside. You take a free flower-language card.","店先の花が満開。花言葉のカードを一枚もらった。")],
+ ["book",L("书店","Bookshop","本屋"),245,300,L("旧书里夹着一片干花。你把它交给店员。","A dried flower lies in a used book. You return it to the clerk.","古本に押し花が挟まっていた。店員に渡した。")],
+ ["game",L("游戏店","Game shop","ゲーム店"),435,300,L("橱窗里的新游戏有一只特别笨拙的鱼。你记下名字。","A new game in the window features a comically clumsy fish. You note its name.","新作ゲームに不器用な魚がいる。名前をメモした。")],
+ ["noodle",L("面馆","Noodle shop","麺屋"),570,290,L("面馆的汤香飘到街上。你记下明天想吃的面。","Soup aromas drift outside. You note a noodle dish for tomorrow.","スープの香りが漂う。明日食べたい麺をメモする。")],
+ ["souvenir",L("杂货铺","General store","雑貨屋"),710,300,L("柜台上摆着两只圆滚滚的小猪和一只不太高兴的猫。你挑了一件小纪念物。","Two round pigs and a rather grumpy cat sit on the counter. You choose a little souvenir.","丸い豚二匹と不機嫌そうな猫が並ぶ。一つ記念に選んだ。")],
+ ["park",L("公园","Park","公園"),720,70,L("公园的树叶沙沙响。你在这里放空了十分钟。","Leaves rustle in the park. You take ten quiet minutes.","公園の葉がさわさわ鳴る。十分ぼんやりした。")],
+ ["station",L("车站","Station","駅"),760,185,L("车站的旅游海报换了新的。你把想去的地方记进未来计划。","New travel posters hang at the station. You note ideas for the future.","駅の旅ポスターが新しくなった。いつか行きたい場所をメモした。")]
+];
+function validVisit(s,id,d=s.day){return places.some(p=>p[0]===id)&&!s.story.visits.some(v=>v.day===d)}
+function initiativeDay(d){return [4,9,16,23,26].includes(d)}
+const initiativeText=[
+ L("“今晚有空吗？发现一家小店，想和你一起去。”","“Free tonight? Found a little shop I'd like to visit with you.”","「今夜空いてる？一緒に行きたい店を見つけた」"),
+ L("“今天你看起来有点累，要不要一起吃点东西？”","“You look tired. Want to get something to eat?”","「今日は疲れてそう。何か食べに行く？」"),
+ L("“我想玩一会儿游戏，你要加入吗？”","“I'm going to play a game. Want to join?”","「少しゲームするけど、一緒にどう？」"),
+ L("“发现一个小礼物，想一起去挑吗？”","“Found a little gift. Want to choose one together?”","「小さな贈り物を見つけた。一緒に選ぶ？」"),
+ L("“今天想沿河走走。一起吗？”","“I'd like a riverside walk today. Join me?”","「今日は川沿いを歩きたい。一緒に行く？」")
+];
+const initiativeChoices=[L("好啊，今天刚好有空。","Sure, I'm free today.","いいよ、今日は空いてる。"),L("今天想自己休息一下。","I'd like some time to rest alone.","今日は一人で休みたい。"),L("换个轻松一点的活动吧。","How about something a little easier?","もっと気楽なことにしよう。"),L("我已经有安排了，下次提前约。","I have plans. Let's arrange next time earlier.","予定があるから、次は早めに決めよう。")];
+const initiativeReplies=[L("“太好了，那我们走吧。”","“Great, let's go.”","「よかった、行こう」"),L("“有点可惜，不过好好休息。改天见。”","“A little disappointing, but rest well. Another day.”","「少し残念だけど、ゆっくり休んで。また今度」"),L("“也行，我们选个轻松的。”","“Sure, let's pick something easy.”","「いいね、気楽なことにしよう」"),L("“好，下次我早点问。”","“Okay, I'll ask earlier next time.”","「うん、次は早めに聞くね」")];
+const nightMessages={
+ chat:L("“今天还有一件事想跟你说……不过明天再讲也来得及。晚安。”","“One more thing to tell you… but tomorrow is fine. Goodnight.”","「もう一つ話したいことがあるけど、明日でもいいね。おやすみ」"),
+ goodnight:L("“没什么特别的事，就是想把今天最后一句话留给你。晚安。”","“Nothing special. Just wanted today's last words to be for you. Goodnight.”","「特別なことはないよ。今日の最後の言葉をあなたに。おやすみ」"),
+ journal:L("你写下今天最想记住的片段，合上手账。","You write down the moment you most want to remember and close the journal.","今日覚えていたいことを書いて手帳を閉じた。"),
+ sleep:L("你把手机调成静音，安心休息。","You silence your phone and rest.","スマホを消音にして休んだ。")
+};
+const endings=[
+ [L("明天也想见到你","See you tomorrow","明日も会いたい"),L("恋人笑着收好鱼灯：“明天一起吃早饭，怎么样？”你们约定了一个普通的早晨。","Your partner smiles, putting the lantern away. “Breakfast tomorrow?” You plan an ordinary morning.","魚灯をしまって笑う。「明日、一緒に朝ご飯はどう？」普通の朝を約束した。")],
+ [L("世界很大，我们慢慢走","A world to explore","広い世界をゆっくり歩こう"),L("“你去做你想做的事。我也有好多想做的事。见面时再讲给对方听。”你们分别收好各自的计划。","“Do the things you want to do. I have plenty to try too. We'll tell each other when we meet.” You keep your own plans.","「したいことをしてね。私もたくさんある。会った時に話そう」それぞれの計画をしまう。")],
+ [L("下一个三十年","The next thirty years","次の三十年"),L("恋人也写下了长远的愿望。你们决定慢慢商量共同生活，而不是仓促作出承诺。","Your partner writes a long-term wish too. You decide to plan a future together without rushing promises.","恋人も長い未来への願いを書く。約束を急がず、一緒の生活をゆっくり考える。")],
+ [L("有裂痕的灯也会发光","A patched lantern still shines","傷のある灯りも光る"),L("恋人指着补过的地方：“你看，还是会亮的。”你们决定把没做好的事情继续慢慢做好。","Your partner points at the patch. “Look, it still shines.” You decide to keep working on what hasn't gone well.","補修した所を指す。「ほら、まだ光るよ」うまくいかなかったことも少しずつ直していく。")],
+ [L("不必每时每刻在一起","Room for both","いつも一緒でなくても"),L("“今天想一个人看会儿书。明天想和你吃饭。”你们终于找到了适合自己的节奏。","“Today I'd like to read alone. Tomorrow, dinner with you.” You find a rhythm of your own.","「今日は一人で本を読む。明日は一緒にご飯」二人らしいペースを見つけた。")],
+ [L("再给我们一点时间","A little more time","もう少し時間を"),L("“我还没想好，但想再试一试。”你们先约定下次谈话的时间，不急着给未来下结论。","“I'm not sure yet, but I'd like to try.” You agree on another conversation without deciding the whole future.","「まだ分からないけど、もう少し試したい」次に話す時間を決め、未来の結論を急がない。")],
+ [L("谢谢你曾经喜欢我","Thank you for loving me","好きでいてくれてありがとう"),L("你们把各自的决定说完。恋人轻声说：“谢谢你。”离开时，鱼灯仍然亮着。","You both finish saying what you need. “Thank you,” your partner says softly. The lantern still glows as you leave.","お互いの決断を伝え終えた。「ありがとう」と静かに言う。帰り道も魚灯は光っていた。")],
+ [L("近在咫尺，远在天边","So near, so far","近くて遠い"),L("你们仍然约定见面，但有些话留在纸上，没有读出来。下一次如何开口，还没有答案。","You still arrange to meet, but some words remain unread on paper. How to begin next time is still unanswered.","次に会う約束はしたが、紙に書いた言葉は読まれないまま。次はどう話すか、答えはまだない。")],
+ [L("没能说完的那句话","Words left unfinished","言い切れなかった言葉"),L("那些反复出现、始终没谈完的事情终于让两个人停下脚步。你们决定不再继续这段关系。","The repeated unresolved problems finally make you stop. You decide not to continue the relationship.","何度も繰り返し、話し終えられなかったことに足を止めた。関係を続けないことにした。")],
+ [L("那天，你没有来","The day you didn't come","来なかった日"),L("恋人没有出现，也没有回信。你在工坊取回自己的鱼灯，决定不再等下去。","Your partner never arrives or replies. You collect your lantern from the workshop and decide not to keep waiting.","恋人は来ず、返信もない。工房で自分の魚灯を受け取り、もう待たないことにした。")]
+];
+function ending(s){const st=s.story,[u,a,v,t]=s.stats;
+ if(st.future===3)return 6;
+ const recent=st.unresolved.filter(d=>d>=15).length;
+ if(st.hurt>=5&&recent>=3&&t<35)return 8;
+ if(st.future===2||t<52||u<35)return t<26?6:5;
+ if(st.unresolved.length>=3&&t<68)return 7;
+ if(st.future===1&&t>=75&&u>=55&&st.unresolved.length<=1&&st.growth>=1)return 2;
+ if(st.repaired.length>=2&&t>=52)return 3;
+ if(st.growth>=3&&t>=58)return 1;
+ if(st.space>=2&&t>=58)return 4;
+ return 0;
+}
+return {traits,labels,secret,colors,motifs,motifNames,tails,defaultLamp,cleanLamp,init,scene,before,after,places,validVisit,initiativeDay,initiativeText,initiativeChoices,initiativeReplies,nightMessages,endings,ending};
+})();
