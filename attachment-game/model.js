@@ -265,7 +265,7 @@ const scene=(s,d=s.day)=>{
   dates.push(...[["和恋人谈心","Have a heart-to-heart","恋人とじっくり話す","{p}放下手机，认真听你说最近的烦恼，也慢慢说起自己的心事。","{p} puts their phone down, listens to your worries and shares their own.","{p}はスマホを置き、あなたの悩みを聞き、自分の気持ちも話す。","聊到一个敏感话题，{p}突然不知道该怎么回答。","A sensitive topic comes up; {p} is unsure how to respond.","繊細な話題になり、{p}は返事に迷う。",5,1,3],["让恋人帮忙按摩","Ask for a massage","恋人にマッサージをお願いする","{p}轻轻帮你揉肩，问力度是否合适。你们笑着聊起今天的事情。","{p} gently massages your shoulders and asks if the pressure feels right.","{p}が肩を優しくもみ、力加減を聞く。今日のことを話しながら笑い合う。","{p}揉了一会儿，手有点累，想先休息一下。","After a while, {p}'s hands get tired and they ask for a break.","しばらくして{p}の手が疲れ、少し休みたいと言う。",3,1,3]]);
   // Deterministic daily draw: immutable across clicks, language switches and reloads.
   function travelChoices(s){const pool=destinations.map((_,i)=>i+8);for(let i=pool.length-1;i>0;i--){const k=Math.floor(roll(s,200+i)*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]]}return pool.slice(0,3)}
-  function invite(s,i){
+  function invite(s,i,balanced=false){
     if(s.phase!==4||!Number.isInteger(i)||i< -1||i>=dates.length||(s.cfg.rules<8&&i>=21)||(i>=8&&i<18&&!travelChoices(s).includes(i)))return;
     const prev=s.stats.slice(),h=s.history[s.day];
     if(i===-1){s.dates[s.day]={i,accepted:false,delta:[0,0,0,0],reason:"skip"};s.phase=1;return}
@@ -273,7 +273,13 @@ const scene=(s,d=s.day)=>{
     const fatigue=s.load+(["cold","exam","worktrip","sleep"].includes(s.episodes[s.day]?.id)?22:0);
     const repeat=Object.values(s.dates).slice(-3).filter(x=>x.i===i&&x.accepted).length;
     const cost=d[9],autonomy=d[10],closeness=d[11];
-    const prob=Math.max(.12,Math.min(.94,.72+.05*(u-2)+.035*(a-2)+(solo(s)?0:.035*(me-2))+(prev[3]-50)*.004-.065*(v-2)*closeness/2+.025*(v-2)*autonomy-.004*(fatigue-25)-cost*.007-.06*repeat));
+    let prob=Math.max(.12,Math.min(.94,.72+.05*(u-2)+.035*(a-2)+(solo(s)?0:.035*(me-2))+(prev[3]-50)*.004-.065*(v-2)*closeness/2+.025*(v-2)*autonomy-.004*(fatigue-25)-cost*.007-.06*repeat));
+    if(balanced){
+      const recent=Object.values(s.dates).filter(x=>x.i>=0).reverse();
+      let streak=0;for(const prior of recent){if(prior.accepted)break;streak++}
+      // Balance pacing without making agreement obligatory or altering prior turns.
+      prob=Math.max(.32,Math.min(.95,.83+.045*(u-2)+.025*(a-2)+(solo(s)?0:.025*(me-2))+(prev[3]-50)*.0035-.05*(v-2)*closeness/2+.025*(v-2)*autonomy-.0025*(fatigue-25)-cost*.004-.035*repeat+Math.min(.24,.12*streak)));
+    }
     const accepted=roll(s,i+20)<prob,twist=accepted&&roll(s,i+90)<.23+.045*Math.max(a,v)+.04*(4-u);
     let reason=accepted?"yes":fatigue>55?"busy":v>=3&&closeness>=2?"space":a>=3?"worry":"other";
     if(!accepted&&s.cfg.rules>=9){
@@ -313,7 +319,7 @@ const scene=(s,d=s.day)=>{
     }
     r.reply=i;r.replyDelta=diff(s.stats,prev);h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=1;
   }
-  function closeDay(s,action,postpone) {
+  function closeDay(s,action,postpone,balanced=false) {
     if(s.phase!==1)return;
     if(s.day===29){if(s.cfg.rules>=4&&action!=="finish")return;s.phase=2;return}
     if(!actions.includes(action)||(["recallShare","imagineShare"].includes(action)&&s.cfg.rules<7))return;
@@ -350,7 +356,11 @@ const scene=(s,d=s.day)=>{
       // Only the partner’s own participation changes partner felt security. Values are fictional.
       s.aware=true;
       const fatigue=s.load+(["cold","exam","sleep","worktrip"].includes(s.episodes?.[s.day]?.id)?18:0);
-      const probability=Math.max(.25,Math.min(.92,.88-.004*fatigue-.003*s.partner[1]+.002*s.stats[3]));
+      let probability=Math.max(.25,Math.min(.92,.88-.004*fatigue-.003*s.partner[1]+.002*s.stats[3]));
+      if(balanced){
+        let streak=0;for(const previous of s.history.slice(0,-1).reverse()){if(!previous.reflection)continue;if(previous.reflection.accepted)break;streak++}
+        probability=Math.max(.42,Math.min(.96,.92-.0025*fatigue-.0018*s.partner[1]+.0015*s.stats[3]+Math.min(.18,.09*streak)));
+      }
       const accepted=roll(s,action==="recallShare"?970:971)<probability;
       h.reflection={accepted,reason:accepted?"":fatigue>=45?"tired":"later"};
       if(accepted){const gain=Math.min(5,100-s.stats[0]);s.stats[0]+=gain;s.primed+=gain;h.reflection.gain=gain;}
@@ -404,13 +414,13 @@ const scene=(s,d=s.day)=>{
   function snapshot(s){return {...(solo(s)?{}:{player:s.stats.slice(0,3)}),partner:[Number.isFinite(s.partnerSecurity)?s.partnerSecurity:null,...s.partner],satisfaction:s.stats[3]}}
   function changes(before,after){return {...(after.player?{player:after.player.map((n,i)=>n-before.player[i])}:{}),partner:after.partner.map((n,i)=>n===null||before.partner[i]===null?null:n-before.partner[i]),satisfaction:after.satisfaction-before.satisfaction}}
   function apply(s,turn){
-    const [k,i,m]=turn,phase=s.phase,day=s.day,before=snapshot(s);
+    const [k,i,m,balanceVersion]=turn,phase=s.phase,day=s.day,before=snapshot(s);
     s.nightSnapshot=null;
     if(k!==phase||![0,1,3,4,5,6].includes(k))return null;
     if(k===0&&Number.isInteger(i))choose(s,i);
-    if(k===1)closeDay(s,i,m);
+    if(k===1)closeDay(s,i,m,balanceVersion===231);
     if(k===3)bulletin(s,i);
-    if(k===4)invite(s,i);
+    if(k===4)invite(s,i,balanceVersion===231);
     if(k===5)lifeEpisode(s,i);
     if(k===6)dateReply(s,i);
     if(s.phase===phase&&s.day===day)return null;
@@ -426,8 +436,8 @@ const scene=(s,d=s.day)=>{
       !Array.isArray(c.luck)||c.luck.length!==30||!c.luck.every(n=>Number.isInteger(n)&&Math.abs(n)<=100)||
       !Array.isArray(turns)||turns.length>(c.rules>=3?150:66))throw Error();
     const s=init(c);
-    for(const [k,i,m] of turns){
-      if(!apply(s,[k,i,m]))throw Error();
+    for(const [k,i,m,balanceVersion] of turns){
+      if(!apply(s,[k,i,m,balanceVersion]))throw Error();
     }
     return s;
   }
