@@ -47,7 +47,13 @@ function scene(s,d=s.day){
  if(d===19&&s.load>=65)body=join(body,L("“不过这几天好像都有点累，也可以不出门。”","“We've both been busy; staying in is fine too.”","「最近ちょっと疲れてるし、出かけなくてもいいよ」"));
  if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
  if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
+ if(d===26&&st.unresolved.length>=3&&seed(s,991)%3===0){body=join(body,L("前一天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。今天手机上终于出现一条未说完的消息。","Yesterday's agreed meeting time passed without {p} arriving or replying. Today an unfinished message finally appears.","昨日の約束の時間に{p}は現れず、連絡もなかった。今日、ようやく言いかけのメッセージが届く。"));}
  if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1),topics={1:L("那次迟到","the late arrival","遅刻した日"),11:L("独处的时间","our time apart","一人の時間"),13:L("鱼灯破损","the broken lantern","魚灯が破れた日"),15:L("临时改计划","the changed plans","予定を変えた日"),17:L("那份礼物","the gift","あの贈り物"),20:L("个人计划","our own plans","個人の計画"),26:L("没说完的话","the unfinished conversation","言いかけた話")};if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
+ if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&seed(s,992)%2===0){
+  body=L("你带着鱼灯来到告白的长椅。约定的时间过去了，手机仍然没有新消息。你决定先写下自己的想法，不再替对方猜测。","You bring the lantern to the confession bench. The agreed time passes without a message. You decide to write down what you want, rather than guess for them.","魚灯を持って告白のベンチへ。約束の時間を過ぎても連絡はない。相手の気持ちを推測せず、自分の希望を書くことにした。");
+  choices=choices.map(x=>[x[0],x[1],L("你写下这句话，把鱼灯收好。","You write it down and pack the lantern safely.","その言葉を書き、魚灯をしまう。")]);
+  choices.push(["soft",L("我不想再等了，决定结束这段关系。","I won't wait any longer. I want to end this relationship.","もう待たない。恋人としては終わりにしたい。"),L("你把纸收进手账，起身离开。","You put the note in your journal and leave.","紙を手帳にしまい、立ち上がった。")]);return {title:base.title,body,choices,absent:true};
+ }
  if(d===29){choices.push(["soft",L("我想结束恋爱，认真道别。","I'd like to end the relationship and say goodbye properly.","恋人としては終わりにして、きちんと別れたい。"),L("你把这份决定写下来，没有替恋人决定感受。","You write down your decision without deciding your partner's feelings for them.","自分の決断を書き、相手の気持ちまで決めつけない。")]);}
  return {title:base.title,body,choices};
 }
@@ -77,7 +83,8 @@ function after(s,ctx,entry){
   if(d===18)known(st,3);
   if(d===19)known(st,2);
   if(d===24)add(st.collections,"route17");
-  if(d===29)st.future=i;
+  if(d===26&&st.unresolved.length>=3&&seed(s,991)%3===0)st.missed++;
+  if(d===29){st.future=i;st.absent=!!ctx.sc.absent;}
  }
  if(mode===4&&i>=0&&s.dates[d]?.accepted){if(i>=8&&i<18)add(st.plans,i);else add(st.collections,"date-"+i);}
  if(mode===4&&i===-1&&typeof aux==="string"&&aux.startsWith("town:")){const id=aux.slice(5);if(validVisit(s,id,d)){st.visits.push({day:d,id});entry.town=id;if(id==="souvenir"){const items=["pig1","pig2","cat"];const item=items.find(x=>!st.collections.includes(x));if(item){add(st.collections,item);entry.souvenir=item;}}}}
@@ -131,6 +138,7 @@ const endings=[
  [L("那天，你没有来","The day you didn't come","来なかった日"),L("恋人没有出现，也没有回信。你在工坊取回自己的鱼灯，决定不再等下去。","Your partner never arrives or replies. You collect your lantern from the workshop and decide not to keep waiting.","恋人は来ず、返信もない。工房で自分の魚灯を受け取り、もう待たないことにした。")]
 ];
 function ending(s){const st=s.story,[u,a,v,t]=s.stats;
+ if(st.absent)return 9;
  if(st.future===3)return 6;
  const recent=st.unresolved.filter(d=>d>=15).length;
  if(st.hurt>=5&&recent>=3&&t<35)return 8;
