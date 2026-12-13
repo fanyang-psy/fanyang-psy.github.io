@@ -159,7 +159,7 @@ const initiativeReplies=[L("“太好了，那我们走吧。”","“Great, let
 const nightMessages={
  chat:L("“今天还有一件事想跟你说……不过明天再讲也来得及。晚安。”","“One more thing to tell you… but tomorrow is fine. Goodnight.”","「もう一つ話したいことがあるけど、明日でもいいね。おやすみ」"),
  goodnight:L("“没什么特别的事，就是想把今天最后一句话留给你。晚安。”","“Nothing special. Just wanted today's last words to be for you. Goodnight.”","「特別なことはないよ。今日の最後の言葉をあなたに。おやすみ」"),
- journal:L("你写下今天最想记住的片段，合上手账。","You write down the moment you most want to remember and close the journal.","今日覚えていたいことを書いて手帳を閉じた。"),
+ journal:L("你安静地坐了一会儿，留意此刻的心情和身体感受，不急着评判。然后写下：今天发生了什么？我有什么感受？我真正需要什么？最后合上手账。","You sit quietly and notice your feelings and bodily sensations without rushing to judge. You write: What happened today? What did I feel? What do I really need? Then you close the journal.","静かに座り、判断を急がず今の感情や身体の感覚に気づく。今日何があった？どう感じた？本当は何を望んでいた？ 手帳に書いて閉じた。"),
  sleep:L("你把手机调成静音，安心休息。","You silence your phone and rest.","スマホを消音にして休んだ。")
 };
 const initiativeFollow=[
