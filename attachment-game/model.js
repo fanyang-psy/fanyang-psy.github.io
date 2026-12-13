@@ -351,8 +351,10 @@ const scene=(s,d=s.day)=>{
     if(s.cfg.rules>=8){
       const recent=s.ledger.filter(e=>e.day>=21),conflict=s.ledger.filter(e=>e.delta.satisfaction<=-4).length;
       const unresolved=recent.filter(e=>e.delta.satisfaction<=-4).length>=2;
-      if(t<=45&&u<=50&&conflict>=4&&unresolved&&a>=80&&a>=v)return 4;
-      if(t<=45&&u<=50&&conflict>=4&&unresolved&&v>=80)return 5;
+      if(t<=45&&u<=50&&conflict>=4&&unresolved&&Math.max(a,v)>=80){
+        const initial=s.initial.partner,avoid=v>a||(v===a&&(initial[2]>initial[1]||initial[2]===initial[1]&&roll(s,881)<.5));
+        return avoid?5:4;
+      }
       if(t<38)return 1;
       if(t>=90&&u>=85&&a<35&&v<35)return 2;
       if(t<65||u<40||Math.max(a,v)>=65)return 3;
