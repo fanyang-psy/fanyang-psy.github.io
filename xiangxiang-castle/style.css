@@ -1061,3 +1061,13 @@ footer .footer-creator{display:inline-block;font-weight:600;color:#806d59;margin
 .pengpeng-nest{top:5%}
 .pengpeng-wheel{bottom:3%}
 .pengpeng-furniture{background:none!important;border:0!important;box-shadow:none!important}
+
+/* V4.78 — readable feature-by-feature onboarding and two-line attribution. */
+#intro .intro-how{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:0;max-height:min(44dvh,350px);overflow-y:auto;text-align:left;padding:8px 10px;overscroll-behavior:contain}
+#intro .intro-feature{display:block;margin:0;padding:0 0 7px;border-bottom:1px solid #e7dbc6;line-height:1.5}
+#intro .intro-feature:last-child{padding-bottom:0;border-bottom:0}
+#intro .intro-feature b{display:block;color:#647b58;font-size:13px;margin-bottom:2px}
+#intro .intro-feature span{display:block;font-size:13px;color:var(--ink)}
+.creator-credit>span,.footer-creator>span,.intro-creator>span{display:block;line-height:1.45}
+.creator-credit>span+span,.footer-creator>span+span,.intro-creator>span+span{font-size:.9em;font-weight:400;margin-top:2px}
+@media(max-height:650px){#intro .intro-how{max-height:38dvh;gap:5px;padding:6px 8px}#intro .intro-feature{padding-bottom:5px}#intro .intro-feature b,#intro .intro-feature span{font-size:12px}}
