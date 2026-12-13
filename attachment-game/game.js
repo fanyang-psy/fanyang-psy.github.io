@@ -527,7 +527,7 @@ function paginateStory(){
    segments.push([n]);
  }
  Array.from(root.children).forEach(take);if(!segments.length)return;
- if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0&&d!==29&&!root.querySelector(".v25-lamp-editor")){const reading=[],results=[];for(const part of segments){if(part.some(n=>n.classList.contains("outcome-page")||n.classList.contains("score-page")))results.push(part);else reading.push(...part);}segments.length=0;if(reading.length)segments.push(reading);segments.push(...results);}}
+ if(s.cfg.rules>=11&&intro<0){const d=beat?beat.day:s.day;if(d!==0&&!root.querySelector(".v25-lamp-editor")){const reading=[],results=[];for(const part of segments){if(part.some(n=>n.classList.contains("outcome-page")||n.classList.contains("score-page")))results.push(part);else reading.push(...part);}segments.length=0;if(reading.length)segments.push(reading);segments.push(...results);}}
  const pages=segments.map((items,i)=>{const p=document.createElement("div");p.className="story-page";p.hidden=i!==0;for(const n of items)p.append(n);if(i===segments.length-1)for(const n of notes)p.append(n);return p});
  root.replaceChildren(...heading,...pages);
  const nav=document.createElement("div");nav.className="story-nav";
