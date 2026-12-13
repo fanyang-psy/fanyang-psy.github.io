@@ -1,3 +1,24 @@
+
+/* V28: stable chapter IDs preserve 30-day legacy saves. */
+const Story15=(()=>{
+ const days=[0,1,2,6,7,11,13,15,18,20,25,26,27,28,29],episodes=[2,7,15,20,25],news=[1,11,18,26,28];
+ const compact=c=>c?.short15===true;
+ const order=c=>compact(c)?days:Array.from({length:30},(_,i)=>i);
+ const number=(d,c)=>compact(c)?days.indexOf(d)+1:d+1;
+ function calendar(luck){const full=Psychology26.calendar(luck).filter(x=>x>=0),out=Array(30).fill(-1);news.forEach((d,i)=>out[d]=full[i]);return out;}
+ function copy(text,lang,c){
+ if(!compact(c))return text;
+ const pairs=lang===0?[
+ ["第7、14、21、28天","第4、7、10、13天"],["第30天","第15天"],["30天","15天"],["三十天","十五天"],["10则小镇消息和10次生活插曲","5则小镇消息和5次生活插曲"],["恋爱之后的第一个月","恋爱之后的前十五天"],["你们的第一个月","你们的前十五天"],["一个月前","交往开始时"],["满一个月","满十五天"],["满月","十五天"],["快一个月了","快十五天了"],["这个月","这段时间"],["这一个月","这十五天"],["一个月","十五天"],["前两天","昨天"],["快一周了","有几天了"],["交往一周","交往几天"],["又一个星期过去了","又过了几天"],["一周回顾","第一次回顾"],["二周回顾","第二次回顾"],["三周回顾","第三次回顾"],["第三周","第三次回顾"],["四周回顾","第四次回顾"],["这星期最开心","这几天最开心"]
+ ]:lang===1?[
+ ["Days 7, 14, 21 and 28","Days 4, 7, 10 and 13"],["days 7, 14, 21 and 28","days 4, 7, 10 and 13"],["Day 30","Day 15"],["30 days","15 days"],["30 fictional days","15 fictional days"],["10 town news events and 10 life episodes","5 town news events and 5 life episodes"],["Your first month together","Your first fifteen days together"],["The first month together","The first fifteen days together"],["first month","first fifteen days"],["a month ago","when you started dating"],["a month","fifteen days"],["one month","fifteen days"],["One month","Fifteen days"],["this month","these days"],["This month","These days"],["another month","the days ahead"],["Your month in review","Your fifteen days in review"],["The month in retrospect","The story in retrospect"],["The month is coming","The story is coming"],["Two days ago","Yesterday"],["Nearly a week into dating","A few days into dating"],["A week in","A few days in"],["Another week has passed","A few more days have passed"],["Week one","First turning point"],["Week two","Second turning point"],["Week three","Third turning point"],["Week four","Fourth turning point"],["first week","first few days"]
+ ]:[
+ ["7・14・21・28日目","4・7・10・13日目"],["30日","15日"],["ニュース10件と生活の出来事10回","ニュース5件と生活の出来事5回"],["1か月","15日間"],["一か月前","付き合い始めた頃"],["一か月","15日間"],["一ヶ月","15日間"],["二日前","昨日"],["付き合ってもうすぐ一週間","付き合って数日"],["付き合って一週間","付き合って数日"],["また一週間が過ぎた","また数日が過ぎた"],["一週目","最初の節目"],["二週目","二度目の節目"],["三週目","三度目の節目"],["四週目","四度目の節目"],["今月、","この間、"],["今月の記念","今回の記念"]
+ ];return pairs.reduce((v,[a,b])=>v.replaceAll(a,b),String(text));
+ }
+ return {days,episodes,news,compact,order,number,calendar,copy};
+})();
+
 // All constants are fictional balancing values. No scores are psychometric measures.
 const Game = (() => {
   const levels=[[26,24],[62,29],[26,66],[59,61]];
@@ -29,14 +50,14 @@ const Game = (() => {
   const jealousyEpisode=["jealousy","屏幕上闪过的名字","A name on the screen","画面に浮かんだ名前","你们在咖啡馆等饮料。恋人的手机放在桌上，一条通知亮起：“昨天和你聊天真开心，下次再单独见吧♡。”你没碰手机，却忍不住在意。{p}察觉你突然安静下来。","You are waiting for drinks at a café. A notification lights up on your partner’s phone: “Loved talking yesterday. Let's meet one-on-one again ♡.” You do not touch the phone, but the message bothers you. {p} notices that you've gone quiet.","カフェで飲み物を待っていると、恋人のスマホに通知が光った。「昨日話せて楽しかった。また二人で会おうね♡」。スマホには触れなかったが、気になってしまう。{p}はあなたが急に静かになったことに気づく。","怎么啦？刚刚还好好的。","What's wrong? You seemed fine a moment ago.","どうしたの？ さっきまで普通だったのに。",0];
   const tier=x=>Math.min(4,Math.max(0,Math.floor(x/20))),active=s=>s.cfg.rules>=3,solo=s=>s.cfg.rules>=5;
   function roll(s,salt){let x=(s.cfg.luck.reduce((a,b,i)=>(Math.imul(a,31)+b+i)>>>0,17)+Math.imul(s.day+1,2654435761)+Math.imul(salt+1,2246822519))>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return ((x^(x>>>16))>>>0)/4294967296}
-  function episode(s){const pool=episodes.slice();if(s.cfg.rules>=11&&s.cfg.wallpaper267)pool.push(wallpaperEpisode);if(s.cfg.rules>=11&&s.cfg.care268)pool.push(careEpisode);if(s.cfg.rules>=11&&s.cfg.finale270)pool.push(jealousyEpisode);for(let i=pool.length-1;i>0;i--){const k=((s.cfg.luck[i]+100)*201+s.cfg.luck[29-i]+100)%(i+1);[pool[i],pool[k]]=[pool[k],pool[i]]}while(pool.length>10){const last=pool[pool.length-1][0]==="cold"?pool.length-2:pool.length-1;pool.splice(last,1);}if(s.cfg.restDay263){const j=pool.findIndex(e=>e[0]==="cold");if([4,6,9].includes(j))[pool[j],pool[1]]=[pool[1],pool[j]];}const item=pool[Math.floor(s.day/3)];if(s.cfg.context272&&item[0]==="worktrip")return [...item.slice(0,4),"{p}临时接到通知，今晚要去邻镇处理工作，当晚回来。白天原来的见面安排不变，但晚饭可能要改期。","{p} gets short notice of a work errand in the next town this evening, returning the same night. Your daytime meeting can still go ahead, but dinner may need to change.","{p}に急な連絡が来た。今夜隣町で仕事を済ませ、その日のうちに帰る。昼の約束はそのままだが、夕食は別の日になりそう。","今晚可能不能一起吃饭了。","We may not be able to have dinner together tonight.","今夜は一緒に夕食をとれないかも。",item[10]];if(s.cfg.context272&&item[0]==="exam")return [...item.slice(0,4),"两天后有一场考试，{p}今天上午一直在复习。你们约好稍后见一小会儿，休息一下再继续学习。","{p} has an exam in two days and has been studying this morning. You plan to meet briefly later for a break before more studying.","{p}は二日後に試験があり、午前中ずっと勉強していた。あとで少し会って休憩してから、また勉強する予定だ。","还有些内容没复习完，有点担心。","I still have some material to review, and I'm a little worried.","まだ勉強しきれていないところがあって、少し心配なんだ。",item[10]];if(s.cfg.context272&&item[0]==="parents")return [...item.slice(0,4),"今天早些时候，恋人听见家里人争吵，此刻独自坐在楼下。","Earlier today, your partner heard family members argue and is now sitting downstairs alone.","今日少し前に家族の口論を聞いた恋人は、今一人で建物の前に座っている。",...item.slice(7)];return item}
+  function episode(s){const pool=episodes.slice();if(s.cfg.rules>=11&&s.cfg.wallpaper267)pool.push(wallpaperEpisode);if(s.cfg.rules>=11&&s.cfg.care268)pool.push(careEpisode);if(s.cfg.rules>=11&&s.cfg.finale270)pool.push(jealousyEpisode);for(let i=pool.length-1;i>0;i--){const k=((s.cfg.luck[i]+100)*201+s.cfg.luck[29-i]+100)%(i+1);[pool[i],pool[k]]=[pool[k],pool[i]]}while(pool.length>10){const last=pool[pool.length-1][0]==="cold"?pool.length-2:pool.length-1;pool.splice(last,1);}if(s.cfg.restDay263){const j=pool.findIndex(e=>e[0]==="cold");if([4,6,9].includes(j))[pool[j],pool[1]]=[pool[1],pool[j]];}let item;if(Story15.compact(s.cfg)){const short=pool.slice(0,5),cold=short.findIndex(x=>x[0]==="cold");if(cold>=0&&cold!==0&&cold!==2){const k=(s.cfg.luck[5]+100)%2===0?0:2;[short[cold],short[k]]=[short[k],short[cold]];}item=short[Story15.episodes.indexOf(s.day)]||short[0];}else item=pool[Math.floor(s.day/3)];if(s.cfg.context272&&item[0]==="worktrip")return [...item.slice(0,4),"{p}临时接到通知，今晚要去邻镇处理工作，当晚回来。白天原来的见面安排不变，但晚饭可能要改期。","{p} gets short notice of a work errand in the next town this evening, returning the same night. Your daytime meeting can still go ahead, but dinner may need to change.","{p}に急な連絡が来た。今夜隣町で仕事を済ませ、その日のうちに帰る。昼の約束はそのままだが、夕食は別の日になりそう。","今晚可能不能一起吃饭了。","We may not be able to have dinner together tonight.","今夜は一緒に夕食をとれないかも。",item[10]];if(s.cfg.context272&&item[0]==="exam")return [...item.slice(0,4),"两天后有一场考试，{p}今天上午一直在复习。你们约好稍后见一小会儿，休息一下再继续学习。","{p} has an exam in two days and has been studying this morning. You plan to meet briefly later for a break before more studying.","{p}は二日後に試験があり、午前中ずっと勉強していた。あとで少し会って休憩してから、また勉強する予定だ。","还有些内容没复习完，有点担心。","I still have some material to review, and I'm a little worried.","まだ勉強しきれていないところがあって、少し心配なんだ。",item[10]];if(s.cfg.context272&&item[0]==="parents")return [...item.slice(0,4),"今天早些时候，恋人听见家里人争吵，此刻独自坐在楼下。","Earlier today, your partner heard family members argue and is now sitting downstairs alone.","今日少し前に家族の口論を聞いた恋人は、今一人で建物の前に座っている。",...item.slice(7)];return item}
   function afterBulletin(s){s.phase=active(s)&&(s.cfg.rules>=11?Psychology26.episodeDay(s):(s.day+1)%3===0)&&!s.episodes[s.day]?5:0}
   function init(c) {
     if(c.rules>=3){c={...c};if(c.rules>=5)c.p=0;else if(c.p===-1)c.p=Math.floor(Math.random()*4);if(c.q===-1)c.q=Math.floor(Math.random()*4);if(c.rules>=8)c.style=1;}
     const [a,v]=levels[c.p], stats=[0,a,v,50];
     stats[0]=base(stats);
     const luck=c.luck??Array.from({length:30},()=>Math.floor(Math.random()*201)-100);
-    const s={cfg:{...c,days:c.days??(c.rules>=11?Psychology26.calendar(luck):calendar()),luck},day:0,phase:0,stats,load:18,credit:[0,0],steady:0,primed:0,aware:false,due:false,history:[],news:{},lamp:-1,partner:levels[c.q].slice(),moments:{},life:{},mornings:[]};
+    const s={cfg:{...c,days:c.days??(c.rules>=11?(Story15.compact(c)?Story15.calendar(luck):Psychology26.calendar(luck)):calendar()),luck},day:0,phase:0,stats,load:18,credit:[0,0],steady:0,primed:0,aware:false,due:false,history:[],news:{},lamp:-1,partner:levels[c.q].slice(),moments:{},life:{},mornings:[]};
     if(active(s)){s.dates={};s.episodes={};s.partner=s.partner.map((x,i)=>clamp(x+Math.round(luck[i]*.14)));s.partnerSecurity=base([0,...s.partner]);}
     if(solo(s)){
       // Single canonical vector: partner felt security, abandonment anxiety,
@@ -63,7 +84,7 @@ const Game = (() => {
     const burden=Math.max(0,s.load-36)/14*sensitivity*settling;
     const drift=s.cfg.luck[s.day]/100*strength-burden+(s.cfg.rules<7&&s.aware?1:0);
     s.stats[0]=clamp(before+drift);
-    s.mornings.push(s.stats[0]-before);
+    s.mornings[s.day]=s.stats[0]-before;
     if(s.cfg.rules<11&&shocks[s.day]){
       const at=s.stats[0];
       s.stats[0]=clamp(at+(s.cfg.rules>=2&&shocks[s.day]<0?shocks[s.day]*threatGain(a):shocks[s.day]));
@@ -75,7 +96,7 @@ const Game = (() => {
     // Give the most recent state a stronger voice alongside the whole history.
     const rows=s.history.map(h=>h.pair);
     const now=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
-    const [a,v,pa,pv,t]=now.map((value,i)=>clamp(.6*value+.4*rows.reduce((n,r)=>n+r[i],0)/rows.length));
+    const [a,v,pa,pv,t]=now.map((value,i)=>clamp(.6*value+.4*rows.reduce((n,r)=>n+r[i],0)/Math.max(1,rows.filter(Boolean).length)));
     const loss=solo(s)?pa:.42*a+.58*pa, distance=solo(s)?pv:.42*v+.58*pv;
     const threshold=51+(t-50)*.27;
     const route=t<41+(loss+distance-90)*.12?0:Math.max(loss,distance)<threshold?3:loss>=distance?1:2;
@@ -178,7 +199,7 @@ const scene=(s,d=s.day)=>{
     if(s.phase!==0||!opt||i===3&&!s.aware&&s.cfg.rules<10)return;
     if(s.cfg.rules>=11){Psychology26.choose(s,i,scene(s));return;}
     const key=opt[0],prev=s.stats.slice(),[pa,pv]=s.partner;
-    if(s.cfg.rules>=10&&s.day===29&&intentOnly){s.history.push({i,extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]});s.phase=1;return;}
+    if(s.cfg.rules>=10&&s.day===29&&intentOnly){s.history[s.day]={i,extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]};s.phase=1;return;}
     let [security,satisfaction,work,self,trust]=effects[key];
     let extra=""; const v2=s.cfg.rules>=2; const defensive=defense(s,s.day);
     if(s.day===0)s.lamp=i;
@@ -253,13 +274,13 @@ const scene=(s,d=s.day)=>{
     entry.delta=diff(s.stats,prev);
     entry.after=s.stats.slice();
     entry.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
-    s.history.push(entry);
+    s.history[s.day]=entry;
     if(key==="clear"||s.cfg.rules>=7)s.aware=false;
     if(active(s)&&!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+security*.42);
     s.phase=s.cfg.rules>=10&&s.day===29?1:active(s)?4:1;
   }
   function sickDay(s,d=s.day){return s.cfg.rules>=11&&s.episodes?.[d]?.id==="cold"}
-  function skipSickMain(s){const prev=s.stats.slice();s.history.push({i:null,skipped:"cold",extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]});s.aware=false;s.phase=1;}
+  function skipSickMain(s){const prev=s.stats.slice();s.history[s.day]={i:null,skipped:"cold",extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]};s.aware=false;s.phase=1;}
   function lifeEpisode(s,i,restDay=false){
     if(s.phase!==5||![0,1,2].includes(i))return;
     const e=episode(s),prev=s.stats.slice(),positive=e[10]<0;
@@ -428,7 +449,7 @@ const scene=(s,d=s.day)=>{
       const fatigue=s.load+(["cold","exam","sleep","worktrip"].includes(s.episodes?.[s.day]?.id)?18:0);
       let probability=Math.max(.25,Math.min(.92,.88-.004*fatigue-.003*s.partner[1]+.002*s.stats[3]));
       if(balanced){
-        let streak=0;for(const previous of s.history.slice(0,-1).reverse()){if(!previous.reflection)continue;if(previous.reflection.accepted)break;streak++}
+        let streak=0;for(const previous of s.history.slice(0,-1).reverse()){if(!previous?.reflection)continue;if(previous.reflection.accepted)break;streak++}
         probability=Math.max(.42,Math.min(.96,.92-.0025*fatigue-.0018*s.partner[1]+.0015*s.stats[3]+(s.cfg.rules>=11?0:Math.min(.18,.09*streak))));
       }
       const accepted=roll(s,action==="recallShare"?970:971)<probability;
@@ -445,7 +466,7 @@ const scene=(s,d=s.day)=>{
     if(s.cfg.rules>=4)h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
     s.nightSnapshot=snapshot(s);
     if(s.cfg.rules>=11&&!s.cfg.traits269)Psychology26.settle(s);
-    s.day++;
+    s.day=Story15.compact(s.cfg)?Story15.days[Story15.days.indexOf(s.day)+1]:s.day+1;
     s.phase=0;
     enter(s);
     // A promise made on the last evening is fulfilled at the bridge.
