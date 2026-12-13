@@ -166,11 +166,11 @@ const scene=(s,d=s.day)=>{
     if(clue(s)==="stuck")s.stats[0]=clamp(s.stats[0]-6);
     s.news[s.day].delta=diff(s.stats,prev);
   }
-  function choose(s,i){
+  function choose(s,i,intentOnly=false){
     const opt=scene(s)?.choices[i];
     if(s.phase!==0||!opt||i===3&&!s.aware&&s.cfg.rules<10)return;
     const key=opt[0],prev=s.stats.slice(),[pa,pv]=s.partner;
-    if(s.cfg.rules>=10&&s.day===29){s.history.push({i,extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]});s.phase=1;return;}
+    if(s.cfg.rules>=10&&s.day===29&&intentOnly){s.history.push({i,extra:"",prev,load:s.load,delta:[0,0,0,0],after:prev.slice(),pair:[prev[1],prev[2],...s.partner,prev[3]]});s.phase=1;return;}
     let [security,satisfaction,work,self,trust]=effects[key];
     let extra=""; const v2=s.cfg.rules>=2; const defensive=defense(s,s.day);
     if(s.day===0)s.lamp=i;
@@ -425,7 +425,7 @@ const scene=(s,d=s.day)=>{
       if(i!==-1||!(m.startsWith("town:")&&Narrative25.validVisit(s,m.slice(5))||m.startsWith("initiative:")&&Narrative25.initiativeDay(s.day)&&/^[0-3]$/.test(m.slice(11))))return null;
     }
     if(k!==phase||![0,1,3,4,5,6].includes(k))return null;
-    if(k===0&&Number.isInteger(i))choose(s,i);
+    if(k===0&&Number.isInteger(i))choose(s,i,balanceVersion===252);
     if(k===1)closeDay(s,i,m,balanceVersion===231);
     if(k===3)bulletin(s,i);
     if(k===4)invite(s,i,balanceVersion===231);
