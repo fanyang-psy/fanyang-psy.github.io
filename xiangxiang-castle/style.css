@@ -649,3 +649,39 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 @keyframes visitor-ball{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(17px,-21px) rotate(160deg)}}
 @keyframes visitor-splash{0%{transform:translateY(4px) scale(.6);opacity:.25}45%{transform:translate(8px,-11px) scale(1.15);opacity:.95}100%{transform:translate(13px,5px) scale(.9);opacity:.15}}
 @media(prefers-reduced-motion:reduce){.visitor-party,.visitor-party *,.visitor-effect,#map .resident-sprite[data-visitor-effect]:not([data-visitor-effect=""]) img{animation:none!important;transition:none!important}}
+
+/* Festival visitors and decorations are separate from ordinary weekly visitors. */
+#map .festival-layer{position:absolute;inset:0;z-index:10;pointer-events:none}
+#map .festival-sign{position:absolute;top:3%;left:50%;transform:translateX(-50%);padding:3px 12px;border:1px solid #ccb298;border-radius:11px 14px 9px 13px;background:#fff1dce8;color:#886650;font-size:clamp(10px,1.3vw,14px);white-space:nowrap}
+#map .festival-decor{position:absolute;width:clamp(32px,10%,86px);height:auto;bottom:4%;filter:drop-shadow(1px 2px 1px #7f644b30)}
+#map .festival-decor svg{width:100%;display:block}
+#map .festival-left{left:3%}
+#map .festival-right{right:3%}
+#map .festival-layer[data-indoor="true"] .festival-decor{bottom:7%;width:clamp(30px,8%,68px)}
+#map .festival-layer[data-festival="eve"] .festival-decor,#map .festival-layer[data-festival="spring"] .festival-decor{bottom:auto;top:30%;width:clamp(26px,6%,53px);transform-origin:center top;animation:festival-lantern-sway 3.5s ease-in-out infinite}
+#map .festival-layer[data-night="true"] .festival-light{animation:festival-glimmer 2.4s ease-in-out infinite;filter:drop-shadow(0 0 3px #f8df91)}
+#map .festival-fireworks{position:absolute;left:5%;right:5%;top:5%;height:24%;display:flex;justify-content:space-around;align-items:center}
+#map .festival-fireworks svg{width:14%;max-width:100px;height:auto;animation:festival-burst 8.4s ease-out infinite var(--festival-delay,0s)}
+#map .visitor-status[data-channel="festival"]{margin-top:27px;background:#fff0d9e8;border-color:#d4b39a}
+#map .visitor-party[data-animal="ghost"]{width:clamp(78px,22%,175px)}
+#map .visitor-party[data-animal="ghost"] .visitor-animal{width:32%;animation:festival-ghost-float 3.1s ease-in-out infinite var(--animal-delay,0s)}
+#map .visitor-party[data-animal="ghost"][data-interacting="true"] .visitor-animal{animation:festival-ghost-hide 2.5s ease-in-out infinite var(--animal-delay,0s)}
+#map .visitor-party[data-animal="santa"]{width:clamp(90px,28%,220px)}
+#map .visitor-party[data-animal="santa"] .santa-sleigh{width:100%;animation:festival-sleigh 1.8s ease-in-out infinite}
+#map .visitor-party[data-animal="santa"] .reindeer-legs{transform-box:fill-box;transform-origin:50% 5%;animation:festival-gallop .6s ease-in-out infinite alternate}
+#map .visitor-party[data-animal="santa"][data-interacting="true"] .reindeer-legs{animation:none}
+#map .visitor-effect[data-effect="ghost"]{animation:festival-ghost-hide 2.5s ease-in-out infinite}
+#map .visitor-effect[data-effect="gift"]{animation:festival-gift 2s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="ghost"] img{animation:festival-peek 2.5s ease-in-out infinite}
+#map .resident-sprite:not(.walking)[data-visitor-effect="gift"] img{animation:festival-thanks 2s ease-in-out infinite}
+@keyframes festival-glimmer{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes festival-lantern-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes festival-burst{0%{opacity:0;transform:scale(.15)}12%{opacity:.85;transform:scale(.85)}30%{opacity:0;transform:scale(1.25)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes festival-ghost-float{0%,100%{transform:translate(-3px,0) rotate(-5deg)}50%{transform:translate(4px,-13px) rotate(5deg)}}
+@keyframes festival-ghost-hide{0%,100%{opacity:.92;transform:translate(-5px,0)}25%{opacity:.12;transform:translate(-14px,-8px) scale(.85)}60%{opacity:1;transform:translate(8px,-10px) scale(1.06)}}
+@keyframes festival-peek{0%,100%{transform:rotate(-4deg)}25%{transform:translateX(-4px) rotate(9deg)}60%{transform:translateY(-5px) rotate(-6deg)}}
+@keyframes festival-sleigh{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes festival-gallop{from{transform:skewX(-10deg)}to{transform:skewX(10deg)}}
+@keyframes festival-gift{0%{transform:translate(13px,-20px) rotate(10deg);opacity:.15}40%,75%{transform:translate(-4px,3px) rotate(-5deg);opacity:1}100%{transform:translate(-5px,6px);opacity:.45}}
+@keyframes festival-thanks{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) rotate(-5deg)}65%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){#map .festival-layer *,#map .visitor-party[data-channel="festival"] *,#map .visitor-effect[data-effect="ghost"],#map .visitor-effect[data-effect="gift"]{animation:none!important}#map .festival-fireworks svg{opacity:.65}}
