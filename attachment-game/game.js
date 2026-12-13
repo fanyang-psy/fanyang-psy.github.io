@@ -315,6 +315,7 @@ function ritual(){
 const sceneLines={"2":["你真的很想去学调色吧？那张小椅子，你看了好几次了。","You really want to learn mixing colors, don't you? I've seen you looking at that little chair.","調色を習いたいんだよね？ あの椅子、何度も見てたもんね。"],"4":["你刚才写得那么认真……怎么突然不说话了？","You were so focused on writing that… Why did you go quiet?","あんなに真剣に書いてたのに……急に黙ってどうしたの？"],"7":["啊？我以为是你去占位置的……现在怎么办？","Oh? I thought you were saving our spot… What do we do now?","え？ 場所を取るのはそっちだと思ってた……どうしよう？"],"8":["这盏怎么挂都不歪。要不要看看我是怎么系的？","This one stays straight. Want to see how I tied it?","これは傾かないんだ。結び方、見てみる？"],"12":["刚才练习的时候，你是不是有点在意我的表情？","Did my expression bother you while we were practicing?","さっき練習してた時、私の表情が気になった？"],"16":["第一天上工一定很忙吧。那明早的饭，我们改个时间？","Your first day will be busy. Shall we reschedule breakfast?","初出勤は忙しそうだね。明日の朝ごはん、時間を変えようか？"],"17":["你看，画袋里面还有一条小鱼。发现了吗？","Look, there's a tiny fish inside the bag too. Did you notice?","ほら、袋の中に小さな魚もいるよ。気づいた？"],"18":["你朋友什么时候来？我还没见过呢。","When is your friend coming? I haven't met them yet.","友だち、いつ来るの？ まだ会ったことないね。"],"20":["你怎么把那家小馆划掉了？是不是发生什么事了？","Why did you cross that restaurant off? Did something happen?","あのお店、消しちゃったの？ 何かあった？"],"21":["这几天都没能好好说话。今天终于有空了。","We haven't really talked these past few days. Finally, we have time.","ここ数日、ゆっくり話せなかったね。今日はようやく時間がある。"],"22":["那盏灯还没挂上……我也不知道该怎么开口。","The lantern's still not up… I don't really know where to start.","あの灯り、まだ掛けてないね……何から話せばいいんだろう。"],"23":["快看，你的名字就在这里！虽然字好小。","Look! Your name is right here, even if the print is tiny.","見て、名前がここにあるよ！ 字はすごく小さいけど。"],"24":["我还想在船上待一会儿。你很想去岛上吗？","I'd like to stay on the boat a bit longer. Do you really want to visit the island?","もう少し船にいたいな。島に行きたい？"],"25":["要不要我陪你坐一会儿？不说话也可以。","Want me to sit with you for a while? We don't have to talk.","少し隣にいようか？ 話さなくてもいいよ。"],"26":["夜课的事，你考虑得怎么样了？","How are you feeling about the evening classes?","夜の教室、どうするか考えた？"],"27":["这封信是那天写的……一直没找到机会给你。","I wrote this that day… I never found the right time to give it to you.","あの日書いた手紙なんだ……渡す機会がなくて。"],"28":["明天就一个月了。最后这张纸，我们一起找回来吧。","Tomorrow makes a month. Let's find that last sheet together.","明日で一か月だね。最後の一枚、一緒に探そう。"]};
 const turnLines=[["我们能不能先把话说开？","Can we talk this through first?","まずちゃんと話さない？"],["你现在是怎么想的？我想听听。","What are you thinking right now? I'd like to hear.","今どう思ってる？ 聞かせてほしいな。"],["我想慢一点，找到舒服的距离。","I'd like to take it slowly and find a comfortable distance.","少しゆっくり、心地よい距離を見つけたい。"],["今天想和你一起留下一点回忆。","I'd like to make a little memory with you today.","今日は一緒に思い出を作りたいな。"]];
 function eventPage(){
+ if(s.phase===0&&Game.sickDay(s)&&s.day!==29)return '<div class="vn-event"><p>'+Town25.tr("恋人今天身体不舒服，原定的见面取消了。","Your partner is feeling unwell, so today’s meeting is cancelled.","恋人は体調が悪いため、今日会う予定は中止になった。")+'</p>'+button("sickRest",t("openBed"),"primary")+'</div>';
   const ticker=s.phase===3,scene=ticker?EVENTS[s.cfg.days[s.day]]:Game.scene(s),split=splitScene(scene.body[l].replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]));
   const list=scene.choices.map(([k,caption],i)=>i===3&&!s.aware&&s.cfg.rules<10?"":button((ticker?"news:":"pick:")+i,'<span>'+txt(caption)+'</span>'+icon("next"),"option")).join("");
   const authored=s.cfg.rules<10&&!ticker&&!(s.cfg.rules>=6&&DAILY[s.day])&&!(s.cfg.rules>=8&&(s.moments[s.day]||WEEKLY_FILL[s.day]))&&sceneLines[s.day],fallback=s.cfg.rules<10&&!ticker&&s.moments[s.day]?turnLines[s.moments[s.day].route]:null;
@@ -335,6 +336,7 @@ function outcome(d){
 function evening(){
   const d=s.day,last=d===29;
   if(last&&s.cfg.rules>=10)return '<div class="night-view"><h2>'+Town25.tr("鱼灯里的秘密","The lantern’s secret","魚灯の秘密")+'</h2>'+Town25.fish(s.story.lamp,s.story.patched)+'<p>'+Town25.tr("一个月前写下的那句话，今天终于可以读了。","The words written a month ago are finally ready to be read.","一か月前に書いた言葉を、ようやく読める。")+'</p>'+button("act:finish",icon("heart")+Town25.tr("揭晓秘密与结局","Reveal the secret and ending","秘密と結末を読む"),"primary")+'</div>';
+  if(s.cfg.rules>=11&&Game.sickDay(s))return '<div class="night-view"><h2>'+t("nightV25")+'</h2><p>'+Town25.tr("今天就让恋人好好休息吧，不再安排其他活动。","Let your partner rest tonight. No more plans today.","今日は恋人にゆっくり休んでもらおう。ほかの予定は入れない。")+'</p><div class="v26-day-end">'+button("act:goodnight",t("goodnight"),"primary")+button("act:sleep",t("quickDay"),"pill")+'</div></div>';
   if(s.cfg.rules>=11)return '<div class="night-view"><h2>'+t("nightV25")+'</h2><div class="v26-day-end">'+button("act:goodnight",t("goodnight"),"primary")+button("act:sleep",t("quickDay"),"pill")+'<details class="v26-optional"><summary>'+t("optionalBed")+'</summary><div class="evening">'+["chat","recallShare","imagineShare","journal"].map(k=>button("act:"+k,t(k),"action")).join("")+'</div></details></div></div>';
   const nightActions=s.cfg.rules>=10?["chat","goodnight","recallShare","imagineShare","journal","sleep",...(s.due?["promise"]:[])]:s.cfg.rules>=7?["recallShare","imagineShare",...(s.due?["promise"]:[])]:Game.actions.filter(key=>!["recallShare","imagineShare"].includes(key));
   const menu=nightActions.map(key=>{
@@ -375,6 +377,7 @@ function dateReaction(r,i){
 }
 function extraPage(){
  const p=s.phase;
+ if(p===4&&Game.sickDay(s))return '<div class="vn-event"><p>'+Town25.tr("今天的约会已经取消，先让恋人休息。","Today’s date is cancelled. Let your partner rest.","今日のデートは中止。恋人には休んでもらおう。")+'</p>'+button("sickRest",t("openBed"),"primary")+'</div>';
  if(p===4&&s.cfg.rules>=11)return '<div class="vn-event"><h2>'+t("optionalOutings")+'</h2><div class="v26-day-end">'+Town25.initiative()+button("quickDay",t("quickDay")+icon("next"),"primary")+button("invite:-1",t("openBed"),"pill")+'<details class="v26-optional"><summary>'+t("exploreTown")+'</summary>'+Town25.map()+'</details><details class="v26-optional"><summary>'+t("chooseDate")+'</summary>'+activityBoard()+'</details></div></div>';
  if(p===4)return '<div class="vn-event"><h2>'+t("inviteTitle")+'</h2>'+dialogue(esc(names()[0]),t("inviteLine"),"spoken")+reveal(s.cfg.rules>=10?'<div class="v25-outings">'+Town25.initiative()+Town25.map()+activityBoard()+'</div>':activityBoard(),650)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>';
  if(p===5){const e=Game.episode(s);return '<div class="vn-event"><div class="tag">'+t("episodeTitle")+'</div><h2>'+esc(e[1+l])+'</h2>'+dialogue(t("narrator"),txt(e.slice(4,7)),"narration")+reveal(dialogue(esc(names()[1]),txt(e.slice(7,10)),"spoken"),600)+reveal('<div class="answers">'+[0,1,2].map(i=>button("episode:"+i,episodeText(i),"option")).join("")+'</div>',1250)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'}
@@ -388,7 +391,7 @@ function extraBeat(b){
  const r=s.dates?.[b.day],d=r&&r.i>=0?Game.dates[r.i]:null,e=b.mode===5?Game.episode(s):null;
  let player="",partner="",narration="",ds=[0,0,0,0];
  if(b.mode===4){if(r.i<0){player=t("inviteSkip");partner=t("dateAnswer1")}else{player=dateLine(r.i);partner=dateSpeech(r);if(r.accepted)narration=txt(d.slice(r.twist?6:3,r.twist?9:6))}ds=r.delta}
- if(b.mode===5){player=episodeText(b.i);partner=s.cfg.rules>=10?txt(V25_EPISODES[e[0]][3+b.i]):t("epAnswer"+b.i);ds=s.episodes[b.day].delta}
+ if(b.mode===5){player=episodeText(b.i);partner=s.cfg.rules>=10?txt(V25_EPISODES[e[0]][3+b.i]):t("epAnswer"+b.i);ds=s.episodes[b.day].delta;if(s.cfg.rules>=11&&e[0]==="cold")narration=Town25.tr("今天的约会取消了，恋人在家休息。","Today’s date is cancelled; your partner rests at home.","今日のデートは中止になり、恋人は家で休む。")}
  if(b.mode===6){player=dateChoice(r,b.i);partner=dateReaction(r,b.i);ds=r.replyDelta}
  return '<div class="vn-response">'+dialogue(esc(names()[0]),player,"spoken")+reveal(dialogue(esc(names()[1]),partner,"spoken reaction")+(narration?'<p class="story-tail">'+narration+'</p>':""),650)+reveal('<div class="afterglow"><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div>',1750)+'<button class="cue-button text-link" data-go="cue">'+t("tapStory")+' ›</button></div>'
 }
@@ -406,7 +409,7 @@ function sharedReflectionPage(b){
 }
 function beatPage(){
   if(s.cfg.rules>=10&&beat.mode===1&&Narrative25.nightMessages[beat.action]){
-   const msg=Narrative25.bedtime(s,beat.day,beat.action),privateNight=["journal","sleep"].includes(beat.action);
+   const msg=Game.sickDay(s,beat.day)&&beat.action==="goodnight"?["“我先睡啦，谢谢你。晚安。”","“I’m going to sleep now. Thank you. Goodnight.”","「先に寝るね。ありがとう。おやすみ」"]:Narrative25.bedtime(s,beat.day,beat.action),privateNight=["journal","sleep"].includes(beat.action);
    return '<div class="vn-response"><h2>'+t("nightV25")+'</h2>'+dialogue(privateNight?t("narrator"):esc(names()[1]),txt(msg),privateNight?"narration":"spoken")+'<div class="afterglow"><details><summary>'+t("detailsScore")+'</summary>'+beatScores(beat)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div></div>';
   }
   if(beat.mode===1&&["recallShare","imagineShare"].includes(beat.action))return sharedReflectionPage(beat);
@@ -589,7 +592,7 @@ function stampBook(){
  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' <small>'+stamps.size+'/42</small></h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' <small>'+newUnlocked.size+'/6</small></h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
 }
 function collect(){
- if(s.cfg.rules>=10){for(let d=0;d<s.history.length;d++)v25Stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);put("stamps-v25",[...v25Stamps]);if(s.phase===2){v25Unlocked.add(Game.ending(s));put("endings-v25",[...v25Unlocked])}return}
+ if(s.cfg.rules>=10){for(let d=0;d<s.history.length;d++)if(!s.history[d]?.skipped)v25Stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);put("stamps-v25",[...v25Stamps]);if(s.phase===2){v25Unlocked.add(Game.ending(s));put("endings-v25",[...v25Unlocked])}return}
  if(s.cfg.rules<8)return;
  for(let d=0;d<s.history.length;d++)stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);
  put("stamps-v8",[...stamps]);
@@ -604,6 +607,7 @@ function sync(){
 function play(turn){
   if(intro>=0)return;
   if([1,4].includes(turn[0]))turn=[turn[0],turn[1],turn[2]??null,231];
+  if(s.cfg.rules>=11&&turn[0]===5&&Game.episode(s)[0]==="cold")turn=[5,turn[1],null,263];
   if(s.cfg.rules>=10&&s.day===29&&turn[0]===0)turn=[0,turn[1],null,252];
   const [mode,i,m]=turn;const d=s.day;
   const sc=mode===0?Game.scene(s):mode===3?EVENTS[s.cfg.days[d]]:null;
@@ -611,6 +615,7 @@ function play(turn){
   const record=Game.apply(s,turn);
   if(!record)return;
   turns.push(turn);
+  if(mode===0&&i===-1&&s.history[d]?.skipped){beat=null;sync();render(true);return}
   if(s.cfg.rules>=10&&s.phase===2&&mode===1){beat=null;sync();Music.play("end");render(true);return}
   if(s.cfg.rules>=11&&(mode===4&&i===-1&&!m||mode===1&&i==="sleep")){beat=null;sync();Music.play("next");render(true);return}
   const ds=[...record.delta.partner.map(n=>n??0),record.delta.satisfaction];
@@ -631,6 +636,7 @@ function handle(e){
    if(k==="lamp"){const [a,n]=x.split("-");s.story.lamp=Narrative25.cleanLamp({...s.story.lamp,[a]:+n});s.cfg.fishLamp={...s.story.lamp};sync();const el=app.querySelector(".v25-lamp-editor");if(el)el.outerHTML=Town25.lampEditor();return}
    s.cfg.fishReady=true;s.cfg.fishLamp={...s.story.lamp};sync();const i=pageState?.index??0;render();if(pageState)selectStoryPage(Math.min(i,pageState.pages.length-1));return;
   }
+  if(k==="sickRest"){if(s?.phase===0&&Game.sickDay(s)&&s.day!==29)return play([0,-1,null,263]);if(s?.phase===4&&Game.sickDay(s))return play([4,-1]);return}
   if(k==="quickDay"){if(!s||s.cfg.rules<11||s.phase!==4||beat)return;const turn=[4,-1,null,231],record=Game.apply(s,turn);if(!record)return;turns.push(turn);return play([1,"sleep"]);}
   if(k==="town"||k==="initiative"){if(s?.cfg.rules>=10&&s.phase===4)return play([4,-1,k+":"+x]);return}
   if(k==="travel"||k==="travelBack"){if(!s||s.phase!==4||!pageState)return;const node=pageState.pages[pageState.index].querySelector(".place-choices");if(node)node.outerHTML=k==="travel"?travelBoard():activityBoard();return}
@@ -666,7 +672,7 @@ function handle(e){
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
