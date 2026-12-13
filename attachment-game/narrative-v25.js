@@ -58,7 +58,10 @@ function scene(s,d=s.day){
  if(d===4)choices[1][2]=join(choices[1][2],quote(L("“我最近特别喜欢%s。”","“Lately I've really enjoyed %s.”","「最近は%sが特に好き」"),traits[1][st.traits[1]]));
  if(d===5)body=join(body,rain[st.traits[0]]);
  if(d===7){
-  body=join(body,L("竹条和纸需要一起搬到桌上。{p}点点头：“你愿意搭把手吗？”","The bamboo and paper need moving. {p} nods. “Would you lend a hand?”","竹ひごと紙を机に運ぶ必要がある。{p}がうなずく。「少し手伝ってくれる？」"));
+  if(s.cfg.context272){
+   body=L("到了工坊，{p}把竹条和纸摆在桌旁，准备制作鱼灯的骨架。材料有些多。{p}问：“你愿意搭把手吗？我想先量好尺寸。”","At the workshop, {p} lays bamboo strips and paper beside the table to build the lantern frame. There is a lot to move. {p} asks, “Would you lend a hand? I'd like to measure first.”","工房に着くと、{p}が竹ひごと紙を作業台のそばに並べる。材料が多い。{p}が尋ねる。「少し手伝ってくれる？ 先に寸法を測りたいんだ」");
+   if(st.choices[1]===0)body=join(L("出门前，恋人已经提前发消息说明公交堵车、可能晚十分钟。你们到齐后才开始今天的制作。","Before leaving, your partner texted that traffic might make them ten minutes late. You begin the workshop once you are both there.","出かける前に、渋滞で十分遅れそうだと恋人から連絡があった。二人がそろってから制作を始める。"),body);
+  }else body=join(body,L("竹条和纸需要一起搬到桌上。{p}点点头：“你愿意搭把手吗？”","The bamboo and paper need moving. {p} nods. “Would you lend a hand?”","竹ひごと紙を机に運ぶ必要がある。{p}がうなずく。「少し手伝ってくれる？」"));
   choices=[
    ["little",L("我先递材料，你来做。","I'll pass the materials; you do the work.","材料を渡すね。作業は任せる。"),L("{p}接过材料，继续量尺寸。","{p} takes the materials and keeps measuring.","材料を受け取り、寸法を測り続ける。")],
    ["medium",L("我们各做一半，试试看。","Let's each do half.","半分ずつやってみよう。"),L("你们各拿一段竹条，对了几次位置。","You each take a bamboo strip and align them a few times.","竹ひごを一本ずつ持ち、何度か位置を合わせる。")],
@@ -85,7 +88,8 @@ function scene(s,d=s.day){
  if(d===23&&st.choices[17]===0)body=join(body,L("里面是一个简洁的挂饰。","Inside is a simple charm.","中にはシンプルな飾りが入っている。"));
  if(d===23&&st.choices[17]!==0)body=join(body,L("里面是一枚小鱼形状的书签。","Inside is a fish-shaped bookmark.","中には魚の形のしおりが入っている。"));
  if(d===26&&missesMeeting(s)){body=join(body,L("昨天约好的见面时间到了，你等了很久，{p}没有出现，也没有及时回消息。后来手机上终于出现一条未说完的消息。","The meeting time you agreed yesterday passes without {p} arriving or replying. Later an unfinished message finally appears.","昨日決めた待ち合わせに{p}は現れず、連絡もなかった。あとになって言いかけのメッセージが届く。"));}
- if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。”","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
+ if(d===27&&st.unresolved.length){const topic=st.unresolved.at(-1);if(s.cfg.context272&&s.episodes[topic]?.id==="jealousy"&&s.episodes[topic].i===2){body=join(body,L("恋人提起之前在咖啡馆看到的那条消息：“那天我们都不太舒服。我愿意解释那位朋友的事，也想听听你在意的是什么。”","Your partner brings up the café notification: “Neither of us felt good that day. I can explain about that friend, and I would like to hear what bothered you.”","恋人がカフェで見た通知について切り出す。「あの日はお互い気まずかったね。あの友達のことを説明したいし、何が気になったかも聞きたい」"));}else if(topics[topic])body=join(body,quote(L("“我还记得%s，那件事后来没有谈完。"","“I still remember %s. We never finished talking about it.”","「%sのこと、まだ話し終えてなかったね」"),topics[topic]));}
+ if(s.cfg.context272&&d===27&&s.episodes[st.unresolved.at(-1)]?.id==="jealousy"&&s.episodes[st.unresolved.at(-1)].i===2){choices=choices.map(x=>x[0]==="repair"?["repair",L("那天我太着急了。我们先说说那条消息，再谈彼此能接受的边界吧。","I was too quick to react that day. Let's talk about the message and the boundaries we each need.","あの日は焦っていた。あの通知について話して、お互いの境界線を考えよう。"),L("恋人解释那是一起准备活动的朋友。你们说出各自在意的事，约定有疑问先沟通，而不是检查手机。","Your partner explains it was a friend preparing an event. You discuss your concerns and agree to talk first rather than inspect phones.","恋人はイベントの準備を一緒にした友達だと説明した。互いの気になることを話し、スマホの確認ではなく先に対話することにした。")]:x);}
  if(d===23&&st.food===1)body=join(body,L("纸袋旁还放着一小盒草莓。","A little box of strawberries sits beside the bag.","紙袋の隣に小さないちごの箱もある。"));
  if(d===29&&st.missed>0&&st.unresolved.length>=3&&s.stats[3]<55&&(!s.cfg.finale270?seed(s,992)%2===0:(seed(s,992)%1000)/1000<Math.max(.08,Math.min(.75,.20+(s.stats[2]-35)*.009+(45-s.psych26.stability)*.004)))){
   body=L("你带着鱼灯来到告白的长椅。约定的时间过去了，手机仍然没有新消息。你决定先写下自己的想法，不再替对方猜测。","You bring the lantern to the confession bench. The agreed time passes without a message. You decide to write down what you want, rather than guess for them.","魚灯を持って告白のベンチへ。約束の時間を過ぎても連絡はない。相手の気持ちを推測せず、自分の希望を書くことにした。");
@@ -108,6 +112,7 @@ function after(s,ctx,entry){
   // Resolve only a disagreement actually raised again in this scene.
   let repairTopic=d===6&&beforeUnresolved.includes(1)?1:d===20&&beforeUnresolved.includes(11)?11:d===27&&topics[beforeUnresolved.at(-1)]?beforeUnresolved.at(-1):null;
   if(d===15&&beforeUnresolved.includes(1)&&i===0)repairTopic=1;
+  if(s.cfg.context272&&d===27&&s.episodes[beforeUnresolved.at(-1)]?.id==="jealousy"&&s.episodes[beforeUnresolved.at(-1)].i===2)repairTopic=beforeUnresolved.at(-1);
   if(key==="repair"&&repairTopic!==null){st.unresolved=st.unresolved.filter(x=>x!==repairTopic);add(st.repaired,repairTopic);}
   if(d===13&&s.moments[d]?.route===0&&key==="repair")add(st.repaired,13);
   if([2,11,20,27].includes(d)&&!harm&&key==="soft")st.space++;
