@@ -69,7 +69,7 @@ function context(){
   body=d===29?L("今天的选择已经作出，准备迎接这个月的结局。","Today's choice has been made. The month is coming to its conclusion.","今日の選択を終え、一か月の結末を迎える。"):L("白天的活动已经结束。现在可以联系对方，也可以独自安静下来。","Daytime activities are over. You can contact your partner or settle down on your own.","日中の活動は終わり。連絡を取り合っても、一人で落ち着いてもいい。");
  }
  if(!label)return "";
- return '<div class="c27-context"><div class="c27-context-label">'+(beat?day(d)+' · ':"")+txt(label)+'</div>'+(!beat&&body?'<p>'+txt(body)+'</p>':"")+'</div>';
+ return '<div class="c27-context"><div class="c27-context-label">'+(beat?day(d)+' · ':"")+storyTxt(label)+'</div>'+(!beat&&body?'<p>'+storyTxt(body)+'</p>':"")+'</div>';
 }
 
 function art(type){
@@ -77,7 +77,7 @@ function art(type){
  return '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" rx="18" fill="#efdce0"/><circle cx="160" cy="90" r="83" fill="#fff3e2" opacity=".6"/>'+(shapes[type]||shapes.letter)+'</svg>';
 }
 function active(){const f=frames(),k=String(s?.day);if(!f.length||s.cfg.cutSeen270?.includes(k))return null;if(key!==k){key=k;page=0;}return f;}
-function overlay(){const f=active();if(!f)return "";const q=f[Math.min(page,f.length-1)];return '<section class="c27-overlay" role="dialog" aria-modal="true" aria-label="'+Town25.tr("剧情过场","Story interlude","物語の幕間")+'"><div class="c27-inner"><div class="c27-kicker">'+day(s.day)+' · '+Town25.tr("故事的片段","Story interlude","物語の幕間")+' <span>'+(page+1)+' / '+f.length+'</span></div><div class="c27-art">'+art(q.art)+'</div><h2>'+txt(q.title)+'</h2><p>'+txt(q.body)+'</p><div class="c27-actions">'+button("cutSkip",Town25.tr("跳过","Skip","スキップ"),"text-link")+button("cutNext",page===f.length-1?Town25.tr("进入剧情","Continue story","物語へ"):t("pageNext"),"primary")+'</div></div></section>';}
+function overlay(){const f=active();if(!f)return "";const q=f[Math.min(page,f.length-1)];return '<section class="c27-overlay" role="dialog" aria-modal="true" aria-label="'+Town25.tr("剧情过场","Story interlude","物語の幕間")+'"><div class="c27-inner"><div class="c27-kicker">'+day(s.day)+' · '+Town25.tr("故事的片段","Story interlude","物語の幕間")+' <span>'+(page+1)+' / '+f.length+'</span></div><div class="c27-art">'+art(q.art)+'</div><h2>'+storyTxt(q.title)+'</h2><p>'+storyTxt(q.body)+'</p><div class="c27-actions">'+button("cutSkip",Town25.tr("跳过","Skip","スキップ"),"text-link")+button("cutNext",page===f.length-1?Town25.tr("进入剧情","Continue story","物語へ"):t("pageNext"),"primary")+'</div></div></section>';}
 function advance(skip){const f=active();if(!f)return;if(skip||page>=f.length-1){s.cfg.cutSeen270=[...new Set([...(s.cfg.cutSeen270||[]),String(s.day)])];reset();sync();}else page++;Music.play("tap");render(true);}
 function reset(){key="";page=0;}
 const symbols=["♡","↔","♢","☕","ϟ","☾"],colors=["#bd748a","#8295b0","#be984e","#9b88ad","#a46b79","#657f9d"];
