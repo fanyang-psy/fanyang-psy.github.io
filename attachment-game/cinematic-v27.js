@@ -7,7 +7,7 @@ function frames(){
  if(!s?.cfg.finale270||intro>=0||beat||s.phase!==0||s.history[s.day]||Game.sickDay(s)&&s.day!==29)return [];
  const d=s.day,st=s.story,sc=Game.scene(s),out=[],has=k=>Number.isInteger(st.choices[k]);
  const add=(art,title,body)=>out.push({art,title,body});
- const past=(k,art,body)=>add(art,L("前情回顾 · 第"+(k+1)+"天","Previously · Day "+(k+1),"これまで・"+(k+1)+"日目"),body);
+ const past=(k,art,body)=>add(art,L("前情回顾 · 第"+(Story15.number(k,s.cfg))+"天","Previously · Day "+(Story15.number(k,s.cfg)),"これまで・"+(Story15.number(k,s.cfg))+"日目"),body);
  const now=(art,body)=>add(art,sc.title,body);
  if(d===0)now("fish",L("刚刚成为恋人的你们，来到河边工坊制作鱼灯。秘密留到满一个月再读。","Newly a couple, you visit the riverside workshop to make a fish lantern. Its secret is saved for your anniversary.","付き合い始めたふたりは川辺の工房で魚灯を作る。秘密は一か月後に読む。"));
  if(d===2)now("river",L("今天沿河散步，试着寻找适合彼此的亲密节奏。","Today, a riverside walk offers a chance to find your own pace of closeness.","今日は川沿いを散歩し、ふたりに合う親密さのペースを探る。"));
