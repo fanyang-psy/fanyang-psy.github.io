@@ -524,3 +524,18 @@ body #map.map:not(.memory-book),body.immersive #map.map:not(.memory-book){
 }
 
 #save-status{display:block;font-size:10px;line-height:1.25;color:var(--green);margin-top:2px}#save-status[data-state="failed"]{color:#ac4237;font-weight:700}
+
+/* Short, coordinated barbecue celebrations. Props belong to each character. */
+#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-fun]{width:min(6.5%,42px);z-index:8}
+#map .resident-sprite .bbq-skewer{position:absolute;right:-22%;top:23%;width:31%;height:54%;pointer-events:none;z-index:3;transform:rotate(22deg);transform-origin:50% 85%;filter:drop-shadow(0 1px 1px #70543b40)}
+#map .resident-sprite[data-bbq-fun="dance"] img{animation:kayo-bbq-dance .95s ease-in-out infinite!important}
+#map .resident-sprite[data-bbq-fun="dance"] .bbq-skewer{animation:kayo-bbq-skewer .95s ease-in-out infinite}
+#map .resident-sprite[data-bbq-fun="chase"] img{animation:kayo-bbq-run .38s ease-in-out infinite!important}
+#map .resident-sprite[data-bbq-fun="cheer"] img{animation:kayo-bbq-cheer 1.5s ease-in-out infinite!important}
+#map .resident-sprite[data-bbq-fun="cheer"] .bbq-skewer{animation:kayo-bbq-skewer 1.5s ease-in-out infinite}
+@keyframes kayo-bbq-dance{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes kayo-bbq-run{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}
+@keyframes kayo-bbq-cheer{0%,100%{transform:translateY(0)}25%{transform:translateY(-7px) rotate(-5deg)}50%{transform:translateY(0)}75%{transform:translateY(-5px) rotate(5deg)}}
+@keyframes kayo-bbq-skewer{0%,100%{transform:rotate(18deg)}50%{transform:translateY(-5px) rotate(-13deg)}}
+@media(max-width:859px){#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-fun]{width:min(7%,35px)}#map.kayo-interior.detail-outdoor .resident-sprite[data-bbq-fun] span{font-size:9px;padding:1px 2px}}
+@media(prefers-reduced-motion:reduce){#map .resident-sprite[data-bbq-fun] img,#map .resident-sprite[data-bbq-fun] .bbq-skewer{animation:none!important}}
