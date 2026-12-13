@@ -56,7 +56,7 @@ const Game = (() => {
     const settling=1-.48*s.day/29;
     const strength=3+sensitivity*8*settling;
     const burden=Math.max(0,s.load-36)/14*sensitivity*settling;
-    const drift=s.cfg.luck[s.day]/100*strength-burden+(s.aware?1:0);
+    const drift=s.cfg.luck[s.day]/100*strength-burden+(s.cfg.rules<7&&s.aware?1:0);
     s.stats[0]=clamp(before+drift);
     s.mornings.push(s.stats[0]-before);
     if(shocks[s.day]){
@@ -242,7 +242,7 @@ const scene=(s,d=s.day)=>{
     entry.after=s.stats.slice();
     entry.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
     s.history.push(entry);
-    if(key==="clear")s.aware=false;
+    if(key==="clear"||s.cfg.rules>=7)s.aware=false;
     if(active(s)&&!solo(s))s.partnerSecurity=clamp(s.partnerSecurity+security*.42);
     s.phase=active(s)?4:1;
   }
@@ -323,8 +323,8 @@ const scene=(s,d=s.day)=>{
     }else if(action==="notice")s.aware=true;
     else if(action==="rest")s.load=clamp(s.load-36);
     else if(["recall","imagine"].includes(action)){
-      s.primed=Math.min(14,100-s.stats[0]);
-      s.stats[0]+=s.primed;
+      if(s.cfg.rules>=7){s.aware=true; /* Private reflection opens dialogue options, not a change in the partner. */}
+      else {s.primed=Math.min(14,100-s.stats[0]);s.stats[0]+=s.primed;}
     }
     h.night=diff(s.stats,h.after);
     h.after=s.stats.slice();
