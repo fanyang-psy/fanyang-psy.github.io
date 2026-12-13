@@ -11,7 +11,7 @@ const PortraitMotion=(()=>{
     "2-1":{eyes:[[.408,.332],[.562,.281]],brows:[[.406,.282],[.559,.232]],mouth:[.533,.432],corners:[[.466,.449],[.598,.400]],face:[.52,.34]}
   };
   // Values are art-direction parameters, not psychological measurements.
-  // smile corners, brow lift, eye narrowing, lip part, blush, torso shift
+  // Legacy parameter positions 0 and 3 are unused: mouth geometry is protected.
   const moods={
     calm:[.003,0,.03,0,0,0],
     happy:[-.008,-.001,.14,.002,.10,-.003],
@@ -39,12 +39,15 @@ const PortraitMotion=(()=>{
       const cv=document.createElement("canvas");cv.width=w;cv.height=h;
       const ctx=cv.getContext("2d",{willReadFrequently:true});if(!ctx)return base;
       ctx.drawImage(im,0,0,w,h);const src=ctx.getImageData(0,0,w,h),out=ctx.createImageData(w,h),a=src.data,b=out.data;
-      const [smile,brow,squint,part,blush,torso]=moods[mood]||moods.calm;
+      const [,brow,squint,,blush,torso]=moods[mood]||moods.calm;
       const squeeze=blink ? .54 : squint;
       const slope=(p.eyes[1][1]-p.eyes[0][1])/(p.eyes[1][0]-p.eyes[0][0]);
+      // Preserve the entire lower face (including lips and chin) from the original artwork.
+      const faceFloor=p.mouth[1]-.075;
       for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
         const x=xx/w,y=yy/h,o=(yy*w+xx)*4;
         if(y<Math.min(p.brows[0][1],p.brows[1][1])-.045||y<.48&&(x<p.face[0]-.23||x>p.face[0]+.23)){b[o]=a[o];b[o+1]=a[o+1];b[o+2]=a[o+2];b[o+3]=a[o+3];continue;}
+        if(y>=faceFloor&&x>=p.face[0]-.24&&x<=p.face[0]+.24){b[o]=a[o];b[o+1]=a[o+1];b[o+2]=a[o+2];b[o+3]=a[o+3];continue;}
         let sx=x,sy=y;
         // Very slight torso lean/settling, blended below the face.
         const lower=Math.max(0,Math.min(1,(y-.48)/.48));sx-=torso*lower*lower;
@@ -54,10 +57,9 @@ const PortraitMotion=(()=>{
           if(e<1)sy+=ey*squeeze*2.1*(1-e)**2;
           const lift=mood==="angry"?brow*(j===0?.6:1):brow;
           sy-=lift*weight(x,y,p.brows[j],.065,.038);
-          sy-=smile*weight(x,y,p.corners[j],.060,.045);
+          // Never move the mouth corners.
         }
-        const dy=y-p.mouth[1]-slope*(x-p.mouth[0]);
-        sy-=Math.sign(dy)*part*weight(x,y,p.mouth,.057,.032);
+        // No lip opening, stretching or mouth-corner deformation.
         const ix=sx*w,iy=sy*h;
         if(ix<0||iy<0||ix>=w-1||iy>=h-1)continue;
         const x0=Math.floor(ix),y0=Math.floor(iy),fx=ix-x0,fy=iy-y0,idx=(y0*w+x0)*4;
@@ -74,7 +76,7 @@ const PortraitMotion=(()=>{
         }
         b[o]=red;b[o+1]=green;b[o+2]=blue;b[o+3]=alpha;
       }
-      ctx.putImageData(out,0,0);return cv.toDataURL("image/webp",.94);
+      ctx.putImageData(out,0,0);return cv.toDataURL("image/png");
     })().catch(()=>base);
     cache.set(key,task);if(cache.size>90)cache.delete(cache.keys().next().value);
     return task;
