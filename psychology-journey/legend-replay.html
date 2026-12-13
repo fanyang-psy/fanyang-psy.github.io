@@ -309,7 +309,7 @@ footer{display:grid;justify-items:center;gap:3px;line-height:1.6;padding:16px 12
 
 
 html,body{margin:0!important;padding:0!important;background:#efe4d4;color:#514039;font:15px/1.5 system-ui,sans-serif}
-.preview-shell{max-width:700px;margin:0 auto;padding:16px}
+.preview-shell{display:block!important;max-width:700px;margin:0 auto;padding:16px}
 .preview-shell h1{font-size:22px;margin-bottom:6px}
 .preview-shell p{font-size:13px;margin:8px 0}
 #choicesExport{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -482,7 +482,7 @@ function setup(i){
  return {actor,p,phase:0};
 }
 function seek(x,t){
- if(t>=4200&&x.phase===0){x.phase=1;stage.querySelector('.legend-arrival-layer').hidden=true;x.actor.className='sprite npc legend encounter legend-speaking';x.actor.insertAdjacentHTML('afterbegin','<div class="sprite-bubble research-bubble legend-intro-bubble"></div>');x.actor.querySelector('.sprite-bubble').textContent=x.p[8];x.actor.style.transition='none';x.actor.getBoundingClientRect()}
+ if(t>=4200&&x.phase===0){x.phase=1;stage.querySelector('.legend-arrival-layer').hidden=true;x.actor.className='sprite npc legend encounter legend-speaking';x.actor.insertAdjacentHTML('afterbegin','<div class="sprite-bubble research-bubble legend-intro-bubble"></div>');x.actor.querySelector('.sprite-bubble').textContent=x.p[8];x.actor.getBoundingClientRect()}
  for(let a of stage.getAnimations({subtree:true})){a.pause();a.currentTime=x.phase===0?t:t-4200}
 }
 function replay(){let token=++runToken,x=setup(selected),start=performance.now();function tick(now){if(token!==runToken||busy)return;let t=Math.min(22200,now-start);seek(x,t);if(t<22200)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
@@ -490,7 +490,7 @@ const styleText=document.getElementById('gameStyle').textContent;
 async function snap(canvas){
  let c=stage.cloneNode(true),orig=[stage,...stage.querySelectorAll('*')],copies=[c,...c.querySelectorAll('*')];
  let props=['transform','transform-origin','opacity','visibility','filter','stroke-dashoffset','fill','margin-bottom','clip-path','display'];
- orig.forEach((e,i)=>{let q=copies[i],z=getComputedStyle(e);if(!q.style)return;for(let key of props){let v=z.getPropertyValue(key);if(v)q.style.setProperty(key,v,'important')}q.style.setProperty('animation','none','important');q.style.setProperty('transition','none','important')});
+ orig.forEach((e,i)=>{let q=copies[i],z=getComputedStyle(e);if(!q.style)return;for(let key of props){let v=z.getPropertyValue(key);if(v&&!(key==='fill'&&v.includes('url(')))q.style.setProperty(key,v,'important')}q.style.setProperty('animation','none','important');q.style.setProperty('transition','none','important')});
  c.style.setProperty('transform','none','important');c.style.setProperty('width',W+'px','important');c.style.setProperty('height',H+'px','important');c.style.setProperty('margin','0','important');
  let ns='http://www.w3.org/2000/svg',htmlns='http://www.w3.org/1999/xhtml',root=document.createElementNS(ns,'svg');root.setAttribute('width',W);root.setAttribute('height',H);root.setAttribute('viewBox','0 0 '+W+' '+H);
  let f=document.createElementNS(ns,'foreignObject');f.setAttribute('width',W);f.setAttribute('height',H);let wrap=document.createElementNS(htmlns,'div');wrap.style.cssText='width:'+W+'px;height:'+H+'px;overflow:hidden';let st=document.createElementNS(htmlns,'style');st.textContent=styleText;wrap.append(st,c);f.append(wrap);root.append(f);
