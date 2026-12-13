@@ -743,3 +743,12 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 .map .snowman-decoration svg{width:100%;height:auto;display:block}
 .map.sky-detail .snowman-decoration{width:clamp(24px,8%,68px)}
 .map[data-period="night"] .snowman-decoration{filter:brightness(.82) saturate(.8) drop-shadow(0 1px 1px #71889922)}
+
+/* V4.44: clear, colorful little discoveries against soft painted landscapes. */
+.map .snowman-decoration{width:clamp(24px,7.4%,62px);filter:drop-shadow(0 2px 2px #4d77834a)}
+.map.sky-detail .snowman-decoration{width:clamp(32px,10%,80px)}
+.map[data-period="night"] .snowman-decoration{filter:brightness(1.02) saturate(1.08) drop-shadow(0 2px 3px #314d6f66)}
+.map[data-weather="light-snow"] .climate-overlay .world-light,.map[data-weather="heavy-snow"] .climate-overlay .world-light{background:#eef9ff14}
+#map .festival-decor svg{filter:saturate(1.28) contrast(1.04) drop-shadow(0 1px 2px #916c4730)}
+#map .visitor-animal{filter:saturate(1.18) contrast(1.045)}
+#map .plant-festive{filter:saturate(1.26) contrast(1.04)}
