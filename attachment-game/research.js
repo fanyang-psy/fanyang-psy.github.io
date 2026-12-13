@@ -347,4 +347,33 @@ const RESEARCH = [
     "信頼は愛着不安・回避と同じではありません。長期的な愛着変化や極端に信頼が低い人への効果は検証されていません。研究5の長い返信は深い自己開示を証明しません。報告要求の影響と点数は創作です。上の空の質問も有効とは限りません。"
   ]
 }
+  ,{
+  "title": [
+    "暧昧线索与关系威胁",
+    "Ambiguous cues and relationship threat",
+    "曖昧な手がかりと関係への脅威"
+  ],
+  "text": [
+    "依恋焦虑涉及被拒绝的担忧，依恋回避涉及对亲密和依赖的不自在。威胁出现时，个体可能表现出过度警觉或防御性疏离；Chun 等（2015）研究的是对轻蔑表情的注意过程，ASEM 区分短期缓冲与长期工作模型修正。",
+    "Attachment anxiety involves fears of rejection; avoidance involves discomfort with closeness and dependence. Threat may evoke vigilance or defensive distancing. Chun et al. (2015) studied attention to contemptuous faces; ASEM distinguishes immediate buffering from longer-term model revision.",
+    "愛着不安は拒絶への不安、回避は親密さや依存への抵抗に関わります。脅威は警戒や防衛的な距離につながり得ます。Chunら（2015）は軽蔑表情への注意を検討し、ASEMは短期的緩衝と長期的モデル修正を区別します。"
+  ],
+  "ref": "Arriaga, X. B., Kumashiro, M., Simpson, J. A., &amp; Overall, N. C. (2018). Revising working models across time: Relationship situations that enhance attachment security. <i>Personality and Social Psychology Review, 22</i>(1), 71–96.",
+  "doi": "10.1177/1088868317705257",
+  "example": [
+    "在《屏幕上闪过的名字》中，一条暧昧通知引发怀疑。玩家可以询问、暂缓沟通或要求查看手机。",
+    "In “A name on the screen,” an ambiguous notification raises suspicion. You can ask, pause, or demand access to the phone.",
+    "「画面に浮かんだ名前」では曖昧な通知が疑念を生みます。尋ねる、少し待つ、スマホを見せるよう要求する選択があります。"
+  ],
+  "explain": [
+    "游戏区分感受、解释和事实。坦诚询问不等于必须信任，暂时冷静不等于回避，要求对方交出手机可能使矛盾升级。尊重隐私也不意味着忽视真实的边界问题。",
+    "The game distinguishes feelings, interpretations and facts. Asking does not require blind trust; a pause is not necessarily avoidance; demands to inspect a phone can escalate conflict. Respecting privacy does not mean ignoring genuine boundary concerns.",
+    "感情・解釈・事実を区別します。尋ねることは盲信ではなく、一時停止は必ずしも回避ではありません。スマホの確認を強制すると対立が悪化し得ます。プライバシーの尊重は現実の境界問題を無視することではありません。"
+  ],
+  "caution": [
+    "相关论文没有直接检验这个出轨怀疑场景。故事和数值是理论启发的创作，不是实证效应，也不能据此判断现实中的出轨或依恋类型。",
+    "These papers did not directly test this infidelity-suspicion scenario. The story and values are theory-informed fiction, not empirical estimates or evidence of actual infidelity or attachment type.",
+    "これらの論文は浮気の疑念という場面を直接検証していません。物語と数値は理論を参考にした創作であり、実際の浮気や愛着タイプを判断する根拠ではありません。"
+  ]
+}
 ];
