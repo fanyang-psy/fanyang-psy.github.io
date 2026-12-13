@@ -403,15 +403,21 @@ function scenePeople(sc){return sc.campus?S.characters.filter(p=>campusResident(
 function sceneLocation(sc,p){return sc.campus?p.campusSpot||'gate':sc.travel?sc.e.current||sc.spots[0][0]:sc.residential?p.citySpot||'home':p.location}
 function environment(m,region='community'){
  let day=Math.floor(m/1440),seasonIndex=Math.floor(day/90)%4,season=['spring','summer','autumn','winter'][seasonIndex],hour=m%1440/60,period=hour<5||hour>=20?'night':hour<8?'dawn':hour>=17?'dusk':'day';
- let seed=Array.from(region).reduce((n,s)=>n+s.codePointAt(0),0),v=((day*37+seed*13+Math.floor(day/7)*17)%100+100)%100;
- let weather=v<48?'sunny':v<72?'cloudy':v<93?(season==='winter'?'snow':'rain'):season==='winter'?'cloudy':'wind';
- // Subtropical destinations do not receive routine winter snowfall.
- if(weather==='snow'&&/上海|杭州|南浔|苏州|昆明|大理/.test(region))weather='rain';
- return {season,period,weather,label:['春季','夏季','秋季','冬季'][seasonIndex]+' · '+({sunny:'晴朗',cloudy:'多云',rain:'小雨',snow:'飘雪',wind:'有风'}[weather])+' · '+({dawn:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'}[period])}
+ // Deterministic weather per region and six-hour block; reloading never rerolls the sky.
+ let area=/^(waseda|toyo|community|东京)$/.test(region)?'东京':region;
+ let seed=Array.from(area).reduce((n,s)=>(Math.imul(n,31)+s.codePointAt(0))>>>0,17);
+ let block=Math.floor(m/360),hash=Math.imul((block+1)^seed,0x45d9f3b)>>>0;hash=Math.imul(hash^(hash>>>16),0x45d9f3b)>>>0;let v=(hash^(hash>>>16))>>>0;v%=100;
+ let weather;
+ if(season==='winter'&&!/昆明|大理/.test(area)){weather=v<55?'sunny':v<69?'drizzle':v<74?'downpour':v<92?'light-snow':'heavy-snow'}
+ else if(season==='summer')weather=v<53?'sunny':v<70?'drizzle':v<85?'downpour':'thunderstorm';
+ else weather=v<68?'sunny':v<88?'drizzle':v<95?'downpour':'thunderstorm';
+ let weatherName={sunny:'晴天',drizzle:'微雨',downpour:'暴雨',thunderstorm:'雷阵雨','light-snow':'小雪','heavy-snow':'大雪'}[weather],seasonName=['春天','夏天','秋天','冬天'][seasonIndex];
+ return {season,period,weather,weatherName,seasonName,label:seasonName+' · '+weatherName+' · '+({dawn:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'}[period])}
 }
 function environmentLayer(env){
- let particles=env.weather==='rain'?18:env.weather==='snow'?15:env.season==='spring'||env.season==='autumn'?9:env.weather==='wind'?8:0;
- return '<div class="world-environment" aria-hidden="true"><div class="world-light"></div><div class="world-sky-icon">'+(env.period==='night'?'☾':env.weather==='cloudy'||env.weather==='rain'||env.weather==='snow'?'☁':'☀')+'</div><div class="world-season-decor"></div>'+Array.from({length:particles},(_,i)=>'<i class="weather-particle" style="--px:'+((i*37+11)%100)+'%;--delay:-'+(i*.59)+'s;--drift:'+((i%3-1)*16)+'px"></i>').join('')+'</div>'
+ let w=env.weather,rain=['drizzle','downpour','thunderstorm'].includes(w),snow=w.includes('snow'),particles=({drizzle:18,downpour:48,thunderstorm:42,'light-snow':18,'heavy-snow':48})[w]||(['spring','autumn'].includes(env.season)?10:0);
+ let icon=w==='sunny'?(env.period==='night'?'☾':'☀'):w==='thunderstorm'?'ϟ':snow?'❄':'☂';
+ return '<div class="world-environment" aria-hidden="true"><div class="world-light"></div><div class="world-sky-icon">'+icon+'</div><div class="world-season-decor"></div>'+(w==='thunderstorm'?'<div class="world-lightning"></div>':'')+Array.from({length:particles},(_,i)=>'<i class="weather-particle '+(rain?'rain-drop':snow?'snow-flake':'season-leaf')+'" style="--px:'+((i*37+11)%100)+'%;--delay:-'+(i*.59)+'s;--drift:'+((i%3-1)*28)+'px;--flake-size:'+(3+i%5)+'px"></i>').join('')+'</div>'
 }
 function applyEnvironment(m,env,indoor=false){
  m.dataset.season=env.season;m.dataset.period=env.period;m.dataset.weather=env.weather;

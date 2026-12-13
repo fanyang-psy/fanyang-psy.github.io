@@ -98,3 +98,17 @@
 
 /* Monochrome hand-inked landscape and furniture illustrations. */
 .seal-landmark svg{filter:none;opacity:.95;color:var(--stamp-ink)}.seal-landmark svg [fill]:not([fill="none"]){fill:currentColor;fill-opacity:.16}.seal-landmark svg [stroke]:not([stroke="none"]){stroke:currentColor}.seal-landmark svg path,.seal-landmark svg rect,.seal-landmark svg circle,.seal-landmark svg ellipse,.seal-landmark svg polygon{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.book-stamp.unlocked .ink-seal{filter:none;opacity:.92}.stamp-detail .ink-seal{filter:none}
+
+/* Six weather states. Keep characters and text readable during storms. */
+.map[data-weather="drizzle"] .world-light{background:#a2b9c91f}.map[data-weather="downpour"] .world-light,.map[data-weather="thunderstorm"] .world-light{background:linear-gradient(#7b92ad55,#bac8d12b)}
+.map[data-weather="light-snow"] .world-light,.map[data-weather="heavy-snow"] .world-light{background:#e4f0f332}.map[data-weather="heavy-snow"] .world-season-decor{opacity:1;background:radial-gradient(ellipse at 0 0,#fff 0 8%,transparent 35%),radial-gradient(ellipse at 100% 100%,#fff 0 15%,transparent 40%),radial-gradient(ellipse at 0 100%,#fff 0 10%,transparent 33%)}
+.map:not([data-weather="sunny"]) .world-sky-icon{color:#617d97;background:#f8fbf1df;border-radius:50%;width:28px;height:28px;text-align:center}
+.world-environment .rain-drop{width:1.5px;height:12px;border-radius:2px;background:#73a4c5;animation:rainfall 1.7s linear infinite;animation-delay:var(--delay);opacity:.6}
+.map[data-weather="downpour"] .rain-drop,.map[data-weather="thunderstorm"] .rain-drop{width:2px;height:23px;animation-duration:.8s;background:#608eb4;opacity:.7}
+.world-environment .snow-flake{width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#fff;box-shadow:0 0 2px #aabfc9;animation:world-fall 7s linear infinite;animation-delay:var(--delay);opacity:.88}
+.map[data-weather="heavy-snow"] .snow-flake{animation-duration:4s}
+.world-lightning{position:absolute;inset:0;background:#dceaff;opacity:0;animation:gentle-lightning 19s linear infinite}
+@keyframes gentle-lightning{0%,91%,100%{opacity:0}94%{opacity:.22}97%{opacity:0}}
+@keyframes rainfall{from{transform:translate(0,-15px) rotate(14deg)}to{transform:translate(-90px,680px) rotate(14deg)}}
+.map.interior[data-weather="drizzle"] .room-sky{fill:#bacfd8}.map.interior[data-weather="downpour"] .room-sky,.map.interior[data-weather="thunderstorm"] .room-sky{fill:#9dacc1}.map.interior[data-weather="light-snow"] .room-sky,.map.interior[data-weather="heavy-snow"] .room-sky{fill:#dbe7ea}.map.interior[data-weather="heavy-snow"] .room-hills{fill:#fff9ef}.map.interior:not([data-weather="sunny"]) .room-sun{opacity:.12}
+@media(prefers-reduced-motion:reduce){.weather-particle,.world-lightning{display:none;animation:none}}
