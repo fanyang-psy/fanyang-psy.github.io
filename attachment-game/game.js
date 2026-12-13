@@ -222,7 +222,7 @@ function left(){
   const propType=beat?.mode===1||d===0||!!s.moments[d]?"lantern":/消息|电话|等待|分别|迟到|来信|通知/.test(titleRaw)?"message":/礼物|署名|信|纸|画/.test(titleRaw)?"letter":/茶|饭|早餐|粥|糖/.test(titleRaw)?"steam":"";
   const propArt=s.cfg.rules>=10&&propType==="lantern"?Town25.fish(s.story.lamp,s.story.patched):propType==="message"?'<div class="phone-prop"><i></i><i></i><i></i></div>':propType==="letter"?'<div class="letter-prop">♡</div>':propType==="steam"?'<div class="cup-prop">♨</div>':fishArt();
   const src=idx>=4?"day":"places",bg='<div class="land"><div style="background-image:url(assets/'+src+'.webp);background-position:'+idx%2*100+'% '+Math.floor(idx%4/2)*100+'%"></div></div>';
-  return '<section class="stage cinematic safe-stage story-stage '+mood+((s.cfg.rules>=8&&s.moments[d]&&!isNews&&(beat?.mode===0||!beat&&s.phase===0))?" weekly-scene":"")+'">'+bg+weatherFx(event?.kind,mood)+actorCards(mood,!!(s.cfg.rules>=10&&(s.story.absent||d===29&&s.phase===0&&Game.scene(s,d)?.absent||beat?.record.town)||s.cfg.rules>=7&&(beat?.mode===1&&["recall","imagine","rest","recallShare","imagineShare"].includes(beat.action)||!beat&&s.phase===1&&s.day<29)))+'<div class="speech-layer" aria-live="polite"></div><div class="scene-light"></div><div class="prop '+(propType?"prop-show "+propType:"")+'">'+propArt+'</div><div class="shade"></div><div class="scene-caption">'+day(d)+' · '+(isNews?t("news"):beat?.mode===1&&beat.action!=="finish"||!beat&&s.phase===1&&s.day<29?t(s.cfg.rules>=10?"nightV25":"mindful"):beat?.mode===5||s.phase===5?t("episodeTitle"):beat?.mode===4||beat?.mode===6||s.phase===4||s.phase===6?t("inviteTitle"):txt(Game.scene(s,d).title))+'</div></section>';
+  return '<section class="stage cinematic safe-stage story-stage '+mood+((s.cfg.rules>=8&&s.moments[d]&&!isNews&&(beat?.mode===0||!beat&&s.phase===0))?" weekly-scene":"")+'">'+bg+weatherFx(event?.kind,mood)+actorCards(mood,!!(s.cfg.rules>=10&&(s.story.absent||d===29&&s.phase===0&&Game.scene(s,d)?.absent||beat?.record.town&&!beat.record.joined)||s.cfg.rules>=7&&(beat?.mode===1&&["recall","imagine","rest","recallShare","imagineShare"].includes(beat.action)||!beat&&s.phase===1&&s.day<29)))+'<div class="speech-layer" aria-live="polite"></div><div class="scene-light"></div><div class="prop '+(propType?"prop-show "+propType:"")+'">'+propArt+'</div><div class="shade"></div><div class="scene-caption">'+day(d)+' · '+(isNews?t("news"):beat?.mode===1&&beat.action!=="finish"||!beat&&s.phase===1&&s.day<29?t(s.cfg.rules>=10?"nightV25":"mindful"):beat?.mode===5||s.phase===5?t("episodeTitle"):beat?.mode===4||beat?.mode===6||s.phase===4||s.phase===6?t("inviteTitle"):txt(Game.scene(s,d).title))+'</div></section>';
 }
 // Background and selected cast are independent. No baked-in people in the prologue.
 function introStage(){
@@ -369,7 +369,7 @@ function extraPage(){
 function extraBeat(b){
  if(s.cfg.rules>=10&&(b.record.town||Number.isInteger(b.record.initiative))){
   const place=Narrative25.places.find(p=>p[0]===b.record.town),i=b.record.initiative;
-  return '<div class="vn-response">'+(place?dialogue(t("narrator"),txt(place[4]),"narration"):dialogue(esc(names()[1]),txt(Narrative25.initiativeReplies[i]),"spoken"))+'<div class="afterglow"><p>'+Town25.tr("今天的小小片段，已经收进手账。","A little moment, saved in your journal.","今日の小さな思い出を手帳に残した。")+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div></div>';
+  return '<div class="vn-response">'+(place?dialogue(t("narrator"),txt(place[4]),"narration")+(b.record.joined?dialogue(esc(names()[1]),Town25.tr("刚好路过这里，陪你走一段吧。","I happened to be nearby. I’ll walk with you for a bit.","ちょうど近くにいたよ。少し一緒に歩こう。"),"spoken"):""):dialogue(esc(names()[1]),txt(Narrative25.initiativeResponse(s,b)),"spoken"))+'<div class="afterglow"><p>'+Town25.tr("今天的小小片段，已经收进手账。","A little moment, saved in your journal.","今日の小さな思い出を手帳に残した。")+'</p><details><summary>'+t("detailsScore")+'</summary>'+beatScores(b)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div></div>';
  }
  const r=s.dates?.[b.day],d=r&&r.i>=0?Game.dates[r.i]:null,e=b.mode===5?Game.episode(s):null;
  let player="",partner="",narration="",ds=[0,0,0,0];
@@ -392,7 +392,7 @@ function sharedReflectionPage(b){
 }
 function beatPage(){
   if(s.cfg.rules>=10&&beat.mode===1&&Narrative25.nightMessages[beat.action]){
-   const msg=Narrative25.nightMessages[beat.action],privateNight=["journal","sleep"].includes(beat.action);
+   const msg=Narrative25.bedtime(s,beat.day,beat.action),privateNight=["journal","sleep"].includes(beat.action);
    return '<div class="vn-response"><h2>'+t("nightV25")+'</h2>'+dialogue(privateNight?t("narrator"):esc(names()[1]),txt(msg),privateNight?"narration":"spoken")+'<div class="afterglow"><details><summary>'+t("detailsScore")+'</summary>'+beatScores(beat)+'</details>'+button("beatnext",t("ok")+icon("next"),"primary")+'</div></div>';
   }
   if(beat.mode===1&&["recallShare","imagineShare"].includes(beat.action))return sharedReflectionPage(beat);
