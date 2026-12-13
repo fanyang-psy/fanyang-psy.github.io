@@ -36,6 +36,7 @@ const Game = (() => {
     const s={cfg:{...c,days:c.days??calendar(),luck},day:0,phase:0,stats,load:18,credit:[0,0],steady:0,primed:0,aware:false,due:false,history:[],news:{},lamp:-1,partner:levels[c.q].slice(),moments:{},life:{},mornings:[]};
     if(active(s)){s.dates={};s.episodes={};s.partner=s.partner.map((x,i)=>clamp(x+Math.round(luck[i]*.14)));s.partnerSecurity=base([0,...s.partner]);}
     experience(s);
+    s.ledger=[];s.initial=snapshot(s);
     return s;
   }
   // Only felt security has a transient component. No state A or V scores.
@@ -151,6 +152,7 @@ const scene=(s,d=s.day)=>{
     s.news[s.day]={i,delta:diff(s.stats,prev)};
     afterBulletin(s);
     if(clue(s)==="stuck")s.stats[0]=clamp(s.stats[0]-6);
+    s.news[s.day].delta=diff(s.stats,prev);
   }
   function choose(s,i){
     const opt=scene(s)?.choices[i];
@@ -276,7 +278,7 @@ const scene=(s,d=s.day)=>{
   }
   function closeDay(s,action,postpone) {
     if(s.phase!==1)return;
-    if(s.day===29){s.phase=2;return}
+    if(s.day===29){if(s.cfg.rules>=4&&action!=="finish")return;s.phase=2;return}
     if(!actions.includes(action))return;
     const h=s.history[s.day];
     h.action=action;
@@ -312,6 +314,8 @@ const scene=(s,d=s.day)=>{
     }
     h.night=diff(s.stats,h.after);
     h.after=s.stats.slice();
+    if(s.cfg.rules>=4)h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];
+    s.nightSnapshot=snapshot(s);
     s.day++;
     s.phase=0;
     enter(s);
@@ -328,12 +332,31 @@ const scene=(s,d=s.day)=>{
   }
   function ending(s) {
     const [u,a,v,t]=s.stats;
+    const modern=s.cfg.rules>=4,aa=modern?Math.round((a+s.partner[0])/2):a,vv=modern?Math.round((v+s.partner[1])/2):v,uu=modern?Math.round((u+s.partnerSecurity)/2):u;
     if(t<35)return 5;
-    if(t<56||u<39)return 4;
-    if(a>=50&&a>=v)return 2;
-    if(v>=50)return 3;
-    if(t>=85&&u>=68&&a<42&&v<42)return 0;
+    if(t<56||uu<39)return 4;
+    if(aa>=50&&aa>=vv)return 2;
+    if(vv>=50)return 3;
+    if(t>=85&&uu>=68&&aa<42&&vv<42)return 0;
     return 1;
+  }
+  // One immutable snapshot for all visual displays and replayed decisions.
+  function snapshot(s){return {player:s.stats.slice(0,3),partner:[Number.isFinite(s.partnerSecurity)?s.partnerSecurity:null,...s.partner],satisfaction:s.stats[3]}}
+  function changes(before,after){return {player:after.player.map((n,i)=>n-before.player[i]),partner:after.partner.map((n,i)=>n===null||before.partner[i]===null?null:n-before.partner[i]),satisfaction:after.satisfaction-before.satisfaction}}
+  function apply(s,turn){
+    const [k,i,m]=turn,phase=s.phase,day=s.day,before=snapshot(s);
+    s.nightSnapshot=null;
+    if(k!==phase||![0,1,3,4,5,6].includes(k))return null;
+    if(k===0&&Number.isInteger(i))choose(s,i);
+    if(k===1)closeDay(s,i,m);
+    if(k===3)bulletin(s,i);
+    if(k===4)invite(s,i);
+    if(k===5)lifeEpisode(s,i);
+    if(k===6)dateReply(s,i);
+    if(s.phase===phase&&s.day===day)return null;
+    const current=snapshot(s),after=k===1&&s.day!==day&&s.nightSnapshot?s.nightSnapshot:current;
+    const entry={day,mode:k,i,before,after,delta:changes(before,after),morning:s.day!==day?{before:after,after:current,delta:changes(after,current)}:null};
+    s.ledger.push(entry);s.nightSnapshot=null;return entry;
   }
   // Rebuild from an append-only list of decisions so saved JSON cannot inject markup.
   function replay(c,turns) {
@@ -344,16 +367,9 @@ const scene=(s,d=s.day)=>{
       !Array.isArray(turns)||turns.length>(c.rules>=3?150:66))throw Error();
     const s=init(c);
     for(const [k,i,m] of turns){
-      const phase=s.phase;
-      if(k===0&&Number.isInteger(i))choose(s,i);
-      if(k===1)closeDay(s,i,m);
-      if(k===3)bulletin(s,i);
-      if(k===4)invite(s,i);
-      if(k===5)lifeEpisode(s,i);
-      if(k===6)dateReply(s,i);
-      if(s.phase===phase)throw Error();
+      if(!apply(s,[k,i,m]))throw Error();
     }
     return s;
   }
-  return {init,choose,closeDay,ending,replay,actions,clue,strain,bulletin,scene,defense,threatGain,tier,dates,episode,invite,lifeEpisode,dateReply,travelChoices};
+  return {init,choose,closeDay,ending,replay,actions,clue,strain,bulletin,scene,defense,threatGain,tier,dates,episode,invite,lifeEpisode,dateReply,travelChoices,snapshot,changes,apply};
 })();
