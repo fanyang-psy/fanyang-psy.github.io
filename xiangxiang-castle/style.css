@@ -930,3 +930,22 @@ dialog{background:var(--pencil-paper),#fffaee;border:2px solid #d9c0a3;border-ra
 .pengpeng-wheel[data-running="true"] svg,.room-object[data-furniture-type="hamsterWheel"][data-running="true"] svg{animation:peng-wheel-bounce .55s ease-in-out infinite alternate}
 @keyframes peng-wheel-bounce{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.pengpeng-wheel[data-running="true"] svg,.room-object[data-running="true"] svg{animation:none}}
+
+/* V4.62: character-specific gesture and prop animations. */
+#map .personal-prop{position:absolute;display:block;right:-18%;top:37%;width:43%;z-index:6;pointer-events:none;transform-origin:center;filter:drop-shadow(0 1px 1px #a27f5e50);animation:personal-float 1.8s ease-in-out infinite}
+#map .personal-prop svg{display:block;width:100%;height:auto;overflow:visible}
+#map .personal-prop[data-personal-prop="camera"]{animation:personal-camera 2.2s ease-in-out infinite}
+#map .personal-prop[data-personal-prop="ball"]{animation:personal-ball 1.5s ease-in-out infinite}
+#map .personal-prop[data-personal-prop="wave"]{animation:personal-wave .8s ease-in-out infinite}
+#map .personal-prop[data-personal-prop="heart"],#map .personal-prop[data-personal-prop="spark"]{animation:personal-heart 1.4s ease-in-out infinite}
+#map :is(.resident-sprite:not(.walking),.room-character):is([data-motion="personal-book"],[data-motion="personal-idea"],[data-motion="personal-tidy"]) img{animation:personal-focus 2s ease-in-out infinite}
+#map :is(.resident-sprite:not(.walking),.room-character):is([data-motion="personal-heart"],[data-motion="personal-wave"],[data-motion="personal-spark"],[data-motion="personal-ball"]) img{animation:personal-bounce 1.4s ease-in-out infinite}
+#map :is(.resident-sprite:not(.walking),.room-character):is([data-motion="personal-cook"],[data-motion="personal-tea"],[data-motion="personal-camera"],[data-motion="personal-seed"],[data-motion="personal-flower"]) img{animation:personal-focus 1.8s ease-in-out infinite}
+@keyframes personal-float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes personal-camera{0%,100%{transform:translateY(0)}35%{transform:translate(-3px,-8px)}45%{filter:brightness(1.65)}60%{transform:translate(-3px,-8px)}}
+@keyframes personal-ball{0%,100%{transform:translate(0,4px) rotate(0)}50%{transform:translate(12px,-10px) rotate(110deg)}}
+@keyframes personal-wave{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes personal-heart{0%,100%{transform:translateY(0) scale(.9)}50%{transform:translateY(-9px) scale(1.18)}}
+@keyframes personal-focus{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg) translateY(1px)}}
+@keyframes personal-bounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){#map .personal-prop,#map [data-motion^="personal-"] img{animation:none!important}}
