@@ -40,10 +40,11 @@ const PortraitMotion=(()=>{
       const ctx=cv.getContext("2d",{willReadFrequently:true});if(!ctx)return base;
       ctx.drawImage(im,0,0,w,h);const src=ctx.getImageData(0,0,w,h),out=ctx.createImageData(w,h),a=src.data,b=out.data;
       const [smile,brow,squint,part,blush,torso]=moods[mood]||moods.calm;
-      const squeeze=blink?.54:squint;
+      const squeeze=blink ? .54 : squint;
       const slope=(p.eyes[1][1]-p.eyes[0][1])/(p.eyes[1][0]-p.eyes[0][0]);
       for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
-        const x=xx/w,y=yy/h;
+        const x=xx/w,y=yy/h,o=(yy*w+xx)*4;
+        if(y<Math.min(p.brows[0][1],p.brows[1][1])-.045||y<.48&&(x<p.face[0]-.23||x>p.face[0]+.23)){b[o]=a[o];b[o+1]=a[o+1];b[o+2]=a[o+2];b[o+3]=a[o+3];continue;}
         let sx=x,sy=y;
         // Very slight torso lean/settling, blended below the face.
         const lower=Math.max(0,Math.min(1,(y-.48)/.48));sx-=torso*lower*lower;
@@ -57,13 +58,13 @@ const PortraitMotion=(()=>{
         }
         const dy=y-p.mouth[1]-slope*(x-p.mouth[0]);
         sy-=Math.sign(dy)*part*weight(x,y,p.mouth,.057,.032);
-        const ix=sx*w,iy=sy*h,o=(yy*w+xx)*4;
+        const ix=sx*w,iy=sy*h;
         if(ix<0||iy<0||ix>=w-1||iy>=h-1)continue;
         const x0=Math.floor(ix),y0=Math.floor(iy),fx=ix-x0,fy=iy-y0,idx=(y0*w+x0)*4;
         // Alpha-aware bilinear sampling avoids dark fringes around the transparent art.
-        const q=[idx,idx+4,idx+w*4,idx+w*4+4],weights=[(1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy];
-        let alpha=0,red=0,green=0,blue=0;
-        for(let j=0;j<4;j++){const aw=weights[j]*a[q[j]+3];alpha+=aw;red+=a[q[j]]*aw;green+=a[q[j]+1]*aw;blue+=a[q[j]+2]*aw;}
+        const q0=idx,q1=idx+4,q2=idx+w*4,q3=q2+4;
+        const aw0=(1-fx)*(1-fy)*a[q0+3],aw1=fx*(1-fy)*a[q1+3],aw2=(1-fx)*fy*a[q2+3],aw3=fx*fy*a[q3+3];
+        let alpha=aw0+aw1+aw2+aw3,red=a[q0]*aw0+a[q1]*aw1+a[q2]*aw2+a[q3]*aw3,green=a[q0+1]*aw0+a[q1+1]*aw1+a[q2+1]*aw2+a[q3+1]*aw3,blue=a[q0+2]*aw0+a[q1+2]*aw1+a[q2+2]*aw2+a[q3+2]*aw3;
         if(alpha<.5)continue;
         red/=alpha;green/=alpha;blue/=alpha;
         if(blush>0){
@@ -87,7 +88,7 @@ const PortraitMotion=(()=>{
     node.dataset.motionState=state;node.dataset.emotion=mood;node.dataset.pose=pose;node.dataset.speaking=speaking?"yes":"no";
     const token=String((Number(node.dataset.motionToken)||0)+1);node.dataset.motionToken=token;
     variant(base,id,mood).then(src=>{if(node.isConnected&&node.dataset.motionToken===token){img.src=src}});
-    if(!reduced())variant(base,id,mood,true);
+    // Blink frames are generated on demand to avoid doubling work during scene changes.
   }
   // One scheduler for the currently mounted characters, never one timer per page.
   let lastBlink=0;setInterval(()=>{
