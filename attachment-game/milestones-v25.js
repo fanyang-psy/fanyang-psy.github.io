@@ -7,22 +7,22 @@ const V25_WEEKLY=[
       "言いかけた言葉"
     ],
     "body": [
-      "交往快一周了。你们在桥边休息，{p}有些不好意思地开口：“有时候我想说出自己的想法，又怕你不高兴。今天能不能慢慢聊一件事？”",
-      "Almost a week into dating, you rest by the bridge. {p} hesitates. “Sometimes I want to say how I feel but worry you'll be upset. Could we take our time talking about one thing today?”",
-      "付き合ってもうすぐ一週間。橋辺で休んでいると、{p}が少しためらう。「自分の気持ちを言いたいけど、不機嫌にさせたらって心配になる。今日は一つだけゆっくり話していい？」"
+      "交往快一周了。你们在桥边休息，{p}说起最近的一点顾虑：“有时候我想换个吃饭的地方，或者想早一点回家，又怕你觉得我不想陪你。以后有不同想法的时候，我们能直接说出来吗？”",
+      "Nearly a week into dating, you rest by the bridge. {p} shares a concern. “Sometimes I'd like a different restaurant or to head home earlier, but I worry you'll think I don't want to spend time with you. Can we tell each other when we want different things?”",
+      "付き合ってもうすぐ一週間。橋辺で休んでいると、{p}が最近の心配を話した。「別のお店に行きたいとか、早めに帰りたい時に、会いたくないと思われそうで言いにくいんだ。希望が違う時も言っていい？」"
     ],
     "choices": [
       [
         "repair",
         [
-          "好，你先说最在意的那件事，我听完再说我的想法。",
-          "Sure. Tell me what matters most first; I'll listen before sharing my view.",
-          "いいよ。一番気になっていることから話して。聞き終わってから私の考えも言うね。"
+          "当然可以。比如今天想吃什么，咱们就各说一个想法。",
+          "Of course. Let's start by each saying what we'd like to eat today.",
+          "もちろん。じゃあ今日食べたいものから、お互い一つずつ言ってみよう。"
         ],
         [
-          "{p}慢慢开口：“我希望以后计划有变化或者不开心时，我们都能直接说，不用猜。”你们开始讨论彼此的需要。",
-          "{p} begins. “When plans change or we're upset, I hope we can say so instead of guessing.” You start discussing what each of you needs.",
-          "{p}がゆっくり話す。「予定が変わったり、嫌なことがあったりした時は、察してもらうより直接言えたらいいな」二人で希望を話し始めた。"
+          "{p}笑了，说今天其实想吃面。你们开始商量晚饭。",
+          "{p} smiles and admits they feel like noodles today. You discuss dinner.",
+          "{p}が笑って、実は今日は麺が食べたいと話した。夕食の相談を始める。"
         ]
       ],
       [
@@ -166,9 +166,9 @@ const V25_WEEKLY=[
       "二人の合図"
     ],
     "body": [
-      "夕阳下，{p}突然笑了：“以前我们是同学，现在有些小事，好像变得特别起来。”",
-      "In the sunset, {p} smiles. “We used to be classmates. Now little things feel special.”",
-      "夕暮れ、笑って言う。「同級生だった頃と違って、小さなことが特別に感じる」"
+      "傍晚，你们坐在河边看夕阳。{p}突然笑了：“以前还是同学的时候，路过这里也没什么特别的。现在看到这条河，就会想起你。我们要不要给这周留个小纪念？”",
+      "At sunset you sit by the river. {p} smiles. “This place used to feel ordinary when we were classmates. Now the river makes me think of you. Shall we make a little keepsake of our first week?”",
+      "夕暮れの川辺で、{p}がふと笑った。「同級生だった頃はここを通っても何とも思わなかったのに、今は川を見るとあなたを思い出す。一週間の小さな記念を作らない？」"
     ],
     "choices": [
       [
@@ -656,9 +656,9 @@ const V25_WEEKLY=[
           "うん、まず聞く。終わったら私も話すね。"
         ],
         [
-          "你们轮流说出自己的感受，先约好以后有分歧时不抢着解释，听完再回应。",
-          "You take turns explaining how you feel and agree to listen before responding when you disagree.",
-          "交互に気持ちを話し、これから意見が違う時は最後まで聞いてから返すことにした。"
+          "{p}先说出自己的顾虑。你认真听完，再告诉对方你当时的感受。",
+          "{p} shares their concern first. You listen, then explain how you felt.",
+          "{p}が先に気になることを話し、あなたは最後まで聞いてから自分の気持ちを伝えた。"
         ]
       ],
       [
@@ -749,9 +749,9 @@ const V25_WEEKLY=[
       "沈黙も伝わる"
     ],
     "body": [
-      "{p}在河边放下手机：“有时我不是不想说，只是需要先把脑袋里的事情理清楚。”",
-      "{p} puts down the phone. “Sometimes I need to sort things out before I can speak.”",
-      "川辺でスマホを置く。「話したくないんじゃなくて、整理する時間が必要な時がある」"
+      "沿河散步的时候，{p}说起自己有时回消息很慢的原因：“碰到不好回答的问题，我有时要先想一想，不是故意不理你。以后这种时候，我怎么做你会比较放心？”",
+      "On a riverside walk, {p} explains why replies sometimes take a while. “When a question is hard to answer, I need time to think. I'm not ignoring you on purpose. What could I do to help you feel at ease?”",
+      "川沿いを歩きながら、{p}が返信に時間がかかる理由を話す。「答えにくいことは少し考えたいんだ。無視してるわけじゃないよ。そういう時、どうしたら安心できる？」"
     ],
     "choices": [
       [
@@ -823,9 +823,9 @@ const V25_WEEKLY=[
       [
         "date",
         [
-          "回到告白的地方，再拍张照片。",
-          "Let's take a photo where we confessed.",
-          "告白した場所で写真を撮ろう。"
+          "既然已经回到这里，那再拍一张照片吧。",
+          "Since we're back here, let's take another photo.",
+          "せっかくここに戻ってきたし、もう一枚写真を撮ろう。"
         ],
         [
           "{p}把相机调成了定时。",
