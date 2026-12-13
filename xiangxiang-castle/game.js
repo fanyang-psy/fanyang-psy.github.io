@@ -177,16 +177,36 @@ const everydayFriction=[
 ['home','忘记小约定','原本说好一起做的事被忘记了','我一直记着我们说好的那件事。','是我忘了，对不起。我们重新约个时间。','重新约定了一起做的事'],
 ['travel','旅行节奏','走累了，对接下来的安排意见不同','我有点累了，想慢慢来。','好，我们先休息，不用赶着完成所有行程。','找了一家舒服的小店休息'],
 ['travel','拍照的小插曲','想拍张满意的照片，对方却有些着急','我想留下一张好看的回忆。','刚才太着急了。我们再拍一张，你来选。','重新拍了一张合照'],
-['travel','路线意见不同','对下一站去哪儿没有达成一致','我也很期待自己想去的地方。','我明白了，我们看看怎么把两个人的愿望都安排进去。','重新规划了路线']
+['travel','路线意见不同','对下一站去哪儿没有达成一致','我也很期待自己想去的地方。','我明白了，我们看看怎么把两个人的愿望都安排进去。','重新规划了路线'],
+['home','肚子饿了','饿着肚子等吃饭，语气不由得急了一点','我饿得有点烦躁了，想先吃点东西。','好，我们先吃点东西，吃饱了再慢慢聊。','一起吃了点东西'],
+['travel','肚子饿了','走了很久还没吃东西，有些烦躁','我有点饿了，能不能先找个地方吃饭？','当然可以，景点不用赶。','找了一家小店吃饭']
 ];
 function couple(){return S.characters.filter(c=>isFamily(c)&&c.familyRole==='pig').slice(0,2)}
 function coupleState(){return S.coupleLife??={active:null,last:null,cooldownUntil:0,history:[]}}
 function sameMoment(a,b){if(!a||!b||a.location!==b.location||/睡觉/.test(a.action)||/睡觉/.test(b.action))return false;if(a.energy<15||b.energy<15||a.hunger<25||b.hunger<25)return false;return !!((a.event&&a.event===b.event&&eventOf(a)?.preset)||(!a.event&&!b.event&&a.location==='castle'&&a.home===b.home))}
-function beginTiff(a,b,scenario){let s=coupleState();if(s.active||!sameMoment(a,b)||S.minute<s.cooldownUntil)return false;let u=Math.random()<.8?a:b,v=u===a?b:a;s.active={upset:u.id,comfort:v.id,scenario:everydayFriction.indexOf(scenario),stage:'upset',started:S.minute,next:S.minute+30+Math.floor(Math.random()*4)*10,attempts:0};u.mood=clamp(u.mood-9);v.mood=clamp(v.mood-3);relation(u,v,-3);log(u.name+'和'+v.name+'因为'+scenario[1]+'闹了点小情绪。'+u.name+scenario[2]+'。');return true}
-function advanceTiff(manual=false){let s=coupleState(),t=s.active;if(!t)return false;let u=S.characters.find(c=>c.id===t.upset),v=S.characters.find(c=>c.id===t.comfort),sc=everydayFriction[t.scenario];if(!u||!v||!sc){s.active=null;return false}if(!sameMoment(u,v)||(!manual&&S.minute<t.next))return false;if(t.stage!=='comfort'){t.stage='comfort';t.attempts++;t.next=S.minute+20;log(u.name+'：「'+sc[3]+'」');log(v.name+'：「'+sc[4]+'」');return true}if(t.attempts===1&&Math.random()<.23){t.stage='space';t.next=S.minute+40;log(u.name+'还需要一点时间。'+v.name+'尊重对方的感受，先让对方安静一会儿。');return true}u.mood=clamp(u.mood+12);v.mood=clamp(v.mood+7);relation(u,v,5);let record={minute:S.minute,upset:u.id,comfort:v.id,topic:sc[1],gesture:sc[5]};s.last=record;s.history.unshift(record);s.history=s.history.slice(0,60);s.active=null;s.cooldownUntil=S.minute+1440+Math.floor(Math.random()*1450);log(v.name+'和'+u.name+sc[5]+'，两只猪猪终于和好啦。');award(v,'温柔的哄哄','愿意倾听对方的感受，主动修复生活中的小别扭。');award(u,'重新靠近','表达自己的感受，并一起找到解决办法。');if(s.history.some(x=>x.comfort===u.id)&&s.history.some(x=>x.comfort===v.id))for(let p of [u,v])award(p,'双向奔赴','两只猪猪都曾主动安慰对方。');return true}
-function relationshipTick(){let [a,b]=couple(),s=coupleState();if(!a||!b)return;if(s.active){advanceTiff();return}if(S.minute<s.cooldownUntil||!sameMoment(a,b))return;let fatigue=(100-Math.min(a.energy,b.energy))/100,lowMood=(100-Math.min(a.mood,b.mood))/100;if(Math.random()<.010+.010*fatigue+.006*lowMood)beginTiff(a,b,pick(everydayFriction.filter(x=>x[0]===(a.event?'travel':'home'))))}
+function beginTiff(a,b,scenario){let s=coupleState();if(s.active||!sameMoment(a,b)||S.minute<s.cooldownUntil)return false;let hungry=scenario[1]==='肚子饿了',u=hungry&&Math.abs(a.hunger-b.hunger)>=10?(a.hunger<b.hunger?a:b):Math.random()<.8?a:b,v=u===a?b:a;s.active={upset:u.id,comfort:v.id,scenario:everydayFriction.indexOf(scenario),stage:'upset',started:S.minute,next:S.minute+30+Math.floor(Math.random()*4)*10,attempts:0};u.mood=clamp(u.mood-9);v.mood=clamp(v.mood-3);relation(u,v,-3);log(u.name+'和'+v.name+'因为'+scenario[1]+'闹了点小情绪。'+u.name+scenario[2]+'。');return true}
+function advanceTiff(manual=false){let s=coupleState(),t=s.active;if(!t)return false;let u=S.characters.find(c=>c.id===t.upset),v=S.characters.find(c=>c.id===t.comfort),sc=everydayFriction[t.scenario];if(!u||!v||!sc){s.active=null;return false}if(!sameMoment(u,v)||(!manual&&S.minute<t.next))return false;if(t.stage!=='comfort'){if(sc[1]==='肚子饿了'){u.hunger=clamp(u.hunger+25);v.hunger=clamp(v.hunger+20)}t.stage='comfort';t.attempts++;t.next=S.minute+20;log(u.name+'：「'+sc[3]+'」');log(v.name+'：「'+sc[4]+'」');return true}if(t.attempts===1&&Math.random()<.23){t.stage='space';t.next=S.minute+40;log(u.name+'还需要一点时间。'+v.name+'尊重对方的感受，先让对方安静一会儿。');return true}u.mood=clamp(u.mood+12);v.mood=clamp(v.mood+7);relation(u,v,5);let record={minute:S.minute,upset:u.id,comfort:v.id,topic:sc[1],gesture:sc[5]};s.last=record;s.history.unshift(record);s.history=s.history.slice(0,60);s.active=null;s.cooldownUntil=S.minute+1440+Math.floor(Math.random()*1450);log(v.name+'和'+u.name+sc[5]+'，两只猪猪终于和好啦。');award(v,'温柔的哄哄','愿意倾听对方的感受，主动修复生活中的小别扭。');award(u,'重新靠近','表达自己的感受，并一起找到解决办法。');if(s.history.some(x=>x.comfort===u.id)&&s.history.some(x=>x.comfort===v.id))for(let p of [u,v])award(p,'双向奔赴','两只猪猪都曾主动安慰对方。');return true}
+function relationshipTick(){let [a,b]=couple(),s=coupleState();if(!a||!b)return;if(s.active){advanceTiff();return}if(S.minute<s.cooldownUntil||!sameMoment(a,b))return;let fatigue=(100-Math.min(a.energy,b.energy))/100,lowMood=(100-Math.min(a.mood,b.mood))/100;let hungry=Math.min(a.hunger,b.hunger)<58,options=everydayFriction.filter(x=>x[0]===(a.event?'travel':'home'));if(Math.random()<.010+.010*fatigue+.006*lowMood+(hungry?.018:0))beginTiff(a,b,hungry&&Math.random()<.65?options.find(x=>x[1]==='肚子饿了'):pick(options.filter(x=>x[1]!=='肚子饿了')))}
 function coupleTiff(a,b){let t=coupleState().active;return !!t&&[t.upset,t.comfort].includes(a.id)&&[t.upset,t.comfort].includes(b.id)}
-function emotionOf(c){let s=coupleState(),t=s.active;if(t){if(c.id===t.upset)return {label:t.stage==='comfort'?'正在说心里话':t.stage==='space'?'需要一点时间':'有点小情绪',icon:'☁',kind:'upset'};if(c.id===t.comfort)return {label:t.stage==='comfort'?'正在温柔地哄哄':t.stage==='space'?'给对方一点空间':'想哄哄对方',icon:'♡',kind:'comfort'}}if(s.last&&S.minute-s.last.minute<90&&[s.last.upset,s.last.comfort].includes(c.id))return {label:'和好啦',icon:'♥',kind:'happy'};return null}
+
+const catMischief=[
+ ['不小心抓伤了香香猪','西西玩得太兴奋，不小心抓到了香香猪的手。','口水猪帮香香猪清理了小伤口，西西也安静下来。'],
+ ['把桌上的东西弄掉了','西西拨弄桌上的东西，把一个小物件碰到了地上。','两只猪猪收拾好桌面，把容易掉落的东西放稳。'],
+ ['踩乱了研究笔记','西西跳到书桌上，把香香猪整理好的纸张弄乱了。','香香猪整理好笔记，给西西准备了可以玩的玩具。'],
+ ['打扰了香香猪休息','西西在香香猪想休息时突然蹦跳起来。','口水猪陪西西玩了一会儿，让香香猪安静休息。']
+];
+function catLife(){return S.catLife??={active:null,last:null,cooldownUntil:0}}
+function catAtHome(p){return p&&p.location==='castle'&&!eventOf(p)&&!(/睡觉/.test(p.action))}
+function catMischiefTick(){
+ let s=catLife(),[a,b]=couple(),c=S.characters.find(p=>isFamily(p)&&p.familyRole==='cat');if(!a||!c)return;
+ if(s.active){if(S.minute<s.active.until||!catAtHome(a)||!catAtHome(c))return;
+ let item=catMischief[s.active.index],repair=catAtHome(b)?item[2]:'香香猪处理好小意外，等西西安静下来后，又温柔地摸了摸它。';
+ a.mood=clamp(a.mood+9);c.mood=clamp(c.mood+3);relation(a,c,3);s.last={index:s.active.index,minute:S.minute};s.active=null;s.cooldownUntil=S.minute+1440+Math.floor(Math.random()*1440);log(repair+' 香香猪和西西又亲近起来。','repair');return}
+ if(S.minute<s.cooldownUntil||coupleState().active||!catAtHome(a)||!catAtHome(c)||!(/玩具|蹦蹦跳跳|拨弄|捉迷藏|打滚/.test(c.action))||Math.random()>=.016)return;
+ let index=c.action.includes('拨弄')&&Math.random()<.65?1:Math.floor(Math.random()*catMischief.length);s.active={index,until:S.minute+40,person:a.id,cat:c.id};a.mood=clamp(a.mood-8);relation(a,c,-2);log(catMischief[index][1]+' 香香猪有点不开心。','conflict')
+}
+
+function emotionOf(c){let s=coupleState(),t=s.active;if(t){if(c.id===t.upset)return {label:t.stage==='comfort'?'正在说心里话':t.stage==='space'?'需要一点时间':'有点小情绪',icon:'☁',kind:'upset'};if(c.id===t.comfort)return {label:t.stage==='comfort'?'正在温柔地哄哄':t.stage==='space'?'给对方一点空间':'想哄哄对方',icon:'♡',kind:'comfort'}}if(s.last&&S.minute-s.last.minute<90&&[s.last.upset,s.last.comfort].includes(c.id))return {label:'和好啦',icon:'♥',kind:'happy'};let ct=catLife().active;if(ct&&c.id===ct.person)return {label:'有点小情绪',icon:'☁',kind:'upset'};if(ct&&c.id===ct.cat)return {label:'闯了小祸',icon:'！',kind:'sad'};return null}
 function activityText(c){let e=emotionOf(c);return e?e.label+' · '+c.action:c.action}
 function emotionMark(c){let e=emotionOf(c);return e?'<i class="emotion-mark '+e.kind+'">'+e.icon+'</i>':''}
 function coupleCard(c){let [a,b]=couple();if(!a||!b||![a.id,b.id].includes(c.id))return '';let s=coupleState(),t=s.active,u=t&&S.characters.find(p=>p.id===t.upset),v=t&&S.characters.find(p=>p.id===t.comfort),sc=t&&everydayFriction[t.scenario],recent=s.last;let label=t?'小情绪 · '+(sc?.[1]||'生活琐事'):recent&&S.minute-recent.minute<90?'已经和好啦':'温暖的日常';let details=t&&u&&v?esc(u.name)+'有点不开心，'+esc(v.name)+(t.stage==='comfort'?'正在认真倾听。':t.stage==='space'?'在给对方一点空间。':'准备安慰对方。'):recent?'最近1次和好：'+esc(S.characters.find(p=>p.id===recent.comfort)?.name||'猪猪')+'主动哄哄，'+esc(recent.gesture)+'。':'两只猪猪有时也会闹别扭，之后会互相理解、主动和好。';return '<div class="card couple-card"><div class="couple-heading"><b>两只猪猪的感情</b><span>'+esc(label)+'</span></div><div class="couple-affection">亲密度 '+Math.round(a.relations[b.id]??50)+' / 100</div><div class="meter"><i style="width:'+clamp(a.relations[b.id]??50)+'%"></i></div><p>'+details+'</p>'+(t&&u&&v&&sameMoment(u,v)&&c.id===v.id?'<div class="actions"><button data-act="comfortPig">主动哄哄</button></div>':'')+'</div>'}
@@ -287,7 +307,7 @@ else if(isFamily(c)&&c.familyRole==='cat'&&c.personality.includes('调皮')&&Mat
 else if(Math.random()<(c.order+30)/260||c.energy<40){c.location='castle';let choices=c.room.filter(f=>canUse(c,f)&&Math.random()<pref(c,f).freq/100);if(choices.length){let score=f=>pref(c,f).love+Math.random()*45+((/阅读|学习|书/.test(c.preference)&&['desk','shelf'].includes(f.type))||(/睡觉|休息/.test(c.preference)&&['bed','catbed','sofa'].includes(f.type))||(/美食|吃|烹饪/.test(c.preference)&&['kitchen','table'].includes(f.type))?25:0);let f=choices.map(f=>({f,s:score(f)})).sort((a,b)=>b.s-a.s)[0].f;use(c,f)}else{c.action='独处休息';c.energy=clamp(c.energy+3)}}
 else{let spots=c.curiosity>60?['park','market','cafe']:['castle','park','cafe'];if(/散步|自然|运动/.test(c.preference))spots.push('park','park');if(/咖啡|美食|吃/.test(c.preference))spots.push('cafe','market');if(/宅|独处|阅读/.test(c.preference))spots.push('castle','castle');c.location=pick(spots);c.action=({park:'在花园散步',market:'买生活用品',cafe:'喝咖啡',castle:'在家放松'})[c.location];c.mood=clamp(c.mood+2);if(c.location==='market')c.coins=Math.max(0,c.coins-2)}
 if(prev!==c.action&&Math.random()<.38)log(c.name+'：'+c.action+'。');if(Math.random()<.008*(.5+c.curiosity/100)){let t=pick(['收到一张意外的明信片','发现社区的新活动','帮助迷路的小朋友','找到很久没见的旧物']);log(c.name+t+'。');c.mood=clamp(c.mood+7);award(c,'生活小惊喜',t)}}
-for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&a.location===b.location&&!whiteAway(a)&&!whiteAway(b)&&(a.location!=='castle'||a.home===b.home||isFriend(a)||isFriend(b))&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();autonomousMilestones(h)}
+for(let i=0;i<S.characters.length;i++)for(let j=i+1;j<S.characters.length;j++){let a=S.characters[i],b=S.characters[j];if(!a.event&&!b.event&&a.location===b.location&&!whiteAway(a)&&!whiteAway(b)&&(a.location!=='castle'||a.home===b.home||isFriend(a)||isFriend(b))&&a.action!=='睡觉'&&b.action!=='睡觉'&&Math.random()<(a.social+b.social)/1800)interact(a,b)}relationshipTick();catMischiefTick();autonomousMilestones(h)}
 function step(n){for(let i=0;i<n;i++)tick();save();renderDynamic()}
 function motionFor(c){
  let a=c.action||'',e=emotionOf(c);
@@ -505,7 +525,7 @@ function hasStamp(e,city,id){return (e.visited||[]).includes(city+':'+id)||(trav
 function stampCount(e){return travelCities(e).reduce((n,city)=>n+archiveSpots(city).filter(s=>hasStamp(e,city,s[0])).length,0)}
 
 const memoryStamps={
- doctorate:['取得博士学位','#975866','努力的见证，新的故事从这里开始。',/博士学位|博士毕业|博士授予|博士论文答辩/,'<path d="M12 34 50 17 88 34 50 51Z M27 43v17q23 17 46 0V43M88 35v24"/><circle cx="88" cy="63" r="3"/><path d="M32 74q18-10 36 0l-4 13q-14-8-28 0Z M50 71v16"/>'],
+ doctorate:['香香猪取得博士学位','#975866','努力的见证，新的故事从这里开始。',/博士学位|博士毕业|博士授予|博士论文答辩/,'<path d="M12 34 50 17 88 34 50 51Z M27 43v17q23 17 46 0V43M88 35v24"/><circle cx="88" cy="63" r="3"/><path d="M32 74q18-10 36 0l-4 13q-14-8-28 0Z M50 71v16"/>'],
  dabai:['偶遇大白','#b58460','平凡的一天，竟然遇见了大白。',/偶遇大白|遇见大白|遇到大白/,'<path d="M13 24q13-14 35-8 19 5 19 23 0 17-20 23l-15 13 3-14q-25-5-25-21 0-8 3-16Z M61 44q24-3 28 14 4 14-13 21l-2 11-11-9q-13-1-19-10 M25 37q4-4 8 0m12 0q4-4 8 0m-19 8q6 7 12 0 M79 15v13m-7-7h14M17 78v8m-4-4h8"/>'],
  mural:['白沙壁画','#9b7048','在白沙停下脚步，细细看画在墙上的时光。',/白沙壁画/,'<path d="M15 82V25Q50 2 85 25v57Z M22 32q28-20 56 0v42H22Z"/><circle cx="50" cy="40" r="11"/><path d="M40 56q10-8 20 0l8 14H32ZM25 62q10-12 16-4m20 0q8-8 14 4 M10 85h80"/>'],
  game:['沉迷剑网三','#577d78','在江湖里又度过了一段快乐的时光。',/剑网三|剑网3|剑侠情缘三/,'<path d="m24 72 48-50 8-2-2 9-48 49m-16-8 18 18m-14-3-7 7m49-55 7 7 M20 26q12-13 24 0t24 0M12 45q14-9 23 0m38 13q10-8 17 0 M44 83q15-7 31 0"/>'],
@@ -524,7 +544,7 @@ function autonomousMilestones(h){
  let available=(key)=>!memories()[key]&&!S.events.some(e=>e.status!=='cancelled'&&memoryStamps[key][3].test(e.title))&&!activityQueue().some(q=>q.status==='pending'&&memoryStamps[key][3].test(q.title));
  if(day>=14&&available('doctorate')&&a.skill>=60&&a.location==='castle'&&!eventOf(a)&&a.energy>=35&&h>=17&&Math.random()<.15){
   let ids=[a.id];if(b.location==='castle'&&!eventOf(b))ids.push(b.id);
-  let e=eventStart(a,'取得博士学位',{kind:'local',place:'castle',stages:['收到博士学位授予的好消息'],duration:60,award:'博士学位纪念',participants:ids},true);
+  let e=eventStart(a,'香香猪取得博士学位',{kind:'local',place:'castle',stages:['收到博士学位授予的好消息'],duration:60,award:'博士学位纪念',participants:ids},true);
   if(e)log('今天是值得珍藏的日子：'+a.name+'取得博士学位，香香城堡迎来新的篇章。','milestone');return
  }
  if(day>=3&&available('dabai')&&Math.random()<.07){
@@ -534,8 +554,8 @@ function autonomousMilestones(h){
  }
 }
 
-function memoryFromEvent(e){if(e.status!=='done')return;for(let [k,m] of Object.entries(memoryStamps))if(m[3].test(e.title))unlockMemory(k,e.participants||[e.person],e.completed??null)}
-function restoreMemories(){for(let e of S.events){memoryFromEvent(e);if(e.kind==='travel'&&travelCities(e).includes('丽江')&&hasStamp(e,'丽江','baisha'))unlockMemory('mural',e.participants||[e.person],e.stampTimes?.['丽江:baisha']??null)}}
+function memoryFromEvent(e){if(e.status!=='done')return;for(let [k,m] of Object.entries(memoryStamps))if(m[3].test(e.title)){let ids=k==='doctorate'?[couple()[0]?.id].filter(Boolean):e.participants||[e.person];unlockMemory(k,ids,e.completed??null)}}
+function restoreMemories(){if(memories().doctorate&&couple()[0])memories().doctorate.participants=[couple()[0].id];for(let e of S.events){memoryFromEvent(e);if(e.kind==='travel'&&travelCities(e).includes('丽江')&&hasStamp(e,'丽江','baisha'))unlockMemory('mural',e.participants||[e.person],e.stampTimes?.['丽江:baisha']??null)}}
 function bookChapters(){
  let pages=[{key:'memories',title:'生活里的小故事',subtitle:'把日子过成故事',items:Object.entries(memoryStamps).map(([key,m],i)=>({key:'memory:'+key,name:m[0],ink:m[1],shape:i%4,icon:m[4],unlocked:!!memories()[key],record:memories()[key],caption:m[2]}))}];
  for(let e of S.events.filter(e=>e.kind==='travel').slice().reverse())for(let city of travelCities(e)){
