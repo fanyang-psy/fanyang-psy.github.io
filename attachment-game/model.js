@@ -4,7 +4,7 @@ const Game = (() => {
   const clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
   const base=([,a,v])=>Math.round(83-(a+v)*.31);
   const diff=(a,b)=>a.map((n,i)=>n-b[i]);
-  const actions=["recall","imagine","notice","rest","promise"];
+  const actions=["recall","imagine","notice","rest","promise","recallShare","imagineShare"];
   const load=[0,14,12,13,6,18,0,20,5,10,25,4,17,9,0,16,17,5,1,12,20,5,24,1,0,21,8,3,2,0];
   const effects={
     // Changes in felt security, satisfaction, load, evidence of competence, trust.
@@ -316,7 +316,7 @@ const scene=(s,d=s.day)=>{
   function closeDay(s,action,postpone) {
     if(s.phase!==1)return;
     if(s.day===29){if(s.cfg.rules>=4&&action!=="finish")return;s.phase=2;return}
-    if(!actions.includes(action))return;
+    if(!actions.includes(action)||(["recallShare","imagineShare"].includes(action)&&s.cfg.rules<7))return;
     const h=s.history[s.day];
     h.action=action;
     if(s.due){
@@ -345,6 +345,16 @@ const scene=(s,d=s.day)=>{
       s.stats[3]=clamp(s.stats[3]+2);
     }else if(action==="notice")s.aware=true;
     else if(action==="rest")s.load=clamp(s.load-36);
+    else if(["recallShare","imagineShare"].includes(action)){
+      // The player reflects privately first, then invites the partner to do their own secure imagery.
+      // Only the partner’s own participation changes partner felt security. Values are fictional.
+      s.aware=true;
+      const fatigue=s.load+(["cold","exam","sleep","worktrip"].includes(s.episodes?.[s.day]?.id)?18:0);
+      const probability=Math.max(.25,Math.min(.92,.88-.004*fatigue-.003*s.partner[1]+.002*s.stats[3]));
+      const accepted=roll(s,action==="recallShare"?970:971)<probability;
+      h.reflection={accepted,reason:accepted?"":fatigue>=45?"tired":"later"};
+      if(accepted){const gain=Math.min(5,100-s.stats[0]);s.stats[0]+=gain;s.primed+=gain;h.reflection.gain=gain;}
+    }
     else if(["recall","imagine"].includes(action)){
       if(s.cfg.rules>=7){s.aware=true; /* Private reflection opens dialogue options, not a change in the partner. */}
       else {s.primed=Math.min(14,100-s.stats[0]);s.stats[0]+=s.primed;}
