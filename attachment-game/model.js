@@ -242,8 +242,12 @@ const scene=(s,d=s.day)=>{
     s.episodes[s.day]={id:e[0],i,delta:diff(s.stats,prev)};s.phase=0;
     if(s.moments[s.day])milestone(s);
   }
+  const destinations=[["上海","Shanghai","上海","你们把外滩散步和武康路咖啡馆写进共同的旅行清单。","You plan a Bund walk and a café on Wukang Road.","外灘の散歩と武康路のカフェを旅のリストに加えた。","{p}想逛街，你却更想看展览。","{p} wants to shop; you would rather visit an exhibition.","{p}は買い物、あなたは展覧会に行きたい。",16],["广东","Guangdong","広東","{p}兴致勃勃地列出广州早茶想吃的点心。","{p} excitedly lists dim sum to try in Guangzhou.","{p}は広州で食べたい飲茶のメニューを楽しそうに挙げる。","你们对早起赶行程的想法不同。","You disagree about getting up early.","早起きして観光するかで意見が分かれる。",20],["云南","Yunnan","雲南","你们约好看洱海日出、在喜洲吃早餐，也留出各自散步的时间。","You plan sunrise at Erhai, breakfast in Xizhou and time for separate walks.","洱海の朝日と喜洲の朝食、一人で散歩する時間も計画した。","预算超出预期，{p}担心答应了却做不到。","The budget is higher than expected; {p} worries about committing.","予算が想定を超え、{p}は約束を守れないかと心配する。",23],["苏州","Suzhou","蘇州","你们挑选园林和平江路的路线，{p}找到一家想去的苏式面馆。","You plan gardens and Pingjiang Road; {p} finds a noodle shop for two.","庭園と平江路のルートを選び、{p}が蘇州麺の店を見つけた。","想去的园林预约满了，需要重新安排。","The garden is fully booked; you need a new plan.","庭園の予約が埋まり、予定を組み直すことに。",16],["杭州","Hangzhou","杭州","你们想沿西湖慢慢走，再找一家安静的茶馆。","You plan a slow walk by West Lake and a quiet tea house.","西湖をゆっくり歩き、静かな茶館に寄る計画を立てた。","天气预报有雨，{p}想改成室内活动。","Rain is forecast; {p} suggests an indoor activity.","雨の予報で、{p}は屋内の予定に変えたい。",17],["南浔","Nanxun","南潯","看着百间楼的夜景照片，你们决定留出傍晚坐船的时间。","Looking at Baijianlou at dusk, you plan an evening boat ride.","百間楼の夜景を見て、夕方の遊覧船の時間を確保した。","游船时间和返程列车有冲突。","The boat schedule clashes with the return train.","遊覧船と帰りの列車の時間が重なる。",15],["日本","Japan","日本","你们商量去温泉小镇，{p}负责找住处，你负责查交通。","You plan a hot-spring town; {p} looks for lodging while you check transport.","温泉街への旅を相談し、{p}が宿、あなたが交通を調べる。","两个人想住的旅馆价格差很多。","Your preferred inns differ greatly in price.","泊まりたい旅館の価格に大きな差がある。",26],["维也纳","Vienna","ウィーン","你们想一起听音乐会，再在咖啡馆分享一块蛋糕。","You plan a concert and a slice of cake together at a café.","コンサートを聴き、カフェでケーキを分け合う計画を立てた。","音乐会门票比预想贵，{p}想比较其他场次。","Concert tickets cost more than expected; {p} wants to compare dates.","演奏会のチケットが高く、{p}は別の日程も調べたい。",31],["澳大利亚","Australia","オーストラリア","你们一起查海边步道和自然保护区，{p}提议留出休息时间。","You look up coastal walks and nature reserves; {p} suggests a relaxed itinerary.","海岸の散歩道と自然保護区を調べ、{p}はゆとりのある日程を提案した。","假期长度不够，必须决定哪些地方留到下次。","Your holiday is too short; some places must wait.","休みが足りず、次回に回す場所を決める。",32],["德国","Germany","ドイツ","你们挑选老城、博物馆和火车路线，{p}找到一家很想去的面包店。","You plan old towns, museums and trains; {p} finds a bakery to visit.","旧市街、博物館、列車を調べ、{p}が行きたいパン屋を見つけた。","你们对转车次数和旅行节奏有不同意见。","You disagree about transfers and the pace of the trip.","乗り換えの回数と旅のペースで意見が分かれる。",30]];
+  destinations.forEach(d=>dates.push([...d,2,3]));
+  // Deterministic daily draw: immutable across clicks, language switches and reloads.
+  function travelChoices(s){const pool=destinations.map((_,i)=>i+8);for(let i=pool.length-1;i>0;i--){const k=Math.floor(roll(s,200+i)*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]]}return pool.slice(0,3)}
   function invite(s,i){
-    if(s.phase!==4||!Number.isInteger(i)||i< -1||i>=dates.length)return;
+    if(s.phase!==4||!Number.isInteger(i)||i< -1||i>=dates.length||(i>=8&&!travelChoices(s).includes(i)))return;
     const prev=s.stats.slice(),h=s.history[s.day];
     if(i===-1){s.dates[s.day]={i,accepted:false,delta:[0,0,0,0],reason:"skip"};s.phase=1;return}
     const d=dates[i],a=tier(s.partner[0]),v=tier(s.partner[1]),u=tier(s.partnerSecurity),me=tier(prev[0]);
@@ -350,5 +354,5 @@ const scene=(s,d=s.day)=>{
     }
     return s;
   }
-  return {init,choose,closeDay,ending,replay,actions,clue,strain,bulletin,scene,defense,threatGain,tier,dates,episode,invite,lifeEpisode,dateReply};
+  return {init,choose,closeDay,ending,replay,actions,clue,strain,bulletin,scene,defense,threatGain,tier,dates,episode,invite,lifeEpisode,dateReply,travelChoices};
 })();
