@@ -124,11 +124,11 @@ function names(){
   const defaults=[["小杨","小谭"],["Xiao Yang","Xiao Tan"],["楊ちゃん","譚ちゃん"]];
   return [c.name||defaults[l][0],c.pname||defaults[l][1]];
 }
-function txt(line){return esc(line[l].replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]))}
+function txt(line,preserve=false){return esc((preserve?line[l]:Story15.copy(line[l],l,s?.cfg||{short15:true})).replace(/\{(p|me)\}/g,(_,x)=>names()[x==="p"?1:0]))}
 
 // Story-specific name substitution. Generic relationship labels and research remain unchanged.
 function storyRaw(line){
- let raw=Array.isArray(line)?line[l]:String(line??"");
+ let raw=Story15.copy(Array.isArray(line)?line[l]:String(line??""),l,s?.cfg||{short15:true});
  if(l===0)raw=raw.replace(/(?:成为|变成|作为|不再是|不是|是|继续做|继续当|做|当|还算|算是)恋人|恋人(?:关系|身份|角色|之间|的身份|的角色|们)|(?:你的|我的)?恋人/g,m=>["恋人","你的恋人","我的恋人"].includes(m)?"{p}":m);
  else if(l===1)raw=raw.replace(/\b(?:as|be|being|become|becoming|remain|remaining) (?:your|my) partner\b|\b(?:your|the) partner\b/gi,m=>/^(?:as|be|being|become|becoming|remain|remaining) /i.test(m)?m:"{p}");
  else raw=raw.replace(/恋人(?:として|にな|でなく|でいる|である|関係|同士|を続け|ができ)|恋人/g,m=>m==="恋人"?"{p}":m);
@@ -138,7 +138,7 @@ function storyTxt(line){return esc(storyRaw(line))}
 const storyT=k=>storyTxt(W[k]);
 
 const t=k=>txt(W[k]);
-const day=d=>t("day").replace("{n}",d+1);
+const day=(d,cfg=s?.cfg||savedStory?.cfg||{short15:true})=>t("day").replace("{n}",Story15.number(d,cfg));
 const ok=()=>button("confirm",t("ok"),"primary");
 const heading=title=>`<h2 id="sheetTitle">${title}</h2>`;
 const colors=["#3f9281","#d98832","#8770ae","#dc5f68"];
@@ -180,7 +180,7 @@ function credit(){
 }
 function faces(style){return [c.g,c.pg].map((n,i)=>portraitCanvas(style,n,i)).join("")}
 function cover(){
- if(setupStep===0)return '<section class="welcome"><p class="kicker">30 DAYS · 6 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
+ if(setupStep===0)return '<section class="welcome"><p class="kicker">15 DAYS · 6 ENDINGS</p><h2>'+t("title")+'</h2><p class="lead">'+t("opening")+'</p><p class="research-credit"><b>'+t("developerCredit")+'</b><br>'+t("researchCredit")+'<br><a class="author-home" href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p>'+button("setup",t("enter")+icon("next"),"primary")+(savedStory?button("resume",icon("book")+t(savedStory.cfg.rules>=11?"resume":"legacyResume")+" · "+(savedIntro>=0?t("introResume"):savedStory.phase===2?t("end"):day(savedStory.day)),"continue"):"")+'</section>';
  const gender=(k,title,f,i)=>'<div class="row"><label><span>'+t(f)+'</span><input autocomplete="off" maxlength="14" data-name="'+f+'" value="'+esc(names()[i])+'"></label><div class="gender"><span>'+t(title)+'</span><div class="genders">'+["woman","man","other"].map((key,j)=>toggle(k+":"+j,icon(key)+t(key),Number(c[k])===j)).join("")+'</div></div></div>';
  if(false){const art=[0,1,2].map(i=>toggle("style:"+i,'<div class="art">'+faces(i)+'</div><span>'+t("art"+i)+'</span>',c.style===i,"style opt"+i)).join("");return '<div class="setup"><div class="tag">01 / 02</div><h2>'+t("look")+'</h2><div class="styles">'+art+'</div>'+button("roles",t("roleNext")+icon("next"),"primary")+'</div>'}
  return '<div class="setup"><div class="tag">01 / 01</div><h2>'+t("setup")+'</h2>'+gender("g","you","name",0)+gender("pg","partner","pname",1)+'<div class="mode-cards">'+toggle("mode:random",'<b>'+t("randomMode")+'</b><small>'+t("randomHint")+'</small>',relationshipMode==="random","mode-card")+toggle("mode:custom",'<b>'+t("customMode")+'</b><small>'+t("customHint")+'</small>',relationshipMode==="custom","mode-card")+'</div>'+(relationshipMode==="custom"?button("edit",t("edit"),"primary mode-edit"):"")+button("start",t("start")+icon("next"),"primary")+button("roleback",t("back"),"text-link")+'</div>'
@@ -250,7 +250,7 @@ function left(){
 }
 // Background and selected cast are independent. No baked-in people in the prologue.
 function introStage(){
- if(intro>=INTRO.length)return '<section class="stage onboarding-stage" aria-hidden="true"><div class="onboarding-banner"><span>30 DAYS · '+(s.cfg.rules>=10&&!s.cfg.finale270?10:6)+' ENDINGS</span><b>♡</b></div></section>';
+ if(intro>=INTRO.length)return '<section class="stage onboarding-stage" aria-hidden="true"><div class="onboarding-banner"><span>'+Story15.order(s.cfg).length+' DAYS · '+(s.cfg.rules>=10&&!s.cfg.finale270?10:6)+' ENDINGS</span><b>♡</b></div></section>';
  const q=INTRO[intro],past=q.scene==="past",warm=q.scene==="warm",ns=names();
  // day.webp is a verified people-free 2x2 atlas, 1536 x 1024.
  // Past: campus (top left). Confession: riverside bridge (bottom right).
@@ -587,8 +587,8 @@ function game(){
       ${button("back",t("again")+icon("next"),"primary")}</div>`;
   }
   const info=s.load>=55?"busy":s.load>=33?"normal":"calm";
-  return `<div class="tracker"><b>${day(s.day)} / 30</b><span>${s.aware?"✧ "+t("ready")+" · ":""}${t(info)}</span></div>
-    <div class="track">${Array.from({length:30},(_,i)=>`<i class="${s.day>=i?"on":""}"></i>`).join("")}</div>
+  return `<div class="tracker"><b>${day(s.day)} / ${Story15.order(s.cfg).length}</b><span>${s.aware?"✧ "+t("ready")+" · ":""}${t(info)}</span></div>
+    <div class="track">${Story15.order(s.cfg).map(i=>`<i class="${s.day>=i?"on":""}"></i>`).join("")}</div>
     ${Cinematic27.context()}${s.phase===1?evening():s.phase>=4?extraPage():eventPage()}`;
 }
 function render(scroll=false){
@@ -624,7 +624,7 @@ function researchForVersion(r){
  return a;
 }
 function researchBook(){
- return heading(t("book"))+'<p class="book-intro">'+t("researchCredit")+'</p><p><a href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p><p class="book-intro">'+t("bookIntro")+'</p>'+RESEARCH.map(researchForVersion).map((r,i)=>'<details class="research-article"><summary><span class="article-number">'+String(i+1).padStart(2,"0")+'</span><span>'+txt(r.title)+(/^Yang, F\./.test(r.ref)?'<small class="own-study">'+t("ownStudy")+'</small>':"")+'</span></summary><div class="article-body">'+(r.example?'<h3>'+t("bookExample")+'</h3><p>'+txt(r.example)+'</p>':"")+'<h3>'+t("bookFinding")+'</h3><p>'+txt(r.text)+'</p>'+(r.explain?'<p>'+txt(r.explain)+'</p>':"")+(r.caution?'<h3>'+t("bookCaution")+'</h3><p>'+txt(r.caution)+'</p>':"")+'<details class="paper-ref"><summary>'+t("bookSource")+'</summary><p class="ref" lang="en">'+r.ref+' <a href="https://doi.org/'+r.doi+'" target="_blank" rel="noopener noreferrer">DOI: '+r.doi+'</a></p></details></div></details>').join("")
+ return heading(t("book"))+'<p class="book-intro">'+t("researchCredit")+'</p><p><a href="https://fanyang-psy.github.io/" target="_blank" rel="noopener noreferrer">'+t("homepage")+' · fanyang-psy.github.io</a></p><p class="book-intro">'+t("bookIntro")+'</p>'+RESEARCH.map(researchForVersion).map((r,i)=>'<details class="research-article"><summary><span class="article-number">'+String(i+1).padStart(2,"0")+'</span><span>'+txt(r.title,true)+(/^Yang, F\./.test(r.ref)?'<small class="own-study">'+t("ownStudy")+'</small>':"")+'</span></summary><div class="article-body">'+(r.example?'<h3>'+t("bookExample")+'</h3><p>'+txt(r.example)+'</p>':"")+'<h3>'+t("bookFinding")+'</h3><p>'+txt(r.text,true)+'</p>'+(r.explain?'<p>'+txt(r.explain)+'</p>':"")+(r.caution?'<h3>'+t("bookCaution")+'</h3><p>'+txt(r.caution)+'</p>':"")+'<details class="paper-ref"><summary>'+t("bookSource")+'</summary><p class="ref" lang="en">'+r.ref+' <a href="https://doi.org/'+r.doi+'" target="_blank" rel="noopener noreferrer">DOI: '+r.doi+'</a></p></details></div></details>').join("")
 }
 function modal(key,focus){
   let body;
@@ -662,10 +662,11 @@ function stampTile(open,label,i,ending=false){
 function stampBook(){
  if(!s||s.cfg.rules>=10){
   const week=V25_WEEKLY.map((x,i)=>stampTile(v25Stamps.has("w"+i),txt(x.title),i)).join("");
-  const daily=Object.entries(V25_DAILY).map(([d,x])=>stampTile(v25Stamps.has("d"+d),txt(x.title),+d)).join("");
+  const selectedDaily=Object.entries(V25_DAILY).filter(([d])=>Story15.order(s?.cfg||{short15:true}).includes(+d));
+  const daily=selectedDaily.map(([d,x])=>stampTile(v25Stamps.has("d"+d),txt(x.title),+d)).join("");
   const six=!s||s.cfg.finale270,ends=six?Narrative25.sixEndings:Narrative25.endings,found=six?sixUnlocked:v25Unlocked;
   const end=ends.map((x,i)=>six?Cinematic27.stamp(found.has(i),txt(x[0]),i):stampTile(found.has(i),txt(x[0]),i,true)).join("");
-  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' '+v25Stamps.size+'/42</h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' '+found.size+'/'+ends.length+'</h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
+  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' '+(V25_WEEKLY.filter((_,i)=>v25Stamps.has('w'+i)).length+selectedDaily.filter(([d])=>v25Stamps.has('d'+d)).length)+'/'+(16+selectedDaily.length)+'</h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' '+found.size+'/'+ends.length+'</h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
  }
  const week=WEEKLY.map((x,i)=>stampTile(stamps.has("w"+i),txt(x.title),i)).join("");
  const daily=Array.from({length:30},(_,d)=>d).filter(d=>![6,13,20,27].includes(d)).map(d=>{const x=WEEKLY_FILL[d]||DAILY[d]||Month.ordinary[d];return stampTile(stamps.has("d"+d),x?txt(x.title):"",d)}).join("");
@@ -673,7 +674,7 @@ function stampBook(){
  return heading(t("stampBook"))+'<p class="stamp-intro">'+t("stampHelp")+'</p><div class="album-spread"><section class="album-leaf"><h3>'+t("stampEvents")+' <small>'+stamps.size+'/42</small></h3><div class="stamp-grid">'+week+daily+'</div></section><section class="album-leaf"><h3>'+t("stampEndings")+' <small>'+newUnlocked.size+'/6</small></h3><div class="stamp-grid ending-grid">'+end+'</div></section></div>';
 }
 function collect(){
- if(s.cfg.rules>=10){for(let d=0;d<s.history.length;d++)if(!s.history[d]?.skipped)v25Stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);put("stamps-v25",[...v25Stamps]);if(s.phase===2){const found=s.cfg.finale270?sixUnlocked:v25Unlocked;found.add(Game.ending(s));put(s.cfg.finale270?"endings-v270":"endings-v25",[...found])}return}
+ if(s.cfg.rules>=10){for(let d=0;d<s.history.length;d++)if(s.history[d]&&!s.history[d].skipped)v25Stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);put("stamps-v25",[...v25Stamps]);if(s.phase===2){const found=s.cfg.finale270?sixUnlocked:v25Unlocked;found.add(Game.ending(s));put(s.cfg.finale270?"endings-v270":"endings-v25",[...found])}return}
  if(s.cfg.rules<8)return;
  for(let d=0;d<s.history.length;d++)stamps.add(s.moments[d]?"w"+s.moments[d].id:"d"+d);
  put("stamps-v8",[...stamps]);
@@ -755,7 +756,7 @@ function handle(e){
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;if(s.cfg.rules>=11&&s.phase!==2&&!Number.isInteger(s.cfg.traits274From)){s.cfg.traits274From=turns.length===0?0:s.day+1;sync();}c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,cutSeen270:[]});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;Cinematic27.reset();ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,short15:true,cutSeen270:[]});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
