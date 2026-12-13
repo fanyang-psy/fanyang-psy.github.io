@@ -720,7 +720,7 @@ function handle(e){
 
   if(k==="back"){s=null;intro=-1;beat=null;setupStep=0;relationshipMode="random";c={...c};delete c.days;delete c.luck}
   if(k==="resume"){s=savedStory;intro=savedIntro;beat=savedBeat;c={...s.cfg}}
-  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true});c={...s.cfg};sync()}
+  if(k==="start"||k==="begin"){turns=[];beat=null;intro=0;ritualDone.clear();s=Game.init({...c,gender:Number(c.g),partnerGender:Number(c.pg),fishLamp:Narrative25.defaultLamp,fishReady:false,p:0,q:relationshipMode==="random"?-1:c.q,style:1,rules:11,restDay263:true,wallpaper267:true});c={...s.cfg};sync()}
   render(["start","begin","back","resume"].includes(k));
   if(e.detail===0){
     const target=app.querySelector('[data-go="'+b.dataset.go+'"]')||app.querySelector(".paper button");
@@ -774,7 +774,7 @@ function updatePortraitMotion(){
  }else if(s){
   if(s.phase===1){mood="thinking";pose="relax";}
   else if(s.phase===6){mood="worried";pose="retreat";}
-  else if(s.phase===5){const e=Game.episode(s);mood=e[0]==="achievement"?"happy":e[0]==="cold"||e[0]==="sleep"?"tired":"worried";pose=mood==="happy"?"open":mood==="tired"?"slouch":"lean";}
+  else if(s.phase===5){const e=Game.episode(s);mood=["achievement","wallpaper"].includes(e[0])?"happy":e[0]==="cold"||e[0]==="sleep"?"tired":"worried";pose=mood==="happy"?"open":mood==="tired"?"slouch":"lean";}
   else if(s.phase===3){mood=EVENTS[s.cfg.days[s.day]]?.val<0?"worried":"gentle";pose=mood==="worried"?"lean":"relax";}
   else if(s.phase===0){
    const title=Game.scene(s)?.title?.[0]||"";
