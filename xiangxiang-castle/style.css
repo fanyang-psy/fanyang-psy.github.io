@@ -690,3 +690,49 @@ button.primary:hover,button.active:hover{background-color:#627c57}
 #map .festival-feast{position:absolute;right:11%;bottom:7%;width:clamp(52px,14%,125px);pointer-events:none}
 #map .festival-feast svg{width:100%;height:auto;display:block}
 #map .festival-steam{animation:festival-glimmer 2.7s ease-in-out infinite}
+
+/* V4.42: hand-painted seasonal vegetation, with localized festival ornaments. */
+.map .plant-season,.map .plant-festive{display:none}
+.map[data-season="spring"] .plant-spring,
+.map[data-season="autumn"] .plant-autumn,
+.map[data-season="winter"] .plant-winter{display:inline}
+.map[data-season="spring"] .tree-pine .plant-spring,
+.map[data-season="winter"] .tree-pine .plant-winter{display:none}
+.map[data-season="spring"] .tree-crown{filter:none}
+.map[data-season="spring"] .tree-round .tree-crown path[fill="#aac18f"]{fill:#c6d3a4}
+.map[data-season="spring"] .tree-round .tree-crown path[fill="#c3d2a0"]{fill:#dde3b9}
+.map[data-season="spring"] .tree-ginkgo .tree-crown path{fill:#b9cd91}
+.map[data-season="summer"] .tree-crown{filter:saturate(1.16)}
+.map[data-season="summer"] .tree-round .tree-crown path[fill="#aac18f"]{fill:#8ead7c}
+.map[data-season="summer"] .tree-round .tree-crown path[fill="#c3d2a0"]{fill:#b8cf91}
+.map[data-season="summer"] .tree-ginkgo .tree-crown path{fill:#9eb77e}
+.map[data-season="autumn"] .tree-crown{filter:none}
+.map[data-season="autumn"] .tree-round .tree-crown path[fill="#aac18f"]{fill:#ce9b69}
+.map[data-season="autumn"] .tree-round .tree-crown path[fill="#c3d2a0"]{fill:#e4b77d}
+.map[data-season="autumn"] .tree-round .tree-crown path[fill="#91ad80"]{fill:#b77c59}
+.map[data-season="autumn"] .tree-ginkgo .tree-crown path{fill:#e1bb6c}
+.map[data-season="autumn"] .tree-willow .tree-crown path{fill:#c3ae78}
+.map[data-season="winter"] .landscape-tree:not(.tree-pine) .tree-crown{display:none}
+.map[data-season="winter"] .tree-pine .tree-crown{filter:saturate(.8)}
+.map[data-season="winter"] .landscape-tree:not(.tree-pine) .scenic-snow{stroke-width:4;opacity:0}
+.map[data-season="winter"][data-weather$="snow"] .landscape-tree:not(.tree-pine) .scenic-snow{opacity:.8;d:path("M-29-21l6 4M-12-34l8 7M23-12l5-14")}
+.map[data-season="autumn"] .season-flowerbed circle{fill:#d6b178}
+.map[data-season="winter"] .season-flowerbed{opacity:.25}
+.map[data-season="winter"] .ground-pencil circle{display:none}
+.map[data-season="autumn"] .ground-pencil path{stroke:#a89764}
+.map[data-season="winter"] .ground-pencil path{stroke:#a3a28e}
+.map[data-season="spring"] .season-ground-base{fill:#dfe5c6}
+.map[data-season="summer"] .season-ground-base{fill:#d0dfb5}
+.map[data-season="autumn"] .season-ground-base{fill:#e6d7b4}
+.map[data-season="winter"] .season-ground-base{fill:#e2e0d4}
+.map[data-season="winter"][data-weather$="snow"] .season-ground-base{fill:#eef0e6}
+.map[data-season="autumn"] .season-ground-washes{filter:sepia(.38) saturate(1.1)}
+.map[data-season="winter"] .season-ground-washes{opacity:.45;filter:saturate(.35)}
+.map[data-plant-festival="halloween"] .plant-halloween,
+.map[data-plant-festival="christmas"] .plant-christmas,
+.map[data-plant-festival="newyear"] .plant-newyear,
+.map[data-plant-festival="eve"] .plant-lunar,
+.map[data-plant-festival="spring"] .plant-lunar{display:inline}
+.map[data-plant-festival="christmas"][data-period="night"] .plant-christmas circle{filter:drop-shadow(0 0 2px #f9dda1)}
+.map[data-plant-festival="eve"] .season-flowerbed,.map[data-plant-festival="spring"] .season-flowerbed{opacity:1}
+.map[data-plant-festival="eve"] .season-flowerbed circle,.map[data-plant-festival="spring"] .season-flowerbed circle{fill:#dc9eae}
