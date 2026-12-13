@@ -70,6 +70,9 @@ function scene(s,d=s.day){
    ["growth",L("你教我怎么量尺寸吧。","Show me how to measure it.","測り方を教えて。"),L("{p}拿起尺子，慢慢示范。","{p} picks up the ruler and demonstrates.","定規を手に取り、ゆっくり教える。")]
   ];
  }
+ if(d===13&&Story15.compact(s.cfg)){
+  choices=choices.map(x=>[x[0],x[1],join(x[2],L("后来，你们把鱼灯带到小镇灯会。灯亮起来时，修补的地方也透出一点暖光。","Later, you bring the lantern to the town festival. When it lights up, the repaired spot glows warmly too.","その後、魚灯を町の灯り祭りに持っていく。灯りをともすと、修理したところからも温かな光がこぼれた。"))]);
+ }
  if(d===22){
   const birthday=st.traits[2]===5?0:s.load>=75&&seed(s,544)%3===0?2:seed(s,544)%3;
   if(birthday===0)body=L("今天是你的生日。{p}提着一小袋点心出现：“我记得呢。想一起吃，还是留着明天？”","It's your birthday. {p} arrives with treats. “I remembered. Share them now or save them for tomorrow?”","誕生日。{p}がお菓子を持ってくる。「覚えてたよ。今食べる？明日にする？」");
@@ -193,7 +196,7 @@ function after(s,ctx,entry){
   if(d===7&&st.choices[1]===0)add(st.recalls,"early-message");
   if(d===10)add(st.collections,"sun");
   if(d===12){add(st.collections,"photo");if(i===2)st.interest="photo";}
-  if(d===13){st.patched=true;add(st.collections,"patch");}
+  if(d===13){st.patched=true;add(st.collections,"patch");if(Story15.compact(s.cfg))add(st.collections,"festival");}
   if(d===14)add(st.collections,"festival");
   if(d===15&&st.choices[1]===0&&i!==2){st.promises++;add(st.recalls,"advance");}
   if(d===16)add(st.collections,"game");
