@@ -43,6 +43,7 @@ const Game = (() => {
     }
     experience(s);
     s.ledger=[];s.initial=snapshot(s);
+    if(c.rules>=10)Narrative25.init(s);
     return s;
   }
   // Only felt security has a transient component. No state A or V scores.
@@ -85,6 +86,7 @@ const Game = (() => {
   23:[0,["esteem",["“你也帮了好多忙。我特别喜欢你想出的那些点子。”","“You contributed so much. I especially loved the ideas you came up with.”","「あなたもたくさん力を貸してくれたね。考えたアイデアが本当に好き」"],["{p}低头笑了，在纪念册空白处画了一条小鱼。“那我也给自己留个签名。”","{p} smiles and sketches a fish in the margin. “Then I’ll leave my own signature too.”","{p}は照れ笑いして、余白に小魚を描く。「じゃあ、自分のサインも残そう」"]]]
 };
 const scene=(s,d=s.day)=>{
+  if(s.cfg.rules>=10)return Narrative25.scene(s,d);
   if(s.cfg.rules>=8){if(s.moments[d])return WEEKLY[s.moments[d].id];if(WEEKLY_FILL[d])return WEEKLY_FILL[d];}
   if(s.cfg.rules>=6&&DAILY[d])return DAILY[d];
   const original=Month.ordinary[d]??KEY_DAYS[s.moments[d].id];
@@ -166,7 +168,7 @@ const scene=(s,d=s.day)=>{
   }
   function choose(s,i){
     const opt=scene(s)?.choices[i];
-    if(s.phase!==0||!opt||i===3&&!s.aware)return;
+    if(s.phase!==0||!opt||i===3&&!s.aware&&s.cfg.rules<10)return;
     const key=opt[0],prev=s.stats.slice(),[pa,pv]=s.partner;
     let [security,satisfaction,work,self,trust]=effects[key];
     let extra=""; const v2=s.cfg.rules>=2; const defensive=defense(s,s.day);
@@ -322,7 +324,7 @@ const scene=(s,d=s.day)=>{
   function closeDay(s,action,postpone,balanced=false) {
     if(s.phase!==1)return;
     if(s.day===29){if(s.cfg.rules>=4&&action!=="finish")return;s.phase=2;return}
-    if(!actions.includes(action)||(["recallShare","imagineShare"].includes(action)&&s.cfg.rules<7))return;
+    if((!actions.includes(action)&&!(s.cfg.rules>=10&&["chat","goodnight","journal","sleep"].includes(action)))||(["recallShare","imagineShare"].includes(action)&&s.cfg.rules<7))return;
     const h=s.history[s.day];
     h.action=action;
     if(s.due){
@@ -350,11 +352,11 @@ const scene=(s,d=s.day)=>{
       s.due=true;
       s.stats[3]=clamp(s.stats[3]+2);
     }else if(action==="notice")s.aware=true;
-    else if(action==="rest")s.load=clamp(s.load-36);
+    else if(action==="rest"||action==="sleep")s.load=clamp(s.load-36);
     else if(["recallShare","imagineShare"].includes(action)){
       // The player reflects privately first, then invites the partner to do their own secure imagery.
       // Only the partner’s own participation changes partner felt security. Values are fictional.
-      s.aware=true;
+      if(s.cfg.rules<10)s.aware=true;
       const fatigue=s.load+(["cold","exam","sleep","worktrip"].includes(s.episodes?.[s.day]?.id)?18:0);
       let probability=Math.max(.25,Math.min(.92,.88-.004*fatigue-.003*s.partner[1]+.002*s.stats[3]));
       if(balanced){
@@ -388,6 +390,7 @@ const scene=(s,d=s.day)=>{
     h.morning=diff(s.stats,h.after);
   }
   function ending(s) {
+    if(s.cfg.rules>=10)return Narrative25.ending(s);
     const [u,a,v,t]=s.stats;
     if(s.cfg.rules>=8){
       const hurt=e=>e.delta.satisfaction<=-4||(e.mode===0&&["pressure","withdraw"].includes(scene(s,e.day).choices[e.i][0]))||([5,6].includes(e.mode)&&e.i===2);
@@ -416,6 +419,10 @@ const scene=(s,d=s.day)=>{
   function apply(s,turn){
     const [k,i,m,balanceVersion]=turn,phase=s.phase,day=s.day,before=snapshot(s);
     s.nightSnapshot=null;
+    const ctx=s.cfg.rules>=10?Narrative25.before(s,turn,k===0?scene(s):null):null;
+    if(s.cfg.rules>=10&&k===4&&typeof m==="string"){
+      if(i!==-1||!(m.startsWith("town:")&&Narrative25.validVisit(s,m.slice(5))||m.startsWith("initiative:")&&Narrative25.initiativeDay(s.day)&&/^[0-3]$/.test(m.slice(11))))return null;
+    }
     if(k!==phase||![0,1,3,4,5,6].includes(k))return null;
     if(k===0&&Number.isInteger(i))choose(s,i);
     if(k===1)closeDay(s,i,m,balanceVersion===231);
@@ -426,6 +433,7 @@ const scene=(s,d=s.day)=>{
     if(s.phase===phase&&s.day===day)return null;
     const current=snapshot(s),after=k===1&&s.day!==day&&s.nightSnapshot?s.nightSnapshot:current;
     const entry={day,mode:k,i,before,after,delta:changes(before,after),morning:s.day!==day?{before:after,after:current,delta:changes(after,current)}:null};
+    if(ctx)Narrative25.after(s,ctx,entry);
     s.ledger.push(entry);s.nightSnapshot=null;return entry;
   }
   // Rebuild from an append-only list of decisions so saved JSON cannot inject markup.
