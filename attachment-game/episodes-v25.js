@@ -320,4 +320,36 @@ const V25_EPISODES={
       "電話の向こうで数秒黙る。"
     ]
   ]
+  ,"wallpaper": [
+  [
+    "前几天换的。看到你就会想起我们一起度过的时光。你介意的话，我也可以换掉。",
+    "A few days ago. Seeing you reminds me of our time together. If you're uncomfortable with it, I can change it.",
+    "数日前だよ。見ると一緒に過ごした時間を思い出すんだ。気になるなら変えるよ。"
+  ],
+  [
+    "哈哈，被你发现了！我很喜欢这张照片。",
+    "Haha, you caught me! I really like this photo.",
+    "あ、見つかった！ この写真が好きなんだ。"
+  ],
+  [
+    "你也要把锁屏换成我的照片才行，不然就是没那么喜欢我。",
+    "You have to use my photo too, or you don't like me as much.",
+    "そっちも私の写真にしてよ。じゃないと同じくらい好きじゃないってことだよ。"
+  ],
+  [
+    "{p}看着照片，轻轻笑了：“原来你会这样想起我啊。谢谢你也考虑我的感受。”",
+    "{p} looks at the photo and smiles softly. “So that's how you think of me. Thanks for caring how I feel, too.”",
+    "{p}は写真を見て微笑んだ。「そんなふうに思い出してくれるんだね。私の気持ちも考えてくれてありがとう」"
+  ],
+  [
+    "{p}忍不住笑了：“这张啊？我还记得那天。下次再拍一张好看的吧。”",
+    "{p} laughs. “That one? I remember that day. Let's take another nice photo sometime.”",
+    "{p}は思わず笑った。「この写真？ あの日覚えてるよ。今度またいい写真を撮ろうね」"
+  ],
+  [
+    "{p}的笑容慢慢收了起来：“我很高兴你喜欢这张照片，但我想自己决定手机上放什么。”",
+    "{p}'s smile fades. “I'm glad you like the photo, but I'd like to choose what's on my own phone.”",
+    "{p}の笑顔が少し消えた。「この写真が好きなのはうれしいけど、自分のスマホは自分で決めたいな」"
+  ]
+]
 };
