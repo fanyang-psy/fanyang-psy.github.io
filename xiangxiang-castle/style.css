@@ -325,3 +325,6 @@ body.immersive .map.landscape-world.community-world:not(.interior):not(.memory-b
 .map .sky-meteors{bottom:25%}
 .map[data-weather="heavy-snow"] .story-horizon{opacity:.93}
 @media(max-width:480px){.map .sky-cloud{scale:.86}.map .story-horizon{top:20%;height:25%}}
+
+/* Map-inspired compact campus landmarks and larger side umbrellas. */
+.map.landscape-world.campus-world .place{width:21%;height:15%}.map.landscape-world.community-world .place{width:23%;height:15.5%}.map.landscape-world.campus-world .place span,.map.landscape-world.community-world .place span{white-space:normal;line-height:1.12;max-width:100%;overflow-wrap:anywhere}.sprite.resident-sprite .character-umbrella{width:58%;right:-25%;top:22%}
