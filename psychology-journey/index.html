@@ -1321,7 +1321,7 @@ return '<svg class="land painted-land" viewBox="0 0 800 560" preserveAspectRatio
 }
 const researchActivityBonus={write:4.8,data:4.2,read:3.6,study:3.6,conference:3.8};
 function lowMoodEffects(mood){let v=clamp(Number(mood),0,100);if(v>=50)return {research:1,paper:0,social:0};let severity=(50-v)/50;return {research:.90-.20*severity,paper:.03+.07*severity,social:.04+.08*severity}}
-function passiveResearchRate(p,stress,energy,mood,k,network,room=1){let base=1.25+(researchActivityBonus[k]||0)*.45,rest=['sleep','vacation','rest'].includes(k)?.60:1;return 3.4*Math.min(5.5,base*rest*researchEfficiency(p.open,stress)*(.78+energy*.0025)*(.80+mood*.0025)*(1+network*.65)*room)*lowMoodEffects(mood).research}
+function passiveResearchRate(p,stress,energy,mood,k,network,room=1){let base=1.25+(researchActivityBonus[k]||0)*.45,rest=['sleep','vacation','rest'].includes(k)?.60:1;return 1.7*Math.min(5.5,base*rest*researchEfficiency(p.open,stress)*(.78+energy*.0025)*(.80+mood*.0025)*(1+network*.65)*room)*lowMoodEffects(mood).research}
 function citationNetwork(network){return Math.min(1.25,Math.log1p(Math.max(0,network)/12)*.32)}
 function citationSocialBonus(count,quality){let breadth=.5*(1-Math.exp(-Math.max(0,count)/15)),depth=.75*(1-Math.exp(-Math.max(0,quality)/180));return {breadth,depth,total:breadth+depth}}
 function knownResearcherCount(){return Object.keys(S.contacts).length+Object.keys(S.legendContacts||{}).length}
