@@ -901,7 +901,7 @@ body:has(#mainNav:not(:empty)) #promotionScene .promotion-card{max-height:calc(1
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pick=a=>a[Math.floor(Math.random()*a.length)],roll=p=>Math.random()<p,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const AUTO_SCREEN_MS=15000,AUTO_SCREEN_SECONDS=AUTO_SCREEN_MS/1000;
 const KEY='psychology-journey-v2',LK='psychology-journey-language';let lang;let requestedLanguage=typeof location!=='undefined'?(location.search.match(/(?:^\?|&)lang=(ja|zh)(?:&|$)/)||[])[1]:null;try{lang=['ja','zh'].includes(requestedLanguage)?requestedLanguage:localStorage.getItem(LK)||(/^ja/i.test(navigator.language)?'ja':'zh')}catch{lang=requestedLanguage==='ja'?'ja':'zh'}const t=(z,j)=>{let v=lang==='ja'?j:z;return typeof v==='string'?v.replace(/(\d[\d,.]*)万(?:日元|円)/g,'$1万'):v};
-const ranks=[['本科生','学部生',0,0],['硕士生','修士課程',1,5],['博士生','博士課程',3,25],['博士后','ポスドク',7,80],['研究员','研究員',12,180],['助手','助手',18,350],['助理教授','助教',25,600],['讲师','講師',40,1500],['准教授','准教授',65,5000],['教授','教授',100,10000]];
+const ranks=[['本科生','学部生',0,0],['硕士生','修士課程',1,1],['博士生','博士課程',3,25],['博士后','ポスドク',7,80],['研究员','研究員',12,180],['助手','助手',18,350],['助理教授','助教',25,600],['讲师','講師',40,1500],['准教授','准教授',65,5000],['教授','教授',100,10000]];
 const fields=[['心理学','心理学'],['教育学','教育学'],['社会学','社会学'],['物理学','物理学'],['生物学','生物学'],['跨学科','学際研究']];
 const people=[
 ['楊帆','依恋理论・人机关系','愛着理論・人間とAIの関係','早稻田大学','早稲田大学',6,'pig','#9db8a1',0,0,'https://researchmap.jp/fan.yang',[['我研究依恋安全感与心理适应的关系。也探索人如何与生成式AI建立心理联结。','愛着の安心感と心理的適応の関係を研究しています。生成AIとの心理的なつながりにも関心があります。'],['我关注安全感与正念、自我概念的联系。也在研究如何测量人对AI的依恋。','安心感とマインドフルネス、自己概念の関係に注目しています。AIへの愛着の測定も研究しています。']]],
