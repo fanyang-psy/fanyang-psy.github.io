@@ -859,6 +859,20 @@ body.tutorial-active .tutorial-coach{border:4px solid #718852;background:#fff9e9
 @keyframes animal-arrive{from{opacity:0;transform:translate(-130%,-50%) scale(calc(var(--animal-scale,1)*.65))}to{opacity:1;transform:translate(-50%,-50%) scale(var(--animal-scale,1))}}
 @keyframes animal-glint{0%{opacity:0;transform:translate(0,0) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translate(12px,-14px) scale(1.2)}}
 @media(prefers-reduced-motion:reduce){#map .map-animal{transition:none;animation:none!important}#map .map-animal svg,#map .map-animal .animal-motion-effect{animation:none!important}}
+
+/* Persistent bottom navigation: keep a measured safe area for overlays and modal dialogs. */
+:root{--main-nav-reserved:calc(78px + env(safe-area-inset-bottom,0px))}
+#mainNav{position:fixed!important;inset:auto 0 0!important;z-index:1000!important;box-sizing:border-box;background:#faf3e1!important;padding-left:max(8px,env(safe-area-inset-left,0px),calc((100vw - 760px)/2));padding-right:max(8px,env(safe-area-inset-right,0px),calc((100vw - 760px)/2))}
+#mainNav:empty{visibility:hidden}
+body:has(#mainNav:not(:empty)){padding-bottom:calc(var(--main-nav-reserved) + 16px)!important}
+body.tutorial-active:has(#mainNav:not(:empty)){padding-bottom:calc(var(--main-nav-reserved) + 167px)!important}
+body:has(#mainNav:not(:empty)) .tutorial-coach:not(.coach-top){bottom:calc(var(--main-nav-reserved) + 8px)!important}
+body:has(#mainNav:not(:empty)) #interventionToast.intervention-toast{bottom:var(--main-nav-reserved)!important}
+body:has(#mainNav:not(:empty)) dialog[open]:not(#promotionScene){position:fixed!important;inset:0 0 var(--main-nav-reserved) 0!important;margin:auto!important;box-sizing:border-box;max-height:calc(100dvh - var(--main-nav-reserved) - 16px)!important;overscroll-behavior:contain}
+body:has(#mainNav:not(:empty)) dialog::backdrop{inset:0 0 var(--main-nav-reserved) 0!important}
+body:has(#mainNav:not(:empty)) #promotionScene[open]{inset:0 0 var(--main-nav-reserved) 0!important;height:calc(100dvh - var(--main-nav-reserved))!important;max-height:calc(100dvh - var(--main-nav-reserved))!important;box-sizing:border-box}
+body:has(#mainNav:not(:empty)) #promotionScene .promotion-card{max-height:calc(100dvh - var(--main-nav-reserved) - 16px);overflow-y:auto;box-sizing:border-box;overscroll-behavior:contain}
+@media(max-height:550px) and (orientation:landscape){:root{--main-nav-reserved:calc(43px + env(safe-area-inset-bottom,0px))}}
 </style></head><body><header class="journey-cover"><div class="brand"><span class="stamp" aria-hidden="true">研</span><div class="cover-title"><h1 id="title"></h1><small class="subtitle">PSYCHOLOGY RESEARCH JOURNEY</small><div class="credit"><span id="creditName"></span><span>AI-assisted Development</span><a class="credit-researchmap" href="https://researchmap.jp/fan.yang" target="_blank" rel="noopener noreferrer">researchmap</a></div></div></div><div class="time-controls"><span id="tutorialSpeedHint" class="tutorial-speed-hint" hidden></span><div class="buttons" id="speeds" aria-label="Time speed"></div><button id="next" class="sketch-button"></button></div></header><div class="journey-navigation"><nav id="mainNav" aria-label="Game navigation"></nav></div><main>
 <section class="world"><div class="world-map-surface"><div id="cityLocationBar" class="city-location-bar"></div><div class="buttons" id="cities"></div><div class="map-scene-frame"><div id="map" class="map"></div><div class="map-visit-slot"><button id="cityVisit" class="sketch-button" hidden></button><button id="awayStatusJump" type="button" hidden></button></div></div><div class="map-footer"><small id="activity"></small><button id="findResearchers" class="sketch-button" type="button"></button><button id="locationStatus" class="location-status" type="button" hidden></button><button id="mapLife" class="sketch-button" data-section="intervene"></button></div><div class="world-notices"><div id="animalNotice" class="animal-notice" role="status" aria-live="polite" hidden></div><div id="legendNotice" class="legend-notice" role="status" aria-live="polite" hidden></div></div></div></section>
 <aside class="panel workspace" aria-labelledby="workspaceTitle"><div class="workspace-heading"><div><h2 id="workspaceTitle"></h2><small id="workspaceSubtitle"></small></div><span id="workspaceIcon" aria-hidden="true"></span></div><div class="buttons" id="tabs"></div>
@@ -2005,4 +2019,11 @@ requestAnimationFrame(()=>fitObservationScene(true));window.addEventListener('re
 // 360 ticks per game day at 1x; 100 real seconds per game day (1.5x previous speed).
 setInterval(()=>{tickPaperAuto();tickLegendReward();tickPromotion()},200);
 setInterval(()=>{if(S&&tutorialActive()){if(document.visibilityState==='visible')tutorialObserveTick();return}if(S&&speed&&!tutorialActive()&&!S.pendingLegendReward&&!$('#promotionScene')?.open&&!S.promotionQueue?.length&&Date.now()>=feedbackToastUntil&&!S.pendingPapers?.length&&!$('#guideDialog').open&&!$('#paperResult').open&&!$('#oneToOne').open&&!$('#tripDialog').open&&document.visibilityState==='visible')advance(4*speed);},100000/360);
+
+// Use the actual navigation height, including the device safe area and wrapped labels.
+function syncMainNavReservation(){const nav=document.getElementById('mainNav');if(!nav||!nav.childElementCount)return;const height=Math.ceil(nav.getBoundingClientRect().height);if(height>0)document.documentElement.style.setProperty('--main-nav-reserved',height+'px')}
+if(typeof ResizeObserver!=='undefined'){const mainNavObserver=new ResizeObserver(syncMainNavReservation);mainNavObserver.observe(document.getElementById('mainNav'))}
+window.addEventListener('resize',syncMainNavReservation);
+window.visualViewport?.addEventListener('resize',syncMainNavReservation);
+requestAnimationFrame(syncMainNavReservation);
 </script></body></html>
