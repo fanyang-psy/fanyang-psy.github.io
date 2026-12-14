@@ -920,6 +920,7 @@ const okamotoId=people.length;people.push(['岡本茉莉','人格心理学・饮
 const zhaoId=people.length;people.push(["趙心語","社会心理学・道德判断与伪善","社会心理学・道徳判断と偽善","名古屋大学 特任助教","名古屋大学 特任助教",6,"long","#d4a6b4",0,1,"https://researchmap.jp/xinyu_zhao",[["我研究道德判断与言行不一致，关注人们如何评价他人的伪善。","道徳判断と言行不一致を研究し、人が他者の偽善をどのように評価するかに注目しています。"]],false]);
 const zhengZhangId=people.length;people.push(["張正","临床心理学・心理健康与公共卫生","臨床心理学・メンタルヘルスと公衆衛生","华南师范大学 博士生","華南師範大学 博士課程",2,"short","#89a5b7",0,10,"https://orcid.org/0000-0002-0389-1844",[["我关注不同年龄和职业群体的心理健康，研究心理困扰的风险机制与干预路径。","さまざまな年齢層や職業集団のメンタルヘルスに関心を持ち、心理的苦痛のリスク要因や介入の可能性を研究しています。"]],false]);
 const songYiruiId=people.length;people.push(['宋一銳','运动认知与脑科学','運動認知・脳科学','心理学博士','博士（心理学）',3,'short','#83aaa5',0,6,'',[],false]);
+const tangZhiyuanId=people.length;people.push(['唐致遠','视觉心理学','視覚心理学','京都大学','京都大学',2,'short','#8f9fbd',0,2,'',[],false]);
 const verifiedProfiles={0:[['researchmap','https://researchmap.jp/fan.yang'],['Google Scholar','https://scholar.google.com/citations?hl=ja&oi=sra&user=OyVh94cAAAAJ']],1:[['researchmap','https://researchmap.jp/psychomagic']],2:[['researchmap','https://researchmap.jp/zhang97']],3:[['J-GLOBAL','https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202201003631237991']],6:[['researchmap','https://researchmap.jp/mengh_ren']],7:[['J-GLOBAL','https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202401015003886746']]};
 verifiedProfiles[okamotoId]=[['researchmap','https://researchmap.jp/matsuri-okamoto'],['J-GLOBAL','https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202501010317822217']];
 verifiedProfiles[zhaoId]=[['researchmap','https://researchmap.jp/xinyu_zhao'],['J-GLOBAL','https://jglobal.jst.go.jp/public/202401001045119132']];verifiedProfiles[1].push(['J-GLOBAL','https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202501014893817763']);
@@ -997,7 +998,7 @@ function legendAvatar(p){
  }
  return '<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#796959" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="48" r="44" fill="#f6e8b7" opacity=".45" stroke="#d9bc70" stroke-dasharray="3 6"/><ellipse cx="50" cy="94" rx="28" ry="3.5" fill="#a08a68" opacity=".2" stroke="none"/>'+b+'<g fill="#e6c15f" stroke="none"><path d="M7 18l2 4 4 2-4 2-2 4-2-4-4-2 4-2ZM93 10l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/></g></g></svg>'
 }
-const cnName=p=>({'楊帆':'杨帆','章夢婷':'章梦婷','趙心語':'赵心语','張澤':'张泽','張正':'张正','譚祥威':'谭祥威','宋一銳':'宋一锐'})[p[0]]||p[0],pn=p=>t(cnName(p),p[0]),rn=i=>t(ranks[i][0],ranks[i][1]),topic=p=>t(p[1],p[2]),org=p=>t(...cities[p[9]])+' · '+(p===people[songYiruiId]?t(p[3],p[4]):p[5]<=2?t('大学','大学'):t('研究机构','研究機関'));
+const cnName=p=>({'楊帆':'杨帆','章夢婷':'章梦婷','趙心語':'赵心语','張澤':'张泽','張正':'张正','譚祥威':'谭祥威','宋一銳':'宋一锐','唐致遠':'唐致远'})[p[0]]||p[0],pn=p=>t(cnName(p),p[0]),rn=i=>t(ranks[i][0],ranks[i][1]),topic=p=>t(p[1],p[2]),org=p=>t(...cities[p[9]])+' · '+((p===people[songYiruiId]||p===people[tangZhiyuanId])?t(p[3],p[4]):p[5]<=2?t('大学','大学'):t('研究机构','研究機関'));
 const cities=[['东京','東京'],['名古屋','名古屋'],['京都','京都'],['冈山','岡山'],['筑波','つくば'],['湖南','湖南'],['上海','上海'],['维也纳','ウィーン'],['大阪','大阪'],['北海道','北海道'],['广东','広東'],['悉尼','シドニー'],['墨尔本','メルボルン']];
 const sites=[
 [['研究室','研究室','office','work'],['图书馆','図書館','office','work'],['咖啡馆','カフェ','shop','life'],['会议中心','会議場','office','conference'],['公园','公園','park','travel'],['家','自宅','house','rest']],
