@@ -37,7 +37,7 @@ const I=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${pa
 const spots=["book","tea","food","flower","train","bench","bridge","school"];
 const btn=(a,v,c="plain",tip="")=>`<button class="${c}" data-a="${a}" ${tip?'title="'+tip+'" aria-label="'+tip+'"':""}>${v}</button>`;
 const icon=(a,k,tip)=>btn(a,I(k),"round "+a,tip);
-const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a> <a class="researchmap" target="_blank" rel="noopener" href="https://researchmap.jp/fan.yang?lang=${l===2?"ja":"en"}">researchmap ↗</a></div>`;
+const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a> <a class="researchmap" target="_blank" rel="noopener" href="https://researchmap.jp/fan.yang?lang=${l===2?"ja":"en"}">researchmap</a></div>`;
 const portrait=(r,c=s.cfg,mood="")=>CampusInk.portrait(r?c.pg:c.g,r,c.look??1,mood);
 let coverCast=-1;
 function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k;panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle()}
@@ -191,7 +191,7 @@ function campus(){
  <div class="tools">${icon("zoom","zoom",t("缩放地图","Zoom","拡大"))}${btn("gifts",I("gift")+ux.found.length+"/8","mini")}</div>
  <div class="ping"><div class="avatar">${portrait(remote(d)?0:1)}</div><div><strong>${esc(remote(d)?s.cfg.name:s.cfg.pname)}</strong><p>${remote(d)?alonePing():T(current().ping)}</p></div>
  ${btn("walk",I(spots[goal])+place()[goal]+I("arrow"),"go")}</div>`);
- map=RiverMap($("#world"),{g:s.cfg.g,pg:s.cfg.pg,goal,start:ux.at,icons:spots.map(I),label:place(),found:ux.found,alone,blocked:()=>panel.open,visit:i=>{
+ map=RiverMap($("#world"),{g:s.cfg.g,pg:s.cfg.pg,look:s.cfg.look??1,goal,start:ux.at,icons:spots.map(I),label:place(),found:ux.found,alone,blocked:()=>panel.open,visit:i=>{
  ux.at=i;if(!ux.found.includes(i))ux.found.push(i);
  if(i===goal){stage("play")}else{save();render();gift(i)}
  }})
