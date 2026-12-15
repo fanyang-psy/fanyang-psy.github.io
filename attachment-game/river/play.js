@@ -16,14 +16,14 @@ window.RiverPlay=function(root,{day,l=0,me,partner,done,play}){
  }
  const write=(el,x)=>{if(el.textContent!==x)el.textContent=x};
  const count=x=>write(q('.rp-count'),x),status=x=>write(q('.rp-score'),x);
- function finish(stars,msg){
+ function finish(stars,msg,interaction=1){
   if(over)return;over=true;cancelAnimationFrame(raf);events.abort();play?.('choice');
   let left=880,previous=performance.now();
   const reveal=now=>{
    if(!root.contains(box))return;
    if(!document.hidden&&!document.querySelector("dialog[open]"))left-=Math.min(80,now-previous);
    previous=now;
-   if(left<=0)done({stars,caption:msg,lang:l});
+   if(left<=0)done({stars,caption:msg,lang:l,interaction});
    else timer=requestAnimationFrame(reveal)
   };
   timer=requestAnimationFrame(reveal);
@@ -78,7 +78,7 @@ window.RiverPlay=function(root,{day,l=0,me,partner,done,play}){
   on(p,'keydown',e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)pour()}});
   on(p,'keyup',stop);
   on(p,'click',e=>{if(e.detail===0&&!holding){pour();stop()}});
-  on(get('serve'),'click',()=>{tap();finish(Math.max(1,+(a===ice)+(b===boba)+(Math.abs(v-goal)<=5)),t('奶茶做好啦','Tea is ready!','できあがり！'))});draw();
+  on(get('serve'),'click',()=>{tap();finish(Math.max(1,+(a===ice)+(b===boba)+(Math.abs(v-goal)<=5)),t('奶茶做好啦','Tea is ready!','できあがり！'),a===ice&&b===boba?1:a===ice||b===boba?3:4)});draw();
  }
 
  function riverside(){
