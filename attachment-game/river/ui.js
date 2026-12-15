@@ -396,9 +396,9 @@ function finishRequest(i,text){
 }
 function quick(){
  const d=s.day;
- view("scene response",`${header()}<div class="frame"><div class="sequence">
+ view("scene response request-scene",`${header()}<div class="frame"><div class="sequence">
  <div class="actors single">${portrait(1)}</div><article class="sheet speech">
- <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b></div><div id="moment"></div><div class="stack relational-boundary">${btn("requestSkip-explain",t("说明原因，稍后再回应","Explain and respond later","理由を伝えて後で応える"),"drawerItem")}${btn("requestSkip-silent",t("不回应，继续自己的事","Leave the request unanswered","返事をせず自分のことを続ける"),"drawerItem")}</div></article></div></div>`);
+ <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b></div><div id="moment"></div><div class="stack relational-boundary">${btn("requestSkip-explain",I("chat")+`<span>${t("说明原因，稍后再回应","Explain and respond later","理由を伝えて後で応える")}</span>`,"drawerItem")}${btn("requestSkip-silent",I("arrow")+`<span>${t("不回应，继续自己的事","Leave the request unanswered","返事をせず自分のことを続ける")}</span>`,"drawerItem")}</div></article></div></div>`);
  cleanup=CampusTiming.mount($("#moment"),{day:d,l,t,I,finish:finishRequest,paused:()=>panel.open});
 
 }
