@@ -557,7 +557,7 @@ const scene=(s,d=s.day)=>{
     // shared memory per playable day. Skill stars never measure attachment.
     if(k===8||k===9){
       if(balanceVersion!==352||!s.cfg.campus||phase!==0||day!==m||!Story15.days.includes(day)||s.ledger.some(e=>e.mode===k&&e.day===day))return null;
-      if(k===8&&![0,1,2].includes(i)||k===9&&(!Number.isInteger(i)||i<0||i>7))return null;
+      if(k===8&&(![0,1,2,3,4].includes(i)||i>=3&&day!==1)||k===9&&(!Number.isInteger(i)||i<0||i>7))return null;
       const sc=scene(s),absent=!!(sc?.absent||sc?.missed||day===26&&sc?.remote);
       let sec=0,sat=0,load=0,self=0,trust=0,stable=0;
       if(!absent){
@@ -567,6 +567,9 @@ const scene=(s,d=s.day)=>{
           [sec,sat,load,self,trust,stable]=profile[day];
           if([1,6].includes(day)&&Psychology26.careTrust(s)<60)sat++;
           if(day===7&&s.stats[2]>=55)sec=2; // task-specific, agreed aid, not universal more-is-better
+        }else if(i===3||i===4){
+          // Ingredients are the requested preferences; timing and pour precision are not.
+          sec=i===3?-1:-2;sat=i===3?-1:-2;
         }else if(i===0){
           sec=-2-(s.stats[1]>=65?1:0);sat=-1;
           if([7,15,20,25].includes(day)){trust=-1;stable=-1;}
