@@ -42,7 +42,7 @@ const portrait=(r,c=s.cfg,mood="")=>CampusInk.portrait(r?c.pg:c.g,r,c.look??1,mo
 let coverCast=-1;
 function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k;panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle()}
 const soundBtn=()=>icon("audio","song",sound?t("关闭音乐","Mute","消音"):t("打开音乐","Sound on","音を出す"));
-const nav=(inGame=false,front=false)=>`<nav>${inGame&&s?.phase===0&&ux?.stage!=="explore"&&ux?.stage!=="responded"&&ux?.stage!=="result"?icon("explore","bridge",t("浏览校园","Explore campus","大学を散策")):""}${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${["中文","EN","日本語"].map((v,i)=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
+const nav=(inGame=false,front=false)=>`<nav>${inGame&&s?.phase===0&&!["map","explore"].includes(ux?.stage)&&ux?.stage!=="responded"&&ux?.stage!=="result"?icon("explore","bridge",t("浏览校园","Explore campus","大学を散策")):""}${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${["中文","EN","日本語"].map((v,i)=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
 function open(html,cls=""){panel.className=cls;panel.innerHTML=icon("close","x",t("关闭","Close","閉じる"))+html;if(!panel.open)panel.showModal();panel.scrollTop=0}
 function header(){return `<header><div class="day"><span>${nameDay()}<small> / 30</small></span>${btn("stats",I("heart")+"<span>"+esc(s.cfg.pname)+"</span>","mini",statsTitle())}</div>${nav(true)}</header>`}
 // The stamp book belongs to the browser, outside the resettable story slot.
@@ -190,13 +190,13 @@ function campus(){
  view("campus",`<div id="world"><canvas></canvas><div class="pins"></div></div>${header()}
  <div class="tools">${icon("zoom","zoom",t("缩放地图","Zoom","拡大"))}${btn("gifts",I("gift")+ux.found.length+"/8","mini")}</div>
  <div class="ping"><div class="avatar">${portrait(remote(d)?0:1)}</div><div><strong>${esc(remote(d)?s.cfg.name:s.cfg.pname)}</strong><p>${remote(d)?alonePing():T(current().ping)}</p></div>
- ${btn("map",t("继续恋爱剧情","Continue the story","物語へ")+I("arrow"),"go")}</div>`);
+ ${btn("walk",I(spots[goal])+place()[goal]+I("arrow"),"go")}</div>`);
  map=RiverMap($("#world"),{g:s.cfg.g,pg:s.cfg.pg,look:s.cfg.look??1,goal,start:ux.at,icons:spots.map(I),label:place(),found:ux.found,alone,blocked:()=>panel.open,visit:i=>{
  ux.at=i;if(!ux.found.includes(i))ux.found.push(i);
  if(i===goal){stage("story")}else{save();render();gift(i)}
  }})
 }
-function gift(i){let a=RiverLife.gifts[i];const share=s.phase===0&&ux.stage==="explore"&&!remote(s.day)&&!s.ledger.some(e=>e.mode===9&&e.day===s.day);open(`<div class="souvenir">${I(spots[i])}<h2>${T(a.title)}</h2><p>${T(a.line)}</p>${share?btn("shareMemory-"+i,t("和恋人分享回忆","Share with your partner","恋人と思い出を分かち合う"),"go"):""}${btn("close",t("收进手账","Keep in album","手帳にしまう"),share?"plain":"go")}</div>`)}
+function gift(i){let a=RiverLife.gifts[i];const share=s.phase===0&&["map","explore"].includes(ux.stage)&&!remote(s.day)&&!s.ledger.some(e=>e.mode===9&&e.day===s.day);open(`<div class="souvenir">${I(spots[i])}<h2>${T(a.title)}</h2><p>${T(a.line)}</p>${share?btn("shareMemory-"+i,t("和恋人分享回忆","Share with your partner","恋人と思い出を分かち合う"),"go"):""}${btn("close",t("收进手账","Keep in album","手帳にしまう"),share?"plain":"go")}</div>`)}
 
 function render(){paintView();showGuide()}
 const relationalDays=[0,7,18,28];
@@ -206,7 +206,7 @@ function paintView(){
  if(ux.stage==="responded"&&ux.games[s.day]?.response)return responseResult();
  if(ux.stage==="result"&&ux.result)return result();
  if(s.phase===3||s.phase===5||s.phase===6)return talk();
- if(ux.stage==="explore"&&s.phase===0)return campus();
+ if(["map","explore"].includes(ux.stage)&&s.phase===0)return campus();
  if(s.phase===0){
   if(!ux.games[s.day]){ux.games[s.day]={stars:0,automatic:true};save()}
   const sc=Game.scene(s);
@@ -308,7 +308,7 @@ function mechanism(r){if(!s.cfg.theory35||!r.theory)return "";const x=r.theory;l
 }
 function result(){
  const r=ux.result,more=s.phase===0,last=s.day===29&&!more;
- const action=more?t("继续今天的故事","Continue today’s story","今日の物語へ"):last?t("翻到结局","See ending","結末へ"):t("往后翻","Next page","次のページへ");
+ const action=more?t("去校园见面","Meet on campus","大学で待ち合わせ"):last?t("翻到结局","See ending","結末へ"):t("往后翻","Next page","次のページへ");
  sceneBox(`<div class="outcome"><p>${T(r.text)}</p>${moodLine(r.delta)}${mechanism(r)}</div>
  <div class="row">${btn("read-"+r.ref,I("book")+t("笔记","Notes","ノート"))}${!more&&!last?btn("night",I("moon")+shareLabel()):""}${btn(more?"map":"next",action+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,r.solo)
 }
@@ -391,8 +391,8 @@ function quick(){
 
 }
 function lessons(){return [
- t("每天直接进入恋爱情境；校园可自由浏览。","Begin with the relationship scene; campus exploration is optional.","毎日二人の場面から始まり、大学は自由に散策できます。"),
- t("重要的相处时刻会自动收进相册。","Meaningful moments are recorded automatically.","大切な時間はアルバムに自動で残ります。"),
+ t("每天从校园地图出发，点击地点或沿路行走，到约定地点进入剧情。","Begin each day on the campus map. Walk to the meeting place to enter the story.","毎日キャンパスの地図から出発。道を歩き、待ち合わせ場所で物語へ進みます。"),
+ t("自由探索八处校园地点，发现共同回忆，也可以分享给恋人。","Explore eight campus locations and share discovered memories with your partner.","八か所を自由に散策し、見つけた思い出を恋人と分かち合えます。"),
  t("回应需要、表达边界或不回应，都有不同后果。","Respond, communicate a boundary, or stay silent: each has consequences.","望みに応える、境界を伝える、返事をしない。それぞれ結果が異なります。"),
  t("选你想说的话。","Choose your reply.","伝えたい言葉を選ぼう。"),
  t("点“今晚”约会，或翻到下一天。","Pick Evening for a date or turn the page.","「今夜」でデート、次のページで先へ。")
@@ -503,10 +503,10 @@ document.addEventListener("click",e=>{
  if(a==="confirm")begin();
  if(a==="look"){config.look=i;setup(false)}
  if(a==="set"){config[i?"pg":"g"]=+w;setup(false)}
- if(a==="map")stage("story");
+ if(a==="map")stage("map");
  if(a==="explore"&&s.phase===0)stage("explore");
  if(a==="zoom")map.zoom();
- if(a==="walk")map.move(spot[ix()]);
+ if(a==="walk"&&map)map.move(spot[ix()]);
  if(a==="close")panel.close();
  if(a==="skip")skipDialog("activitySkip");
  if(a==="activitySkip")completeActivity(v==="explain"?2:0);
@@ -539,7 +539,7 @@ document.addEventListener("click",e=>{
  if(a==="stats")stats();
  if(a==="album"||a==="gifts")album(a==="gifts");
  if(a==="gift")gift(i);
- if(a==="shareMemory"&&s.phase===0&&ux.stage==="explore"&&!remote(s.day)&&!s.ledger.some(e=>e.mode===9&&e.day===s.day)){const en=apply([9,i,s.day,352]);save();open(`<h2>${t("共同的回忆","A shared memory","二人の思い出")}</h2><p>${t("你把这段回忆分享给恋人。对方也想起了当时的小事。","You share the memory. Your partner remembers a little detail too.","思い出を伝えると、恋人も当時の小さなことを思い出した。")}</p>${moodLine(en.delta)}${btn("close",t("继续","Continue","つづける"),"go")}`)}
+ if(a==="shareMemory"&&s.phase===0&&["map","explore"].includes(ux.stage)&&!remote(s.day)&&!s.ledger.some(e=>e.mode===9&&e.day===s.day)){const en=apply([9,i,s.day,352]);save();open(`<h2>${t("共同的回忆","A shared memory","二人の思い出")}</h2><p>${t("你把这段回忆分享给恋人。对方也想起了当时的小事。","You share the memory. Your partner remembers a little detail too.","思い出を伝えると、恋人も当時の小さなことを思い出した。")}</p>${moodLine(en.delta)}${btn("close",t("继续","Continue","つづける"),"go")}`)}
  if(a==="page")page(i)
 });
 panel.addEventListener("click",e=>{if(e.target===panel&&(e.offsetX<0||e.offsetX>panel.clientWidth||e.offsetY<0||e.offsetY>panel.clientHeight))panel.close()});
