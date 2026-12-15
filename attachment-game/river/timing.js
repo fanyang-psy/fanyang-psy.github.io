@@ -11,6 +11,15 @@ const needs=[
  ["我想在这儿安静坐一会儿。你陪我坐坐就好。|Could we sit here in silence for a bit? Just be here with me.|ここで少し静かにしたいな。隣にいてくれるだけでいいよ。","bench","并肩坐下|Sit together|隣に座る","cam","再拍几张|Keep shooting|撮影を続ける","chat","追问原因|Ask why|理由を聞く","听，车经过桥的时候，声音会变。|Listen. The tram sounds different on the bridge.|ほら、橋を渡ると電車の音が変わる。"]
 ];
 needs[3].push("谢谢！这下我够得着门把手啦。|Thanks! Now I can reach the door.|ありがとう、これでドアを開けられる。");
+const mismatch=[
+ ["先别发到群里呀，我想先自己留着。|Please don't share it with the group yet. I wanted to keep it for myself.|まだグループに送らないでね。まず自分で持っておきたかったんだ。","等等，先把这张收好吧，风有点大。|Wait, let's put this one away first. It's windy.|待って、まずこの写真をしまおう。風が強いから。"],
+ ["等等我呀，我的鞋带还没系好。|Wait for me, my shoelace is still undone.|待って、まだ靴ひもが結べてないよ。","先别拍啦，我还蹲着呢。|Not a photo right now, I'm still crouching.|今は撮らないで、まだしゃがんでるから。"],
+ ["我想先讲一遍，不是现在改稿。|I'd like to try saying it first, rather than editing now.|今は原稿を直すより、まず話してみたいな。","饮料等一会儿再买吧，我想先练一下。|Tea can wait. I'd like to rehearse first.|飲み物はあとでいいよ。まず練習したいな。"],
+ ["书我自己选就好，能先接一下杯子吗？|I can choose my book. Could you hold the cup first?|本は自分で選ぶね。先にカップを持ってくれる？","午饭待会儿再说，我现在腾不出手。|Lunch can wait. My hands are full right now.|お昼はあとで。今は手がふさがってるんだ。"],
+ ["我还没讲完呢……我想先让你听听。|I haven't finished yet… I wanted you to listen first.|まだ話し終わってないよ……まず聞いてほしかったな。","这件事我想先跟你说，还没准备好告诉别人。|I wanted to tell you first. I'm not ready to tell others.|まず君に話したかったんだ。まだ他の人には話せないかな。"],
+ ["先别走，我还不知道下一班几点。|Don't leave yet. I still don't know when the next tram comes.|まだ行かないで。次の電車の時間が分からないんだ。","奶茶待会儿吧，先看看时间。|Tea can wait. Let's check the time first.|お茶はあとにしよう。まず時間を見てね。"],
+ ["今天先别拍了，我想坐一会儿。|Let's stop taking photos for now. I just want to sit.|今日は撮影はお休み。少し座っていたいな。","我现在还不想解释，陪我坐一会儿就好。|I'm not ready to explain yet. Just sit with me for a bit.|今はまだ説明したくないんだ。少し隣にいてくれるだけでいいよ。"]
+];
 function mount(root,{day,l,t,I,finish,paused}){
  const row=needs[days.indexOf(day)],tr=s=>s.split("|")[l],seconds=day===0?9:6;
  let ids=[0,1,2],sent=false,time=seconds*1000,mode="ready",last,raf;
@@ -35,7 +44,7 @@ function mount(root,{day,l,t,I,finish,paused}){
  if(free)slow(t("读一遍请求，选出相应的行动。","Read the request and match it.","お願いに合う行動を選ぼう。"));else{last=performance.now();mode="timed";frame(last)}}
  function choose(i){
  if(sent||mode==="ready"||paused())return;
- if(ids[i]!==0){slow(t("再听一遍，对方现在想要什么？","Try again. What did your partner ask for?","もう一度、どんなお願いだったかな？"));root.querySelectorAll("[data-catch]")[i].disabled=true;return}
+ if(ids[i]!==0){sent=true;cancelAnimationFrame(raf);finish(ids[i]+2,mismatch[days.indexOf(day)][ids[i]-1].split("|"));return}
  sent=true;cancelAnimationFrame(raf);finish(mode==="timed"&&time>Math.max(0,performance.now()-last)?2:1,row[7].split("|"))
  }
  $("[data-timed]").onclick=()=>start(false);$("[data-free]").onclick=()=>start(true);
