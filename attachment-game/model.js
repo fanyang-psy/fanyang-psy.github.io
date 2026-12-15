@@ -514,8 +514,17 @@ const scene=(s,d=s.day)=>{
     // An optional, once-per-visit response task. A replayable state-only
     // increment. The time window is fictional and never defines attachment.
     if(k===7){
-      if(!s.cfg.sketch32||phase!==0||day!==m||![0,2,7,11,18,25,28].includes(day)||![0,1,2].includes(i)||s.ledger.some(x=>x.mode===7&&x.day===day))return null;
-      s.stats[0]=clamp(s.stats[0]+(s.cfg.theory35?(i>0?2:0):i));
+      const updated=balanceVersion===351;
+      if(!s.cfg.sketch32||phase!==0||day!==m||![0,2,7,11,18,25,28].includes(day)||!(updated?[0,1,2,3,4]:[0,1,2]).includes(i)||s.ledger.some(x=>x.mode===7&&x.day===day))return null;
+      if(updated&&i>=3){
+        // Mismatched requests have a context-specific cost, not a penalty for slow reactions.
+        // [security, satisfaction, negative self-model evidence, negative other-model evidence]
+        const mismatches={0:[[-5,-3,0,-2],[-2,-1,0,0]],2:[[-4,-2,0,-1],[-3,-1,0,-1]],7:[[-3,-2,-1,0],[-2,-1,0,0]],11:[[-2,-1,0,0],[-2,-1,0,0]],18:[[-4,-2,-1,0],[-5,-3,-1,-2]],25:[[-4,-2,0,-1],[-2,-1,0,0]],28:[[-2,-1,0,0],[-4,-2,0,-2]]};
+        const [sec,sat,self,trust]=mismatches[day][i-3];
+        s.stats[0]=clamp(s.stats[0]+sec);
+        s.stats[3]=clamp(s.stats[3]+sat);
+        if(s.cfg.rules>=11&&(self||trust))Psychology26.evidence(s,self,trust,day,false);
+      }else s.stats[0]=clamp(s.stats[0]+(updated||s.cfg.theory35?(i>0?2:0):i));
       const after=snapshot(s),entry={day,mode:k,i,before,after,delta:changes(before,after),morning:null};
       if(contextBefore){Psychology26.reflect(s,contextBefore);entry.context={before:contextBefore,after:Psychology26.context(s)};}s.ledger.push(entry);return entry;
     }
