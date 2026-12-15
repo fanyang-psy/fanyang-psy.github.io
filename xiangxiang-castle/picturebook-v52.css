@@ -1,0 +1,44 @@
+
+/* V5.2: visible change of composition and illustration, not a palette overlay. */
+body{background:#e3ddc6}
+body>header{max-width:1440px}
+body>header .brand h1{color:#354a37;letter-spacing:.025em}
+body>main{grid-template-columns:minmax(0,2.4fr) minmax(290px,1fr)}
+body .world{background:#f3ead0;border:1px solid #a7a17f;padding:7px}
+body #map.picturebook-v52{border:3px solid #48543b!important;border-radius:3px!important;background:#a7b575!important;isolation:isolate}
+body #map.picturebook-v52.landscape-world .picturebook-ground{top:30%!important;height:70%!important;filter:none;mask-image:none!important;-webkit-mask-image:none!important}
+body #map.picturebook-v52.landscape-world .story-horizon{top:17%;height:18%;mask-image:none;-webkit-mask-image:none}
+body #map.picturebook-v52 .sky-scene[data-sky-period=day]{background:linear-gradient(#87b5bb 0%,#b9d1be 65%,#d3d7a1 100%)!important}
+body #map.picturebook-v52 .sky-scene[data-sky-period=dawn]{background:linear-gradient(#a8b5b5,#e4c6a1 80%,#d1c59b)!important}
+body #map.picturebook-v52 .sky-scene[data-sky-period=dusk]{background:linear-gradient(#687c8b,#be9583 75%,#c0ad78)!important}
+body #map.picturebook-v52 .sky-scene[data-sky-period=night]{background:linear-gradient(#283f4b,#4f6970 74%,#7a8b74)!important}
+body #map.picturebook-v52 .sky-scene[data-sky-wet=true]{background:linear-gradient(#829ca3,#bdc9b9 75%,#c6cbae)!important}
+body #map.picturebook-v52[data-period=night] .picturebook-ground{filter:brightness(.68) saturate(.78)}
+body #map.picturebook-v52[data-period=dusk] .picturebook-ground{filter:brightness(.91) sepia(.12)}
+body #map.picturebook-v52[data-weather=light-snow] .picturebook-ground,body #map.picturebook-v52[data-weather=heavy-snow] .picturebook-ground{filter:saturate(.42) brightness(1.18)}
+body #map.picturebook-v52 .place{width:27%!important;height:19%!important}
+body #map.picturebook-v52 .place[data-place=castle]{width:31%!important;height:23%!important}
+body #map.picturebook-v52 .place[data-place=station]{width:25%!important;height:16.5%!important}
+body #map.picturebook-v52 .place[data-place=northstreet],body #map.picturebook-v52 .place[data-place=southstreet]{width:28%!important;height:19%!important}
+body #map.picturebook-v52 .place>svg{width:100%!important;height:100%!important;filter:none!important}
+body #map.picturebook-v52 .place>span{background:#e8d8a9!important;border:1px solid #746b4c!important;color:#3b4534!important;border-radius:2px!important;padding:2px 5px!important;font-weight:700!important;box-shadow:1px 2px 0 #5360444d!important}
+body #map.picturebook-v52 .place.current>span{background:#405a42!important;color:#fbefd0!important}
+body #map.picturebook-v52 .place>span{font-family:"Songti SC","Noto Serif CJK SC","Yu Mincho",serif}
+body #map.picturebook-v52 .sprite:not(.selected) .sprite-bubble{visibility:hidden}
+body #map.picturebook-v52 .sprite:not(.selected):hover .sprite-bubble{visibility:visible}
+body #map.picturebook-v52 .sprite.selected>span{background:#405a42;color:#fff4d2}
+body #map.picturebook-v52 .sprite>span{background:#f4e8c8;color:#354632;box-shadow:1px 1px 0 #5d66413b}
+body #map.picturebook-v52 .sprite.selected::after{background:#2c4b3d80}
+body #map.picturebook-v52 .sky-pencil-wash{opacity:.15}
+body #map.picturebook-v52 .sky-cloud{opacity:.84}
+body #map.picturebook-v52 .atlas-birds{color:#3c655b}
+@media(min-width:1050px) and (min-height:600px){body #map.picturebook-v52:not(.interior):not(.memory-book){aspect-ratio:1.04!important;max-height:760px}}
+@media(max-width:850px){body>main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px) and (orientation:portrait){
+ body #map.picturebook-v52:not(.interior):not(.memory-book){aspect-ratio:.79!important;min-height:400px}
+ body #map.picturebook-v52 .place{width:27%!important;height:18%!important}
+ body #map.picturebook-v52 .place[data-place=castle]{width:29%!important;height:21%!important}
+ body #map.picturebook-v52 .place[data-place=station]{width:25%!important;height:16%!important}
+ body #map.picturebook-v52 .place>span{font-size:10px!important;padding:1px 3px!important}
+}
+@media(max-height:550px) and (orientation:landscape){body>main{grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr)}body #map.picturebook-v52{height:clamp(265px,68dvh,450px)!important;min-height:0}}
