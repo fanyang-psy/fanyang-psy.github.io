@@ -176,7 +176,7 @@ function setup(reset){
 function save(){collect(s,ux);saved={cfg:s.cfg,turns,ux};if(!write(key,saved))app.classList.add("unsaved")}
 function begin(){
  const {g,pg}=config;
- s=Game.init({...config,name:config.name.trim()||defaults()[0],pname:config.pname.trim()||defaults()[1],gender:g,partnerGender:pg,fishLamp:Narrative25.defaultLamp,fishReady:true,p:0,style:1,rules:11,sketch32:true,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,short15:true,newsRelevanceFrom:0,cutSeen270:[],campus:true});
+ s=Game.init({...config,name:config.name.trim()||defaults()[0],pname:config.pname.trim()||defaults()[1],gender:g,partnerGender:pg,fishLamp:Narrative25.defaultLamp,fishReady:true,p:0,style:1,rules:11,sketch32:true,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,short15:true,newsRelevanceFrom:0,cutSeen270:[],campus:true,theory35:true});
  ux={guide:true,found:[],games:{},at:5,stage:"map",lamp:{body:0,scale:1,tail:0,motif:0,name:""},notes:{},recap:{},wall:false};turns=[];save();render()
 }
 function apply(turn){const e=Game.apply(s,turn);if(!e)throw Error("Turn "+turn[0]);turns.push(turn);return e}
@@ -236,7 +236,8 @@ function eventScene(){
 function refFor(sc){
  if(s.phase===3)return ["law","love","queer"].includes(sc.kind)?5:sc.kind==="move"?7:6;
  if(s.phase===5)return {wallpaper:10,daycare:11,jealousy:12}[sc.id]??8;
- if(s.phase===6)return 1;
+ if(s.phase===6)return 0;
+ if(s.cfg.theory35){if(sc.theoryDefense)return 1;if(s.day===7)return 2;if(s.day===18)return 3;if(s.day===20)return 0;if(s.day===13||s.day===26)return 8;}
  return [0,8,9,1,2,3,7,8,0,0,2,1,9,4,5][ix()]
 }
 function sceneBox(content,mood,only=false){
@@ -274,7 +275,7 @@ function answer(i){
  const prior=s.ledger[s.ledger.length-2];
  const net=p===6&&prior?.mode===4&&prior.day===d?Game.changes(prior.before,entry.after):delta;
  if(p===0||Game.sickDay(s))ux.recap[d]={title:sc.title,choice:choice[1],text:choice[2],ref,alone:!!(sc.absent||sc.missed||sc.remote),sick:Game.sickDay(s)};
- ux.result={title:sc.title,text:choice[2],delta:net,ref,solo:sc.absent||sc.missed||sc.remote||p===5||d===15};
+ ux.result={title:sc.title,text:choice[2],delta:net,ref,theory:{mode:p,day:d,key:choice[0],event:sc.id,defense:sc.theoryDefense,context:entry.context},solo:sc.absent||sc.missed||sc.remote||p===5||d===15};
  Music.play("choice");stage("result")
 }
 const unchanged=()=>t("恋人的状态没有变化","No change in your partner’s feelings","恋人の気持ちに変化なし");
@@ -282,10 +283,24 @@ function moodLine(delta){
  const parts=[...delta.partner,delta.satisfaction].map((v,i)=>v?`<span class="v${i}">${feelIcon(i)}${labels()[i]} <b class="count">${v>0?"+":"−"}${Math.abs(v)}</b></span>`:"").join("");
  return `<div class="moods" role="status">${parts||`<small>${unchanged()}</small>`}</div>`
 }
+function contextLabel(k){return ({stability:t("关系稳定感","Expected continuity","関係の安定感"),trust:t("伴侣信任","Trust in partner","恋人への信頼"),load:t("认知负荷","Mental load","認知負荷"),awareness:t("行为觉察","Acting with awareness","自覚的な行動"),clarity:t("自我概念清晰性","Self-concept clarity","自己概念の明確性")})[k]}
+function contextChanges(c){if(!c)return "";const k=["stability","trust","load"].filter(k=>c.before[k]!==c.after[k]);return k.length?`<div class="context-changes">${k.map(k=>{const d=c.after[k]-c.before[k];return `<span>${contextLabel(k)} <b>${d>0?"+":"−"}${Math.abs(d)}</b></span>`}).join("")}</div>`:""}
+function mechanism(r){if(!s.cfg.theory35||!r.theory)return "";const x=r.theory;let line;
+ if(x.mode===3)line=t("社会处境先改变压力或对未来的预期；一次新闻不会直接改变依恋特质。","Social circumstances alter burden or expectations first; one headline does not directly change attachment traits.","社会状況はまず負担や将来の見通しに影響し、一つのニュースだけで愛着特性は変わりません。");
+ else if(x.event==="daycare")line=t("日常关心是一种低威胁的关怀信号；信任较低的人可能尤其受益。","Everyday questions convey low-threat care, particularly for someone who trusts less.","日常の問いかけは負担の少ない気遣い。信頼が低い相手には特に意味を持ち得ます。");
+ else if(x.defense)line=t("回避不等于不在乎：先警觉，之后才尝试移开注意；认知负荷高时较难做到。","Avoidance is not indifference: vigilance can come first, followed by effortful disengagement that load can disrupt.","回避は無関心ではなく、まず警戒し、その後に注意をそらすことも。負荷が高いと難しくなります。");
+ else if(x.day===7&&x.mode===0&&["little","medium","full"].includes(x.key))line=t("具体帮助的作用不是线性的。对回避较高的人，中等帮助可能带来不适；充分且经同意的实际帮助反而可能缓解压力。","Practical support is not linear: moderate help can feel uncomfortable to a highly avoidant person, while substantial agreed help can relieve distress.","実際的な援助は直線的に効くわけではありません。回避が高い相手には中程度の援助が不快でも、合意のある十分な援助は負担を減らし得ます。");
+ else if(x.mode===0&&["growth","esteem"].includes(x.key))line=t("支持自己的目标和能力，有助于形成积极的自我模型；反复经验才可能改变长期焦虑。","Supporting goals and competence can strengthen the self-model; repeated experiences may shift longer-term anxiety.","目標や力を支えることは自己モデルを育て、経験の積み重ねが長期的な不安を変え得ます。");
+ else if(x.mode===0&&["depend","reliable","full","repair"].includes(x.key))line=t("可靠的帮助和兑现承诺，是更新他人模型的线索；反复获得这样的经验才可能降低长期回避。","Reliable help and follow-through provide evidence for a more positive other-model; repeated experiences may reduce avoidance.","信頼できる援助や約束を守ることは他者モデルの手がかり。経験が積み重なると回避が低下し得ます。");
+ else if(x.mode===0&&["pressure","withdraw"].includes(x.key))line=t("冲突可能扰动当下安全感；长期影响取决于后续体验、解释和修复。","Conflict can disrupt felt security; longer-term change depends on subsequent experiences, interpretations and repair.","葛藤は今の安心感を揺らします。長期的な変化はその後の経験や解釈、修復によります。");
+ else if(x.mode===0&&x.day===18)line=t("安心有助于留意自己的感受、行为和选择；清晰的自我认识不是依恋分数的简单同义词。","Felt security can support awareness of actions, feelings and choices; clarity of self is a distinct construct.","安心は自分の行動や気持ち、選択への気づきを支えます。自己概念の明確性は別の概念です。");
+ else line=t("一次互动主要改变当下感受。长期依恋倾向需要跨日经验累积，并非一次正确回答就能改变。","An interaction mainly affects the present. Longer-term attachment tendencies require experiences across days, not a single right answer.","一度のやりとりは主に今の気持ちに影響します。長期的な愛着傾向は日々の経験の積み重ねで変わり得ます。");
+ return `${contextChanges(x.context)}<details class="theory-note"><summary>${t("此刻的依恋心理学","Attachment in this moment","この場面の愛着心理学")}</summary><p>${line}</p></details>`;
+}
 function result(){
  const r=ux.result,more=s.phase===0,last=s.day===29&&!more;
  const action=more?t("去校园","To campus","大学へ"):last?t("翻到结局","See ending","結末へ"):t("往后翻","Next page","次のページへ");
- sceneBox(`<div class="outcome"><p>${T(r.text)}</p>${moodLine(r.delta)}</div>
+ sceneBox(`<div class="outcome"><p>${T(r.text)}</p>${moodLine(r.delta)}${mechanism(r)}</div>
  <div class="row">${btn("read-"+r.ref,I("book")+t("笔记","Notes","ノート"))}${!more&&!last?btn("night",I("moon")+shareLabel()):""}${btn(more?"map":"next",action+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,r.solo)
 }
 function responseResult(){
@@ -309,7 +324,7 @@ function night(){
  open(`<h2>${t("今晚怎么过？","Plans for tonight","今夜はどうする？")}</h2><div class="stack">
  ${s.phase===4?pick("askout","heart",t("约恋人出去","Invite your partner","デートに誘う")):""}
  ${pick("pillow","chat",t("睡前聊一会儿","Talk before bed","眠る前に話す"))}
- ${pick("diary","pen",t("写一句日记","Write a journal entry","日記を書く"))}
+ ${pick("diary","pen",t("正念时刻 · 写一句日记","Mindful moment · journal","気づきの時間・日記"))}
  ${pick("next","moon",t("早点休息","Get some rest","早めに休む"))}</div>`)
 }
 function askout(){
@@ -321,7 +336,7 @@ function pillow(){
 }
 function diary(){
  open(`${btn("night",I("back")+shareLabel())}<h2>${t("今天想记住什么？","One thing to remember","覚えておきたいこと")}</h2>
- <textarea id="diary" rows="4" maxlength="180" placeholder="${t("日记只存在这台设备上","Private journal on this device","この端末だけの日記")}"></textarea>
+ <p>${t("慢下来，留意此刻的感受、需要和刚才的行动，不急着评价自己。这个练习属于你自己，不会直接给恋人的依恋加分。","Pause and notice your feelings, needs and recent actions without judging yourself. This reflection is yours; it does not directly change your partner’s attachment scores.","立ち止まり、自分の気持ちや望み、行動に気づいてみましょう。自己評価を急がずに。この練習はあなた自身のもので、恋人の愛着得点を直接変えません。")}</p><textarea id="diary" rows="4" maxlength="180" placeholder="${t("日记只存在这台设备上","Private journal on this device","この端末だけの日記")}"></textarea>
  <div class="row">${btn("sleep-journal",t("收好日记，晚安","Save & sleep","記録して寝る"),"go")}</div>`)
 }
 
@@ -340,8 +355,8 @@ function nextDay(a="sleep"){
  open(`<h2>${t("昨晚的变化","Last night","昨夜の変化")}</h2>${moodLine(e.delta)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
  }
  if(s.phase!==2&&a.endsWith("Share")){
- const accepted=s.history[d].reflection?.accepted;
- open(`<h2>${t("昨晚的消息","Last night","昨夜のこと")}</h2><p>${accepted?t("你说完以后，恋人也想起了一件小事。你们聊到手机屏幕慢慢暗下来。","Your story brings back a memory for your partner too. You talk until the screen goes dark.","話しているうちに恋人も小さな出来事を思い出した。画面が暗くなるまで語り合った。"):t("恋人昨晚没力气多聊。你们互道了晚安。","Your partner had little energy left. You wished each other good night.","恋人は疲れていた。おやすみを言って電話を切った。")}</p>${moodLine(e.delta)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
+ const accepted=s.history[d].reflection?.accepted;const future=a==="imagineShare";
+ open(`<h2>${t("昨晚的消息","Last night","昨夜のこと")}</h2><p>${accepted?(future?t("你们一起想象了未来互相照顾的一个具体时刻。恋人笑着说，想把那个画面记住。","You imagine a concrete future moment of caring for each other. Your partner smiles, wanting to remember that scene.","未来に支え合う具体的な場面を一緒に想像した。恋人は笑って、その場面を覚えておきたいと言う。"):t("你说完以后，恋人也想起了一件小事。你们聊到手机屏幕慢慢暗下来。","Your story brings back a memory for your partner too. You talk until the screen goes dark.","話しているうちに恋人も小さな出来事を思い出した。画面が暗くなるまで語り合った。")):t("恋人昨晚没力气多聊。你们互道了晚安。","Your partner had little energy left. You wished each other good night.","恋人は疲れていた。おやすみを言って電話を切った。")}</p>${moodLine(e.delta)}${s.cfg.theory35&&accepted?`<p class="fine">${t("亲自回忆或想象可能短暂提高状态安全感；这不是直接改变长期焦虑或回避的训练。","Personally recalling or imagining a secure experience may briefly enhance felt security; it is not a direct intervention on enduring anxiety or avoidance.","安心できる経験を自ら想起・想像することで状態の安心感が一時的に高まり得ます。長期的な不安・回避を直接変える訓練ではありません。")}</p>${btn("read-4",I("book")+shelf())}`:""}${btn("close",t("起床","Wake up","起きる"),"go")}`)
  }
 }
 function ending(){
@@ -386,7 +401,7 @@ function method(){
  open(`<h2>${t("从研究到游戏","From research to play","研究からゲームへ")}</h2>
  <p>${t("数字描写游戏里的恋人。四项指标、时间限制、分支门槛和结局是编剧情的工具，不能用来测评你或现实中的恋人。","The scores describe a fictional partner. Values, timers, branches and endings are storytelling choices. They cannot assess you or a real partner.","数値は物語の恋人を描くためのもの。制限時間や分岐、結末も演出で、現実の二人を測定することはできません。")}</p>
  ${[
- [0,t("回应有标准速度吗？","Is there a right speed?","応答の速さに正解はある？"),t("研究关注人能否感到自己被理解和支持。计时是为了让游戏有节奏。现实中，读懂对方的需要往往得花些时间。","Research asks whether people feel understood and supported. The clock sets the pace of play. Understanding someone’s needs can take time.","研究の焦点は理解や支えを感じられるか。制限時間は演出です。相手を理解するには時間がかかることもあります。")],
+ [0,t("回应有标准速度吗？","Is there a right speed?","応答の速さに正解はある？"),t("研究关注人能否感到自己被理解和支持。新版中限时和不限时答对的安全感加分相同。计时只是游戏节奏，不是依恋指标。","Research asks whether people feel understood and supported. In the new edition, correct timed and untimed answers earn the same security gain. The timer is not an attachment indicator.","研究の焦点は理解や支えを感じられるか。新版では時間内でも時間制限なしでも正答の安心感加点は同じです。時間は愛着の指標ではありません。")],
  [9,t("为什么每天都会变？","Why do mornings vary?","日ごとに揺れるのは？"),t("周记论文追踪的是正念。用特质、压力和随机起伏模拟恋人的安全感是创作推演。","The diary study tracked mindfulness. Using traits, stress and chance to vary security is an extrapolation.","週次研究の対象はマインドフルネス。特性、負担、偶然で安心感が揺れる仕組みは創作。")],
  [5,t("一条新闻会改变依恋吗？","Can news change attachment?","ニュースで愛着が変わる？"),t("研究没有检验一则新闻的直接效果。新游戏根据情境模拟压力与未来预期，不用性别判断性取向或关心程度。","No direct effect of a headline was tested. New games model pressure and expectations without inferring orientation or concern from gender.","記事一つの直接効果は検証されていない。新しいゲームでは、性別から性的指向や関心を決めず、状況による負担や将来の見通しを描く。")],
  [8,t("一次争吵会改变一生吗？","Will a fight change everything?","一度のけんかで決まる？"),t("长期变化有个体差异。游戏把相处浓缩在一个月里，安全感的回落速度和哪些日子发生转折都由设计决定。","Longer changes vary between people. The story spans a month. The recovery rate and pivotal dates are invented.","長期的な変化には個人差がある。物語は一か月に凝縮され、変化が薄れる速さや転機の日付は演出。")]
@@ -425,11 +440,14 @@ function readNote(i,tab=0){
 }
 const feelIcon=i=>I(["heart","chat","moon","flower"][i]);
 const statsTitle=()=>t("恋人的状态","Partner’s feelings","恋人の状態");
+function theoryStats(){if(!s.cfg.theory35)return "";const c=Psychology26.context(s);const desc={stability:t("相信关系能持续、共同未来可预期。","Confidence that the relationship can continue.","関係が続くという将来の見通し。"),trust:t("相信恋人愿意理解并回应需要。","Confidence in the partner’s care and responsiveness.","相手の気遣いと応答への信頼。"),load:t("当下需要处理的任务和压力。","Current demands on mental resources.","現在の認知的な負担。"),awareness:t("留意自身行为与体验的程度。","Noticing one’s own actions and experiences.","自分の行動や経験への気づき。"),clarity:t("对自己是谁、想要什么的清晰认识。","Clarity about oneself and one’s needs.","自分自身や望みについての明確さ。")};
+const row=k=>`<div class="theory-metric"><div><strong>${contextLabel(k)}</strong><small>${desc[k]}</small></div><b>${c[k]}</b><div class="theory-meter"><i style="width:${c[k]}%"></i></div></div>`;
+return `<div class="theory-panel">${row("stability")}<details><summary>${t("更多心理机制","More psychology","さらに心理メカニズム")}</summary>${["trust","load","awareness","clarity"].map(row).join("")}<p>${t("跨日经验：支持自主成长","Days of self-growth support","自己成長を支えた日")}: ${c.growthDays} · ${t("可靠依靠经验","Reliable dependence","安心して頼れた日")}: ${c.dependDays}</p><p class="fine">${t("这些是虚构人物的叙事状态，不是量表得分。","These fictional narrative states are not scale scores.","架空人物の物語上の指標であり、心理尺度の得点ではありません。")}</p></details></div>`;}
 function stats(){
  open(`<h2>${statsTitle()}</h2>
  <div class="row namesLine"><b>${esc(s.cfg.name)}　♡　${esc(s.cfg.pname)}</b>${btn("rename",I("pen")+namePrompt())}</div>
  <div class="stack">${labels().map((v,i)=>btn("stat-"+i,`${feelIcon(i)}<span>${v}</span><span class="meter"><i style="width:${s.stats[i]}%"></i></span><b>${s.stats[i]}</b>${I("arrow")}`,"metric v"+i)).join("")}</div>
- <p class="fine">${t("点一项查看趋势。数值仅用于游戏。","Tap a score for its trend. All values are fictional.","項目をタップして推移を確認。数値はゲーム用です。")}</p>`)
+ ${theoryStats()}<p class="fine">${t("点一项查看趋势。数值仅用于游戏。","Tap a score for its trend. All values are fictional.","項目をタップして推移を確認。数値はゲーム用です。")}</p>`)
 }
 function trend(i){
  const points=[s.initial,...s.ledger.flatMap(e=>e.morning?[e.after,e.morning.after]:[e.after]),Game.snapshot(s)];
