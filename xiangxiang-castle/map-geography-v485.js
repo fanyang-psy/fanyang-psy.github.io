@@ -16,6 +16,9 @@ CAMPUSES.toyo.decor='<path d="M20 120H780V548H20Z" fill="#d7e7cf" opacity=".75"/
 relocate(CAMPUSES.nagoyaCampus.spots,{pond:[14,13],engineering:[34,14],science:[66,16],library:[22,48],gate:[53,79],hall:[81,48],class:[20,82],cafeteria:[38,78],greenbelt:[52,48]});
 CAMPUSES.nagoyaCampus.path='M425 0V600 M0 290H800 M176 290V492 M176 290L272 84 M425 290V96 M425 474H304 M648 290V100';
 CAMPUSES.nagoyaCampus.decor='<path d="M0 10Q100 0 206 29L205 176Q104 198 0 166Z" fill="#b5d09c"/><path d="M20 39Q85 19 149 52Q201 103 157 146Q73 172 19 117Z" fill="#abd9dc" stroke="#8fbfc2" stroke-width="2"/><path d="M230 230H744V350H230Z" fill="#b2d69c"/><path d="M425 0V600" fill="none" stroke="#acb6ad" stroke-width="32"/><path d="M425 0V600" fill="none" stroke="#f8f5e7" stroke-width="2" stroke-dasharray="17 10"/>';
+relocate(HOME_CITIES['上海'].spots,{home:[21,16],office:[82,45],park:[22,83],station:[54,49],cafe:[22,59],market:[22,33],north:[54,13],south:[54,84]});
+relocate(HOME_CITIES['东京'].spots,{home:[16,15],'salt-home':[48,17],'malai-home':[82,15],school:[81,48],'kayo-homes':[48,49],park:[15,49],station:[48,85],cafe:[16,84],market:[82,84]});
+relocate(HOME_CITIES['名古屋'].spots,{home:[20,49],school:[83,58],'kayo-homes':[50,14],park:[17,15],station:[49,49],cafe:[51,83],market:[17,83]});
 const travelCoords={
 '上海':[[48,22],[65,64],[84,32],[17,76],[38,51],[80,85]],
 '苏州':[[77,16],[77,60],[52,19],[15,15],[36,51],[49,84]],
@@ -24,7 +27,7 @@ const travelCoords={
 '丽江':[[62,78],[26,53],[51,38],[42,13],[85,76],[19,85]],
 '大理':[[27,71],[67,41],[32,21],[87,19],[12,45],[66,85]],
 '昆明':[[30,17],[34,60],[17,86],[62,28],[78,49],[69,84]],
-'维也纳':[[55,18],[78,22],[62,57],[15,78],[82,77],[37,53]]
+'维也纳':cityWorlds['维也纳'].coords
 };
 for(const [city,points] of Object.entries(travelCoords)){cityWorlds[city].coords=points}
 // Distances are compressed to fit the screen; fictional inns and shops stay
@@ -46,9 +49,14 @@ function unify(svg){return svg.replace(/#[a-f0-9]{6}/gi,c=>shades[c.toLowerCase(
 const oldGround=groundWash;groundWash=function(base,seed,urban){return unify(oldGround(shades[base]||base,seed,urban))};
 const oldRoad=storyRoad;storyRoad=function(raw,width){return unify(oldRoad(raw,width))};
 const oldCommunity=communityLandscape;communityLandscape=function(){return unify(oldCommunity())};
+const originalPengpu=pengpuBackdrop;
+pengpuBackdrop=function(){return '<svg class="city-backdrop" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">'+groundWash('#e1e2cf',37,true)+'<path d="M26 48Q205 8 346 54V540Q210 570 26 542Z" fill="#c3d9af"/><path d="M510 50Q650 14 780 50V552Q630 570 510 552Z" fill="#c5d7b2"/>'+groundPencil(37,100,true)+storyRoad('M432 0V600 M0 198H800 M0 354H800 M0 498H800 M175 0V600 M656 0V600',25)+'<path d="M432 0V600" stroke="#adbbb1" stroke-width="7" fill="none"/><path d="M432 0V600" stroke="#fbf7e9" stroke-width="2" stroke-dasharray="12 10" fill="none"/>'+[[80,90],[290,112],[110,285],[320,459],[650,90],[741,470]].map(([x,y],i)=>scenicTree(x,y,.48+i%2*.08)).join('')+'</svg>'};
 const oldMap=mapBackdrop;mapBackdrop=function(city,travel,residential){return unify(oldMap(city,travel,residential))};
 const oldCampus=campusBackdrop;campusBackdrop=function(key){return unify(oldCampus(key))};
 const oldKayo=kayoBackdrop;kayoBackdrop=function(){return unify(oldKayo())};
+// The Shanghai residential station line is north–south. Hotel and food
+// landmarks are generic game buildings, not a disguised Oriental Pearl Tower.
+cityWorlds['上海'].icons=['arcade','garden','bund','eurohouse','arcade','eurohouse'];
 const oldIcon=storybookIcon;storybookIcon=function(svg){return unify(oldIcon(svg)).replace(/stroke="#(?:98775e|897662|8d705a|8c705b|80664e)"/g,'stroke="#8e7966"')};
 // A short note in the location directory distinguishes the game map from a
 // real navigation map, including fictional rooms, houses and meeting sites.
