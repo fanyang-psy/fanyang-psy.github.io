@@ -2,8 +2,8 @@
 'use strict';
 // Keep gift distribution, decoration expiration, portraits and simulation intact.
 // The Life panel has one citywide gift list, not a second copy for the selected resident.
-const originalGiftCard=santaGiftCard;
-santaGiftCard=function(c){return tab==='life'?'':originalGiftCard(c)};
+// One entry only: no duplicate per-resident cards in any panel.
+santaGiftCard=function(){return ''};
 const originalAllGifts=santaAllGifts;
 santaAllGifts=function(){
  const active=santaDecorList().some(d=>d.expires>S.minute&&SANTA_DECOR[d.type]);
