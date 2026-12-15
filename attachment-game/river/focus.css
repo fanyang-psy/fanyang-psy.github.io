@@ -274,3 +274,28 @@ dialog>.plain:first-of-type,dialog .plain{min-height:36px}
 .bubble{min-height:48px}
 .cover .frontLinks .notecard{min-height:56px}
 }
+
+/* v34.2 — portrait composition: clean ink edge, visible faces, no bulky sticker effect. */
+.coverStar:has(.campus-romance){filter:drop-shadow(1px 0 #fff9ed) drop-shadow(-1px 0 #fff9ed) drop-shadow(0 -1px #fff9ed)}
+.pair .campus-romance,.actors .campus-romance{filter:drop-shadow(1px 0 #fff9ed) drop-shadow(-1px 0 #fff9ed) drop-shadow(0 -1px #fff9ed)}
+.scene .actors .campus-romance{border-bottom:0;transform:none}
+.pair>div:has(.campus-romance){transform:none}
+.pair>div:has(.campus-romance) b{border:1.5px solid #294d65;background:#fffdf4;box-shadow:1px 2px #297e9b;rotate:0deg}
+.avatar .campus-romance{width:132%;margin-left:-16%;height:auto}
+@media(min-width:851px){
+ .scene .actors .campus-romance{width:57%;height:auto;margin-inline:-4%}
+ .scene .actors.single .campus-romance{width:86%}
+ .pair>div:has(.campus-romance){width:52%;margin-inline:-1%}
+ .pair>div:has(.campus-romance) b{bottom:5%}
+}
+@media(max-width:850px){
+ .pair>div:has(.campus-romance){width:49%;height:122%;margin:0;align-self:flex-start}
+ .intro .pair .campus-romance{width:100%;height:auto;max-width:none;max-height:none}
+ .pair>div:has(.campus-romance) b{bottom:22%;font-size:15px}
+ .scene .actors .campus-romance{height:128%;width:auto;max-width:54%;max-height:none;margin-inline:-1%}
+ .scene .actors.single .campus-romance{max-width:86%;height:135%}
+}
+@media(max-width:600px){
+ .scene:not(.response) .actors .campus-romance{height:135%;max-height:none}
+ .pair>div:has(.campus-romance) b{bottom:22%}
+}
