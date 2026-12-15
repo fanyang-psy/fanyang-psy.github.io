@@ -380,3 +380,29 @@ dialog .ref a,.detail a{overflow-wrap:anywhere;white-space:normal}
 .activity.receipt .keepsake p,.activity.receipt .theory-note{white-space:normal;overflow-wrap:anywhere;text-align:left}
 .activity.receipt .keepsake .moods{justify-content:center;flex-wrap:wrap;gap:8px}
 .activity.receipt .frame{min-height:100%;height:auto;align-items:safe center}
+
+/* v35.6 — end-of-day page, followed by a short dawn transition. */
+#app.nightfall,#app.daybreak{display:grid;place-items:center;min-height:100%;padding: max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));overflow:auto;isolation:isolate;position:relative}
+#app.nightfall{background:linear-gradient(180deg,#18354ee8 0%,#314e68cc 55%,#6e638b66 100%),url(sunset.webp) center/cover no-repeat}
+.night-sky,.dawn-wash{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.night-moon{position:absolute;right:12%;top:9%;width:clamp(46px,8vw,84px);aspect-ratio:1;border-radius:50%;background:#fff3c3;box-shadow:0 0 36px #fff3c37a}
+.night-star{position:absolute;width:3px;height:3px;background:#fff7d8;border-radius:50%;box-shadow:0 0 5px #fff7d8;animation:nightGlow 3s ease-in-out infinite alternate}
+@keyframes nightGlow{from{opacity:.35}to{opacity:1}}
+.night-card,.dawn-card{position:relative;width:min(100%,440px);text-align:center;min-width:0;border:2px solid #29485e;border-radius:22px;background:#fffaf0;box-shadow:4px 6px 0 #29485e66;padding:clamp(16px,4vw,28px);margin:auto;animation:quietIn .48s ease-out both}
+.night-date{font-size:.84rem;font-weight:700;color:#688599;letter-spacing:.06em}
+.night-portrait{height:clamp(86px,19vh,142px);display:flex;align-items:flex-start;justify-content:center;overflow:hidden;margin:.3rem auto .7rem}
+.night-portrait svg{height:145%;width:auto;max-width:95%;filter:drop-shadow(0 2px #b9c4c733)}
+.night-card h2,.dawn-card h2{color:#294b60;font-style:normal;transform:none;rotate:none}
+.night-card p{line-height:1.7;overflow-wrap:anywhere;white-space:normal}
+.night-card .moods{justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.night-card .theory-note{text-align:left}
+.night-card .go,.dawn-card .go{margin:1rem auto 0;min-height:44px;max-width:100%;white-space:normal;line-height:1.45;background:#367c87;box-shadow:0 3px #245563}
+#app.daybreak{background:#d4eee6 url(campus.webp) center/cover no-repeat}
+.dawn-wash{background:linear-gradient(180deg,#ffeac6bd,#b2e4e9b0);animation:sunriseWash 1.65s ease-out both}
+.dawn-card{background:#fffaf2ed;width:min(90%,340px)}
+.dawn-sun{width:56px;height:56px;margin:0 auto 14px;background:#ffcf77;border:2px solid #d59554;border-radius:50%;box-shadow:0 0 0 9px #ffdc9440,0 0 32px #fff1b3;animation:sunriseOrb 1s ease-out both}
+@keyframes sunriseWash{from{opacity:.98}to{opacity:.25}}
+@keyframes sunriseOrb{from{transform:translateY(14px);opacity:.35}to{transform:translateY(0);opacity:1}}
+@keyframes quietIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.night-star,.night-card,.dawn-card,.dawn-wash,.dawn-sun{animation:none}}
+@media(max-height:540px){.night-portrait{height:76px}.night-card{padding:14px}.night-card p{margin:.4rem 0}}
