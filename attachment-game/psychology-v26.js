@@ -17,7 +17,7 @@ const Psychology26=(()=>{
     if(!v)return;
     const weight=s.cfg.traits269||dynamicTraits(s,d)?Math.min(2,Math.abs(v)):1,side=v>0?0:1;
     day[j][side]=Math.max(day[j][side],weight);
-    if(dynamicTraits(s,d)&&immediate){
+    if(dynamicTraits(s,d)&&immediate&&!s.cfg.sketch32){
       const shifts=p.immediate||(p.immediate={}),today=shifts[d]||(shifts[d]=[[0,0],[0,0]]);
       const increase=Math.max(0,weight-today[j][side]);today[j][side]=Math.max(today[j][side],weight);
       if(increase)s.stats[j+1]=clamp(s.stats[j+1]-Math.sign(v)*increase,Math.max(0,p.initial[j]-24),Math.min(100,p.initial[j]+24));
@@ -159,6 +159,13 @@ const Psychology26=(()=>{
         if(s.moments[d]&&["repair","depend","clear"].includes(key))trust=Math.max(trust,1);
       }
     }
+    // In the print edition, reassurance alone can soothe right now.
+    // It does not by itself supply evidence for a new model of self or others.
+    if(s.cfg.sketch32){
+      if(["safe","clear","soft"].includes(key)){self=0;trust=0}
+      if(key==="repair")self=0;
+      if(d===7&&key==="medium")trust=0;
+    }
     evidence(s,self,trust,d);
   }
   s.history[d]={i,extra:"",prev,load:stress,delta:s.stats.map((n,j)=>n-prev[j]),after:s.stats.slice(),pair:[s.stats[1],s.stats[2],...s.partner,s.stats[3]]};
@@ -190,7 +197,7 @@ const Psychology26=(()=>{
   const g=Number(s.cfg.g??s.cfg.gender),pg=Number(s.cfg.pg??s.cfg.partnerGender);
   const differentGender=[0,1].includes(g)&&[0,1].includes(pg)&&g!==pg;
   const topicSpecific=[6,7,10,11].includes(id);
-  const indirect=Number.isInteger(s.cfg.newsRelevanceFrom)&&s.day>=s.cfg.newsRelevanceFrom&&differentGender&&topicSpecific;
+  const indirect=!s.cfg.sketch32&&Number.isInteger(s.cfg.newsRelevanceFrom)&&s.day>=s.cfg.newsRelevanceFrom&&differentGender&&topicSpecific;
   const relevance=baseRelevance*(indirect?.15:1);
   const threatSensitivity=security<0?1+prev[1]/200:1;
   const contextual=security*relevance*threatSensitivity;

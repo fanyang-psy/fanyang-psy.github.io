@@ -511,6 +511,14 @@ const scene=(s,d=s.day)=>{
   function apply(s,turn){
     const [k,i,m,balanceVersion]=turn,phase=s.phase,day=s.day,before=snapshot(s);
     s.nightSnapshot=null;
+    // An optional, once-per-visit response task. A replayable state-only
+    // increment. The time window is fictional and never defines attachment.
+    if(k===7){
+      if(!s.cfg.sketch32||phase!==0||day!==m||![0,2,7,11,18,25,28].includes(day)||![0,1,2].includes(i)||s.ledger.some(x=>x.mode===7&&x.day===day))return null;
+      s.stats[0]=clamp(s.stats[0]+i);
+      const after=snapshot(s),entry={day,mode:k,i,before,after,delta:changes(before,after),morning:null};
+      s.ledger.push(entry);return entry;
+    }
     const ctx=s.cfg.rules>=10?Narrative25.before(s,turn,k===0?scene(s):null):null;
     if(s.cfg.rules>=10&&k===4&&typeof m==="string"){
       if(i!==-1||!(m.startsWith("town:")&&Narrative25.validVisit(s,m.slice(5))||m.startsWith("initiative:")&&Narrative25.initiativeDay(s.day)&&/^[0-3]$/.test(m.slice(11))))return null;

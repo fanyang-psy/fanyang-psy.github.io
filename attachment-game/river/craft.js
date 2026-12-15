@@ -35,12 +35,10 @@ window.RiverCraft = function (root,{day,l=0,g=1,pg=1,look=1,done,lamp,play=()=>{
   return rect(0,0,500,300,1,ref('paper'))+rect(0,0,500,300,0,ref('grid'))+pencil+leaves+
   '<g transform="rotate(-14 40 0)">'+rect(-20,-10,127,24,1,'#de8e72aa')+path('M0 3H104','#ffe8baae',3,'none','stroke-dasharray="4 6"')+'</g>';
  }
- const image=(file,x,y,w,h,fit='xMidYMid slice')=>'<image '+(file==='sunset.webp'?`onerror="this.onerror=null;this.setAttribute('href','assets/cover-scene.svg')" `:'')+'href="'+(file==='map.webp'||file==='sunset.webp'?'river/':'assets/')+file+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="'+fit+'"/>';
+ const image=(file,x,y,w,h,fit='xMidYMid slice')=>'<image href="river/'+(file==='sunset.webp'?'poster':file==='lecture'?'lecture':'campus')+'.webp" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="'+fit+'"/>';
  const crop=(x,y,w,h,inside,view='0 0 '+w+' '+h)=>'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="'+view+'" overflow="hidden" preserveAspectRatio="xMidYMid slice">'+inside+'</svg>';
- const figure=(gender,role,x,y,w,h)=>look!==1?crop(x+15,y+52,w-30,w-30,image('look'+look+'.webp',0,0,300,200),[gender*100,role*100,100,100].join(' ')):image('modern-'+gender+'-'+(gender===1?1-role:role)+'.webp',x,y,w,h,'xMidYMax meet');
- function daylight(tile){
-  return crop(0,0,500,296,image('day.webp',-(tile%2)*500,-Math.floor(tile/2)*333,1000,666,'none'));
- }
+ const figure=(gender,role,x,y,w,h)=>'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 320 410">'+CampusInk.character(gender,role,look,'high')+'</svg>';
+ function daylight(){return image('lecture',0,0,500,296)}
  function selfie(){
   return daylight(0)+figure(g,0,42,22,226,274)+figure(pg,1,242,22,226,274);
  }

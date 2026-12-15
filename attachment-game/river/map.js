@@ -1,14 +1,14 @@
 // A routable footpath graph over the painted campus. All coordinates in art pixels.
 window.RiverMap=(host,opts)=>{
 const {g,pg,goal,start,visit,found,icons,label,you,who}=opts;
-const P=[[813,305],[296,561],[1210,293],[1230,500],[1000,810],[621,636],[981,680],[274,312],[812,490],[918,420],[707,422],[476,400],[355,337],[334,514],[455,641],[860,593],[805,349],[720,364],[908,370],[1006,411],[1134,310],[1070,460],[1370,492],[1439,562],[1537,638],[1561,696],[1392,784],[1104,798],[677,895],[927,606],[666,504],[299,600],[364,884],[39,494],[95,405],[196,350],[121,541],[102,340],[522,240],[629,279],[705,316],[810,249],[1193,214],[1460,288],[539,470],[979,461],[844,815]];
+const P=[[813,305],[296,561],[1210,293],[1230,500],[1000,810],[621,636],[981,680],[274,312],[802,515],[918,420],[693,437],[476,400],[355,337],[334,514],[455,641],[871,573],[805,349],[720,364],[908,370],[1006,411],[1134,310],[1070,460],[1370,492],[1439,562],[1537,638],[1561,696],[1392,784],[1104,798],[677,895],[927,606],[693,513],[299,600],[364,884],[39,494],[95,405],[196,350],[121,541],[102,340],[522,240],[629,279],[705,316],[810,249],[1193,214],[1460,288],[539,470],[979,461],[844,815]];
 const E=[[0,16,17,10,30,8,9,18,16],[7,12,11,10],[1,13,11],[7,35,34,33,36,1,31,14,5,15,8],[15,29,6,4,27,26,25,24,23,22,3,21,19,9],[19,20,2],[35,37],[10,44,13],[0,41],[2,42],[11,38,39,40,17],[4,46,28,32],[9,45,21],[22,23],[2,43]];
 const graph=P.map(()=>[]),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 E.forEach(q=>q.slice(1).forEach((n,i)=>{graph[n].push(q[i]);graph[q[i]].push(n)}));
 const route=(a,b)=>{let costs=P.map(()=>1e9),back=[],seen=new Set();costs[a]=0;
  while(seen.size<P.length){let n=costs.reduce((best,c,k)=>seen.has(k)||best!==-1&&costs[best]<=c?best:k,-1);if(n===b)break;seen.add(n);for(let j of graph[n]){let v=costs[n]+dist(P[n],P[j]);if(v<costs[j]){costs[j]=v;back[j]=n}}}
  let path=[];for(let i=b;i!==a&&i!==undefined;i=back[i])path.unshift(i);return path};
-const canvas=host.querySelector("canvas"),ctx=canvas.getContext("2d"),art=new Image();art.src="river/map.webp";
+const canvas=host.querySelector("canvas"),ctx=canvas.getContext("2d"),art=new Image();art.src="river/campus.webp";
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let node=start,at=[...P[node]],way=[],target=null,frame,dead=false,zoom=1,cam=[...at],pan=[0,0],last=performance.now(),x0=0,y0=0,k=1,W=0,H=0,dpr=1,face=1,walk=0,down=null,finish=0;
 const layer=host.querySelector(".pins");
@@ -54,7 +54,7 @@ function draw(t){
  const scale=clamp(.95/k,1,1.6);
  if(!opts.alone)person(P[goal][0]+35*scale,P[goal][1],pg,1,-1,0,t,scale);
  person(...at,g,0,face,way.length?walk:0,t,scale);
- if(!reduced)for(let i=0;i<23;i++){let x=(34+i*71+t*.012)%1586,y=(i*227+t*(.021+i*.0002))%992;ctx.save();ctx.translate(x+18*Math.sin(i+t*.001),y);ctx.rotate(i+t*.003);ctx.fillStyle=i%2?"#ffe3e4cf":"#fff9cdc0";ctx.beginPath();ctx.ellipse(0,0,5,2,0,0,7);ctx.fill();ctx.restore()}
+ if(!reduced)for(let i=0;i<23;i++){let x=(34+i*71+t*.012)%1586,y=(i*227+t*(.021+i*.0002))%992;ctx.save();ctx.translate(x+18*Math.sin(i+t*.001),y);ctx.rotate(i+t*.003);ctx.fillStyle=i%2?"#ffbbdbee":"#fff9cdc0";ctx.beginPath();ctx.ellipse(0,0,5,2,0,0,7);ctx.fill();ctx.restore()}
 }
 function star(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,q=j%2?r*.26:r;ctx.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}ctx.closePath();ctx.fill()}
 function person(x,y,gender,r,dir,path,t,S){
