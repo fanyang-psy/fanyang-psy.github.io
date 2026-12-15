@@ -3,8 +3,8 @@
 // New costume illustration atlas. Original portraits, expressions and the daily
 // transition probabilities are deliberately left untouched.
 const atlas={
-pig1:[['月海观星者','#354e79','moon'],['蘑菇图书馆馆长','#a84e48','mushroom'],['灵感蒸汽列车长','#2c8584','train']],
-pig2:[['奶油面包骑士','#cf8d43','toast'],['青柠潜水员','#438c79','diver'],['邮差小飞侠','#b66b4e','post']],
+pig1:[['松月琴仙','#648476','qin'],['心理学科研大师','#51788d','science'],['香香博士','#773e52','doctor']],
+pig2:[['元气学生口水猪','#537e9b','student'],['口水猪第一勇士','#b8793e','champion'],['酣睡流口水','#a89aca','drool']],
 cat:[['月光黑猫魔法师','#45476b','witch'],['锦鲤大盗','#d96750','fish'],['星际纸箱舰长','#5386a6','rocket']],
 hamster:[['宇宙橡果驾驶员','#b7844e','acorn'],['草莓大福团','#d66b87','berry'],['金轮小太阳','#d7a13f','wheel']],
 whitepig:[['云端旅行摄影师','#538fa8','balloon'],['白桃甜品公主','#d68b9e','parfait'],['花海列车乘客','#749966','garden']],
@@ -52,7 +52,49 @@ function design(motif,c,kind){
  let back='',front='',head='',fx='',body='';
  // Each motif has a different silhouette and prop silhouette, not only a recolor.
  switch(motif){
- case 'moon':back=G(80,65,1.2,P('M-44-32Q-20-66 24-48Q62-32 60 18Q43 57-10 60Q-48 50-57 19Q-19 45 4 18Q22-9-8-31Z',dark)+P('M-49 5Q8-69 57-27M-52 27Q6-42 57-5','none',1.5))+star(25,38,.8)+star(136,62,.7)+star(117,12,.65);head=moon(122,23,.65);body=P('M44 111Q80 129 116 111L133 145Q80 158 27 145Z',c)+P('M47 135Q80 146 113 135','none',1.5)+star(80,132,.8);front=G(129,123,.8,P('M-17-12 9-29 16-19-11-1Z',gold)+P('M-8-4 3 18M-8-4-19 19M-8-4 11 19','none',2.6));fx=star(18,86,.55)+star(145,96,.45);break;
+ case 'qin':{
+ back=P('M19 117Q-1 88 19 48Q38 12 78 13Q118 14 143 45Q162 85 140 120L128 144H32Z',pale)+P('M12 101Q30 36 59 16M143 111Q127 53 101 19','none',2)+moon(130,26,.65)+leaf(19,74,.75,c)+leaf(145,66,.75,c);
+ head=P('M40 31Q80 18 120 31','none',5)+G(116,29,.8,flower(0,0,1,cream)+P('M5 7 15 30 7 39','none',2));
+ body=P('M38 109Q80 123 122 109L142 145Q80 159 18 145Z',c)+P('M45 114 92 143M114 114 68 143','none',3)+P('M24 143Q80 154 136 143','none',1.4);
+ front=G(80,132,1,P('M-62-9Q-54-18-43-11Q-33-4-22-8L46-10Q63-13 63 0L59 12H-60Z','#765044',2.5)+P('M-53-7Q-40-5-26-7L54-7M-54-4H56M-54-1H56M-54 2H56M-54 5H56M-54 8H56M-54 10H56','none',.7)+P('M-47-9v21M45-9v21','none',2)+[-34,-26,-18,-10,-2,6,14,22,30,38,46,54,58].map(x=>E(x,-8,.8,.8,gold,.6)).join('')+P('M-60-1h120','none',.5));
+ fx=G(17,45,.7,P('M0 8V-15L13-19V3Q9-4 4 2Q-4 10 0 8Z',gold,1.3))+G(143,87,.7,P('M0 8V-15L13-19V3Q9-4 4 2Q-4 10 0 8Z',gold,1.3));break;
+ }
+ case 'science':{
+ back=P('M12 116Q4 45 34 28L80 8 126 28Q156 45 148 116Z',pale)+P('M17 70 43 40 78 50 115 29 143 58M17 70 36 94 78 50 124 92 143 58','none',1.5)+[[17,70],[43,40],[78,50],[115,29],[143,58],[36,94],[124,92]].map(([x,y])=>E(x,y,4,4,gold,1.5)).join('');
+ head=G(80,25,.8,R(-42,-10,84,20,5,c)+P('M-31 0h12l7-8 10 16 10-8h23','none',2));
+ body=P('M37 111Q80 122 123 111L132 145H28Z',cream)+P('M48 112 65 131 80 122 96 131 112 112M80 123V146','none',2)+R(95,132,18,9,2,pale);
+ front=G(124,125,.88,R(-27,-23,54,44,4,'#fbf3e1')+P('M-19 10V-15M-19 10H20M-16 6-5-5 4 0 18-15','none',1.6)+[[-16,6],[-5,-5],[4,0],[18,-15]].map(([x,y])=>E(x,y,2.5,2.5,c,1)).join(''))+G(31,127,.7,R(-18,-20,36,42,3,dark)+R(-13,-13,26,26,2,cream)+P('M-8-6H8M-8 0H4M-8 6H8','none',1.4));
+ fx=G(16,46,.75,P('M-8 6 0-9 8 6ZM-10 10H10','none',1.8));break;
+ }
+ case 'doctor':{
+ back=P('M42 88Q4 101 6 150Q80 160 154 150Q156 101 118 88Z',dark)+P('M13 143 40 104 80 145 120 104 147 143','none',3)+P('M21 143Q80 157 139 143','none',1.3);
+ head=P('M13 30 80 4 147 30 80 56Z',dark,2.8)+P('M43 34V49Q80 62 117 49V34L80 46Z',c)+P('M80 29 132 32 132 61','none',2)+P('M128 61H136L138 76H126Z',gold)+E(80,30,4,3,gold,1);
+ body=P('M36 109 59 101 80 125 101 101 124 109 134 147H26Z',dark)+P('M55 107 80 130 105 107 111 119 80 143 49 119Z',c)+P('M56 113 80 136 104 113','none',3)+P('M80 143V151','none',1.5);
+ front=G(122,133,.86,P('M-22-10Q-29-10-29-4Q-29 2-22 3L16 16Q25 15 25 9L24-3-22-17Z',cream)+P('M-5-9-9 6M2-7-2 8','none',4)+bow(-2,0,.4,c))+G(36,134,.65,P('M0-16 4-5 15-4 7 5 10 16 0 10-10 16-7 5-15-4-4-5Z',gold));
+ fx=star(16,65,.6)+star(145,86,.6);break;
+ }
+ case 'student':{
+ back=P('M18 66Q7 46 28 44L45 53 48 137H13Q5 105 18 66Z',c)+P('M142 66Q153 46 132 44L115 53 112 137H147Q155 105 142 66Z',c)+R(10,83,21,27,5,pale)+R(129,83,21,27,5,pale);
+ head=P('M35 31Q80 3 125 31L122 36Q80 28 38 36Z',c)+P('M33 36Q80 29 127 36L125 43Q80 49 35 43Z',dark);
+ body=P('M37 108Q80 120 123 108L128 145H32Z',cream)+P('M44 110 62 129 80 119 98 129 116 110','none',2)+P('M76 124H84L88 142 80 148 72 142Z',c)+P('M44 110 40 145M116 110 120 145','none',5);
+ front=G(123,130,.8,R(-21,-20,42,41,4,c)+R(-16,-16,32,29,2,cream)+P('M-9-8H9M-9-2H9M-9 4H3','none',1.5)+P('M-18-18V19','none',3))+G(31,126,.72,P('M-6 14 12-18 18-14 0 18Z',gold)+P('M-6 14-8 21 0 18Z',cream));
+ break;
+ }
+ case 'champion':{
+ back=P('M43 91Q7 96 6 146L49 140 80 151 111 140 154 146Q153 96 117 91Z','#ab4d40')+P('M13 139Q27 119 42 112M147 139Q133 119 118 112','none',2);
+ head=P('M30 34 25 14 53 26 80 4 107 26 135 14 130 34Z',gold,2.6)+P('M33 35Q80 45 127 35L125 44Q80 51 35 44Z',c)+E(80,27,8,8,'#fff4bc',2);
+ body=P('M40 109 56 102 80 114 104 102 120 109 130 145H30Z',c)+P('M40 119 80 135 120 119M80 115V146','none',2)+E(80,133,11,11,gold)+P('M80 126v14m-5 0h10','none',3);
+ front=G(30,126,.9,P('M-24-19Q0-27 24-19V2Q17 23 0 29Q-17 23-24 2Z',c,2.6)+P('M-17-13Q0-19 17-13V2Q12 16 0 21Q-12 16-17 2Z',gold)+P('M0-6V12M-5 12H5','none',3))+G(129,121,.8,P('M-13-22H13L10-2Q5 9 0 9Q-5 9-10-2Z',gold)+P('M-13-17H-22Q-22 0-10 0M13-17H22Q22 0 10 0M0 9V21M-12 21H12','none',3));
+ fx=star(15,65,.75)+star(145,77,.85);break;
+ }
+ case 'drool':{
+ back=P('M15 87Q2 74 13 59Q6 44 25 40Q29 15 51 25Q78 1 101 25Q127 14 137 40Q157 44 149 62Q163 78 145 94L145 130Q80 157 15 130Z',pale)+P('M20 119Q80 144 140 119','none',2);
+ head=P('M32 34Q51 4 87 10Q112 13 132 42L113 39Q80 24 32 34Z',c)+P('M34 35Q80 26 118 41','none',5)+E(131,41,9,9,cream)+star(66,18,.65);
+ body=P('M25 119Q80 137 135 119L145 145Q80 161 15 145Z',c)+P('M29 131Q80 147 131 131','none',2)+[38,62,91,117].map((x,i)=>star(x,142-i%2*3,.5,cream)).join('');
+ front=P('M94 82Q104 87 101 100Q111 117 99 121Q85 118 95 102Q98 91 94 82Z','#99d9e9',1.9)+P('M99 109q-3 5 0 8','none',1)+G(130,117,.68,P('M-16 0Q0-16 16 0L14 19Q0 26-14 19Z',cream)+P('M-8 5Q0 11 8 5','none',1.5));
+ fx=G(142,64,.7,P('M-7-7H7L-7 7H7','none',2.2))+G(150,46,.5,P('M-7-7H7L-7 7H7','none',2.2));break;
+ }
+  case 'moon':back=G(80,65,1.2,P('M-44-32Q-20-66 24-48Q62-32 60 18Q43 57-10 60Q-48 50-57 19Q-19 45 4 18Q22-9-8-31Z',dark)+P('M-49 5Q8-69 57-27M-52 27Q6-42 57-5','none',1.5))+star(25,38,.8)+star(136,62,.7)+star(117,12,.65);head=moon(122,23,.65);body=P('M44 111Q80 129 116 111L133 145Q80 158 27 145Z',c)+P('M47 135Q80 146 113 135','none',1.5)+star(80,132,.8);front=G(129,123,.8,P('M-17-12 9-29 16-19-11-1Z',gold)+P('M-8-4 3 18M-8-4-19 19M-8-4 11 19','none',2.6));fx=star(18,86,.55)+star(145,96,.45);break;
  case 'mushroom':back=P('M12 50Q5 25 34 11Q64-4 99 6Q146 9 151 50Q138 63 80 58Q20 64 12 50Z',c)+E(45,23,10,7,cream,1.4)+E(83,14,9,6,cream,1.4)+E(122,30,12,8,cream,1.4)+P('M16 52Q80 71 144 52',pale);body=P('M45 111Q80 123 115 111L124 146Q80 153 36 146Z',mint)+P('M49 122 60 143M111 122 100 143','none',2);front=G(119,131,.8,P('M-24-14Q-11-18 0-10Q11-18 24-14V15Q11 11 0 19Q-12 11-24 15Z',cream)+P('M0-10V19M-17-5l11 3m13-3 11-3','none',1.5));fx=flower(19,125,.65)+leaf(144,139,.65,mint);break;
  case 'train':back=P('M12 91Q2 71 15 63L38 67V139H12Z',dark)+P('M122 65H140V134H122Z',c)+R(122,51,18,17,3,gold)+E(24,134,14,14,dark)+E(24,134,6,6,gold);head=P('M32 33 41 9H112L128 33Q83 44 32 33Z',c)+P('M31 34Q80 26 132 34L125 43Q80 49 35 43Z',dark)+R(70,15,22,9,3,gold);body=P('M42 112Q80 121 118 112L126 146H34Z',c)+P('M57 119 62 145M103 119 98 145','none',3)+R(69,129,22,15,3,pale);front=G(126,129,.75,R(-15,-16,29,32,4,gold)+E(0,-3,9,9,cream)+P('M0-3v-6m0 6 4 2','none',1.5));fx=E(143,42,8,6,pale,1.4)+E(151,31,6,4,pale,1.2);break;
  case 'toast':back=P('M17 64Q-3 37 16 14Q30-1 80 2Q130-1 144 14Q163 37 143 64V137Q80 151 17 137Z',c,3)+P('M25 63Q10 37 25 20Q47 4 80 12Q113 4 135 20Q150 37 135 63V132Q80 143 25 132Z','#ffe6aa');body=P('M39 117Q80 129 121 117L116 145H44Z',dark)+P('M59 120V144M101 120V144','none',2);front=G(120,129,.85,P('M0-20 13-7 10 14 0 21-10 14-13-7Z',gold)+P('M-5-6H5M0-11V8','none',1.8));head=G(29,31,.75,R(-9,-9,18,18,3,'#fff0a1'));break;
@@ -80,6 +122,12 @@ function design(motif,c,kind){
  return {back:wrap(back),front:wrap(body+head+front),fx:wrap(fx)};
 }
 function signatureMotif(m,x,y,scale,c){
+ if(m==='qin')return G(x,y,scale,P('M0 6V-9L9-12V0Q4-4 0 2Q-6 8 0 6Z','#e8ca86',1.5));
+ if(m==='science')return G(x,y,scale,E(-6,4,2.5,2.5,c,1)+E(0,-6,2.5,2.5,'#f3cf83',1)+E(6,4,2.5,2.5,c,1)+P('M-4 2-1-4M1-4 4 2M-3 4H3','none',1.2));
+ if(m==='doctor')return G(x,y,scale,P('M-10-3 0-7 10-3 0 2Z',c,1.4)+P('M-5 0V5Q0 8 5 5V0','none',1.3)+P('M8-2V7','none',1.2));
+ if(m==='student')return G(x,y,scale,R(-7,-9,14,18,2,'#fff4df')+P('M-3-4H4M-3 0H4M-3 4H2','none',1.2));
+ if(m==='champion')return star(x,y,scale,'#f5d67e');
+ if(m==='drool')return G(x,y,scale,P('M0-9Q-9 3-5 7Q0 13 5 7Q9 3 0-9Z','#a9dfeb',1.2));
  if(['diver','fish'].includes(m))return G(x,y,scale,E(0,0,6,6,'#cce8ec',1.4)+E(-2,-2,1.6,1.6,'#fffdf5',.6));
  if(['garden','lily','berry','parfait','teapot'].includes(m))return flower(x,y,scale*.68,lookMix(c,'#fff7e7',.6));
  if(['bamboo','mushroom','acorn'].includes(m))return leaf(x,y,scale*.6,c);
@@ -93,7 +141,7 @@ morphAsset=function(c,index=morphVisibleIndex(c),state=faceState(c)){
  let kind=lookKind(c);if(kind==='kayo-10'&&Math.floor(S.minute/60)%2===0)kind='kayo-10-glasses';
  let tint=c.appearance?.tint&&validLookColor(c.appearance?.bodyColor)?c.appearance.bodyColor:'',key=JSON.stringify(['490',kind,state,form[1],form[2],tint]);
  if(!morphAssets.has(key)){
-  let svg=faceSVG(kind,state);if(tint)svg=lookTint(svg,tint);let contents=svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  let svg=faceSVG(kind,spec.motif==='drool'&&['content','satisfied','tired'].includes(state)?'sleep':state);if(tint)svg=lookTint(svg,tint);let contents=svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   let d=design(spec.motif,form[1],kind);
   let floating=wrap(signatureMotif(spec.motif,12,84,.62,form[1])+signatureMotif(spec.motif,148,49,.68,form[1]));
   let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><style>.costume-fx{animation:costume-float 3.4s ease-in-out infinite}@keyframes costume-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.costume-fx{animation:none}}</style>'+d.back+'<g transform="translate(15 9) scale(.82)">'+contents+'</g>'+d.front+'<g class="costume-fx">'+d.fx+floating+'</g></svg>';
@@ -102,16 +150,16 @@ morphAsset=function(c,index=morphVisibleIndex(c),state=faceState(c)){
 };
 // Reset saved transformation costumes once per resident, leaving original form,
 // custom body tint, personality and all progression alone. New edits persist.
-function resetVariants(){for(const c of S.characters){if(c.morphArtVersion===490)continue;
+function resetVariants(){for(const c of S.characters){const target=['pig1','pig2'].includes(c.kind)?491:490;if(c.morphArtVersion===target)continue;
  if(c.appearance?.forms){const original=c.appearance.forms[0];c.appearance.forms=original?[original]:[]}
- c.morphArtVersion=490;
+ c.morphArtVersion=target;
 }}
 const oldRender=renderDynamic;renderDynamic=function(){resetVariants();return oldRender()};
 const oldTick=tick;tick=function(){resetVariants();return oldTick()};
 // A distinct color and orbit in the reveal. Reuse existing timing, fade and
 // reduced-motion treatment. The effect is present only during transformation.
 const originalAura=morphAura;morphAura=function(c){let f=morphFlash(c);if(!f)return '';let form=f.to?morphOptions(c)[f.to-1]:null;if(!form||!specs.has(form[2]))return originalAura(c);let col=form[1],pale=lookMix(col,'#fff5db',.72),phase=f.age<850?'cover':f.age<1450?'reveal':'fade',id='morph490-'+String(c.id).replace(/[^a-zA-Z0-9_-]/g,'');return '<i class="morph-aura" data-phase="'+phase+'" aria-hidden="true"><svg viewBox="0 0 120 140"><defs><radialGradient id="'+id+'"><stop stop-color="#fffef4" stop-opacity=".99"/><stop offset=".6" stop-color="'+pale+'" stop-opacity=".96"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="70" rx="60" ry="70" fill="url(#'+id+')"/><g fill="none" stroke="'+col+'" stroke-width="1.8" opacity=".83"><ellipse cx="60" cy="70" rx="55" ry="30" transform="rotate(-36 60 70)"/><ellipse cx="60" cy="70" rx="55" ry="30" transform="rotate(36 60 70)" stroke-dasharray="4 5"/></g>'+wrap([[15,38],[102,25],[17,105],[105,109],[62,9],[61,130]].map(([x,y],i)=>signatureMotif(specs.get(form[2]).motif,x,y,i%2?.7:1,col)).join(''))+'</svg></i>'};
-const japanese=[["月の海の星読み","きのこ図書館の館長","ひらめき蒸気機関車の車掌"],["バタートーストの騎士","ライム色のダイバー","空飛ぶ郵便屋さん"],["月夜の黒猫魔法使い","錦鯉の怪盗","段ボール宇宙船の船長"],["宇宙どんぐりパイロット","いちご大福","黄金のひまわり車輪"],["空の旅のカメラマン","白桃パフェのお姫様","花畑列車の旅人"],["あずき色の剣士","竹林の書剣士","ほかほか麺屋の店主"],["雪国オーロラの守り手","プリン雲の猫","すずらんの妖精"],["ジャスミン茶の妖精","グルメ博物館の学芸員","森のお料理研究家"],["ジャスミン茶ポットの妖精","いちごのお菓子職人","花園の旅人"],["月暦を読む天文学教授","竹簡の蔵書家","蒸気ひらめき研究所"],["赤レンガ街の郵便屋さん","空の散歩人","ライム色の海洋探検家"],["世界へのお手紙","すずらんの感謝の使者","晴れの日の庭師"],["精密蒸気の観察者","宇宙ノートの収集家","月の海の人格研究者"],["木いちごパフェ職人","お茶小屋の主人","黄金麦のパン職人"],["精密列車の整備士","月相の観察者","竹林の探偵"],["キャンディ宇宙少女","桃花大福の妖精","すずらんの蝶の妖精"],["風船の旅人","陽だまりプリンの妖精","森の花園の守り手"],["青い海の潜水騎士","宇宙バイク少年","あずき色の旅侍"],["きのこ書斎の学生","銀河のノート係","森の種の使者"],["サンゴの海の小さなエビ","オーロラ雪団子の妖精","春のすずらん妖精"],["月光図書館員","竹林の思索家","発明工房の車掌"],["パン屋さんの小さな店長","森のお手紙使者","青空の旅人"],["青い海のダイバー","花畑の観賞家","陽だまりプリンの旅人"],["森のどんぐり収集家","琥珀色の列車技師","オーロラの旅行者"],["桃花のお菓子少女","空の手帳の使者","紫月の魔法見習い"],["青竹の剣士","青い星の航海者","黄金麦畑のパン職人"],["紫のオーロラ旅人","晴れの日の車輪騎士","ミントの庭の探検家"],["緑松色の蒸気発明家","星図研究員","竹林の科学者"],["きのこの森の画家","花畑の水彩画家","オーロラ夜空の画家"],["月光の蔵書家","森の竹の小径の旅人","雲の郵便屋さん"],["森のきのこ旅人","月光の小さな守り手","陽だまりパンの旅人"]];
+const japanese=[["松月の古琴仙人","心理学研究マスター","香香博士"],["元気な学生の口水ブタ","口水ブタ第一勇士","よだれを垂らしてぐっすり"],["月夜の黒猫魔法使い","錦鯉の怪盗","段ボール宇宙船の船長"],["宇宙どんぐりパイロット","いちご大福","黄金のひまわり車輪"],["空の旅のカメラマン","白桃パフェのお姫様","花畑列車の旅人"],["あずき色の剣士","竹林の書剣士","ほかほか麺屋の店主"],["雪国オーロラの守り手","プリン雲の猫","すずらんの妖精"],["ジャスミン茶の妖精","グルメ博物館の学芸員","森のお料理研究家"],["ジャスミン茶ポットの妖精","いちごのお菓子職人","花園の旅人"],["月暦を読む天文学教授","竹簡の蔵書家","蒸気ひらめき研究所"],["赤レンガ街の郵便屋さん","空の散歩人","ライム色の海洋探検家"],["世界へのお手紙","すずらんの感謝の使者","晴れの日の庭師"],["精密蒸気の観察者","宇宙ノートの収集家","月の海の人格研究者"],["木いちごパフェ職人","お茶小屋の主人","黄金麦のパン職人"],["精密列車の整備士","月相の観察者","竹林の探偵"],["キャンディ宇宙少女","桃花大福の妖精","すずらんの蝶の妖精"],["風船の旅人","陽だまりプリンの妖精","森の花園の守り手"],["青い海の潜水騎士","宇宙バイク少年","あずき色の旅侍"],["きのこ書斎の学生","銀河のノート係","森の種の使者"],["サンゴの海の小さなエビ","オーロラ雪団子の妖精","春のすずらん妖精"],["月光図書館員","竹林の思索家","発明工房の車掌"],["パン屋さんの小さな店長","森のお手紙使者","青空の旅人"],["青い海のダイバー","花畑の観賞家","陽だまりプリンの旅人"],["森のどんぐり収集家","琥珀色の列車技師","オーロラの旅行者"],["桃花のお菓子少女","空の手帳の使者","紫月の魔法見習い"],["青竹の剣士","青い星の航海者","黄金麦畑のパン職人"],["紫のオーロラ旅人","晴れの日の車輪騎士","ミントの庭の探検家"],["緑松色の蒸気発明家","星図研究員","竹林の科学者"],["きのこの森の画家","花畑の水彩画家","オーロラ夜空の画家"],["月光の蔵書家","森の竹の小径の旅人","雲の郵便屋さん"],["森のきのこ旅人","月光の小さな守り手","陽だまりパンの旅人"]];
 window.CastleLocale?.add?.(Object.values(atlas).flatMap((rows,i)=>rows.map((row,j)=>row[0]+'|'+japanese[i][j])).join('\n'));
 resetVariants();save();renderDynamic();
 })();
