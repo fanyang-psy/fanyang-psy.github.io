@@ -88,11 +88,11 @@ function design(motif,c,kind){
  fx=G(16,46,.75,P('M-8 6 0-9 8 6ZM-10 10H10','none',1.8));break;
  }
  case 'doctor':{
- const scarlet=c,burgundy='#95252c',metal='#f3c65d',highlight='#ffe8a0';
- const trim=(d,w=4)=>'<path d="'+d+'" fill="none" stroke="'+metal+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
- back=P('M42 88Q13 90 6 118L4 149Q80 163 156 149L154 118Q147 90 118 88Z',scarlet)+P('M13 145L23 110 42 103 80 145 118 103 137 110 147 145Z',burgundy)+trim('M9 145Q80 160 151 145',4)+trim('M18 137 26 113 43 108M142 137 134 113 117 108',3);
- head=P('M13 30 80 4 147 30 80 56Z',scarlet,2.8)+trim('M19 30 80 8 141 30 80 51Z',2)+P('M43 34V49Q80 62 117 49V34L80 46Z',burgundy)+trim('M43 49Q80 61 117 49',3)+trim('M80 29 132 32 132 61',2)+P('M128 61H136L138 76H126Z',metal)+trim('M130 65V73M134 65V73',1)+E(80,30,4,3,highlight,1);
- body=P('M36 109 59 101 80 125 101 101 124 109 134 147H26Z',scarlet)+P('M52 104 80 130 108 104 115 116 80 149 45 116Z',metal)+P('M60 108 80 126 100 108 103 114 80 137 57 114Z',burgundy)+trim('M35 116 30 145M125 116 130 145M38 144H122',3)+trim('M80 137V151',2);
+ const black='#242329',shadow='#141419',fold='#38363e',scarlet=c,redShadow='#99252d',metal='#dcb34e',highlight='#ffe5a0';
+ const seam=(d,color=fold,w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ back=P('M42 88Q13 90 6 118L4 149Q80 163 156 149L154 118Q147 90 118 88Z',black)+P('M13 145L23 110 42 103 80 145 118 103 137 110 147 145Z',shadow)+seam('M9 145Q80 160 151 145')+seam('M18 137 26 113 43 108M142 137 134 113 117 108',fold,3);
+ head=P('M43 31V49Q80 62 117 49V31L80 43Z',shadow)+P('M13 30 80 4 147 30 80 56Z',black,2.8)+seam('M19 30 80 9 141 30 80 50Z',fold,1.6)+seam('M80 29 133 31 133 63',metal,2.5)+P('M129 61H137L139 77H127Z',metal)+seam('M131 65V74M135 65V74',highlight,1)+E(80,30,3,2.5,metal,1);
+ body=P('M36 109 59 101 80 125 101 101 124 109 134 147H26Z',black)+P('M52 104 80 130 108 104 118 113 108 129 80 146 52 129 42 113Z',scarlet)+P('M53 108 80 134 107 108 111 115 80 143 49 115Z',redShadow)+seam('M52 104 80 130 108 104', '#e55b61',1.8)+seam('M35 116 30 145M125 116 130 145M80 146V151',fold,2);
  front=G(122,133,.86,P('M-22-10Q-29-10-29-4Q-29 2-22 3L16 16Q25 15 25 9L24-3-22-17Z',cream)+P('M-5-9-9 6M2-7-2 8','none',4)+bow(-2,0,.4,scarlet))+G(36,134,.65,P('M0-16 4-5 15-4 7 5 10 16 0 10-10 16-7 5-15-4-4-5Z',metal));
  fx=star(16,65,.6,highlight)+star(145,86,.6,highlight);break;
  }
