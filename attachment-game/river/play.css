@@ -1,0 +1,73 @@
+.rp-game{--ink:#223f46;--sea:#287d73;--coral:#c45240;--paper:#fffcf3;container-type:inline-size;color:var(--ink);font-family:inherit;font-weight:600;text-align:center;position:relative;width:100%;isolation:isolate;line-height:1.4}
+.rp-game *{box-sizing:border-box}
+.rp-game svg{display:block;max-width:100%;overflow:visible;width:100%}
+.rp-game button{position:relative;cursor:pointer;font-family:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-weight:700;line-height:1.22;border:0;background:none;padding:0;min-width:0;min-height:0;border-radius:0;box-shadow:none;text-align:center;outline-offset:2px;user-select:none;-webkit-user-select:none}
+.rp-game button:focus-visible,.rp-game:focus-visible{outline:3px solid #dd9932}
+.rp-game .rp-tip{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;margin:0 0 10px;font-size:clamp(13px,3.25cqw,15px);min-height:36px}
+.rp-game .rp-count{color:#9e3d2b;padding:5px 10px;background:#ffe6d2;border-radius:9px;font-variant-numeric:tabular-nums;flex:none;min-width:52px;text-align:center}
+.rp-game .rp-scene{margin:auto;position:relative;max-width:520px;overflow:hidden;border-radius:16px;background:#f2e1bb;user-select:none;touch-action:none;-webkit-user-select:none}
+.rp-scene>svg{height:auto;width:100%}
+.rp-game .rp-controls{margin:10px auto 0;display:flex;gap:6px;justify-content:center;align-items:stretch;max-width:520px}
+.rp-game .rp-controls button{font-size:clamp(12px,3cqw,15px);padding:7px 4px;min-height:44px;min-width:0;flex:1;display:flex;justify-content:center;gap:5px;align-items:center;background:#f7efde;border-radius:12px;box-shadow:inset 0 -3px #79523024;transition:transform .15s,background-color .15s}
+.rp-game .rp-controls b{font-variant-numeric:tabular-nums;color:#13534c;font-size:15px}
+.rp-game .rp-controls button.rp-main{color:#fff;background:var(--sea);flex:1.45}
+.rp-game .rp-controls button.rp-hot{color:white;background:var(--coral);touch-action:none;flex:1.4}
+.rp-game .rp-controls button:hover{filter:brightness(1.055)}
+.rp-game .rp-controls button:active,.rp-game .rp-controls button.rp-held{transform:translateY(2px);box-shadow:inset 0 2px 4px #34222b22}
+.rp-game .rp-controls button:disabled{opacity:.46;cursor:default}
+.rp-game .rp-score{font-size:14px;min-height:22px;padding-top:6px;font-variant-numeric:tabular-nums;color:#267064;line-height:1.3}
+.rp-game .rp-celebrate{position:absolute;z-index:8;inset:0;display:grid;place-content:center;background:#26384d23;pointer-events:auto}
+.rp-game .rp-award{padding:12px 18px;font-size:clamp(16px,4cqw,21px);border:2px solid white;border-radius:18px;box-shadow:0 6px 24px #30373a30;background:#fffbec;animation:rp-pop .24s ease-out}
+.rp-game .rp-award strong{display:block;color:#e18c22;font-size:26px;letter-spacing:3px}
+@keyframes rp-pop{from{transform:scale(.7) rotate(-4deg);opacity:.4}}
+@keyframes rp-fall{from{transform:translateY(-130px);opacity:.4}}
+@keyframes rp-hop{50%{transform:translateY(-4px)}}
+.rp-game .rp-added{animation:rp-fall .32s ease-out}
+.rp-game .rp-bob{animation:rp-hop .72s ease-in-out infinite}
+.rp-game .rp-river{cursor:crosshair}
+.rp-game .rp-river:focus-visible{outline:3px solid #eda426}
+.rp-game .rp-books{position:absolute;inset:9% 7.5% 15%;display:grid;grid-template-columns:repeat(5,1fr);gap:1%;align-items:end;touch-action:none}
+.rp-game .rp-book{touch-action:none;overflow:hidden;position:relative;width:100%;border-radius:5% 5% 3% 3%;border:1px solid #3d293333;box-shadow:inset 5px 0 0 #fff4ce2d,inset -4px 0 0 #1308162c,3px 0 3px #2613244a;transition:transform .18s}
+.rp-game .rp-book[aria-pressed=true],.rp-game .rp-book.rp-lift{transform:translateY(-8%);outline:3px solid #ffd175;outline-offset:1px}
+.rp-game .rp-book svg{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.rp-game .rp-book small{position:absolute;top:12%;left:0;width:100%;font-family:Georgia,serif;color:#fff4c7;font-weight:600;font-size:clamp(12px,4cqw,20px);letter-spacing:.08em}
+.rp-game .rp-book:before,.rp-game .rp-book:after{content:"";position:absolute;left:5%;right:5%;top:5%;border-top:3px double #f9d586}
+.rp-game .rp-book:after{top:auto;bottom:5%;border-top:4px double #f9d586}
+.rp-game .rp-wires{max-width:480px;padding:10px 0;display:flex;align-items:center;justify-content:center;background-color:#fbedd1;background-image:radial-gradient(#b38f5930 .9px,transparent 1px);background-size:12px 12px}
+.rp-game .rp-board{display:grid;position:relative;width:min(62%,244px);grid-template-columns:repeat(4,1fr);flex:none;border-radius:12px;box-shadow:0 3px 0 #5b5a4c,inset 0 0 0 4px #233d44;background:#22444d;padding:3px}
+.rp-game .rp-grid{height:auto;aspect-ratio:1;margin:1.5px;display:block;border-radius:9px;background:#3e6067;color:#e4eee0}
+.rp-game .rp-grid svg{transition:transform .22s cubic-bezier(.25,.72,.19,1.3);pointer-events:none}
+.rp-game .rp-grid.rp-lit{color:#ffd560;background:#226d68}
+.rp-game .rp-grid.rp-lit .rp-dash{animation:rp-current 1s linear infinite}
+.rp-game .rp-grid.rp-placed{background:#7b7360}
+.rp-game .rp-grid:focus-visible{outline-offset:-2px;outline:2px solid white}
+.rp-game .rp-wires>svg{width:18%;max-width:84px;flex:none}
+.rp-game .rp-pulse{animation:rp-hop 1.5s infinite}
+@keyframes rp-current{to{stroke-dashoffset:-28}}
+@container(max-width:380px){.rp-game .rp-controls button{flex-direction:column;gap:2px}.rp-game .rp-grid{border-radius:6px}.rp-game .rp-tip{font-size:13px}.rp-game .rp-controls button.rp-main,.rp-game .rp-controls button.rp-hot{flex:1.2}}
+@media(prefers-reduced-motion:reduce){.rp-game *{animation:none!important;transition:none!important}}
+.rp-game .rp-notebook{padding:9px;background:#8bb8ab;background-image:repeating-linear-gradient(48deg,#ffffff20 0 1px,transparent 1px 7px)}
+.rp-game .rp-schedule{border-radius:9px;padding:6px 7px 9px;background:#fffaf0;box-shadow:0 4px 0 #5f8c7faa}
+.rp-game .rp-head,.rp-game .rp-tray,.rp-game .rp-stamp{display:flex;align-items:center;gap:6px}
+.rp-game .rp-head{border-bottom:2px dotted #e5d3b8;padding:0 3px 5px;font-size:14px;margin-bottom:6px}
+.rp-game .rp-head span{margin-left:auto;font-size:11px;color:#885942}
+.rp-game .rp-head svg,.rp-game .rp-stamp svg,.rp-game .rp-slot svg{width:clamp(18px,5.5cqw,27px);max-height:28px;display:block}
+.rp-game .rp-planner{display:grid;grid-template-columns:clamp(47px,17cqw,92px) repeat(var(--rp-n),minmax(0,1fr));align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.rp-game .rp-planner>b{grid-column:span 2;border-radius:5px;background:#e8c78350;color:#89512c;font-size:12px;padding:2px}
+.rp-game .rp-planner>span{font-size:clamp(9px,2.6cqw,13px);font-family:inherit;letter-spacing:-.04em;color:#466369}
+.rp-game .rp-owner{display:flex;flex-direction:column;min-width:0;justify-content:center;text-align:left}
+.rp-game .rp-owner b{font-size:clamp(11px,2.9cqw,14px);line-height:1.3;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.rp-game .rp-owner small{font-size:clamp(9px,2.3cqw,11px);font-weight:500;line-height:1.15;color:#5b6d73}
+.rp-game .rp-slot{border:1px dashed #7ea598;background:#fcfdf6;color:#89584b;display:grid;place-items:center;width:100%;height:clamp(43px,9cqw,49px);border-radius:7px;font-size:20px}
+.rp-game .rp-slot:not(.rp-locked):hover{background:#f9d592}
+.rp-game .rp-slot.rp-locked{background:repeating-linear-gradient(-45deg,#e8d9c2 0 3px,#f3e6d3 3px 7px);border:0}
+.rp-game .rp-slot.rp-item0{background:#b2deca;border-color:#5daaa3}
+.rp-game .rp-slot.rp-item1{background:#f7d991;border-color:#cb956e}
+.rp-game .rp-slot.rp-item2,.rp-game .rp-slot.rp-item3{background:#ffc9b8;border-color:#dd856e}
+.rp-game .rp-slot svg{animation:rp-pop .19s ease-out}
+.rp-game .rp-tray{margin-top:8px}
+.rp-game .rp-stamp{position:relative;flex:1;justify-content:center;min-height:41px;font-size:clamp(11px,2.8cqw,14px);background:#f7f0dd;color:#3f5a5e;border-radius:11px;padding:4px 0;touch-action:none;cursor:grab;border:1.5px solid transparent}
+.rp-game .rp-stamp[aria-pressed=true]{background:#ffead3;border-color:#d65a40}
+.rp-game .rp-stamp.rp-marked:after{content:"✓";display:grid;place-items:center;position:absolute;top:-5px;right:-3px;color:white;border-radius:50%;background:#398471;font-size:11px;width:17px;height:17px}
+.rp-game .rp-stamp.rp-moving{cursor:grabbing;z-index:4;box-shadow:0 2px 5px #34222b44}
+

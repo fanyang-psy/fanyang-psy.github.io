@@ -1,51 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-Hans"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd5dd">
-<meta name="author" content="杨帆 · Fan Yang · Waseda University">
-<meta name="description" content="我谈恋爱啦！和喜欢的人一起度过恋爱的前十五天。杨帆（Fan Yang），早稻田大学，基于依恋理论及相关先行研究设计的恋爱养成游戏。中文、English、日本語。">
-<meta property="og:title" content="我谈恋爱啦！">
-<meta property="og:description" content="从第一次约会到打开鱼灯里的秘密。15 天，6 种结局，一段关于依恋的恋爱故事。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8b0a3">
 <title>我谈恋爱啦！</title>
-<link rel="icon" href="assets/fish.svg" type="image/svg+xml">
-<link rel="stylesheet" href="novel.css?v=29.0">
-<link rel="stylesheet" href="v25.css?v=29.1">
-
-<link rel="preload" as="image" href="assets/cover-scene.svg">
+<meta name="description" content="大学校园里的恋爱养成游戏。和喜欢的人一起走过第一个月，在相册里留下你们的故事。杨帆（Fan Yang）· 早稻田大学">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='coral' d='M16 30Q-8 14 4 5Q10 1 16 9Q22 1 28 5Q40 14 16 30'/%3E%3C/svg%3E">
+<link rel="preload" href="river/sunset.webp" as="image">
+<link rel="stylesheet" href="river/campus.css?v=31">
+<link rel="stylesheet" href="river/craft.css?v=31">
+<link rel="stylesheet" href="river/play.css?v=31">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="pencil" color-interpolation-filters="sRGB" x="-8%" y="-8%" width="116%" height="116%">
-<feTurbulence baseFrequency=".23" numOctaves="3" type="fractalNoise" seed="5" result="grain"/>
-<feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="edge"/>
-<feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
-<feComposite in="mono" in2="edge" operator="in" result="texture"/>
-<feComponentTransfer in="texture" result="faint"><feFuncA type="linear" slope=".24"/></feComponentTransfer>
-<feBlend in="edge" in2="faint" mode="overlay"/>
-</filter></defs></svg>
-<div id="world" aria-hidden="true"></div>
-<div id="app"></div>
-<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
-<noscript>请启用 JavaScript 后游玩。 Please enable JavaScript. JavaScript を有効にしてください。</noscript>
-<script src="story.js?v=29.0"></script>
-<script src="month.js?v=29.0"></script>
-<script src="turns.js?v=29.0"></script>
-<script src="events.js?v=29.0"></script>
-<script src="ending.js?v=29.0"></script>
-<script src="research.js?v=29.0"></script>
-
-<script src="music.js?v=29.0"></script>
-<script src="story-v25.js?v=29.0"></script>
-<script src="milestones-v25.js?v=29.0"></script>
-<script src="narrative-v25.js?v=29.0"></script>
-<script src="psychology-v26.js?v=29.0"></script>
-<script src="model.js?v=29.0"></script>
-<script src="words.js?v=29.0"></script>
-<script src="portraits.js?v=29.0"></script>
-<script src="episodes-v25.js?v=29.0"></script>
-<script src="town-v25.js?v=29.0"></script>
-<script src="cinematic-v27.js?v=29.0"></script>
-<script src="game.js?v=29.1"></script>
+<main id="app"></main><dialog id="panel"></dialog>
+<noscript>请开启 JavaScript 运行游戏。</noscript>
+<script src="story.js?v=31"></script>
+<script src="month.js?v=31"></script>
+<script src="turns.js?v=31"></script>
+<script src="events.js?v=31"></script>
+<script src="ending.js?v=31"></script>
+<script src="research.js?v=31"></script>
+<script src="music.js?v=31"></script>
+<script src="story-v25.js?v=31"></script>
+<script src="milestones-v25.js?v=31"></script>
+<script src="narrative-v25.js?v=31"></script>
+<script src="psychology-v26.js?v=31"></script>
+<script src="model.js?v=31"></script>
+<script src="episodes-v25.js?v=31"></script>
+<script src="river/life.js?v=31"></script>
+<script src="river/notes.js?v=31"></script>
+<script src="river/turns.js?v=31"></script>
+<script src="river/story.js?v=31"></script>
+<script src="river/map.js?v=31"></script>
+<script src="river/craft.js?v=31"></script>
+<script src="river/play.js?v=31"></script>
+<script src="river/extras.js?v=31"></script>
+<script src="river/ui.js?v=31"></script>
 </body></html>

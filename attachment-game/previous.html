@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd5dd">
+<meta name="author" content="杨帆 · Fan Yang · Waseda University">
+<meta name="description" content="我谈恋爱啦！和喜欢的人一起度过恋爱的前十五天。杨帆（Fan Yang），早稻田大学，基于依恋理论及相关先行研究设计的恋爱养成游戏。中文、English、日本語。">
+<meta property="og:title" content="我谈恋爱啦！">
+<meta property="og:description" content="恋爱之后的第一个月：15个游戏日，6种结局，一段关于依恋、亲密与成长的恋爱故事。">
+<title>我谈恋爱啦！</title>
+<link rel="icon" href="assets/fish.svg" type="image/svg+xml">
+<link rel="stylesheet" href="novel.css?v=29.0">
+<link rel="stylesheet" href="v25.css?v=29.1">
+<link rel="stylesheet" id="v30-theme" href="v30.css?v=30.2">
+
+<link rel="preload" as="image" href="assets/cover-scene.svg">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pencil" color-interpolation-filters="sRGB" x="-8%" y="-8%" width="116%" height="116%">
+<feTurbulence baseFrequency=".23" numOctaves="3" type="fractalNoise" seed="5" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+<feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+<feComposite in="mono" in2="edge" operator="in" result="texture"/>
+<feComponentTransfer in="texture" result="faint"><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+<feBlend in="edge" in2="faint" mode="overlay"/>
+</filter></defs></svg>
+<div id="world" aria-hidden="true"></div>
+<div id="app"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<noscript>请启用 JavaScript 后游玩。 Please enable JavaScript. JavaScript を有効にしてください。</noscript>
+<script src="story.js?v=29.0"></script>
+<script src="month.js?v=29.0"></script>
+<script src="turns.js?v=29.0"></script>
+<script src="events.js?v=29.0"></script>
+<script src="ending.js?v=29.0"></script>
+<script src="research.js?v=29.0"></script>
+
+<script src="music.js?v=29.0"></script>
+<script src="story-v25.js?v=30.0"></script>
+<script src="milestones-v25.js?v=29.0"></script>
+<script src="narrative-v25.js?v=30.0"></script>
+<script src="psychology-v26.js?v=29.0"></script>
+<script src="model.js?v=29.0"></script>
+<script src="words.js?v=29.0"></script>
+<script src="portraits.js?v=29.0"></script>
+<script src="episodes-v25.js?v=29.0"></script>
+<script src="town-v25.js?v=29.0"></script>
+<script src="cinematic-v27.js?v=29.0"></script>
+<script src="game.js?v=30.2"></script>
+</body></html>
