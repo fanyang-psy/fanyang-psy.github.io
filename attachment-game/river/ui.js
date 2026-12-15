@@ -56,7 +56,7 @@ const milestones=()=>t(
  [["初めての一枚","最初の写真にシールを貼る。"],["満天の星","ミニゲームで星を三つ集める。"],["聞こえたよ","一つの物語で三回お願いに応える。時間制限なしでも大丈夫。"],["おやすみ","寝る前に日記を書く。"],["学内めぐり","一つの物語で八か所すべてを訪れる。"],["ひと月","30日目に結末を迎える。"]]);
 function collect(state,u){
  const games=Object.values(u.games),done=state.phase===2;
- const won=[u.games[0]?.stars>0,games.some(g=>g.stars===3),games.filter(g=>g.response?.text).length>=3,Object.keys(u.notes).some(d=>d!=="29"),u.found.length===8,done];
+ const won=[u.games[0]?.stars>0,games.some(g=>g.stars===3),games.filter(g=>g.response?.matched===true||g.response?.matched===undefined&&g.response?.text&&g.response?.gain>0&&!g.response?.mismatch).length>=3,Object.keys(u.notes).some(d=>d!=="29"),u.found.length===8,done];
  const marks=sealIds(),n=marks.length;
  if(done)marks.push(Game.ending(state));
  won.forEach((v,i)=>{if(v)marks.push(i+6)});
@@ -196,7 +196,7 @@ function campus(){
  if(i===goal){stage("play")}else{save();render();gift(i)}
  }})
 }
-function gift(i){let a=RiverLife.gifts[i];open(`<div class="souvenir">${I(spots[i])}<h2>${T(a.title)}</h2><p>${T(a.line)}</p>${btn("close",t("收进手账","Keep in album","手帳にしまう"),"go")}</div>`)}
+function gift(i){let a=RiverLife.gifts[i];const share=s.phase===0&&ux.stage==="map"&&!remote(s.day)&&!s.ledger.some(e=>e.mode===9&&e.day===s.day);open(`<div class="souvenir">${I(spots[i])}<h2>${T(a.title)}</h2><p>${T(a.line)}</p>${share?btn("shareMemory-"+i,t("和恋人分享回忆","Share with your partner","恋人と思い出を分かち合う"),"go"):""}${btn("close",t("收进手账","Keep in album","手帳にしまう"),share?"plain":"go")}</div>`)}
 
 function render(){paintView();showGuide()}
 function paintView(){
@@ -212,10 +212,15 @@ function paintView(){
  return result()
 }
 const stars=n=>`<span class="stars">${"★".repeat(n)}<span>${"☆".repeat(3-n)}</span></span>`;
+function activityPurpose(d){const groups={
+0:["一起留下共同回忆。","Make a shared memory.","二人の思い出を残そう。"],1:["留意恋人的口味和日常需要。","Notice your partner’s preferences.","恋人の好みを大切にしよう。"],2:["配合彼此的步调。","Find a pace that suits both of you.","二人の歩調を合わせよう。"],6:["重温小事，表达日常关心。","Share a little moment of everyday care.","日常の小さな気遣いを伝えよう。"],7:["提供恋人同意的实际帮助。","Offer practical help your partner wants.","相手が望む実際的な援助をしよう。"],11:["尊重恋人的兴趣和个人空间。","Respect your partner’s interests and space.","相手の関心と一人の時間を尊重しよう。"],13:["共同修补回忆，不要求完美。","Restore a memory together, without demanding perfection.","完璧を求めず、思い出を一緒に繕おう。"],15:["通过明确的安排减少不确定性。","Make plans clear and predictable.","予定を明確にして不確かさを減らそう。"],18:["支持恋人自己的目标和兴趣。","Support your partner’s own goals.","相手自身の目標を支えよう。"],20:["为两个人的目标与相处都留出时间。","Make room for both individual goals and togetherness.","それぞれの目標と二人の時間を大切にしよう。"],25:["在对方需要时提供可靠的实际协助。","Be available for practical help when needed.","必要な時に頼れる実際的な援助をしよう。"],26:["留意日常中的温暖时刻。","Notice small moments of warmth.","日常の温かな瞬間に気づこう。"],27:["重建共同的连接，给彼此时间。","Reconnect and give each other time.","つながりを取り戻し、互いに時間を与えよう。"],28:["分享值得记住的安全体验。","Share a comforting experience worth remembering.","安心できる体験を分かち合おう。"],29:["把想说的话传达给恋人。","Share what you want your partner to know.","伝えたい気持ちを言葉にしよう。"]};return t(...groups[d]);}
+function completeActivity(i,{stars:n=0,lamp,note,caption}={}){const d=s.day;if(ux.games[d])return;const e=apply([8,i,d,352]);ux.games[d]={stars:n,interaction:i,delta:e.delta,context:e.context,absent:e.absent,...(caption?{caption,lang:l}:{})};if(lamp)ux.lamp=lamp;if(note)ux.notes[d]=note;Music.play("next");finishGame()}
+function skipDialog(kind){open(`<h2>${t("这次怎么回应？","How will you respond?","どう応えよう？")}</h2><p>${t("不必勉强自己。说明原因和不作回应，传达的是不同的信息。","You don’t have to force yourself. Explaining a boundary and leaving a request unanswered communicate different things.","無理に応じる必要はありません。理由を伝えることと、返事をしないことは違うメッセージです。")}</p><div class="stack">${btn(kind+"-explain",t("说明原因，暂时不做","Explain and take a break","理由を伝えて見送る"),"drawerItem")}${btn(kind+"-silent",t("暂不回应，直接跳过","Skip without a reply","返事をせずにスキップ"),"drawerItem")}${btn("close",t("继续原来的操作","Keep playing","そのまま続ける"),"plain")}</div>`)}
+function activityFeedback(g){if(g.absent)return t("这次没有见到恋人，无法确认对方的反应。","Your partner wasn’t there, so their reaction is unknown.","今回は会えず、相手の反応は分かりません。");if(g.interaction===0)return t("你没有回应这次邀请，恋人有些失落。","You left this invitation unanswered. Your partner feels a little let down.","誘いに返事がなく、恋人は少し寂しく感じた。");if(g.interaction===2)return t("你说明了原因。恋人知道这并不意味着你不在乎。","You explain why. Your partner knows it doesn’t mean you don’t care.","理由を伝えた。恋人は大切にされていないわけではないと分かった。");return t("你认真参与了这次相处，恋人感受到了你的回应。","You took part in the shared moment. Your partner felt heard.","二人の時間に関わり、恋人は応えてもらえたと感じた。");}
 function activity(){
  const d=s.day,fn=[0,7,13,28,29].includes(d)?RiverCraft:[6,18,26,27].includes(d)?RiverExtra:RiverPlay;
- view("activity "+(d>=27?"dusk":""),`${header()}<div class="frame"><section class="sheet arcade"><div class="ticket"><b>${I(spots[spot[ix()]])}${T(current().title)}</b>${btn("skip",t("跳过操作","Skip game","スキップ"))}</div><div id="task"></div></section></div>`);
- const done=({stars:n=0,lamp,note,caption})=>{if(ux.games[d])return;ux.games[d]={stars:n,...(caption?{caption,lang:l}:{})};if(lamp)ux.lamp=lamp;if(note)ux.notes[d]=note;Music.play("next");finishGame()};
+ view("activity "+(d>=27?"dusk":""),`${header()}<div class="frame"><section class="sheet arcade"><div class="ticket"><b>${I(spots[spot[ix()]])}${T(current().title)}</b>${btn("skip",t("跳过操作","Skip game","スキップ"))}</div><p class="activity-purpose">${activityPurpose(d)}</p><div id="task"></div></section></div>`);
+ const done=({stars:n=0,lamp,note,caption})=>completeActivity(1,{stars:n,lamp,note,caption});
  cleanup=fn($("#task"),{day:d,l,me:s.cfg.name,partner:s.cfg.pname,g:s.cfg.g,pg:s.cfg.pg,look:s.cfg.look,done,lamp:ux.lamp,play:k=>Music.play(k),sound:()=>sound});
 }
 function eventScene(){
@@ -269,7 +274,7 @@ function flipStory(reply){
 }
 function answer(i){
  const sc=pending,p=s.phase,ref=refFor(sc),d=s.day,choice=sc.choices[i];
- const entry=apply(p===0?[0,i,null,252]:p===5?[5,i,null,263]:[p,i]);
+ const entry=apply(p===0?[0,i,null,352]:p===5?[5,i,null,263]:[p,i]);
  const delta=entry.delta;
  // An invitation plus its follow-up are one activity. Report their total once.
  const prior=s.ledger[s.ledger.length-2];
@@ -305,16 +310,17 @@ function result(){
 }
 function responseResult(){
  const d=s.day,a=ux.games[d].response;
- sceneBox(`<div class="outcome"><p>${T(a.text)}</p>${moodLine(a.delta||{partner:[a.gain,0,0],satisfaction:0})}${a.mismatch?`<p class="fine">${t("没有回应对方此刻的需要。这样的经历反复出现，才可能逐渐影响长期依恋倾向。","The response missed your partner’s present need. Repeated experiences like this may gradually affect attachment tendencies.","今の相手の望みとすれ違いました。こうした経験の積み重ねは、長期的な愛着傾向にも影響し得ます。")}</p>`:""}</div><div class="row">${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,false)
+ sceneBox(`<div class="outcome"><p>${T(a.text)}</p>${moodLine(a.delta||{partner:[a.gain,0,0],satisfaction:0})}${contextChanges(a.context)}${a.mismatch?`<p class="fine">${t("没有回应对方此刻的需要。这样的经历反复出现，才可能逐渐影响长期依恋倾向。","The response missed your partner’s present need. Repeated experiences like this may gradually affect attachment tendencies.","今の相手の望みとすれ違いました。こうした経験の積み重ねは、長期的な愛着傾向にも影響し得ます。")}</p>`:""}</div><div class="row">${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,false)
 }
 function finishGame(){
  ux.stage="receipt";save();render();
 }
 function gameReceipt(){
  const d=s.day,g=ux.games[d];
- view("activity receipt",`${header()}<div class="frame"><section class="sheet keepsake">${I(d===0?"cam":spots[spot[ix()]])}<h2>${g.lang===l?esc(g.caption):T(current().title)}</h2>${stars(g.stars)}
- <p>${unchanged()}</p>${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</section></div>`);
+ view("activity receipt",`${header()}<div class="frame"><section class="sheet keepsake">${I(d===0?"cam":spots[spot[ix()]])}<h2>${g.lang===l?esc(g.caption):T(current().title)}</h2>${g.stars?stars(g.stars):""}
+ <p>${g.delta?activityFeedback(g):unchanged()}</p>${g.delta?moodLine(g.delta)+contextChanges(g.context):""}${g.delta?`<details class="theory-note"><summary>${t("依恋心理学","Attachment psychology","愛着心理学")}</summary><p>${g.interaction===1?activityPurpose(d):t("回应性和尊重边界比勉强参与更重要；一次互动主要影响当下感受。","Responsiveness and boundaries matter more than forced participation; a single interaction mainly affects current feelings.","無理に参加するより応答性と境界の尊重が大切。一度のやりとりは主に今の気持ちに影響する。")}</p></details>`:""}${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</section></div>`);
  // A short, dismissible interlude. No need to tap through every score.
+ if(g.delta)return; // The relationship result remains until the player continues.
  let until=performance.now()+1750;
  const id=setInterval(()=>{if(panel.open||document.hidden){until=performance.now()+1200;return}if(performance.now()>until)stage("talk")},100);
  cleanup=()=>clearInterval(id)
@@ -325,7 +331,7 @@ function night(){
  ${s.phase===4?pick("askout","heart",t("约恋人出去","Invite your partner","デートに誘う")):""}
  ${pick("pillow","chat",t("睡前聊一会儿","Talk before bed","眠る前に話す"))}
  ${pick("diary","pen",t("正念时刻 · 写一句日记","Mindful moment · journal","気づきの時間・日記"))}
- ${pick("next","moon",t("早点休息","Get some rest","早めに休む"))}</div>`)
+ ${pick("next","moon",t("互道晚安，早点休息","Say goodnight and rest","おやすみを伝えて休む"))}</div>`)
 }
 function askout(){
  open(`${btn("night",I("back")+shareLabel())}<h2>${t("发个邀请","Send an invitation","誘ってみよう")}</h2><div class="stack">${[0,2,7].map((n,i)=>btn("date-"+n,I(["film","food","book"][i])+T(Game.dates[n].slice(0,3)),"drawerItem")).join("")}</div>`)
@@ -337,7 +343,7 @@ function pillow(){
 function diary(){
  open(`${btn("night",I("back")+shareLabel())}<h2>${t("今天想记住什么？","One thing to remember","覚えておきたいこと")}</h2>
  <p>${t("慢下来，留意此刻的感受、需要和刚才的行动，不急着评价自己。这个练习属于你自己，不会直接给恋人的依恋加分。","Pause and notice your feelings, needs and recent actions without judging yourself. This reflection is yours; it does not directly change your partner’s attachment scores.","立ち止まり、自分の気持ちや望み、行動に気づいてみましょう。自己評価を急がずに。この練習はあなた自身のもので、恋人の愛着得点を直接変えません。")}</p><textarea id="diary" rows="4" maxlength="180" placeholder="${t("日记只存在这台设备上","Private journal on this device","この端末だけの日記")}"></textarea>
- <div class="row">${btn("sleep-journal",t("收好日记，晚安","Save & sleep","記録して寝る"),"go")}</div>`)
+ <div class="row">${btn("sleep-journal",t("收好日记，互道晚安","Save & say goodnight","記録しておやすみを伝える"),"go")}</div>`)
 }
 
 
@@ -349,10 +355,10 @@ function nextDay(a="sleep"){
  let d=s.day,note=$("#diary")?.value.trim()||"";
  if(s.phase===4)apply([4,-1,null,231]);
  if(a==="journal") {if(note)ux.notes[d]=note;else a="sleep"}
- const e=apply([1,d===29?"finish":a,a==="journal"?note:null,231]);
+ const e=apply([1,d===29?"finish":a,a==="journal"?note:null,352]);
  Music.play(s.phase===2?"end":"next");stage("map");
- if(s.phase!==2&&!a.endsWith("Share")&&[...e.delta.partner,e.delta.satisfaction].some(Boolean)){
- open(`<h2>${t("昨晚的变化","Last night","昨夜の変化")}</h2>${moodLine(e.delta)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
+ if(s.phase!==2&&!a.endsWith("Share")&&([...e.delta.partner,e.delta.satisfaction].some(Boolean)||e.context)){
+ open(`<h2>${t("昨晚的变化","Last night","昨夜の変化")}</h2><p>${t("你们互道晚安，给彼此留下休息的空间。","You wish each other goodnight and make room for rest.","おやすみを伝え合い、休む時間を大切にした。")}</p>${moodLine(e.delta)}${contextChanges(e.context)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
  }
  if(s.phase!==2&&a.endsWith("Share")){
  const accepted=s.history[d].reflection?.accepted;const future=a==="imagineShare";
@@ -366,15 +372,19 @@ function ending(){
  <div class="row">${btn("stats",I("heart")+t("回顾","Review","振り返る"))}${btn("album",I("album")+t("相册","Album","アルバム"))}${btn("home",t("回到封面","Home","表紙"),"go")}</div>${credit()}</article></div>`)
 }
 
+function finishRequest(i,text){
+ const d=s.day;if(ux.games[d].response)return;
+ if(i===0)text=["你没有回应这次请求，恋人等了一会儿，自己处理了。","You leave the request unanswered. Your partner waits a moment, then handles it alone.","返事がなく、恋人は少し待ってから自分で対処した。"];
+ if(i===5)text=["你说明现在不方便，恋人点点头。","You explain that you can’t right now. Your partner nods.","今は難しいと理由を伝えると、恋人はうなずいた。"];
+ const entry=apply([7,i,d,352]);ux.games[d].response={gain:entry.delta.partner[0],delta:entry.delta,context:entry.context,matched:i===1||i===2,mismatch:i===0||i===3||i===4,text};Music.play("choice");stage("responded")
+}
 function quick(){
  const d=s.day;
  view("scene response",`${header()}<div class="frame"><div class="sequence">
  <div class="actors single">${portrait(1)}</div><article class="sheet speech">
  <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b>${btn("pass",t("跳过","Skip","スキップ"))}</div><div id="moment"></div></article></div></div>`);
- function finish(i,text){if(ux.games[d].response)return;
- const entry=apply([7,i,d,351]);ux.games[d].response={gain:entry.delta.partner[0],delta:entry.delta,mismatch:i>=3,text};Music.play(i?"choice":"tap");stage(i?"responded":"talk")}
- cleanup=CampusTiming.mount($("#moment"),{day:d,l,t,I,finish,paused:()=>panel.open});
- $('[data-a="pass"]').onclick=()=>finish(0,null);
+ cleanup=CampusTiming.mount($("#moment"),{day:d,l,t,I,finish:finishRequest,paused:()=>panel.open});
+ $('[data-a="pass"]').onclick=()=>skipDialog("requestSkip");
 }
 function lessons(){return [
  t("点箭头去见面。","Tap the arrow to meet up.","矢印で待ち合わせへ。"),
@@ -493,7 +503,9 @@ document.addEventListener("click",e=>{
  if(a==="zoom")map.zoom();
  if(a==="walk")map.move(spot[ix()]);
  if(a==="close")panel.close();
- if(a==="skip"){ux.games[s.day]={stars:0};stage("talk")}
+ if(a==="skip")skipDialog("activitySkip");
+ if(a==="activitySkip")completeActivity(v==="explain"?2:0);
+ if(a==="requestSkip")finishRequest(v==="explain"?5:0);
  if(a==="answer")answer(i);
  if(a==="next")nextDay();
  if(a==="sleep")nextDay(v);
@@ -522,6 +534,7 @@ document.addEventListener("click",e=>{
  if(a==="stats")stats();
  if(a==="album"||a==="gifts")album(a==="gifts");
  if(a==="gift")gift(i);
+ if(a==="shareMemory"&&s.phase===0&&ux.stage==="map"&&!remote(s.day)&&!s.ledger.some(e=>e.mode===9&&e.day===s.day)){const en=apply([9,i,s.day,352]);save();open(`<h2>${t("共同的回忆","A shared memory","二人の思い出")}</h2><p>${t("你把这段回忆分享给恋人。对方也想起了当时的小事。","You share the memory. Your partner remembers a little detail too.","思い出を伝えると、恋人も当時の小さなことを思い出した。")}</p>${moodLine(en.delta)}${btn("close",t("继续","Continue","つづける"),"go")}`)}
  if(a==="page")page(i)
 });
 panel.addEventListener("click",e=>{if(e.target===panel&&(e.offsetX<0||e.offsetX>panel.clientWidth||e.offsetY<0||e.offsetY>panel.clientHeight))panel.close()});
