@@ -64,7 +64,16 @@ function lastRoute(s){
  const [a,v,t]=[s.stats[1],s.stats[2],s.stats[3]].map((x,i)=>.6*x+.4*rows.reduce((n,r)=>n+r[i===2?4:i],0)/Math.max(rows.length,1));
  return t<41+(a+v-90)*.12?0:Math.max(a,v)<51+(t-50)*.27?3:a>=v?1:2;
 }
-Psychology26.decorate=(s,d,base)=>rewrite(s,d,source(s,d,base));
+Psychology26.decorate=(s,d,base)=>{
+ const sc=rewrite(s,d,source(s,d,base));
+ if(!s.cfg.theory35||!s.cfg.campus||!sc||sc.remote||sc.absent||s.history[d]?.narrativeScene)return sc;
+ const defense=Psychology26.defense(s,d);
+ if(defense){
+   const cue=defense==="loaded"?L("{p}立刻察觉到你的表情变了，试着把注意力转开，可今天事情太多，还是忍不住问：“刚才……你是不是有点不高兴？”|{p} immediately notices your expression and tries to look away. With so much on their mind, they glance back: “Were you upset just now?”|{p}は表情の変化にすぐ気づき、目をそらそうとした。でも今日は余裕がなく、もう一度顔を上げる。「さっき……少し怒ってた？」"):L("{p}立刻察觉到你的表情变了，停顿片刻，转而整理手边的东西。“让我先静一会儿吧。”|{p} immediately notices your expression, pauses, then turns to the things at hand. “Let me take a moment.”|{p}は表情の変化にすぐ気づき、一瞬手を止めてから手元の物に目を戻す。「少し落ち着かせてね」");
+   return {...sc,body:add(sc.body,cue),theoryDefense:defense};
+ }
+ return sc;
+};
 Psychology26.choose=(s,i,sc)=>{
  const u=s.stats[0],m=s.moments[s.day]||(s.day===29&&!sc.absent?{route:lastRoute(s)}:null);
  respond(s,i,sc);
