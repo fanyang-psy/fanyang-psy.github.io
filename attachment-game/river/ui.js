@@ -202,6 +202,8 @@ function render(){paintView();showGuide()}
 const relationalDays=[0,7,18,28];
 function paintView(){
  if(s.phase===2)return ending();
+ if(ux.stage==="nightfall")return nightfall();
+ if(ux.stage==="daybreak")return daybreak();
  if(ux.stage==="receipt"&&ux.games[s.day]?.delta)return gameReceipt();
  if(ux.stage==="responded"&&ux.games[s.day]?.response)return responseResult();
  if(ux.stage==="result"&&ux.result)return result();
@@ -356,19 +358,29 @@ function invite(i){
  ux.result={title:Game.dates[i].slice(0,3),text:Game.dates[i].slice(3,6),delta:e.delta,ref:0};stage("result")
 }
 function nextDay(a="sleep"){
+ if(ux.stage==="nightfall"||ux.stage==="daybreak"||![1,4].includes(s.phase))return;
  let d=s.day,note=$("#diary")?.value.trim()||"";
  if(s.phase===4)apply([4,-1,null,231]);
- if(a==="journal") {if(note)ux.notes[d]=note;else a="sleep"}
+ if(a==="journal"){if(note)ux.notes[d]=note;else a="sleep"}
  const e=apply([1,d===29?"finish":a,a==="journal"?note:null,352]);
- Music.play(s.phase===2?"end":"next");stage("map");
- if(s.phase!==2&&!a.endsWith("Share")&&([...e.delta.partner,e.delta.satisfaction].some(Boolean)||e.context)){
- open(`<h2>${t("昨晚的变化","Last night","昨夜の変化")}</h2><p>${t("你们互道晚安，给彼此留下休息的空间。","You wish each other goodnight and make room for rest.","おやすみを伝え合い、休む時間を大切にした。")}</p>${moodLine(e.delta)}${contextChanges(e.context)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
- }
- if(s.phase!==2&&a.endsWith("Share")){
- const accepted=s.history[d].reflection?.accepted;const future=a==="imagineShare";
- open(`<h2>${t("昨晚的消息","Last night","昨夜のこと")}</h2><p>${accepted?(future?t("你们一起想象了未来互相照顾的一个具体时刻。恋人笑着说，想把那个画面记住。","You imagine a concrete future moment of caring for each other. Your partner smiles, wanting to remember that scene.","未来に支え合う具体的な場面を一緒に想像した。恋人は笑って、その場面を覚えておきたいと言う。"):t("你说完以后，恋人也想起了一件小事。你们聊到手机屏幕慢慢暗下来。","Your story brings back a memory for your partner too. You talk until the screen goes dark.","話しているうちに恋人も小さな出来事を思い出した。画面が暗くなるまで語り合った。")):t("恋人昨晚没力气多聊。你们互道了晚安。","Your partner had little energy left. You wished each other good night.","恋人は疲れていた。おやすみを言って電話を切った。")}</p>${moodLine(e.delta)}${s.cfg.theory35&&accepted?`<p class="fine">${t("亲自回忆或想象可能短暂提高状态安全感；这不是直接改变长期焦虑或回避的训练。","Personally recalling or imagining a secure experience may briefly enhance felt security; it is not a direct intervention on enduring anxiety or avoidance.","安心できる経験を自ら想起・想像することで状態の安心感が一時的に高まり得ます。長期的な不安・回避を直接変える訓練ではありません。")}</p>${btn("read-4",I("book")+shelf())}`:""}${btn("close",t("起床","Wake up","起きる"),"go")}`)
- }
+ if(s.phase===2){Music.play("end");return stage("map")}
+ ux.nightfall={day:d,action:a,accepted:!!s.history[d]?.reflection?.accepted,delta:e.delta};
+ stage("nightfall");
 }
+function nightfall(){
+ const n=ux.nightfall;if(!n)return stage("map");
+ const shared=n.action==="recallShare"||n.action==="imagineShare",future=n.action==="imagineShare";
+ const line=shared?(n.accepted?(future?t("你们聊起以后互相陪伴的日子。不知不觉，窗外的灯一盏盏熄灭了。","You talk about the days ahead, taking care of each other. Outside, lights go out one by one.","これから支え合う日々を話すうち、窓の外の灯りが一つずつ消えていく。"):t("说着说着，恋人也想起一件被你照顾的小事。你们笑着道了晚安。","Your partner recalls a little moment when you cared for them. You smile and say goodnight.","恋人も支えてもらった小さな出来事を思い出した。笑顔でおやすみを伝え合う。")):t("恋人今天有些累，想早点休息。你们轻轻道了晚安。","Your partner is tired and wants to rest. You softly say goodnight.","恋人は少し疲れていて、早めに休みたい様子。そっとおやすみを伝え合う。")):n.action==="journal"?t("合上日记，你给恋人发了句晚安。今天就到这里。","You close your journal and send a goodnight message. That's enough for today.","日記を閉じ、恋人におやすみを伝えた。今日はここまで。"):t("夜渐渐深了。你们互道晚安，各自安心休息。","The night grows quiet. You wish each other goodnight and settle down to rest.","夜が更ける。おやすみを伝え合い、それぞれ休む。");
+ const detail=shared&&n.accepted&&s.cfg.theory35?`<details class="theory-note"><summary>${t("这一刻的依恋心理学","Attachment in this moment","この場面の愛着心理学")}</summary><p>${t("亲自回忆或想象安全体验可能暂时提高状态安全感，不等于长期依恋特质立即改变。","Recalling or imagining a secure experience may briefly enhance felt security; it does not immediately change enduring attachment orientations.","安心できる体験の想起や想像は状態の安心感を一時的に高め得ますが、愛着特性がすぐに変わるわけではありません。")}</p>${btn("read-4",I("book")+shelf())}</details>`:"";
+ view("nightfall",`<div class="night-sky" aria-hidden="true"><i class="night-moon"></i>${Array.from({length:22},(_,i)=>`<i class="night-star" style="left:${(i*37+8)%96}%;top:${(i*13+4)%54}%;animation-delay:${i%7*.27}s"></i>`).join("")}</div><section class="night-card"><div class="night-date">${nameDay(n.day)} · ${t("夜晚","Evening","夜")}</div><div class="night-portrait">${portrait(1)}</div><h2>${t("晚安","Goodnight","おやすみ")}</h2><p>${line}</p>${moodLine(n.delta)}${detail}${btn("wake",t("入睡，迎接新的一天","Rest until morning","眠って朝を迎える")+I("moon"),"go")}</section>`);
+}
+function daybreak(){
+ view("daybreak",`<div class="dawn-wash" aria-hidden="true"></div><section class="dawn-card"><div class="dawn-sun" aria-hidden="true"></div><h2>${nameDay()}</h2><p>${t("清晨，新的故事开始了。","A new morning, a new chapter.","朝、新しい一日が始まる。")}</p>${btn("morning",t("进入校园","Enter campus","キャンパスへ")+I("arrow"),"go")}</section>`);
+ let remaining=matchMedia("(prefers-reduced-motion:reduce)").matches?450:1650,previous=performance.now();
+ const id=setInterval(()=>{const now=performance.now();if(!document.hidden)remaining-=Math.min(100,now-previous);previous=now;if(remaining<=0&&ux.stage==="daybreak"){clearInterval(id);enterMorning()}},50);
+ cleanup=()=>clearInterval(id);
+}
+function enterMorning(){if(ux.stage!=="daybreak")return;delete ux.nightfall;Music.play("next");stage("map")}
 function ending(){
  const id=Game.ending(s),[title,desc]=CampusStory.ends[id];
  view("finish",`${header()}<div class="frame"><article class="sheet end"><div class="both">${portrait(0)}${s.story.absent?"":portrait(1)}</div>
@@ -512,6 +524,8 @@ document.addEventListener("click",e=>{
  if(a==="activitySkip")completeActivity(v==="explain"?2:0);
  if(a==="requestSkip")finishRequest(v==="explain"?5:0);
  if(a==="answer")answer(i);
+ if(a==="wake"&&ux.stage==="nightfall")stage("daybreak");
+ if(a==="morning")enterMorning();
  if(a==="next")nextDay();
  if(a==="sleep")nextDay(v);
  if(a==="night")night();
