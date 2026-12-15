@@ -58,7 +58,7 @@ function draw(t){
 }
 function star(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,q=j%2?r*.26:r;ctx.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}ctx.closePath();ctx.fill()}
 function person(x,y,gender,r,dir,path,t,S){
- const f=ctx;f.save();f.translate(x,y);f.scale(S*dir,S);const ink="#382c34",hair=gender===2?"#8e624b":"#3b2e31",cloth=[["#da6d51","#4b856f","#6387ad"],["#6b75a6","#394155","#cd874b"]][r][gender];
+ const f=ctx;f.save();f.translate(x,y);f.scale(S*dir,S);const ink="#193d55",hair=r?"#19394e":"#473d40",cloth=[["#5eaaa9","#548e72","#e78479"],["#f29aa6","#253b4b","#657fa7"]][r][gender];
  const ell=(a,b,c,d,col)=>{f.beginPath();f.ellipse(a,b,c,d,0,0,Math.PI*2);f.fillStyle=col;f.fill()};
  const line=(x,y,a,b,w,c)=>{f.strokeStyle=c;f.lineWidth=w;f.lineCap="round";f.beginPath();f.moveTo(x,y);f.lineTo(a,b);f.stroke()};
  const stride=path?Math.sin(path/13):0;
@@ -67,8 +67,8 @@ function person(x,y,gender,r,dir,path,t,S){
  let dx=i*4+i*stride*8;line(i*5,-24,dx,-5,8,ink);line(dx,-4,dx+4,-4,5,"#ffefcf")}
  if(gender===0)ell(-4,-44,14,17,hair);
  line(0,-39,0,-23,22,ink);line(0,-39,0,-24,19,cloth);
- line(-10,-40,-11,-26,9,"#694e42");line(6,-46,-8,-25,2.6,"#efd2a0");line(-4,-39,4-stride*10,-24,6,cloth);
- ell(4-stride*10,-23,3,3,"#ffc795");ell(1,-55,14,14,ink);ell(3,-54,12,12,"#ffd2a2");ell(-1,-62,14,8,hair);ell(-9,-55,5,9,hair);ell(5,-60,7,4,hair);
+ line(-10,-40,-11,-26,9,ink);line(6,-46,-8,-25,2.6,"#efd2a0");line(-4,-39,4-stride*10,-24,6,cloth);
+ ell(4-stride*10,-23,3,3,"#ffe5d4");ell(1,-55,14,14,ink);ell(3,-54,12,12,"#ffe5d4");ell(-1,-62,14,8,hair);ell(-9,-55,5,9,hair);ell(5,-60,7,4,hair);
  ell(7,-54,1.6,2.1,ink);ell(0,-54,1.4,2,ink);
  if(gender===1){f.strokeStyle=ink;f.lineWidth=1;for(let x of [-1,7])f.strokeRect(x-3,-57,7,5)}
  line(4,-48,7,-49,1.3,"#b1554c");f.restore()
