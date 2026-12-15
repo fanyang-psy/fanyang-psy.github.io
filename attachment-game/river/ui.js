@@ -243,7 +243,7 @@ function refFor(sc){
 function sceneBox(content,mood,only=false){
  const idx=ix(),placeClass=[0,1,3,1,2,2,3,1,1,2,0,3,3,3,3][idx];
  view("scene bg"+placeClass+(s.day>=27?" dusk":""),`${header()}<div class="frame">
- <div class="sequence"><div class="actors ${only?"single":""}">${portrait(0)}${only?"":portrait(1,s.cfg,ux.stage==="result"?(ux.result.delta.partner[0]<0?"low":ux.result.delta.partner[0]>0?"high":""):"")}</div>
+ <div class="sequence"><div class="actors ${only?"single":""}">${portrait(0)}${only?"":portrait(1,s.cfg,ux.stage==="result"?(ux.result.delta.partner[0]<0?"low":ux.result.delta.partner[0]>0?"high":""):ux.stage==="responded"?(ux.games[s.day]?.response?.gain<0?"low":"high"):"")}</div>
  <article class="sheet speech"><div class="ticket">${mood}</div>${content}</article></div></div>`)
 }
 let pending;
@@ -305,7 +305,7 @@ function result(){
 }
 function responseResult(){
  const d=s.day,a=ux.games[d].response;
- sceneBox(`<div class="outcome"><p>${T(a.text)}</p>${moodLine({partner:[a.gain,0,0],satisfaction:0})}</div><div class="row">${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,false)
+ sceneBox(`<div class="outcome"><p>${T(a.text)}</p>${moodLine(a.delta||{partner:[a.gain,0,0],satisfaction:0})}${a.mismatch?`<p class="fine">${t("没有回应对方此刻的需要。这样的经历反复出现，才可能逐渐影响长期依恋倾向。","The response missed your partner’s present need. Repeated experiences like this may gradually affect attachment tendencies.","今の相手の望みとすれ違いました。こうした経験の積み重ねは、長期的な愛着傾向にも影響し得ます。")}</p>`:""}</div><div class="row">${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,false)
 }
 function finishGame(){
  ux.stage="receipt";save();render();
@@ -372,7 +372,7 @@ function quick(){
  <div class="actors single">${portrait(1)}</div><article class="sheet speech">
  <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b>${btn("pass",t("跳过","Skip","スキップ"))}</div><div id="moment"></div></article></div></div>`);
  function finish(i,text){if(ux.games[d].response)return;
- const entry=apply([7,i,d]);ux.games[d].response={gain:entry.delta.partner[0],text};Music.play(i?"choice":"tap");stage(i?"responded":"talk")}
+ const entry=apply([7,i,d,351]);ux.games[d].response={gain:entry.delta.partner[0],delta:entry.delta,mismatch:i>=3,text};Music.play(i?"choice":"tap");stage(i?"responded":"talk")}
  cleanup=CampusTiming.mount($("#moment"),{day:d,l,t,I,finish,paused:()=>panel.open});
  $('[data-a="pass"]').onclick=()=>finish(0,null);
 }
