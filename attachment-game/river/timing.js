@@ -21,36 +21,11 @@ const mismatch=[
  ["今天先别拍了，我想坐一会儿。|Let's stop taking photos for now. I just want to sit.|今日は撮影はお休み。少し座っていたいな。","我现在还不想解释，陪我坐一会儿就好。|I'm not ready to explain yet. Just sit with me for a bit.|今はまだ説明したくないんだ。少し隣にいてくれるだけでいいよ。"]
 ];
 function mount(root,{day,l,t,I,finish,paused}){
- const row=needs[days.indexOf(day)],tr=s=>s.split("|")[l],seconds=day===0?9:6;
- let ids=[0,1,2],sent=false,time=seconds*1000,mode="ready",last,raf;
- for(let j=2;j>0;j--){const k=Math.floor(Math.random()*(j+1));[ids[k],ids[j]]=[ids[j],ids[k]]}
- const $=v=>root.querySelector(v);
- root.innerHTML=`<div class="ask"><strong>${t("接住心意","In the moment","気持ちをキャッチ")}</strong>
- <p class="request">${tr(row[0])}</p>
- <div class="timeline"><i></i></div><p class="tick" role="status"></p>
- <div class="quickTiles" hidden>${ids.map((id,i)=>`<button data-catch="${i}" aria-keyshortcuts="${i+1}">${I(row[1+id*2])}<span>${tr(row[2+id*2])}</span><small>${i+1}</small></button>`).join("")}</div>
- <div class="startTime"><button class="go" data-timed>${I("play")}${t("开始","Start","開始")} · ${seconds} s</button><button class="plain" data-free>${t("不限时","No timer","時間制限なし")}</button></div>
- </div>`;
- const mark=$(".tick"),bar=$(".timeline i");
- function slow(text){mode="slow";mark.textContent=text;bar.style.width="0%";cancelAnimationFrame(raf)}
- function frame(now){
- if(mode!=="timed"||sent)return;
- if(!paused()&&!document.hidden)time-=Math.max(0,now-last);last=now;
- if(time<=0)return slow(t("时间到了。慢慢来，仍然可以回应。","Time’s up. You can still respond.","時間切れでも大丈夫。ゆっくり選んでね。"));
- bar.style.width=(time/seconds/10)+"%";mark.textContent=t("选出恋人需要的行动","Choose the requested action","お願いに応えよう")+"　"+Math.ceil(time/1000)+" s";
- raf=requestAnimationFrame(frame)
- }
- function start(free){if(mode!=="ready")return;$(".startTime").hidden=true;$(".quickTiles").hidden=false;
- if(free)slow(t("读一遍请求，选出相应的行动。","Read the request and match it.","お願いに合う行動を選ぼう。"));else{last=performance.now();mode="timed";frame(last)}}
- function choose(i){
- if(sent||mode==="ready"||paused())return;
- if(ids[i]!==0){sent=true;cancelAnimationFrame(raf);finish(ids[i]+2,mismatch[days.indexOf(day)][ids[i]-1].split("|"));return}
- sent=true;cancelAnimationFrame(raf);finish(mode==="timed"&&time>Math.max(0,performance.now()-last)?2:1,row[7].split("|"))
- }
- $("[data-timed]").onclick=()=>start(false);$("[data-free]").onclick=()=>start(true);
- root.querySelectorAll("[data-catch]").forEach((b,i)=>b.onclick=()=>choose(i));
- const key=e=>{if(!e.repeat&&["1","2","3"].includes(e.key))choose(+e.key-1)};
- window.addEventListener("keydown",key);return ()=>{sent=true;cancelAnimationFrame(raf);window.removeEventListener("keydown",key)}
+ const row=needs[days.indexOf(day)],tr=s=>s.split("|")[l],ids=[0,1,2];let sent=false;
+ for(let j=ids.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[ids[k],ids[j]]=[ids[j],ids[k]]}
+ root.innerHTML='<div class="ask"><strong>'+t("此刻的需要","A moment of need","今の気持ち")+'</strong><p class="request">'+tr(row[0])+'</p><div class="quickTiles relationalChoices">'+ids.map((id,i)=>'<button data-catch="'+i+'">'+I(row[1+id*2])+'<span>'+tr(row[2+id*2])+'</span></button>').join("")+'</div></div>';
+ root.querySelectorAll("[data-catch]").forEach((b,i)=>b.onclick=()=>{if(sent||paused())return;sent=true;let id=ids[i];finish(id===0?1:id+2,(id===0?row[7]:mismatch[days.indexOf(day)][id-1]).split("|"))});
+ return ()=>{sent=true}
 }
 return {mount,days}
 })();
