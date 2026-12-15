@@ -37,14 +37,78 @@ const I=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${pa
 const spots=["book","tea","food","flower","train","bench","bridge","school"];
 const btn=(a,v,c="plain",tip="")=>`<button class="${c}" data-a="${a}" ${tip?'title="'+tip+'" aria-label="'+tip+'"':""}>${v}</button>`;
 const icon=(a,k,tip)=>btn(a,I(k),"round "+a,tip);
-const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a></div>`;
+const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a> <a class="researchmap" target="_blank" rel="noopener" href="https://researchmap.jp/fan.yang?lang=${l===2?"ja":"en"}">researchmap ↗</a></div>`;
 const portrait=(r,c=s.cfg,mood="")=>CampusInk.portrait(r?c.pg:c.g,r,c.look??1,mood);
 let coverCast=-1;
 function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k;panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle()}
 const soundBtn=()=>icon("audio","song",sound?t("关闭音乐","Mute","消音"):t("打开音乐","Sound on","音を出す"));
-const nav=(inGame=false,front=false)=>`<nav>${front?btn("book",I("book")+t("恋爱心理学笔记","Love & psychology","恋愛心理学ノート"),"bookCover"):""}${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${["中文","EN","日本語"].map((v,i)=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
+const nav=(inGame=false,front=false)=>`<nav>${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${["中文","EN","日本語"].map((v,i)=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
 function open(html,cls=""){panel.className=cls;panel.innerHTML=icon("close","x",t("关闭","Close","閉じる"))+html;if(!panel.open)panel.showModal();panel.scrollTop=0}
-function header(){return `<header><div class="day"><span>${nameDay()}<small> / 30</small></span>${btn("stats",I("heart")+esc(s.cfg.pname),"mini")}</div>${nav(true)}</header>`}
+function header(){return `<header><div class="day"><span>${nameDay()}<small> / 30</small></span>${btn("stats",I("heart")+"<span>"+esc(s.cfg.pname)+"</span>","mini",statsTitle())}</div>${nav(true)}</header>`}
+// The stamp book belongs to the browser, outside the resettable story slot.
+const stampKey="river-stamp-book-1";
+function sealIds(){const ids=read(stampKey);return [...new Set([...(Array.isArray(ids)?ids:[]),...stampCache])].filter(i=>Number.isInteger(i)&&i>=0&&i<12)}
+let stampCache=[];
+const marksTitle=()=>t("结局与印章","Stamp book","結末とスタンプ");
+const milestones=()=>t(
+ [["合照一张","给第一张合照贴上贴纸。"],["满天星","在任意小游戏里收获三颗星。"],["听见了","在同一局里回应三次请求，不限时也可以。"],["晚安","写下第一篇睡前日记。"],["走遍校园","在同一局里到访八个地点。"],["这一个月","走到第 30 天，读完结局。"]],
+ [["First photo","Put a sticker on your first photo."],["Stargazer","Earn three stars in a mini-game."],["I hear you","Meet three requests in one story, with or without a timer."],["Good night","Write a journal entry before bed."],["Campus tour","Visit all eight places in one story."],["One month","Reach the ending on Day 30."]],
+ [["初めての一枚","最初の写真にシールを貼る。"],["満天の星","ミニゲームで星を三つ集める。"],["聞こえたよ","一つの物語で三回お願いに応える。時間制限なしでも大丈夫。"],["おやすみ","寝る前に日記を書く。"],["学内めぐり","一つの物語で八か所すべてを訪れる。"],["ひと月","30日目に結末を迎える。"]]);
+function collect(state,u){
+ const games=Object.values(u.games),done=state.phase===2;
+ const won=[u.games[0]?.stars>0,games.some(g=>g.stars===3),games.filter(g=>g.response?.text).length>=3,Object.keys(u.notes).some(d=>d!=="29"),u.found.length===8,done];
+ const marks=sealIds(),n=marks.length;
+ if(done)marks.push(Game.ending(state));
+ won.forEach((v,i)=>{if(v)marks.push(i+6)});
+ stampCache=[...new Set(marks)];
+ if(stampCache.length>n&&!write(stampKey,stampCache))app.classList.add("unsaved");
+}
+// Loose pen line and two rings of a campus souvenir ink stamp.
+const artPaths=[
+ "M20 17L29 10 53 12 62 19 49 22 47 53 34 57 30 25 18 22ZM26 26L52 24M37 14L46 6M32 39Q42 46 49 38M36 48l1 1m5-3 1 1",
+ "M12 30L32 15 33 20 47 16 60 22 49 32 37 33 38 39 21 41 11 34ZM35 20L37 52M29 52H44M18 29L25 28M43 23L51 22",
+ "M11 18L51 12 58 49 16 56ZM18 23L47 19 51 40 21 44ZM23 41L32 30 37 34 42 28 51 37M26 28L27 28M33 48L42 47",
+ "M9 18Q21 14 33 20Q48 11 57 16L59 49Q46 46 34 53Q22 47 10 50ZM33 21L34 50M16 26L26 27M17 32L24 33M43 25L51 23",
+ "M18 42L18 21Q19 14 32 14T49 20L50 43Q39 48 18 42ZM21 22L46 21 46 32 22 33ZM25 38H27M40 38H42M28 46L20 55M39 45L47 54M24 51H44M31 14L27 9H38L34 14",
+ "M12 23L54 21 55 33 13 35ZM10 40L57 38 58 43 11 46ZM19 35L18 53M49 34L51 52M14 29L54 27M33 13Q24 7 24 14Q25 17 33 20Q43 13 38 11Q36 10 33 13",
+ "M12 24L23 22 27 16H40L45 22 55 21 56 48 12 49ZM43 34C45 49 24 49 24 35C24 21 44 20 43 34ZM29 34Q30 29 35 29M48 27H50",
+ "M33 11L39 26 55 28 44 38 47 54 32 46 18 55 21 38 10 28 27 26ZM16 14L19 19M50 12L47 18",
+ "M13 20Q14 12 35 13Q57 12 56 32Q55 46 33 45L19 53 20 43Q8 37 13 20ZM34 26C22 14 15 30 34 39C51 29 44 15 34 26Z",
+ "M47 42Q22 38 31 13C6 20 9 52 34 53Q45 53 51 42ZM44 14L46 21 53 23 46 25 43 31 41 25 35 22 41 21Z",
+ "M34 52C26 42 12 31 20 19Q30 6 43 16C58 27 43 43 34 52ZM40 27A6 6 0 1 1 28 27A6 6 0 1 1 40 27ZM22 45Q0 54 33 56Q64 52 46 45",
+ "M12 19L54 15 56 50 13 52ZM14 28L54 25M23 12L24 22M43 10L44 21M34 36C24 25 16 39 34 47C49 36 43 27 34 36Z"
+];
+function imprint(i,on=true){
+ const shade=["#bc375b","#287488","#30569c","#937033","#7a5cab","#19776c"][i%6];
+ return `<svg class="imprint" viewBox="0 0 68 68" aria-hidden="true" style="color:${on?shade:"#8ba1b1"}"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M33 3C74 0 77 62 35 65C-5 65-10 7 32 3M12 50Q-1 29 17 14M41 61Q60 56 61 38" stroke-width="1.8"/><circle cx="34" cy="34" r="28.5" stroke-dasharray="1 5" stroke-width="1.3"/>
+ <path d="${on||i>=6?artPaths[i]:"M22 26Q22 15 35 16C53 17 49 31 39 34Q33 36 33 42M32 50L34 50"}"/></g></svg>`
+}
+function frontLinks(){
+ const ids=sealIds(),counts=[0,6].map(lo=>ids.filter(i=>i>=lo&&i<lo+6).length);
+ return `<div class="frontLinks">
+ ${btn("book",I("book")+`<span>${notesTitle()}</span>`,"notecard researchLink")}
+ ${btn("marks",imprint(7)+`<span>${marksTitle()}<small>${t("结局","Endings","結末")} ${counts[0]}/6　${t("成就","Badges","実績")} ${counts[1]}/6</small></span>`,"notecard")}
+ </div>`
+}
+function stampBook(tab=0){
+ const ids=sealIds(),count=ids.filter(n=>Math.floor(n/6)===tab).length;
+ const heads=t(["结局","成就"],["Endings","Badges"],["結末","実績"]);
+ open(`<h2>${marksTitle()}　<small>${count} / 6</small></h2><div class="switch topics">${heads.map((h,i)=>btn("marks-"+i,h,i===tab?"chosen":"")).join("")}</div>
+ <div class="postmarks">${Array.from({length:6},(_,j)=>{
+ const i=j+6*tab,on=ids.includes(i),title=tab?milestones()[j][0]:on?T(CampusStory.ends[i][0]):"No. 0"+(j+1);
+ return `<button class="mark ${on?"owned":""}" ${!on&&!tab?"disabled":""} data-a="seal-${i}">${imprint(i,on)}<span>${title}</span></button>`
+ }).join("")}</div><p class="fine">${tab?t("点印章查看收集条件。","Tap a badge for its goal.","スタンプをタップして条件を見る。"):t("每个结局都有一枚章。重玩会保留印章。","Each ending earns a stamp. Stamps stay when you restart.","結末ごとに一つ。最初から遊んでもスタンプは残ります。")}</p>`,"passport")
+}
+function sealDetail(i){
+ const on=sealIds().includes(i),badge=i>=6;
+ if(!badge&&!on)return;
+ const [name,text]=badge?milestones()[i-6]:CampusStory.ends[i].map(x=>esc(x[l]).replaceAll("{p}",t("恋人","Your partner","恋人")));
+ open(`${btn("marks-"+Number(badge),I("back")+marksTitle())}<div class="oneMark">${imprint(i,on)}<h2>${name}</h2><p>${text}</p></div>`,"passport")
+}
+if(saved?.ux?.games)try{collect(Game.replay(saved.cfg,saved.turns),saved.ux)}catch{}
+
+
 function home(){
  coverCast=(coverCast+1+Math.floor(Math.random()*(coverCast<0?6:5)))%6;
  const role=coverCast%2;
@@ -52,23 +116,64 @@ function home(){
  <div class="logo"><div class="kicker">${t("恋爱的第一个月","Our first month","ふたりの最初の一か月")}</div>
  <h1>${gameTitle().slice(0,-1)}<em>${gameTitle().slice(-1)}</em></h1>
  <svg viewBox="0 0 530 52" aria-hidden="true"><path d="M9 38Q122 15 244 17T432 22Q465 26 471 9C471 -3 451 6 477 36Q513 8 493 7Q482 6 479 19M502 23L521 25M496 36L507 45M496 12L507 4M103 33Q172 21 298 25"/></svg>
- </div><div class="start">${saved?btn("resume",I("play")+t("继续恋爱","Continue","つづきから"),"go mainBtn"):""}${btn("setup",I("cam")+t("开始恋爱","Start dating","恋をはじめる"),saved?"plain again":"go mainBtn")}</div>
+ </div><div class="start">${saved?btn("resume",I("play")+t("继续恋爱","Continue","つづきから"),"go mainBtn"):""}${btn("setup",I("cam")+t("开始恋爱","Start dating","恋をはじめる"),saved?"plain again":"go mainBtn")}${frontLinks()}</div>
  <footer>${credit()}</footer>`)
 }
+const nameFields=(r,c,tag="n")=>{
+ const k=r?"pname":"name",label=r?t("恋人","Partner","恋人"):t("你","You","あなた");
+ const prompt=r?t("恋人的名字","Partner’s name","恋人の名前"):t("你的名字","Your name","あなたの名前");
+ return `<label class="nameField" for="${tag+r}"><span>${label}</span><span class="namebox"><input id="${tag+r}" name="${k}" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="16" aria-label="${prompt}" placeholder="${defaults()[r]}" value="${esc(c[k])}">${I("pen")}</span></label>`;
+};
+function bindNames(c,tag,change){
+ for(const r of [0,1]){
+  const el=$("#"+tag+r),key=r?"pname":"name";
+  el.addEventListener("focus",()=>{if(defaults().includes(el.value))el.select()});
+  el.addEventListener("input",()=>{c[key]=el.value;change?.(r,el.value.trim()||defaults()[r])});
+ }
+}
+function namePrompt(){return t("修改名字","Edit names","名前を変更")}
+function rename(){
+ const names={...s.cfg};
+ open(`<h2>${namePrompt()}</h2><form id="namesForm">${[0,1].map(r=>nameFields(r,names,"edit")).join("")}<div class="row">${btn("namesDefault",t("恢复默认","Use defaults","初期名に戻す"))}<button class="go" type="submit">${t("保存","Save","保存")}</button></div></form>`,"rename");
+ bindNames(names,"edit");
+ $("#namesForm [data-a]").type="button";
+ $("#namesForm").onsubmit=e=>{
+  e.preventDefault();
+  s.cfg.name=$("#edit0").value.trim()||defaults()[0];s.cfg.pname=$("#edit1").value.trim()||defaults()[1];
+  save();panel.close();
+  // Preserve live timers and partially completed activities.
+  if($("#moment")||$("#task")||$("#world")){
+    const head=$("header");head.outerHTML=header();
+    const ping=$(".ping strong");if(ping)ping.textContent=remote(s.day)?s.cfg.name:s.cfg.pname;
+    const note=$(".ping p");if(note&&!remote(s.day))note.innerHTML=T(current().ping);
+    const who=$(".response .ticket b");if(who)who.innerHTML=I("heart")+esc(s.cfg.pname);
+    document.querySelectorAll(".rp-owner b").forEach((el,i)=>{
+     const old=el.textContent,now=i?s.cfg.pname:s.cfg.name;
+     el.title=el.textContent=now;
+     let a=el.parentElement.nextElementSibling;
+     while(a?.matches(".rp-slot")){
+      const lab=a.getAttribute("aria-label");if(lab?.startsWith(old+" "))a.setAttribute("aria-label",now+lab.slice(old.length));a=a.nextElementSibling
+     }
+    })
+  }else render();
+ };
+}
 function setup(reset){
- if(reset)config={g:1,pg:1,look:1,q:-1,name:"",pname:""};
- const role=r=>`<section><label>${r?t("恋人","Partner","恋人"):t("你","You","あなた")}<input id="n${r}" maxlength="16" placeholder="${defaults()[r]}" value="${esc(r?config.pname:config.name)}"></label><div class="switch">${t(["女","男","非二元"],["Woman","Man","Nonbinary"],["女性","男性","ノンバイナリー"]).map((v,i)=>btn("set-"+r+"-"+i,v,(r?config.pg:config.g)===i?"chosen":"")).join("")}</div></section>`;
+ if(reset)config={g:1,pg:1,look:1,q:-1,name:defaults()[0],pname:defaults()[1]};
+ const role=r=>`<section>${nameFields(r,config)}<div class="switch">${t(["女","男","非二元"],["Woman","Man","Nonbinary"],["女性","男性","ノンバイナリー"]).map((v,i)=>btn("set-"+r+"-"+i,v,(r?config.pg:config.g)===i?"chosen":"")).join("")}</div></section>`;
  view("setup",`<header>${icon("home","back",t("返回","Back","戻る"))}${nav()}</header>
  <div class="intro"><div class="pair">${[0,1].map(r=>`<div>${portrait(r,config)}<b id="tag${r}">${esc((r?config.pname:config.name)||defaults()[r])}</b></div>`).join("")}</div>
- <article class="sheet"><h2>${t("故事里的两个人","The two of you","ふたりのこと")}</h2><p>${t("从大一开始，你们每天绕远十分钟去买奶茶。昨天在河边，终于有人说出了绕路的原因。","Since freshman year, you’ve taken a ten-minute detour for tea together. Yesterday by the river, one of you finally admitted why.","大学一年の頃から、二人でお茶を買いに十分遠回り。昨日、川辺でとうとうその理由を打ち明けた。")}</p>
+ <article class="sheet"><h2>${t("你和恋人","The two of you","ふたりのこと")}</h2>
  ${role(0)}${role(1)}
  <div class="switch looks">${t(["中国古风","现代校园","欧美风"],["Hanfu","Modern","Western"],["中国古風","現代","欧米風"]).map((v,i)=>btn("look-"+i,v,config.look===i?"chosen":"")).join("")}</div>
  <label class="traits">${t("恋人的依恋倾向","Partner tendencies","恋人の愛着傾向")}<select id="traits">${t(["随机邂逅","较安心","较担心被抛下","较倾向保持距离","两种顾虑都较强"],["Surprise me","More secure","Fears rejection","Prefers distance","Both concerns"],["おまかせ","安定寄り","見捨てられ不安が強め","距離を取りがち","どちらも強め"]).map((v,i)=>`<option value="${i-1}" ${i-1===config.q?"selected":""}>${v}</option>`).join("")}</select></label>
  ${btn("begin",t("下课，去见面！","Meet after class","放課後、会いに行く")+I("arrow"),"go")}</article></div>`);
- [0,1].forEach(r=>$("#n"+r).oninput=e=>{config[r?"pname":"name"]=e.target.value;$("#tag"+r).textContent=e.target.value.trim()||defaults()[r]});
+ bindNames(config,"n",(r,value)=>$("#tag"+r).textContent=value);
  $("#traits").onchange=e=>config.q=+e.target.value
 }
-function save(){saved={cfg:s.cfg,turns,ux};if(!write(key,saved))app.classList.add("unsaved")}
+
+
+function save(){collect(s,ux);saved={cfg:s.cfg,turns,ux};if(!write(key,saved))app.classList.add("unsaved")}
 function begin(){
  const {g,pg}=config;
  s=Game.init({...config,name:config.name.trim()||defaults()[0],pname:config.pname.trim()||defaults()[1],gender:g,partnerGender:pg,fishLamp:Narrative25.defaultLamp,fishReady:true,p:0,style:1,rules:11,sketch32:true,restDay263:true,wallpaper267:true,care268:true,traits269:true,traits274From:0,finale270:true,context272:true,short15:true,newsRelevanceFrom:0,cutSeen270:[],campus:true});
@@ -96,6 +201,8 @@ function gift(i){let a=RiverLife.gifts[i];open(`<div class="souvenir">${I(spots[
 function render(){paintView();showGuide()}
 function paintView(){
  if(s.phase===2)return ending();
+ if(ux.stage==="receipt")return gameReceipt();
+ if(ux.stage==="responded")return responseResult();
  if(ux.stage==="result")return result();
  if(s.phase===3||s.phase===5||s.phase===6)return talk();
  if(ux.stage==="map")return campus();
@@ -107,8 +214,8 @@ function paintView(){
 const stars=n=>`<span class="stars">${"★".repeat(n)}<span>${"☆".repeat(3-n)}</span></span>`;
 function activity(){
  const d=s.day,fn=[0,7,13,28,29].includes(d)?RiverCraft:[6,18,26,27].includes(d)?RiverExtra:RiverPlay;
- view("activity "+(d>=27?"dusk":""),`${header()}<div class="frame"><section class="sheet arcade"><div class="ticket"><b>${I("cam")}${T(current().title)}</b>${btn("skip",t("跳过操作","Skip game","スキップ"))}</div><div id="task"></div></section></div>`);
- const done=({stars:n=0,lamp,note})=>{if(ux.games[d])return;ux.games[d]={stars:n};if(lamp)ux.lamp=lamp;if(note)ux.notes[d]=note;Music.play("next");stage("talk")};
+ view("activity "+(d>=27?"dusk":""),`${header()}<div class="frame"><section class="sheet arcade"><div class="ticket"><b>${I(spots[spot[ix()]])}${T(current().title)}</b>${btn("skip",t("跳过操作","Skip game","スキップ"))}</div><div id="task"></div></section></div>`);
+ const done=({stars:n=0,lamp,note,caption})=>{if(ux.games[d])return;ux.games[d]={stars:n,...(caption?{caption,lang:l}:{})};if(lamp)ux.lamp=lamp;if(note)ux.notes[d]=note;Music.play("next");finishGame()};
  cleanup=fn($("#task"),{day:d,l,me:s.cfg.name,partner:s.cfg.pname,g:s.cfg.g,pg:s.cfg.pg,look:s.cfg.look,done,lamp:ux.lamp,play:k=>Music.play(k),sound:()=>sound});
 }
 function eventScene(){
@@ -139,35 +246,86 @@ function sceneBox(content,mood,only=false){
  <article class="sheet speech"><div class="ticket">${mood}</div>${content}</article></div></div>`)
 }
 let pending;
+const shareLabel=()=>t("今晚","Evening","今夜");
 function talk(){
- const sc=eventScene(),phase=s.phase,solo=sc.remote||sc.absent||sc.missed||[5].includes(phase)||s.day===15;
- const main=phase===0,mood=main?stars(ux.games[s.day].stars):phase===3?t("校园快讯 · 虚构","Campus news · Fiction","学内ニュース・架空"):phase===5?t("手机消息","Messages","メッセージ"):t("晚间约会","After class","放課後");
+ const sc=eventScene(),phase=s.phase,solo=sc.remote||sc.absent||sc.missed||phase===5||s.day===15;
+ const main=phase===0,cat=main?esc(s.cfg.pname):phase===3?t("校园快讯 · 虚构","Campus news · Fiction","学内ニュース・架空"):phase===5?t("手机消息","Messages","メッセージ"):t("晚间约会","After class","放課後");
  pending=sc;
- const choices=sc.choices.map((a,i)=>btn("answer-"+i,`<b>${String.fromCharCode(65+i)}</b><span>${T(a[1])}</span>`,"bubble")).join("");
- sceneBox(`${main?timingFeedback():""}<h2>${T(sc.title)}</h2><p>${T(sc.body)}</p>${sc.quote?`<blockquote>${T(sc.quote)}</blockquote>`:""}<div class="replylabel">${esc(s.cfg.name)}　${I("chat")}</div><div class="options">${choices}</div>`,
- `<strong>${s.moments[s.day]&&main?"✦ ":""}${main?esc(s.cfg.pname):mood}</strong>${main?mood:""}`,solo);
+ const text=T(sc.body),quote=sc.quote?T(sc.quote):"";
+ const choices=sc.choices.map((a,i)=>btn("answer-"+i,`<span>${T(a[1])}</span>${I("arrow")}`,"bubble")).join("");
+ const optionText=sc.choices.reduce((n,c)=>n+T(c[1]).length,0);
+ const compact=matchMedia("(max-width:600px)").matches;
+ const longer=text.length+quote.length+optionText>(l===1?(compact?190:260):(compact?86:118))||sc.choices.length>3;
+ const context=`<p class="storyText">${text}</p>${quote?`<blockquote>${quote}</blockquote>`:""}`;
+ const response=`<div class="replylabel">${I("chat")} ${esc(s.cfg.name)}</div><div class="options">${choices}</div>`;
+ sceneBox(`<h2>${T(sc.title)}</h2><div id="setupStory">${context}${longer?btn("respond",t("回应","Reply","返事をする")+I("arrow"),"go turnPage"):""}</div><div id="responseList" ${longer?"hidden":""}>${longer?btn("recap",I("back")+t("重看情境","Read again","読み返す")):""}${response}</div>`,
+ `<strong>${s.moments[s.day]&&main?"✦ ":""}${cat}</strong>`,solo);
+}
+function flipStory(reply){
+ $("#setupStory").hidden=reply;$("#responseList").hidden=!reply;app.scrollTop=0;showGuide();
+ const el=reply?$("#responseList button"):$("#setupStory button");
+ if(el)el.focus({preventScroll:true});
 }
 function answer(i){
  const sc=pending,p=s.phase,ref=refFor(sc),d=s.day,choice=sc.choices[i];
  const entry=apply(p===0?[0,i,null,252]:p===5?[5,i,null,263]:[p,i]);
+ const delta=entry.delta;
+ // An invitation plus its follow-up are one activity. Report their total once.
+ const prior=s.ledger[s.ledger.length-2];
+ const net=p===6&&prior?.mode===4&&prior.day===d?Game.changes(prior.before,entry.after):delta;
  if(p===0||Game.sickDay(s))ux.recap[d]={title:sc.title,choice:choice[1],text:choice[2],ref,alone:!!(sc.absent||sc.missed||sc.remote),sick:Game.sickDay(s)};
- ux.result={title:sc.title,choice:choice[1],text:choice[2],delta:entry.delta,ref,solo:sc.absent||sc.missed||sc.remote||p===5||d===15};
+ ux.result={title:sc.title,text:choice[2],delta:net,ref,solo:sc.absent||sc.missed||sc.remote||p===5||d===15};
  Music.play("choice");stage("result")
 }
-const moodLine=delta=>`<div class="moods">${[...delta.partner,delta.satisfaction].map((v,i)=>`<span>${labels()[i]} <b class="v${i}">${v>0?"+":""}${v||"–"}</b></span>`).join("")}</div>`;
+const unchanged=()=>t("恋人的状态没有变化","No change in your partner’s feelings","恋人の気持ちに変化なし");
+function moodLine(delta){
+ const parts=[...delta.partner,delta.satisfaction].map((v,i)=>v?`<span class="v${i}">${feelIcon(i)}${labels()[i]} <b class="count">${v>0?"+":"−"}${Math.abs(v)}</b></span>`:"").join("");
+ return `<div class="moods" role="status">${parts||`<small>${unchanged()}</small>`}</div>`
+}
 function result(){
  const r=ux.result,more=s.phase===0,last=s.day===29&&!more;
  const action=more?t("去校园","To campus","大学へ"):last?t("翻到结局","See ending","結末へ"):t("往后翻","Next page","次のページへ");
- sceneBox(`<h2>${T(r.title)}</h2>${r.choice?`<blockquote>${T(r.choice)}</blockquote>`:""}<p>${T(r.text)}</p>${moodLine(r.delta)}
- <div class="row">${btn("read-"+r.ref,I("book")+t("心理手记","Field notes","心理メモ"))}${!more&&!last?btn("night",I("moon")+t("今晚","Evening","今夜")):""}${btn(more?"map":"next",action+I("arrow"),"go")}</div>`,`<strong>${esc(s.cfg.pname)}　${I("heart")}</strong>${btn("stats",t("查看变化","See changes","変化を見る"))}`,r.solo)
+ sceneBox(`<div class="outcome"><p>${T(r.text)}</p>${moodLine(r.delta)}</div>
+ <div class="row">${btn("read-"+r.ref,I("book")+t("笔记","Notes","ノート"))}${!more&&!last?btn("night",I("moon")+shareLabel()):""}${btn(more?"map":"next",action+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,r.solo)
+}
+function responseResult(){
+ const d=s.day,a=ux.games[d].response;
+ sceneBox(`<div class="outcome"><p>${T(a.text)}</p>${moodLine({partner:[a.gain,0,0],satisfaction:0})}</div><div class="row">${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</div>`,`<strong>${I("heart")} ${esc(s.cfg.pname)}</strong>`,false)
+}
+function finishGame(){
+ ux.stage="receipt";save();render();
+}
+function gameReceipt(){
+ const d=s.day,g=ux.games[d];
+ view("activity receipt",`${header()}<div class="frame"><section class="sheet keepsake">${I(d===0?"cam":spots[spot[ix()]])}<h2>${g.lang===l?esc(g.caption):T(current().title)}</h2>${stars(g.stars)}
+ <p>${unchanged()}</p>${btn("continue",t("继续","Continue","つづける")+I("arrow"),"go")}</section></div>`);
+ // A short, dismissible interlude. No need to tap through every score.
+ let until=performance.now()+1750;
+ const id=setInterval(()=>{if(panel.open||document.hidden){until=performance.now()+1200;return}if(performance.now()>until)stage("talk")},100);
+ cleanup=()=>clearInterval(id)
 }
 function night(){
- open(`<h2>${t("今晚还有空吗？","Free tonight?","今夜、時間ある？")}</h2>${s.phase===4?`<p>${t("试着发个邀请。恋人也有自己的安排。","Send an invitation. Your partner might have other plans.","誘ってみよう。恋人にも都合があるかも。")}</p><div class="row">${[0,2,7].map((n,i)=>btn("date-"+n,I(["film","food","book"][i])+T(Game.dates[n].slice(0,3)),"chip")).join("")}</div>`:""}
- <p>${t("睡前，想给今天留点什么？","What will you take to bed tonight?","眠る前に、今日のしめくくり。")}</p>
- <div class="options">${btn("sleep-recallShare",t("分享一次被照顾的回忆","Share a memory of being cared for","支えてもらった思い出を話す"),"chip")}${btn("sleep-imagineShare",t("聊一聊希望怎样被陪伴","Imagine being supported together","どんな支えがほしいか話す"),"chip")}</div>
- <textarea id="diary" maxlength="180" placeholder="${t("写一句日记，只存在这台设备上","Private journal on this device","この端末だけの日記")}"></textarea>
- <div class="row">${btn("read-4",I("book")+t("为什么？","Why?","なぜ？"))}${btn("sleep-journal",t("收好日记，晚安","Save & sleep","記録して寝る"),"go")}</div>`)
+ const pick=(a,k,x)=>btn(a,I(k)+`<span>${x}</span>`+I("arrow"),"drawerItem");
+ open(`<h2>${t("今晚怎么过？","Plans for tonight","今夜はどうする？")}</h2><div class="stack">
+ ${s.phase===4?pick("askout","heart",t("约恋人出去","Invite your partner","デートに誘う")):""}
+ ${pick("pillow","chat",t("睡前聊一会儿","Talk before bed","眠る前に話す"))}
+ ${pick("diary","pen",t("写一句日记","Write a journal entry","日記を書く"))}
+ ${pick("next","moon",t("早点休息","Get some rest","早めに休む"))}</div>`)
 }
+function askout(){
+ open(`${btn("night",I("back")+shareLabel())}<h2>${t("发个邀请","Send an invitation","誘ってみよう")}</h2><div class="stack">${[0,2,7].map((n,i)=>btn("date-"+n,I(["film","food","book"][i])+T(Game.dates[n].slice(0,3)),"drawerItem")).join("")}</div>`)
+}
+function pillow(){
+ open(`${btn("night",I("back")+shareLabel())}<h2>${t("睡前想聊什么？","What’s on your mind?","今夜は何を話す？")}</h2><div class="stack">
+ ${btn("sleep-recallShare",t("回忆一次被照顾的经历","Remember a time you felt cared for","支えてもらった思い出を話す"),"drawerItem")}${btn("sleep-imagineShare",t("想象未来互相陪伴的日子","Imagine a day together in the future","支え合う未来の一日を想像する"),"drawerItem")}</div>`)
+}
+function diary(){
+ open(`${btn("night",I("back")+shareLabel())}<h2>${t("今天想记住什么？","One thing to remember","覚えておきたいこと")}</h2>
+ <textarea id="diary" rows="4" maxlength="180" placeholder="${t("日记只存在这台设备上","Private journal on this device","この端末だけの日記")}"></textarea>
+ <div class="row">${btn("sleep-journal",t("收好日记，晚安","Save & sleep","記録して寝る"),"go")}</div>`)
+}
+
+
 function invite(i){
  const e=apply([4,i,null,231]);if(s.phase===6)return stage("date");
  ux.result={title:Game.dates[i].slice(0,3),text:Game.dates[i].slice(3,6),delta:e.delta,ref:0};stage("result")
@@ -178,15 +336,18 @@ function nextDay(a="sleep"){
  if(a==="journal") {if(note)ux.notes[d]=note;else a="sleep"}
  const e=apply([1,d===29?"finish":a,a==="journal"?note:null,231]);
  Music.play(s.phase===2?"end":"next");stage("map");
+ if(s.phase!==2&&!a.endsWith("Share")&&[...e.delta.partner,e.delta.satisfaction].some(Boolean)){
+ open(`<h2>${t("昨晚的变化","Last night","昨夜の変化")}</h2>${moodLine(e.delta)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
+ }
  if(s.phase!==2&&a.endsWith("Share")){
  const accepted=s.history[d].reflection?.accepted;
  open(`<h2>${t("昨晚的消息","Last night","昨夜のこと")}</h2><p>${accepted?t("你说完以后，恋人也想起了一件小事。你们聊到手机屏幕慢慢暗下来。","Your story brings back a memory for your partner too. You talk until the screen goes dark.","話しているうちに恋人も小さな出来事を思い出した。画面が暗くなるまで語り合った。"):t("恋人昨晚没力气多聊。你们互道了晚安。","Your partner had little energy left. You wished each other good night.","恋人は疲れていた。おやすみを言って電話を切った。")}</p>${moodLine(e.delta)}${btn("close",t("起床","Wake up","起きる"),"go")}`)
  }
 }
 function ending(){
- const [title,desc]=CampusStory.ends[Game.ending(s)];
+ const id=Game.ending(s),[title,desc]=CampusStory.ends[id];
  view("finish",`${header()}<div class="frame"><article class="sheet end"><div class="both">${portrait(0)}${s.story.absent?"":portrait(1)}</div>
- <small>${esc(s.cfg.name)}　×　${esc(s.cfg.pname)}　/　30</small><h2>${T(title)}</h2><p>${T(desc)}</p>${ux.notes[29]?`<blockquote>${esc(ux.notes[29])}</blockquote>`:""}
+ <div class="finalMark">${btn("marks",imprint(id)+marksTitle(),"badgeBtn")}</div><h2>${T(title)}</h2><p>${T(desc)}</p>${ux.notes[29]?`<blockquote>${esc(ux.notes[29])}</blockquote>`:""}
  <div class="row">${btn("stats",I("heart")+t("回顾","Review","振り返る"))}${btn("album",I("album")+t("相册","Album","アルバム"))}${btn("home",t("回到封面","Home","表紙"),"go")}</div>${credit()}</article></div>`)
 }
 
@@ -196,24 +357,20 @@ function quick(){
  <div class="actors single">${portrait(1)}</div><article class="sheet speech">
  <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b>${btn("pass",t("跳过","Skip","スキップ"))}</div><div id="moment"></div></article></div></div>`);
  function finish(i,text){if(ux.games[d].response)return;
- const entry=apply([7,i,d]);ux.games[d].response={gain:entry.delta.partner[0],text};Music.play(i?"choice":"tap");stage("talk")}
+ const entry=apply([7,i,d]);ux.games[d].response={gain:entry.delta.partner[0],text};Music.play(i?"choice":"tap");stage(i?"responded":"talk")}
  cleanup=CampusTiming.mount($("#moment"),{day:d,l,t,I,finish,paused:()=>panel.open});
  $('[data-a="pass"]').onclick=()=>finish(0,null);
 }
-function timingFeedback(){
- const a=ux.games[s.day].response;
- return a?.text?`<div class="thanks">${I("heart")} ${T(a.text)} <b>${labels()[0]} +${a.gain}</b></div>`:""
-}
 function lessons(){return [
- t("点消息旁的箭头去见面。拖动地图也能自由逛。","Tap the arrow to meet up. Drag to explore.","矢印で待ち合わせへ。地図はドラッグで動かせるよ。"),
- t("滑到绿色区，按快门，再给合照贴一枚贴纸。","Slide to green, shoot, then pick a sticker.","緑に合わせて撮影。写真にシールを貼ろう。"),
- t("看清请求再开始。选对行动就能增添一点安全感。","Read first, then match the request for a little security.","お願いを読んでから開始。応えると安心感が少し上がるよ。"),
- t("选你想说的话。恋人会记住你们的约定。","Choose your words. Promises can come up again.","伝えたい言葉を選ぼう。約束は後にもつながるよ。"),
- t("点心形看恋人的变化。选“今晚”约会，或翻到下一天。","Tap the heart for changes. Pick Evening for a date or turn the page.","ハートで変化を確認。「今夜」でデート、次のページで先へ。")
+ t("点箭头去见面。","Tap the arrow to meet up.","矢印で待ち合わせへ。"),
+ t("对准绿区拍照，再贴张贴纸。","Shoot in the green zone. Add a sticker.","緑に合わせて撮影し、シールを貼ろう。"),
+ t("听清请求，再选行动。","Listen first, then choose an action.","お願いを聞いて行動を選ぼう。"),
+ t("选你想说的话。","Choose your reply.","伝えたい言葉を選ぼう。"),
+ t("点“今晚”约会，或翻到下一天。","Pick Evening for a date or turn the page.","「今夜」でデート、次のページで先へ。")
 ]}
 function showGuide(){
  $(".trainer")?.remove();$(".tipfocus")?.classList.remove("tipfocus");
- if(!s||s.day!==0||!ux.guide||["cover","setup"].includes(screen))return;
+ if(!s||s.day!==0||!ux.guide||["receipt","responded"].includes(ux.stage)||$("#responseList")?.hidden||["cover","setup"].includes(screen))return;
  const idx=$("#world")?0:$("#task")?1:$("#moment")?2:$(".options")?3:4;
  const box=[$(".ping"),$(".arcade"),$("#moment"),$(".speech"),$(".speech")][idx];if(!box)return;
  const tag=document.createElement("div");tag.className="trainer";
@@ -229,32 +386,61 @@ function method(){
  open(`<h2>${t("从研究到游戏","From research to play","研究からゲームへ")}</h2>
  <p>${t("数字描写游戏里的恋人。四项指标、时间限制、分支门槛和结局是编剧情的工具，不能用来测评你或现实中的恋人。","The scores describe a fictional partner. Values, timers, branches and endings are storytelling choices. They cannot assess you or a real partner.","数値は物語の恋人を描くためのもの。制限時間や分岐、結末も演出で、現実の二人を測定することはできません。")}</p>
  ${[
- [0,t("为什么接住心意只加安全感？","Why only felt security?","安心感だけが変わるのは？"),t("得到回应可以缓解眼前的不安。限时答对加两点是奖励规则，论文没有规定回复速度。新游戏里，特质的调整需要不同日子的经历累积。","A response can ease immediate distress. The two-point speed bonus is invented. In new games, trait shifts require experiences across days.","応答は今の不安を和らげることがある。時間内で2点というのは演出。新しいゲームでは、特性の変化には複数日の経験が必要。")],
+ [0,t("回应有标准速度吗？","Is there a right speed?","応答の速さに正解はある？"),t("研究关注人能否感到自己被理解和支持。计时是为了让游戏有节奏。现实中，读懂对方的需要往往得花些时间。","Research asks whether people feel understood and supported. The clock sets the pace of play. Understanding someone’s needs can take time.","研究の焦点は理解や支えを感じられるか。制限時間は演出です。相手を理解するには時間がかかることもあります。")],
  [9,t("为什么每天都会变？","Why do mornings vary?","日ごとに揺れるのは？"),t("周记论文追踪的是正念。用特质、压力和随机起伏模拟恋人的安全感是创作推演。","The diary study tracked mindfulness. Using traits, stress and chance to vary security is an extrapolation.","週次研究の対象はマインドフルネス。特性、負担、偶然で安心感が揺れる仕組みは創作。")],
  [5,t("一条新闻会改变依恋吗？","Can news change attachment?","ニュースで愛着が変わる？"),t("研究没有检验一则新闻的直接效果。新游戏根据情境模拟压力与未来预期，不用性别判断性取向或关心程度。","No direct effect of a headline was tested. New games model pressure and expectations without inferring orientation or concern from gender.","記事一つの直接効果は検証されていない。新しいゲームでは、性別から性的指向や関心を決めず、状況による負担や将来の見通しを描く。")],
  [8,t("一次争吵会改变一生吗？","Will a fight change everything?","一度のけんかで決まる？"),t("长期变化有个体差异。游戏把相处浓缩在一个月里，安全感的回落速度和哪些日子发生转折都由设计决定。","Longer changes vary between people. The story spans a month. The recovery rate and pivotal dates are invented.","長期的な変化には個人差がある。物語は一か月に凝縮され、変化が薄れる速さや転機の日付は演出。")]
- ].map(([i,h,v])=>`<h3>${h}</h3><p>${v}</p>${btn("read-"+i,I("book")+T(RESEARCH[i].title))}`).join("")}${btn("book",I("back")+notesTitle())}`)
+ ].map(([i,h,v])=>`<details name="methods"><summary>${h}</summary><p>${v}</p>${btn("read-"+i,I("book")+T(RESEARCH[i].title))}</details>`).join("")}${btn("book",I("back")+notesTitle())}`)
 }
 
 const notesTitle=()=>t("恋爱心理学笔记","Love & psychology","恋愛心理学ノート");
-function book(){open(`<h2>${notesTitle()}</h2><div class="row">${btn("how",I("play")+t("新手指引","Quick guide","はじめてガイド"),"chip")}${btn("method",I("book")+t("哪些是游戏设定？","Research limits","研究とゲームの違い"),"chip")}</div>
- <p>${t("第一个月，挑出 15 个日子记进相册。点地图上的地点就会走过去，拖动画面能逛得更远。可以直接点消息旁的箭头赴约，也可以先到别处收集 8 件纪念品。","Play 15 dates from your first month. Tap a place to walk, drag to explore, or use the arrow by the message to meet up. Find eight souvenirs on the way.","最初の一か月から15日を遊ぶ。地図をタップして歩き、ドラッグで探索。メッセージ横の矢印でその日の目的地へ。寄り道で8つの思い出も集めよう。")}</p>
- <p>${t("相册星星只作纪念。“接住心意”里，及时回应能增加一点当下的安全感，答慢了也能补答。你的回应、约会和睡前交流会影响恋人的感受。点左上角的心形查看变化。进度自动保存在当前浏览器。","Stars decorate the album. Answer a request in time for a small boost to felt security. You can still respond later. Replies, dates and bedtime conversations affect your partner’s feelings. Tap the heart to see changes. Saves stay in this browser.","星はアルバムの飾り。お願いにすぐ応えるとその時の安心感が少し上がる。遅れても応えられる。返事やデート、寝る前の会話が恋人の気持ちに影響する。左上のハートで変化を確認。進行はこのブラウザに自動保存。")}</p>
- <div class="entries">${RESEARCH.map((n,i)=>btn("read-"+i,`<b>${String(i+1).padStart(2,"0")}</b> ${T(n.title)}`,"entry")).join("")}</div>
- ${credit()}<a class="past" href="previous.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)}
-function readNote(i){
+const shelf=()=>t("研究笔记","Research notes","研究ノート");
+function book(){
+ open(`<h2>${notesTitle()}</h2>
+ <div class="stack">${[
+ ["how","play",t("新手指引","How to play","はじめてガイド")],
+ ["index","book",shelf()],
+ ["method","heart",t("研究与游戏的区别","Research and fiction","研究とゲームの違い")],
+ ["credits","album",t("关于游戏","About this game","ゲームについて")]
+ ].map(([a,k,name])=>btn(a,I(k)+`<span>${name}</span>`+I("arrow"),"drawerItem")).join("")}</div>`)
+}
+const backToBook=()=>btn("book",I("back")+notesTitle());
+function credits(){
+ open(`${backToBook()}<h2>${t("我谈恋爱啦！","We’re Dating!","恋、はじめました！")}</h2>
+ <p>${t("恋爱的第一个月，15 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 15 playable days and six endings. Progress and notes stay in this browser.","最初の一か月から15日を遊ぶ、6つの結末。進行と日記はこのブラウザに保存されます。")}</p>${credit()}<a class="past" href="previous.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
+}
+function noteIndex(k=0){
+ const groups=[[0,1,2,3,4],[5,6,7,8],[9,10,11,12]];
+ open(`${backToBook()}<h2>${shelf()}</h2>
+ <div class="switch topics">${t(["亲密相处","生活环境","日常体验"],["Being close","Context","Daily life"],["親密さ","生活環境","日常"]).map((name,i)=>btn("index-"+i,name,i===k?"chosen":"")).join("")}</div>
+ <div class="entries">${groups[k].map(i=>btn("read-"+i,`<b>${String(i+1).padStart(2,"0")}</b><span>${T(RESEARCH[i].title)}</span>`,"entry")).join("")}</div>`)
+}
+function readNote(i,tab=0){
  const n=RESEARCH[i];
- open(`${btn("book",I("back")+notesTitle())}<h2>${T(n.title)}</h2>
- ${[["example",t("游戏里","In the game","ゲームの場面")],["text",t("研究发现","Research","研究から")],["explain",t("玩法与心理","How it plays out","ゲームでの表現")],["caution",t("解读时留意","Keep in mind","注意点")]].map(([k,v])=>n[k]?`<h3>${v}</h3><p>${T(n[k])}</p>`:"").join("")}
- <p class="ref">${n.ref.replaceAll("'","’")} <a target="_blank" rel="noopener" href="https://doi.org/${n.doi}">https://doi.org/${n.doi}</a></p>`)
+ const pages=[T(n.example),T(n.text),T(n.explain),T(n.caution)];
+ const titles=t(["故事","研究","玩法","局限"],["Scene","Study","Play","Limits"],["物語","研究","遊び方","限界"]);
+ open(`${btn("index-"+(i<5?0:i<9?1:2),I("back")+shelf())}<h2>${T(n.title)}</h2>
+ <div class="switch topics">${titles.map((name,k)=>btn("detail-"+i+"-"+k,name,tab===k?"chosen":"")).join("")}</div>
+ <p class="detail">${pages[tab]}</p>${tab===1?`<details><summary>${t("论文出处","Source","出典")}</summary><p class="ref">${n.ref.replaceAll("'","’")} <a target="_blank" rel="noopener" href="https://doi.org/${n.doi}">https://doi.org/${n.doi}</a></p></details>`:""}`)
 }
+const feelIcon=i=>I(["heart","chat","moon","flower"][i]);
+const statsTitle=()=>t("恋人的状态","Partner’s feelings","恋人の状態");
 function stats(){
- const rows=[s.initial,...s.ledger.map(e=>e.after),Game.snapshot(s)];
- const help=t(["此刻能否放心依靠你。日常压力会让它起伏，安全感较高时，冲突的冲击可能小一些。","较长时间里，对被拒绝、被抛下的担忧程度。","较长时间里，对亲近或依赖伴侣感到不自在的程度。","到目前为止，对这段关系有多满意。"],["How safe it feels to lean on you now. Stress can shift it. More security can soften a conflict.","A longer-term fear of rejection or abandonment.","A longer-term discomfort with closeness or dependence.","How satisfying the relationship feels so far."],["今、安心して頼れるか。日々のストレスで揺れ、安心感が衝突の影響を和らげることも。","拒絶や見捨てられることへの持続的な不安。","親密さや相手を頼ることへの持続的な抵抗感。","これまでの関係にどの程度満足しているか。"]);
- open(`<h2>${esc(s.cfg.pname)}　${I("heart")}</h2>
- ${labels().map((a,i)=>`<section class="stat v${i}"><b>${a}　${s.stats[i]}</b><svg viewBox="0 0 205 46"><polyline points="${rows.map((r,j)=>[2+j*200/(rows.length-1),44-(i===3?r.satisfaction:r.partner[i])*.42].join(",")).join(" ")}"/></svg><p>${help[i]}</p></section>`).join("")}
- <p>${t("焦虑和回避是变化较慢的特质。反复的相处经验会逐渐累积。第 10、20 天的分歧和月末的约定都受此前的相处影响。曲线从开局画到现在，所有数值与规则都是游戏设计，不能用于心理测评。","Anxiety and avoidance are slower traits. Experiences accumulate. Days 10, 20 and 30 draw on your history. Lines track the story so far. All scores and rules are fictional and have no diagnostic use.","不安と回避はゆっくり変わる特性。積み重ねた経験が10日目、20日目、月末の展開に影響する。グラフは開始から現在までの変化。数値とルールは架空で、心理測定には使えない。")}</p>${btn("read-9",I("book")+T(RESEARCH[9].title))}`)
+ open(`<h2>${statsTitle()}</h2>
+ <div class="row namesLine"><b>${esc(s.cfg.name)}　♡　${esc(s.cfg.pname)}</b>${btn("rename",I("pen")+namePrompt())}</div>
+ <div class="stack">${labels().map((v,i)=>btn("stat-"+i,`${feelIcon(i)}<span>${v}</span><span class="meter"><i style="width:${s.stats[i]}%"></i></span><b>${s.stats[i]}</b>${I("arrow")}`,"metric v"+i)).join("")}</div>
+ <p class="fine">${t("点一项查看趋势。数值仅用于游戏。","Tap a score for its trend. All values are fictional.","項目をタップして推移を確認。数値はゲーム用です。")}</p>`)
 }
+function trend(i){
+ const points=[s.initial,...s.ledger.flatMap(e=>e.morning?[e.after,e.morning.after]:[e.after]),Game.snapshot(s)];
+ const help=t(["当下觉得可以安心依靠恋人的程度。压力、互动和日常波动都可能改变它。","较长时间里，担心被拒绝或被抛下的程度。","较长时间里，对亲近或依赖伴侣感到不自在的程度。","到目前为止，对这段关系有多满意。"],["How safe it feels to rely on you now. Stress, interactions and daily fluctuations can shift it.","Longer-term concerns about rejection or abandonment.","Longer-term discomfort with closeness or dependence.","How satisfying the relationship feels so far."],["今、安心して頼れるか。負担ややりとり、日々の揺れによって変化する。","拒絶や見捨てられることへの持続的な不安。","親密さや相手を頼ることへの持続的な抵抗感。","これまでの関係にどの程度満足しているか。"]);
+ open(`${btn("stats",I("back")+statsTitle())}<h2>${labels()[i]}　${s.stats[i]}</h2><p>${help[i]}</p>
+ <section class="stat v${i}"><svg viewBox="0 0 205 46" role="img" aria-label="${labels()[i]}"><polyline points="${points.map((r,j)=>[2+j*200/(points.length-1),44-(i===3?r.satisfaction:r.partner[i])*.42].join(",")).join(" ")}"/></svg></section>
+ <div class="row"><small>${nameDay(0)}</small><small>${nameDay()}</small></div>
+ ${btn("read-"+[9,0,1,5][i],I("book")+shelf())}`)
+}
+
+
 function stamp(d){return [0,13,29].includes(d)&&ux.games[0]?.stars?`<span class="seal" style="border-color:${["#ef8068","#efbb55","#68bfb4","#73aadb","#ae92c9","#f4dfae"][ux.lamp.body]}">${["★","☾","✿","♥","≋","☁"][ux.lamp.motif]}</span>`:""}
 function album(gifts=false){
  const score=Object.values(ux.games).reduce((n,v)=>n+v.stars,0);
@@ -269,17 +455,19 @@ function album(gifts=false){
 function page(d){const h=ux.recap[d];open(`${btn("album",I("back")+nameDay(d))}<h2>${T(h.title)}</h2>
  <div class="print big img${ix(d)%4}">${stamp(d)}${portrait(0)}${h.sick||h.alone?"":portrait(1)}</div>
  <p>${h.sick||h.alone?"":T(RiverLife.days[d].memory)}</p>
- <blockquote>${T(h.choice)}</blockquote><p>${T(h.text)}</p>${ux.notes[d]?`<p class="hand">${esc(ux.notes[d])}</p>`:""}${btn("read-"+h.ref,I("book")+T(RESEARCH[h.ref].title))}`)}
+ <details><summary>${t("那天的对话","Our conversation","あの日の会話")}</summary><blockquote>${T(h.choice)}</blockquote><p>${T(h.text)}</p></details>${ux.notes[d]?`<p class="hand">${esc(ux.notes[d])}</p>`:""}${btn("read-"+h.ref,I("book")+T(RESEARCH[h.ref].title))}`)}
 document.addEventListener("click",e=>{
  let b=e.target.closest("[data-a]");if(!b||b.disabled)return;
  const [a,v,w]=b.dataset.a.split("-"),i=Number(v);
  if(a!=="audio")Music.play("tap");
  if(a==="audio"){sound=Music.set(!sound);b.outerHTML=soundBtn();document.body.classList.toggle("music",sound)}
- if(a==="lang"){l=i;write("riverLanguage",l);screen==="setup"?setup(false):home()}
+ if(a==="lang"){
+ if(screen==="setup")["name","pname"].forEach((k,j)=>{if(config[k]===defaults()[j])config[k]=[["小杨","小谭"],["Xiao Yang","Xiao Tan"],["楊ちゃん","譚ちゃん"]][i][j]});
+ l=i;write("riverLanguage",l);screen==="setup"?setup(false):home()}
  if(a==="home")home();
  if(a==="resume")resume();
  if(a==="setup")setup(true);
- if(a==="begin"){if(saved)open(`<h2>${t("开始新的故事？","Start a new story?","新しく始める？")}</h2><p>${t("开始后将替换这份校园版进度和相册。","This will replace your campus save and album.","今のセーブとアルバムが上書きされます。")}</p>${btn("confirm",t("开始新故事","New story","新しく始める"),"go")}`);else begin()}
+ if(a==="begin"){if(saved)open(`<h2>${t("开始新的故事？","Start a new story?","新しく始める？")}</h2><p>${t("会替换当前进度和相册，保留结局和成就印章。","Your current progress and album will be replaced. Your stamps will stay.","今のセーブとアルバムは上書きされます。スタンプは残ります。")}</p>${btn("confirm",t("开始新故事","New story","新しく始める"),"go")}`);else begin()}
  if(a==="confirm")begin();
  if(a==="look"){config.look=i;setup(false)}
  if(a==="set"){config[i?"pg":"g"]=+w;setup(false)}
@@ -293,6 +481,19 @@ document.addEventListener("click",e=>{
  if(a==="sleep")nextDay(v);
  if(a==="night")night();
  if(a==="date")invite(i);
+ if(a==="marks")stampBook(i||0);
+ if(a==="seal")sealDetail(i);
+ if(a==="index")noteIndex(i||0);
+ if(a==="credits")credits();
+ if(a==="detail")readNote(i,+w);
+ if(a==="stat")trend(i);
+ if(a==="rename")rename();
+ if(a==="namesDefault")defaults().forEach((x,r)=>$("#edit"+r).value=x);
+ if(a==="continue")stage("talk");
+ if(a==="recap"||a==="respond")flipStory(a==="respond");
+ if(a==="askout")askout();
+ if(a==="pillow")pillow();
+ if(a==="diary")diary();
  if(a==="book")book();
  if(a==="how")how();
  if(a==="method")method();

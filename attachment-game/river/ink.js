@@ -8,7 +8,24 @@ const f=(d,col=ink)=>p(d,col,"none");
 const g=(s,v)=>`<g transform="${s}">${v}</g>`;
 const el=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
 const disc=(x,y,r,c)=>el(x,y,r,r,c);
+// Display only the selected cell of each transparent character sheet.
+function editionPortrait(gender,role,look){
+ const man=gender===1;
+ const src=man?"pair":"students",sw=man?1536:1122,sh=man?1024:1402;
+ const x=man?role*768:role*561,y=man?31:gender===0?0:701;
+ const width=sw/2,h=man?968:gender===0?685:686;
+ // Center a single clean sprite on the familiar character canvas.
+ if(look!==1){
+  const src="costumes",sw=1277,sh=1232,col=look===0?role:role+2;
+  const row=gender===1?0:gender===0?1:2,x=col*sw/4,y=row*sh/3;
+  return `<svg x="0" y="0" width="320" height="410" viewBox="${x} ${y} ${sw/4} ${sh/3}" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="river/${src}.webp" width="${sw}" height="${sh}"/></svg>`
+ }
+ // Match both the reference portraits' framing and the photograph crop.
+ const w=gender===1?330:309,renderHeight=Math.min(410,w*h/width);
+ return `<svg x="${(320-w)/2}" y="${410-renderHeight}" width="${w}" height="${renderHeight}" viewBox="${x} ${y} ${width} ${h}" preserveAspectRatio="xMidYMax meet" overflow="hidden"><image href="river/${src}.webp" width="${sw}" height="${sh}"/></svg>`;
+}
 function character(gender,role,look=1,mood=""){
+ return editionPortrait(gender,role,look);
  const alt=!!role,girl=gender===0,boy=gender===1,long=girl||look===0,classic=look===0,west=look===2;
  const hair=west?(alt?"#8a4e56":"#bc724e"):girl?(alt?"#49334e":"#283652"):boy?(alt?"#212e48":"#393149"):alt?"#4d446c":"#76494f";
  const sheen=west?"#f8aa78":girl?"#716386":alt?"#496184":"#65536c",shirt=classic?(alt?"#4882bc":"#4bb8ad"):girl?alt?"#8ec6eb":"#fffefe":boy?alt?"#232b39":"#518368":alt?"#8577bf":"#f07878";
@@ -81,6 +98,6 @@ function character(gender,role,look=1,mood=""){
  const tilt=boy?(alt?-4:-9):alt?3:-5;
  return g(alt?"translate(320 0) scale(-1 1)":"translate(0 0)",back+body+g("rotate("+tilt+" 153 200)",head))
 }
-function portrait(g,r,look,mood){return `<svg class="inkface" viewBox="0 0 320 410" aria-hidden="true">${character(g,r,look,mood)}</svg>`}
+function portrait(g,r,look,mood){return `<svg class="inkface" data-look="${look}" data-gender="${g}" data-mood="${mood}" viewBox="0 0 320 410" aria-hidden="true">${character(g,r,look,mood)}</svg>`}
 return {portrait,character};
 })();

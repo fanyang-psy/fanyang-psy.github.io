@@ -123,7 +123,7 @@ window.RiverCraft = function (root,{day,l=0,g=1,pg=1,look=1,done,lamp,play=()=>{
   light:shootText()
  }[flavor];
  const hints={
-  stamp:tr('也可以点一下贴花。','Or tap a sticker.','シールをタップしてもOK。'),
+  stamp:tr('选个边框颜色，点一枚贴纸。','Pick a border and tap a sticker.','台紙の色とシールを選ぼう。'),
   panel:tr('拖到缺口，或先点照片再点位置。','Drag or tap a print, then its place.','写真をドラッグするか、写真と置き場所をタップ。'),
   sew:tr('按住滑动，或逐个点亮。','Trace the seam or tap each dot.','なぞっても、一つずつタップしてもOK。'),
   light:cameraTip()

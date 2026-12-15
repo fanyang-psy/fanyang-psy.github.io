@@ -18,10 +18,10 @@ function mount(root,{day,l,t,I,finish,paused}){
  const $=v=>root.querySelector(v);
  root.innerHTML=`<div class="ask"><strong>${t("接住心意","In the moment","気持ちをキャッチ")}</strong>
  <p class="request">${tr(row[0])}</p>
- <div class="timeline"><i></i></div><p class="tick" role="status">${t("准备好再开始，按刚才的请求选行动。","Start when ready. Choose what was asked for.","準備ができたら、お願いに合う行動を選ぼう。")}</p>
+ <div class="timeline"><i></i></div><p class="tick" role="status"></p>
  <div class="quickTiles" hidden>${ids.map((id,i)=>`<button data-catch="${i}" aria-keyshortcuts="${i+1}">${I(row[1+id*2])}<span>${tr(row[2+id*2])}</span><small>${i+1}</small></button>`).join("")}</div>
  <div class="startTime"><button class="go" data-timed>${I("play")}${t("开始","Start","開始")} · ${seconds} s</button><button class="plain" data-free>${t("不限时","No timer","時間制限なし")}</button></div>
- <small>${t("及时答对，安全感 +2。不限时或补答正确 +1。","Timely match +2 security. Untimed or second try +1.","時間内の正解で安心感 +2。時間制限なし・再挑戦は +1。")}</small></div>`;
+ </div>`;
  const mark=$(".tick"),bar=$(".timeline i");
  function slow(text){mode="slow";mark.textContent=text;bar.style.width="0%";cancelAnimationFrame(raf)}
  function frame(now){

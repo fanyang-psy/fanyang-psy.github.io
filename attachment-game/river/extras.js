@@ -1,7 +1,8 @@
 window.RiverExtra=(root,{day,l,done,sound})=>{
 const t=(...a)=>a[l],q=a=>root.querySelector(a);
 let dead=false,frame,ctx,slow=matchMedia("(prefers-reduced-motion:reduce)").matches,tries=0;
-const later=(f,n)=>setTimeout(()=>{if(!dead)f()},n);
+const paused=()=>document.hidden||!!document.querySelector("dialog[open]");
+const later=(f,n)=>{let left=n,prev=performance.now();function tick(now){if(dead)return;if(!paused())left-=Math.min(now-prev,80);prev=now;if(left<=0)f();else requestAnimationFrame(tick)}requestAnimationFrame(tick)};
 if([6,27].includes(day)){
  let count=day===6?3:5,seq=Array.from({length:count},()=>Math.floor(Math.random()*4)),idx=0,playing=false;
  root.innerHTML=`<div class="tune"><b>♫　${day===6?t("食堂在放这首歌","Playing at lunch","学食で流れていた曲"):t("还记得那段旋律吗？","Remember our tune?","あのメロディー、覚えてる？")}</b><p>${t("记住琴键亮起的顺序，照着弹一遍。","Watch the keys light up, then play them back.","光った順に鍵盤を弾いてみよう。")}</p><div class="notes"></div><div class="keys">${["Do","Re","Mi","Sol"].map((a,i)=>`<button data-tone="${i}" style="--c:${["#f3a19e","#fac975","#95d7bd","#a5c4ee"][i]}">${a}</button>`).join("")}</div><button class="go listen">▶　${t("播放旋律","Play melody","再生する")}</button></div>`;
@@ -21,7 +22,8 @@ if([6,27].includes(day)){
  <path d="M180 49H150V79 M300 49H330V79 M150 157V187H180 M330 157V187H300 M230 120H250M240 110V130" stroke="white" fill="none" stroke-width="4"/></svg></div>
  <button class="go snap">◉　${t("拍照","Shutter","撮る")}</button></div>`;
  let x,start=performance.now(),obj=q(".object"),running=true;
- function draw(now){if(dead||!running)return;let a=(now-start)/(slow?2500:train?1020:790),y=1-Math.abs(a%2-1);x=560*y-40;obj.setAttribute("transform","translate("+x+" "+(train?0:4*Math.sin(22*a))+")");frame=requestAnimationFrame(draw)}
+ let last=start;
+ function draw(now){if(dead||!running)return;if(paused())start+=now-last;last=now;let a=(now-start)/(slow?2500:train?1020:790),y=1-Math.abs(a%2-1);x=560*y-40;obj.setAttribute("transform","translate("+x+" "+(train?0:4*Math.sin(22*a))+")");frame=requestAnimationFrame(draw)}
  draw(start);q(".snap").onclick=()=>{if(!running)return;running=false;let gap=Math.abs(x-240);q(".vf").classList.add("flash");if(gap>100&&tries++<2){q(".tune p").textContent=t("差一点！再试一次。","Almost! Try again.","惜しい！もう一度。");later(()=>{running=true;q(".vf").classList.remove("flash");start=performance.now();draw(start)},600)}else later(()=>done({stars:gap<35?3:gap<85?2:1}),580)}
 }
 return ()=>{dead=true;cancelAnimationFrame(frame);ctx?.close()}

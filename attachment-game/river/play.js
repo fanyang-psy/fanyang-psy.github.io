@@ -18,8 +18,15 @@ window.RiverPlay=function(root,{day,l=0,me,partner,done,play}){
  const count=x=>write(q('.rp-count'),x),status=x=>write(q('.rp-score'),x);
  function finish(stars,msg){
   if(over)return;over=true;cancelAnimationFrame(raf);events.abort();play?.('choice');
-  q('.rp-scene').insertAdjacentHTML('beforeend','<div class="rp-celebrate" role="status"><div class="rp-award"><strong>'+'★'.repeat(stars)+'</strong>'+msg+'</div></div>');
-  timer=setTimeout(()=>{if(root.contains(box))done({stars})},880);
+  let left=880,previous=performance.now();
+  const reveal=now=>{
+   if(!root.contains(box))return;
+   if(!document.hidden&&!document.querySelector("dialog[open]"))left-=Math.min(80,now-previous);
+   previous=now;
+   if(left<=0)done({stars,caption:msg,lang:l});
+   else timer=requestAnimationFrame(reveal)
+  };
+  timer=requestAnimationFrame(reveal);
  }
  const dispose=()=>{over=true;cancelAnimationFrame(raf);clearTimeout(timer);events.abort()};
  function cafe(){
@@ -138,7 +145,7 @@ window.RiverPlay=function(root,{day,l=0,me,partner,done,play}){
   }
   function frame(now){
    if(!run||over)return;
-   const dt=Math.min(65,now-last);last=now;elapsed+=dt;draw(dt);
+   const dt=document.hidden||document.querySelector("dialog[open]")?0:Math.min(65,now-last);last=now;elapsed+=dt;draw(dt);
    if(elapsed>=11900){finish(points>=5&&!hits?3:points>=3?2:1,t('一起走到了桥边','We made it to the bridge','橋に着いたよ'));return}
    raf=requestAnimationFrame(frame)
   }

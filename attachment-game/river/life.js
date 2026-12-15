@@ -4,9 +4,9 @@ window.RiverLife = {
     0: {
       title: ["第一张合照", "Our first photo", "最初の一枚"],
       ping: [
-        "{me}，下课在学校见？想跟你拍张合照，把咱俩的第一天贴进手账里。",
-        "{me}, meet me on campus after class? Let’s take a photo for the first page of our journal.",
-        "{me}、授業のあと大学で会える？　付き合って最初の日の写真を撮って、手帳の一枚目に貼りたいな。"
+        "{me}，昨天在河边说喜欢你，我到现在还脸红。下课钟楼见？想拍张合照。",
+        "{me}, I’m still blushing about telling you how I felt by the river yesterday. Photo by the clock tower after class?",
+        "{me}、昨日、川辺で好きって言ったの、思い出すと照れるな。放課後、時計台で一緒に写真撮らない？"
       ],
       memory: [
         "洗了两张一样的合照，一人一张。照片背面还空着，留给以后的我们写。",
