@@ -299,3 +299,52 @@ dialog>.plain:first-of-type,dialog .plain{min-height:36px}
  .scene:not(.response) .actors .campus-romance{height:135%;max-height:none}
  .pair>div:has(.campus-romance) b{bottom:22%}
 }
+
+/* v34.4 — reflow long dialogue rather than clip it or shrink its type. */
+#app:not(.cover){overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+.scene .frame,.finish .frame,.setup .intro{height:auto;min-height:100%;align-items:safe center}
+.scene .sequence{min-width:0;min-height:0;align-items:safe center}
+.sheet,.speech,.sheet>*,.speech>*,#setupStory,#responseList,.outcome,.storyText{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.scene .speech{height:auto;max-height:none;overflow:visible;flex-shrink:1}
+.sheet :is(p,blockquote,h2,h3),dialog :is(p,blockquote,h2,h3,a,li,summary){overflow-wrap:anywhere;word-break:normal;white-space:normal;max-width:100%;min-width:0}
+.speech .ticket,.arcade .ticket,.replylabel,.speech .row,.sheet .row,dialog .row{flex-wrap:wrap;min-width:0;max-width:100%;height:auto}
+.speech .ticket>strong,.speech .ticket>b,.arcade .ticket>b{min-width:0;max-width:100%;display:flex;flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}
+.speech .options,#responseList .options,dialog .options{grid-template-columns:minmax(0,1fr)}
+.speech .options>*,#responseList .options>*,dialog .options>*{grid-column:1;min-width:0;max-width:100%}
+.bubble,.drawerItem,.entry,.sheet button,.ping button,dialog button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;flex-shrink:1}
+.bubble{align-items:center;height:auto;min-height:48px;gap:12px}
+.bubble>span,.drawerItem>span,.entry>span,.trainer>span{flex:1 1 0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.bubble>.ic,.drawerItem>.ic,.entry>.ic,.trainer>.ic{flex-shrink:0}
+dialog{box-sizing:border-box;max-width:calc(100vw - 24px);max-height:min(87vh,87dvh);overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain}
+dialog[open]{display:block}
+dialog .stack,dialog .entries,dialog .options{min-width:0;max-width:100%}
+dialog .ref a,.detail a{overflow-wrap:anywhere;white-space:normal}
+.ping{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px 12px;max-width:calc(100% - 24px);max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+.campus .ping>.avatar{grid-column:1;width:clamp(42px,8vw,60px);height:clamp(42px,8vw,60px);flex:none}
+.campus .ping>.avatar+div{grid-column:2;width:auto;height:auto;min-width:0;max-width:100%;flex:1 1 auto;overflow-wrap:anywhere}
+.ping .trainer{grid-column:1/-1;width:100%;max-width:100%;min-width:0;flex-wrap:nowrap}
+.ping .go{grid-column:3;margin:0;white-space:normal;justify-self:end}
+.ping p,.ping strong{white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:100%}
+.credits .researchmap{white-space:nowrap;display:inline-block;vertical-align:baseline;box-shadow:none;border:0;border-radius:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+.credits .researchmap:hover{background:none;color:#14778c}
+@media(max-width:850px){
+ .scene .frame{align-items:flex-start;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .scene .sequence{align-items:center;gap:8px}
+ .scene .speech{flex:none;width:min(100%,545px);margin-bottom:8px}
+ .scene .actors{flex:none}
+}
+@media(max-width:600px){
+ .ping{grid-template-columns:auto minmax(0,1fr);max-height:44dvh}
+ .ping .go{grid-column:2;justify-self:end;max-width:100%;min-height:44px}
+ .campus .ping>.avatar+div{font-size:14px}
+ .speech .row,.sheet .row{gap:8px}
+ .speech .row .go{min-height:44px}
+ .speech .storyText,.speech blockquote,.speech .outcome p{font-size:15px;line-height:1.68}
+ .scene .frame{padding-inline:12px}
+ .speech .ticket{gap:6px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ .scene .frame{padding-top:62px;align-items:flex-start}
+ .scene .sequence{align-items:flex-start}
+ .ping{max-height:45dvh}
+}
