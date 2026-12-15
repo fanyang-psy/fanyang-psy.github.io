@@ -8,7 +8,7 @@ const Psychology26=(()=>{
  const harmful=k=>["pressure","withdraw"].includes(k);
  const threat=(s,d=s.day)=>[1,11,15,17,26].includes(d)||!!s.moments[d]&&s.moments[d].route!==3;
  const ordinary=new Set([0,2,3,4,5,8,10,12,14,16,19,21,23,24,25,28]);
- function init(s){s.psych26={initial:s.partner.slice(),credit:[0,0],daily:{},stability:50,settled:[],growthEvidence:[],trustEvidence:[]};}
+ function init(s){s.psych26={initial:s.partner.slice(),credit:[0,0],daily:{},stability:50,settled:[],growthEvidence:[],trustEvidence:[]};if(s.cfg.theory35){const [a,v]=s.partner,p=s.psych26;p.trust=clamp(70-.22*a-.25*v+s.cfg.luck[8]*.12,25,88);p.awareness=clamp(52+(s.stats[0]-55)*.28-(a-40)*.24,20,85);p.clarity=clamp(48+(p.awareness-50)*.5-(a-40)*.15,20,85);p.continuity=[];}}
  function dynamicTraits(s,d=s.day){return Number.isInteger(s.cfg.traits274From)&&d>=s.cfg.traits274From;}
  function evidence(s,self,trust,d=s.day,immediate=true){
   const p=s.psych26;if(!p||d>=29)return;
@@ -26,6 +26,16 @@ const Psychology26=(()=>{
  }
  function settle(s,d=s.day){
   const p=s.psych26;if(!p||p.settled.includes(d))return;p.settled.push(d);
+  if(s.cfg.theory35){
+    const observed=p.daily[d]||[[0,0],[0,0]];
+    p.continuity.push(p.stability);
+    const tail=p.continuity.slice(-3),positive=observed.some(([g,b])=>g>b),negative=observed.some(([g,b])=>b>g);
+    // A sustained expectation is a fictional contextual influence, not a causal estimate.
+    // Never convert a single headline or reassurance into a trait change.
+    if(tail.length===3&&tail.every(x=>x>=60)&&positive&&!negative)evidence(s,1,1,d,false);
+    if(tail.length===3&&tail.every(x=>x<=40)&&negative&&!positive)evidence(s,-1,-1,d,false);
+    p.trust=clamp(p.trust+2*(observed[1][0]-observed[1][1]),20,95);
+  }
   const daily=p.daily[d]||[[0,0],[0,0]];
   daily.forEach(([good,bad],j)=>{
     if(good&&!bad)(j===0?p.growthEvidence:p.trustEvidence).push(d);
@@ -33,7 +43,7 @@ const Psychology26=(()=>{
     const dynamic=dynamicTraits(s,d),threshold=dynamic?4:s.cfg.traits269?3:4,limit=dynamic?24:s.cfg.traits269?18:14;
     if(Math.abs(p.credit[j])>=threshold){
       const sign=Math.sign(p.credit[j]);p.credit[j]-=sign*threshold;
-      s.stats[j+1]=clamp(s.stats[j+1]-sign*(dynamic?1:2),Math.max(0,p.initial[j]-limit),Math.min(100,p.initial[j]+limit));
+      s.stats[j+1]=clamp(s.stats[j+1]-sign*(s.cfg.theory35?2:dynamic?1:2),Math.max(0,p.initial[j]-limit),Math.min(100,p.initial[j]+limit));
     }
   });
  }
@@ -41,7 +51,7 @@ const Psychology26=(()=>{
  // Narrative-only proxy for confidence in partner responsiveness; distinct from
  // stability, felt security, and attachment dimensions; not a validated score.
  function careTrust(s){
-  const p=s.psych26,[a,v]=p.initial;
+  const p=s.psych26,[a,v]=p.initial;if(s.cfg.theory35)return p.trust;
   const prior=Object.entries(p.daily).filter(([d])=>Number(d)<s.day).reduce((n,[,x])=>n+x[1][0]-x[1][1],0);
   return clamp(74-.35*(a+v-45)+2*prior,40,85);
  }
@@ -79,7 +89,7 @@ const Psychology26=(()=>{
     }
   }
   // Two-stage threat detection and resource-dependent disengagement, depicted rather than diagnosed.
-  if(!remote&&d!==15&&d!==29&&[1,6,11,13,17,20,27].includes(d)&&threat(s,d)&&s.stats[2]>=48&&s.cfg.luck[d]<Math.min(60,s.stats[2]-20)){
+  if(!s.cfg.theory35&&!remote&&d!==15&&d!==29&&[1,6,11,13,17,20,27].includes(d)&&threat(s,d)&&s.stats[2]>=48&&s.cfg.luck[d]<Math.min(60,s.stats[2]-20)){
     const strain=s.load>=48;
     body=join(body,strain?L("恋人飞快地看了你一眼，又低下头。今天已经够忙了，可过了一会儿，{p}还是忍不住问。“你刚刚……是不是有点生我的气？”","Your partner glances at you and tries to focus on something else. Already overwhelmed today, they look back and ask, “Were you… a little upset with me just now?”","恋人は一瞬あなたを見て、何でもないふりで手元に集中しようとする。でも今日は余裕がなく、また顔を上げて尋ねる。「さっき……少し怒ってた？」"):L("恋人飞快地看了一眼你的表情，手上的动作顿了一下，随即低头继续做自己的事。“没事，我自己缓一会儿就好。”","Your partner glances at your expression, pauses, then looks down and returns to what they were doing. “It's fine. I'll take a moment on my own.”","恋人は一瞬あなたの表情を見て手を止め、すぐに手元の作業に戻る。「大丈夫。少し一人で落ち着くね」"));
   }
@@ -125,6 +135,10 @@ const Psychology26=(()=>{
       if(d===11&&key==="soft"){sec=2+Math.round(v*.02);sat=1;}
       if(d===9&&key==="soft"){sec=0;sat=0;} // player's own rest is not partner distress
       if(d===26&&sc.remote&&key==="soft"){sec=0;sat=0;}
+    }
+    if(s.cfg.theory35&&isThreat&&v>=50&&stress>=48){
+      if(harmful(key)){sec-=1;work+=2;}
+      else if(["soft","clear","repair","safe"].includes(key)){sec+=1;work-=2;}
     }
     if(sec>0&&u>85)sec=Math.max(0,sec-1);
     if(sat>0&&t>85)sat=Math.max(0,sat-1);
@@ -209,7 +223,7 @@ const Psychology26=(()=>{
   s.stats[0]=clamp(prev[0]+contextual+buffer);
   s.stats[3]=clamp(prev[3]+sat);
   s.load=clamp(s.load+burden*relevance+effort);
-  if(continuity&&!indirect)changeStability(s,Math.round(continuity*relevance));
+  if(continuity&&!indirect)changeStability(s,Math.round(continuity*relevance*(s.cfg.theory35?1.5:1)));
   // Explicitly no trait credit from a news item or its one-off response.
   s.news[s.day]={i,delta:s.stats.map((n,j)=>n-prev[j])};
  }
@@ -217,7 +231,7 @@ const Psychology26=(()=>{
   const d=ctx.day,st=s.story;if(!s.psych26||d===29)return;
   if(ctx.mode===0){
     const k=ctx.sc.choices[ctx.i][0];
-    if(harmful(k))changeStability(s,-3);
+    if(harmful(k))changeStability(s,-3);if(s.cfg.theory35){if(k==='full'&&d===7)changeStability(s,2);if(d===18&&['growth','esteem'].includes(k))changeStability(s,1);if(d===20&&['repair','depend','growth','esteem'].includes(k))changeStability(s,2);}
     if(d===7&&st.choices[1]===0){changeStability(s,2);if(s.cfg.traits269)evidence(s,0,1,d,false);}
     if(d===15&&st.choices[1]===0&&ctx.i===0){changeStability(s,3);if(s.cfg.traits269)evidence(s,0,1,d,false);}
     if(st.repaired.length>(ctx.repairedBefore??st.repaired.length)){changeStability(s,3);evidence(s,0,1,d,false);}
@@ -324,5 +338,18 @@ const Psychology26=(()=>{
   const picked=ranked.filter(x=>x.head[0]!==duplicate).slice(0,strength?4:5);
   return strength?[strength,...picked]:picked;
  }
- return {init,evidence,settle,calendar,episodeDay,morningLoad,decorate,choose,bulletin,observe,ending,threat,feedback,careTrust,dynamicTraits};
+ // Additional v35 state variables describe the fictional partner, not the player.
+ function context(s){const p=s.psych26;return {stability:p.stability,trust:careTrust(s),load:s.load,awareness:p.awareness??null,clarity:p.clarity??null,growthDays:p.growthEvidence.length,dependDays:p.trustEvidence.length};}
+ function reflect(s,before){if(!s.cfg.theory35)return;const p=s.psych26,[u,a]=s.stats;
+   // Model a small awareness-mediated pathway; parameters are illustrative only.
+   const target=clamp(52+(u-55)*.42-(a-40)*.30-Math.max(0,s.load-35)*.18,15,90);
+   const next=clamp(p.awareness+Math.max(-3,Math.min(3,Math.round((target-p.awareness)*.25))),15,90);
+   const moved=next-p.awareness;p.awareness=next;
+   p.clarity=clamp(p.clarity+Math.max(-2,Math.min(2,Math.round(moved*.65+(48+(next-50)*.55-(a-40)*.12-p.clarity)*.12))),15,90);
+ }
+ function defense(s,d){if(!s.cfg.theory35||s.stats[2]<50||d===29)return null;
+   if(![1,11,13,20,27].includes(d)||!threat(s,d))return null;
+   return s.load>=48?"loaded":"withdraw";
+ }
+ return {init,evidence,settle,calendar,episodeDay,morningLoad,decorate,choose,bulletin,observe,ending,threat,feedback,careTrust,dynamicTraits,context,reflect,defense};
 })();
