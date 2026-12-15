@@ -77,7 +77,15 @@ function design(motif,c,kind){
  }
  // Use the original face at 82% size, with accessories kept outside its central
  // facial area. No default recoloring of pig skin or cat/hamster fur.
- return {back:wrap(back),front:wrap(body+head+front+fx)};
+ return {back:wrap(back),front:wrap(body+head+front),fx:wrap(fx)};
+}
+function signatureMotif(m,x,y,scale,c){
+ if(['diver','fish'].includes(m))return G(x,y,scale,E(0,0,6,6,'#cce8ec',1.4)+E(-2,-2,1.6,1.6,'#fffdf5',.6));
+ if(['garden','lily','berry','parfait','teapot'].includes(m))return flower(x,y,scale*.68,lookMix(c,'#fff7e7',.6));
+ if(['bamboo','mushroom','acorn'].includes(m))return leaf(x,y,scale*.6,c);
+ if(m==='post')return G(x,y,scale*.6,R(-10,-7,20,14,2,'#fff4df')+P('M-9-6 0 2 9-6','none',1.2));
+ if(['train','noodle','toast','pudding','balloon'].includes(m))return G(x,y,scale,E(0,0,6,4,'#fff8e8',1.2)+E(4,-5,3,2,'#fff8e8',1));
+ return star(x,y,scale,lookMix(c,'#fff4b9',.75));
 }
 const prevMorph=morphAsset;
 morphAsset=function(c,index=morphVisibleIndex(c),state=faceState(c)){
@@ -87,7 +95,8 @@ morphAsset=function(c,index=morphVisibleIndex(c),state=faceState(c)){
  if(!morphAssets.has(key)){
   let svg=faceSVG(kind,state);if(tint)svg=lookTint(svg,tint);let contents=svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   let d=design(spec.motif,form[1],kind);
-  let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">'+d.back+'<g transform="translate(15 9) scale(.82)">'+contents+'</g>'+d.front+'</svg>';
+  let floating=wrap(signatureMotif(spec.motif,12,84,.62,form[1])+signatureMotif(spec.motif,148,49,.68,form[1]));
+  let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><style>.costume-fx{animation:costume-float 3.4s ease-in-out infinite}@keyframes costume-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.costume-fx{animation:none}}</style>'+d.back+'<g transform="translate(15 9) scale(.82)">'+contents+'</g>'+d.front+'<g class="costume-fx">'+d.fx+floating+'</g></svg>';
   if(morphAssets.size>600)morphAssets.clear();morphAssets.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(out));
  }return morphAssets.get(key)
 };
@@ -101,6 +110,6 @@ const oldRender=renderDynamic;renderDynamic=function(){resetVariants();return ol
 const oldTick=tick;tick=function(){resetVariants();return oldTick()};
 // A distinct color and orbit in the reveal. Reuse existing timing, fade and
 // reduced-motion treatment. The effect is present only during transformation.
-const originalAura=morphAura;morphAura=function(c){let f=morphFlash(c);if(!f)return '';let form=f.to?morphOptions(c)[f.to-1]:null;if(!form||!specs.has(form[2]))return originalAura(c);let col=form[1],pale=lookMix(col,'#fff5db',.72),phase=f.age<850?'cover':f.age<1450?'reveal':'fade',id='morph490-'+String(c.id).replace(/[^a-zA-Z0-9_-]/g,'');return '<i class="morph-aura" data-phase="'+phase+'" aria-hidden="true"><svg viewBox="0 0 120 140"><defs><radialGradient id="'+id+'"><stop stop-color="#fffef4" stop-opacity=".99"/><stop offset=".6" stop-color="'+pale+'" stop-opacity=".96"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="70" rx="60" ry="70" fill="url(#'+id+')"/><g fill="none" stroke="'+col+'" stroke-width="1.8" opacity=".83"><ellipse cx="60" cy="70" rx="55" ry="30" transform="rotate(-36 60 70)"/><ellipse cx="60" cy="70" rx="55" ry="30" transform="rotate(36 60 70)" stroke-dasharray="4 5"/></g>'+wrap([[15,38],[102,25],[17,105],[105,109],[62,9],[61,130]].map(([x,y],i)=>star(x,y,i%2?.65:.9,i%2?pale:'#fff6ce')).join(''))+'</svg></i>'};
+const originalAura=morphAura;morphAura=function(c){let f=morphFlash(c);if(!f)return '';let form=f.to?morphOptions(c)[f.to-1]:null;if(!form||!specs.has(form[2]))return originalAura(c);let col=form[1],pale=lookMix(col,'#fff5db',.72),phase=f.age<850?'cover':f.age<1450?'reveal':'fade',id='morph490-'+String(c.id).replace(/[^a-zA-Z0-9_-]/g,'');return '<i class="morph-aura" data-phase="'+phase+'" aria-hidden="true"><svg viewBox="0 0 120 140"><defs><radialGradient id="'+id+'"><stop stop-color="#fffef4" stop-opacity=".99"/><stop offset=".6" stop-color="'+pale+'" stop-opacity=".96"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="70" rx="60" ry="70" fill="url(#'+id+')"/><g fill="none" stroke="'+col+'" stroke-width="1.8" opacity=".83"><ellipse cx="60" cy="70" rx="55" ry="30" transform="rotate(-36 60 70)"/><ellipse cx="60" cy="70" rx="55" ry="30" transform="rotate(36 60 70)" stroke-dasharray="4 5"/></g>'+wrap([[15,38],[102,25],[17,105],[105,109],[62,9],[61,130]].map(([x,y],i)=>signatureMotif(specs.get(form[2]).motif,x,y,i%2?.7:1,col)).join(''))+'</svg></i>'};
 resetVariants();save();renderDynamic();
 })();
