@@ -365,3 +365,18 @@ dialog .ref a,.detail a{overflow-wrap:anywhere;white-space:normal}
 .theory-meter{grid-column:1/-1;background:#dce8de;height:6px;border-radius:5px;overflow:hidden}
 .theory-meter i{height:100%;display:block;background:#609982;border-radius:5px}
 @media(max-width:480px){.theory-panel{padding:.65rem}.theory-note p,.context-changes{font-size:.8rem}.theory-metric small{font-size:.72rem}}
+
+/* v35.2 — upright text labels and legible relationship receipts. */
+.arcade .ticket b,.speech .ticket b,.speech .ticket strong,
+#task .rc-board .rc-score,#task .rp-score,.notecard,.notecard.researchLink,
+.cover .mainBtn,.cover .again,.keepsake,.moods span,.moods span:nth-child(even){
+ rotate:0deg!important;font-style:normal!important;
+}
+.arcade .ticket b,.speech .ticket b,.speech .ticket strong{clip-path:none;border-radius:6px;white-space:normal;overflow-wrap:anywhere}
+.moods span,.moods span:nth-child(even){animation:none}
+.moods .count{font-style:normal}
+.activity-purpose{font-size:clamp(.83rem,2.8vw,.95rem);line-height:1.55;margin:.3rem 0 .65rem;color:#41645f;overflow-wrap:anywhere}
+.activity.receipt .keepsake{max-width:min(100%,460px);height:auto;min-width:0;overflow:visible}
+.activity.receipt .keepsake p,.activity.receipt .theory-note{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.activity.receipt .keepsake .moods{justify-content:center;flex-wrap:wrap;gap:8px}
+.activity.receipt .frame{min-height:100%;height:auto;align-items:safe center}
