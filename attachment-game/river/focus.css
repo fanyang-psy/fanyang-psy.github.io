@@ -348,3 +348,20 @@ dialog .ref a,.detail a{overflow-wrap:anywhere;white-space:normal}
  .scene .sequence{align-items:flex-start}
  .ping{max-height:45dvh}
 }
+
+/* v35: compact scientific feedback, without a second competing dashboard. */
+.context-changes{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0;color:#345c5d;font-size:.83rem;min-width:0}
+.context-changes span{padding:.25rem .55rem;background:#eff6ef;border:1px solid #d2e4d9;border-radius:8px;overflow-wrap:anywhere;max-width:100%}
+.theory-note{margin:.7rem 0 .4rem;border-top:1px solid #d8ddd2;padding-top:.6rem;color:#46615c;min-width:0}
+.theory-note summary,.theory-panel summary{font-size:.88rem;cursor:pointer;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.theory-note p{font-size:.87rem;line-height:1.65;margin:.5rem 0;white-space:normal;overflow-wrap:anywhere}
+.theory-panel{margin-top:1rem;padding:.8rem;border:1px solid #d6e3d9;background:#f5f8f2;border-radius:14px;min-width:0;max-width:100%}
+.theory-panel details{border-top:1px solid #d6e3d9;margin-top:.7rem;padding-top:.7rem}
+.theory-panel p{font-size:.83rem;line-height:1.6;overflow-wrap:anywhere}
+.theory-metric{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.35rem .6rem;margin:.55rem 0 .8rem;color:#365955}
+.theory-metric strong,.theory-metric small{display:block;overflow-wrap:anywhere;line-height:1.45}
+.theory-metric strong{font-size:.93rem}.theory-metric small{font-size:.76rem;color:#627b72;margin-top:.15rem}
+.theory-metric b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.theory-meter{grid-column:1/-1;background:#dce8de;height:6px;border-radius:5px;overflow:hidden}
+.theory-meter i{height:100%;display:block;background:#609982;border-radius:5px}
+@media(max-width:480px){.theory-panel{padding:.65rem}.theory-note p,.context-changes{font-size:.8rem}.theory-metric small{font-size:.72rem}}
