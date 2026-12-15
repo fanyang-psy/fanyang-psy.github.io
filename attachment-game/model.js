@@ -410,7 +410,7 @@ const scene=(s,d=s.day)=>{
     }
     r.reply=i;r.replyDelta=diff(s.stats,prev);h.after=s.stats.slice();h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];s.phase=1;
   }
-  function closeDay(s,action,postpone,balanced=false) {
+  function closeDay(s,action,postpone,balanced=false,meaningful=false) {
     if(s.phase!==1)return;
     if(s.day===29){if(s.cfg.rules>=4&&action!=="finish")return;s.phase=2;return}
     if((!actions.includes(action)&&!(s.cfg.rules>=10&&["chat","goodnight","journal","sleep"].includes(action)))||(["recallShare","imagineShare"].includes(action)&&s.cfg.rules<7))return;
@@ -459,6 +459,17 @@ const scene=(s,d=s.day)=>{
     else if(["recall","imagine"].includes(action)){
       if(s.cfg.rules>=7){if(s.cfg.rules<10)s.aware=true; /* Legacy dialogue unlock only. */}
       else {s.primed=Math.min(14,100-s.stats[0]);s.stats[0]+=s.primed;}
+    }
+    // New evening actions explicitly include a warm goodnight or respectful
+    // acceptance of a declined invitation. Private journaling alone is not a prime on the partner.
+    if(meaningful){
+      if(["sleep","rest","journal","goodnight"].includes(action)){
+        s.stats[0]=clamp(s.stats[0]+1);
+        if(action==="journal")s.stats[3]=clamp(s.stats[3]+1);
+        if(["sleep","rest"].includes(action)&&!s.cfg.theory35)s.load=clamp(s.load-5);
+      }else if(["recallShare","imagineShare"].includes(action)&&h.reflection&&!h.reflection.accepted){
+        s.stats[0]=clamp(s.stats[0]+1);
+      }
     }
     if(s.cfg.rules>=11&&s.cfg.traits269)Psychology26.settle(s);
     h.night=diff(s.stats,h.after);
@@ -514,9 +525,17 @@ const scene=(s,d=s.day)=>{
     // An optional, once-per-visit response task. A replayable state-only
     // increment. The time window is fictional and never defines attachment.
     if(k===7){
-      const updated=balanceVersion===351;
-      if(!s.cfg.sketch32||phase!==0||day!==m||![0,2,7,11,18,25,28].includes(day)||!(updated?[0,1,2,3,4]:[0,1,2]).includes(i)||s.ledger.some(x=>x.mode===7&&x.day===day))return null;
-      if(updated&&i>=3){
+      const meaningful=balanceVersion===352,updated=balanceVersion===351||meaningful;
+      if(!s.cfg.sketch32||phase!==0||day!==m||![0,2,7,11,18,25,28].includes(day)||!(meaningful?[0,1,2,3,4,5]:updated?[0,1,2,3,4]:[0,1,2]).includes(i)||s.ledger.some(x=>x.mode===7&&x.day===day))return null;
+      if(meaningful&&i===0){
+        // Silence after a direct request is distinct from a communicated boundary.
+        s.stats[0]=clamp(s.stats[0]-2-Math.round(s.stats[1]/100));
+        s.stats[3]=clamp(s.stats[3]-1);
+        if(s.cfg.rules>=11&&[7,18,25].includes(day))Psychology26.evidence(s,0,-1,day,false);
+      }else if(meaningful&&i===5){
+        s.stats[0]=clamp(s.stats[0]+1);
+        s.load=clamp(s.load-1);
+      }else if(updated&&i>=3){
         // Mismatched requests have a context-specific cost, not a penalty for slow reactions.
         // [security, satisfaction, negative self-model evidence, negative other-model evidence]
         const mismatches={0:[[-5,-3,0,-2],[-2,-1,0,0]],2:[[-4,-2,0,-1],[-3,-1,0,-1]],7:[[-3,-2,-1,0],[-2,-1,0,0]],11:[[-2,-1,0,0],[-2,-1,0,0]],18:[[-4,-2,-1,0],[-5,-3,-1,-2]],25:[[-4,-2,0,-1],[-2,-1,0,0]],28:[[-2,-1,0,0],[-4,-2,0,-2]]};
@@ -524,9 +543,41 @@ const scene=(s,d=s.day)=>{
         s.stats[0]=clamp(s.stats[0]+sec);
         s.stats[3]=clamp(s.stats[3]+sat);
         if(s.cfg.rules>=11&&(self||trust))Psychology26.evidence(s,self,trust,day,false);
-      }else s.stats[0]=clamp(s.stats[0]+(updated||s.cfg.theory35?(i>0?2:0):i));
+      }else {
+        s.stats[0]=clamp(s.stats[0]+(updated||s.cfg.theory35?(i>0?2:0):i));
+        if(meaningful&&i>0&&s.cfg.rules>=11){
+          if([7,18].includes(day))Psychology26.evidence(s,1,0,day,false);
+          if([0,2,11,25,28].includes(day))Psychology26.evidence(s,0,1,day,false);
+        }
+      }
       const after=snapshot(s),entry={day,mode:k,i,before,after,delta:changes(before,after),morning:null};
       if(contextBefore){Psychology26.reflect(s,contextBefore);entry.context={before:contextBefore,after:Psychology26.context(s)};}s.ledger.push(entry);return entry;
+    }
+    // Campus relationship actions: one cooperative activity and at most one
+    // shared memory per playable day. Skill stars never measure attachment.
+    if(k===8||k===9){
+      if(balanceVersion!==352||!s.cfg.campus||phase!==0||day!==m||!Story15.days.includes(day)||s.ledger.some(e=>e.mode===k&&e.day===day))return null;
+      if(k===8&&![0,1,2].includes(i)||k===9&&(!Number.isInteger(i)||i<0||i>7))return null;
+      const sc=scene(s),absent=!!(sc?.absent||sc?.missed||day===26&&sc?.remote);
+      let sec=0,sat=0,load=0,self=0,trust=0,stable=0;
+      if(!absent){
+        if(k===9){sec=1;sat=1;} // sharing one mutual recollection, not collecting an object
+        else if(i===1){
+          const profile={0:[2,1,0,0,0,0],1:[2,1,0,0,0,0],2:[2,1,0,0,0,0],6:[2,1,0,0,0,0],7:[3,1,-3,0,1,0],11:[1,1,0,0,0,0],13:[2,1,0,0,0,0],15:[2,1,-2,0,1,1],18:[2,1,0,1,0,0],20:[3,2,-2,1,1,1],25:[2,1,-2,0,1,0],26:[1,1,0,0,0,0],27:[2,1,0,0,0,0],28:[2,1,0,0,0,0],29:[2,1,0,0,0,0]};
+          [sec,sat,load,self,trust,stable]=profile[day];
+          if([1,6].includes(day)&&Psychology26.careTrust(s)<60)sat++;
+          if(day===7&&s.stats[2]>=55)sec=2; // task-specific, agreed aid, not universal more-is-better
+        }else if(i===0){
+          sec=-2-(s.stats[1]>=65?1:0);sat=-1;
+          if([7,15,20,25].includes(day)){trust=-1;stable=-1;}
+        }else{sec=1;load=-2;} // communicate a boundary rather than silently ignore
+        s.stats[0]=clamp(s.stats[0]+sec);s.stats[3]=clamp(s.stats[3]+sat);s.load=clamp(s.load+load);
+        if(self||trust)Psychology26.evidence(s,self,trust,day,false);
+        if(stable)s.psych26.stability=clamp(s.psych26.stability+stable,10,90);
+      }
+      const after=snapshot(s),entry={day,mode:k,i,before,after,delta:changes(before,after),morning:null,absent};
+      if(contextBefore){Psychology26.reflect(s,contextBefore);entry.context={before:contextBefore,after:Psychology26.context(s)};}
+      s.ledger.push(entry);return entry;
     }
     const ctx=s.cfg.rules>=10?Narrative25.before(s,turn,k===0?scene(s):null):null;
     if(s.cfg.rules>=10&&k===4&&typeof m==="string"){
@@ -534,8 +585,14 @@ const scene=(s,d=s.day)=>{
     }
     if(k!==phase||![0,1,3,4,5,6].includes(k))return null;
     if(k===0&&i===-1&&balanceVersion===263&&sickDay(s)&&s.day!==29)skipSickMain(s);
-    else if(k===0&&Number.isInteger(i))choose(s,i,balanceVersion===252);
-    if(k===1)closeDay(s,i,m,balanceVersion===231);
+    else if(k===0&&Number.isInteger(i)){
+      choose(s,i,balanceVersion===252||balanceVersion===352);
+      if(balanceVersion===352&&day===29&&s.phase!==phase&&!ctx?.sc?.absent){
+        const shifts=[[2,1],[2,2],[0,-1],[-3,-2]][i];
+        if(shifts){s.stats[0]=clamp(s.stats[0]+shifts[0]);s.stats[3]=clamp(s.stats[3]+shifts[1]);const h=s.history[day];h.after=s.stats.slice();h.delta=diff(s.stats,h.prev);h.pair=[s.stats[1],s.stats[2],...s.partner,s.stats[3]];}
+      }
+    }
+    if(k===1)closeDay(s,i,m,balanceVersion===231||balanceVersion===352,balanceVersion===352);
     if(k===3)bulletin(s,i);
     if(k===4)invite(s,i,balanceVersion===231);
     if(k===5)lifeEpisode(s,i,balanceVersion===263);
