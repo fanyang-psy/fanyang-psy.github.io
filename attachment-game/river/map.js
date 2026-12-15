@@ -65,28 +65,27 @@ function student(f,x,y,gender,r,dir,path,t,S,look=1,reduced=false){
   const shade=classic?(r?"#356b8c":"#317c70"):west?(r?"#435d85":"#b66d62"):boy?(r?"#192e40":"#537c60"):girl?(r?"#5d91bf":"#a6c9ca"):(r?"#695c90":"#ba645f");
   const pants=classic?shade:girl?"#415a75":"#304961",pantsDark="#273d50";
   const moving=!!path,phase=path/12,cycle=moving?Math.sin(phase):0;
-  const bob=moving&&!reduced?-(1-Math.abs(cycle))*1.35:0;
+  const bob=moving&&!reduced?-(1-Math.abs(cycle))*.65:0;
   const shoulder=girl?9.5:11,waist=girl?7:8.5;
   const oval=(cx,cy,rx,ry,c,edge=null,w=1)=>{f.beginPath();f.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);f.fillStyle=c;f.fill();if(edge){f.strokeStyle=edge;f.lineWidth=w;f.stroke()}};
   const shape=(d,c,edge=ink,w=1.25)=>{const p=new Path2D(d);f.fillStyle=c;f.fill(p);if(edge){f.strokeStyle=edge;f.lineWidth=w;f.lineJoin="round";f.stroke(p)}};
   const line=(pts,c=ink,w=1.3)=>{f.beginPath();pts.forEach(([a,b],i)=>i?f.lineTo(a,b):f.moveTo(a,b));f.lineWidth=w;f.lineCap="round";f.lineJoin="round";f.strokeStyle=c;f.stroke()};
-  // Solve each leg as two fixed-length bones from the pelvis to the ankle.
-  // Bend the knee forward, never stretch or detach a limb to fake a step.
-  function knee(h,a,l1,l2){
-    const dx=a[0]-h[0],dy=a[1]-h[1],d=Math.max(.01,Math.hypot(dx,dy));
-    const q=Math.max(0,Math.min(l1,(d*d+l1*l1-l2*l2)/(2*d))),p=Math.sqrt(Math.max(0,l1*l1-q*q));
-    return [h[0]+dx/d*q+dy/d*p,h[1]+dy/d*q-dx/d*p];
-  }
+  // Standing: aligned hips, knees and ankles. Walking: straight supporting
+  // leg and a softly flexed swing leg, with a continuous tapered trouser shape.
   function leg(side,far){
-    const p=phase+(side===1?Math.PI:0),swing=moving?Math.sin(p):0;
-    const lift=moving?Math.max(0,Math.cos(p))*4:0;
-    const hip=[side*4.6,-38+bob],ankle=[side*4.7+swing*9,-5-lift+(far?-1:0)];
-    const kn=knee(hip,ankle,17.6,17.6);
+    const p=phase+(side===1?Math.PI:0);
+    const swing=moving?Math.sin(p):0;
+    const lift=moving?Math.max(0,Math.cos(p))*3.5:0;
+    const hx=side*4.6,hy=-38+bob;
+    const ax=side*4.7+swing*6.4,ay=-5-lift-(far?.55:0);
+    const kx=(hx+ax)/2+lift*.48,ky=(hy+ay)/2;
     const c=far?pantsDark:pants;
-    line([hip,kn,ankle],ink,8.2);line([hip,kn,ankle],c,5.9);
-    const [a,b]=ankle;
-    shape(`M${a-3.2} ${b-2}L${a+3} ${b-2}Q${a+4.3} ${b+.2} ${a+8} ${b+1.4}Q${a+10} ${b+3.5} ${a+7.2} ${b+4.2}H${a-3.8}Q${a-5} ${b+2.7} ${a-3.2} ${b-2}Z`,far?"#dfebec":"#fffaf1",ink,1.1);
-    line([[a-3,b+2.8],[a+7,b+2.8]],"#8ba6ad",.7);
+    // The outline tapers at the ankle, with no exposed or exaggerated joints.
+    shape(`M${hx-4.3} ${hy} Q${kx-3.65} ${ky} ${ax-2.8} ${ay} L${ax+2.8} ${ay} Q${kx+3.65} ${ky} ${hx+4.3} ${hy} Z`,c,ink,1.2);
+    line([[hx+1.7,hy+2],[kx+1.2,ky],[ax+1.15,ay-1.8]],far?"#3d5361":"#526775",.65);
+    const a=ax,b=ay;
+    shape(`M${a-3} ${b-1.8}L${a+2.9} ${b-1.8}Q${a+4} ${b+.3} ${a+6.9} ${b+1.1}Q${a+8.4} ${b+3.4} ${a+6.2} ${b+4.2}H${a-3.5}Q${a-4.5} ${b+2.6} ${a-3} ${b-1.8}Z`,far?"#dfebec":"#fffaf1",ink,1.05);
+    line([[a-3,b+2.9],[a+6,b+2.9]],"#8ba6ad",.65);
   }
   function arm(side,far){
     const sw=moving?Math.sin(phase+(side===1?0:Math.PI)):0;
