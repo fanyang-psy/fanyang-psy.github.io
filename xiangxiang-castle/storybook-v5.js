@@ -14,7 +14,7 @@
  const motifs=[
  {id:'morning',name:['清晨的第一束光','朝のひとすじの光'],hint:['清晨 5–8 时，在户外看看天空。','朝5〜8時、屋外で空を眺めよう。'],icon:'sun',test:()=>hour()>=5&&hour()<8},
  {id:'night',name:['晚安，香香城堡','おやすみ、シャンシャン城'],hint:['晚上 20 时以后，在户外看看星空。','20時以降、屋外で夜空を眺めよう。'],icon:'moon',test:()=>hour()>=20||hour()<5},
- {id:'rain',name:['雨落在屋檐上','軒先の雨音'],hint:['在下雨或下雪的户外收集天气回忆。','雨や雪の日に屋外で思い出を集めよう。'],icon:'rain',test:()=>/rain|drizzle|downpour|snow/i.test(environment(S.minute,region()).weather||'')},
+ {id:'rain',name:['雨落在屋檐上','軒先の雨音'],hint:['在下雨或下雪的户外收集天气回忆。','雨や雪の日に屋外で思い出を集めよう。'],icon:'rain',test:()=>/rain|drizzle|downpour|snow|thunderstorm/i.test(environment(S.minute,region()).weather||'')},
  {id:'home',name:['家里的小小幸福','お家の小さな幸せ'],hint:['在房间里，观察一位在家的居民。','お部屋で、家にいる住人を見守ろう。'],icon:'house',test:()=>tab==='room'&&residentAtHome(sel())},
  {id:'outing',name:['陌生街巷的明信片','知らない街の絵はがき'],hint:['到访大学、好友的城市或旅行目的地。','大学、友だちの街、旅先を訪ねよう。'],icon:'flag',test:()=>{const sc=scene();return !!(sc.travel||sc.campus||sc.residential||sc.kayo)}},
  {id:'together',name:['今天也在一起','今日も一緒に'],hint:['在同一场景里找到香香猪与口水猪。','同じ場所でふたりを見つけよう。'],icon:'heart',test:()=>{const p=scenePeople(scene());return p.some(c=>c.kind==='pig1'&&isFamily(c))&&p.some(c=>c.kind==='pig2'&&isFamily(c))}},
@@ -84,11 +84,22 @@
    ${[145,360,575].map((x,i)=>`<g><path d="M${x-78} 278q78-25 156 0l-6 43q-72 20-144 0Z" fill="#987454" stroke="#6f624e" stroke-width="2"/><ellipse cx="${x}" cy="278" rx="78" ry="19" fill="#b59670" stroke="#765f49" stroke-width="2"/><path d="M${x-56} 281q56-12 112 0" stroke="#c8ac82" stroke-width="2" fill="none"/>${plantArt(x,277,st.beds[i])}<rect x="${x-14}" y="312" width="28" height="16" rx="2" fill="#f5e7c6" stroke="#9c896c"/><text x="${x}" y="324" text-anchor="middle" fill="#695b47" font-size="12">${i+1}</text></g>`).join('')}
    <rect width="720" height="375" fill="url(#sb-grain)" pointer-events="none"/></svg>`;
  }
- function postcard(a){
-   const m=motifs.find(v=>v.id===a.id);
-   return `<article class="sb-postcard"><div class="sb-postmark">${icon(m.icon)}<small>${loc('第','')} ${a.day+1} ${loc('天','日目')}</small></div><div><b>${name(m)}</b><p>${tx(a.place)} · ${tx(a.clock)}</p><small>${tx(a.note)}</small></div></article>`;
+ function postcardArt(m){
+   const kind=m.id,night=kind==='night',rain=kind==='rain',home=kind==='home',outing=kind==='outing',together=kind==='together';
+   let sky=night?'#42596a':rain?'#a5b8bd':kind==='morning'?'#e5c9a9':'#c6d8c7',hill=night?'#6d877c':'#a5bb94',ground=night?'#82957b':'#cbd5ac';
+   let hills='<path d="M0 75Q38 38 90 65T181 61 250 68V140H0Z" fill="'+hill+'"/><path d="M0 101Q80 77 144 100T250 91V140H0Z" fill="'+ground+'"/>';
+   let sun=night?'<path d="M196 15a19 19 0 1 0 18 31 19 19 0 0 1-18-31" fill="#f5e3b3"/><g fill="#e6d5ac"><circle cx="36" cy="20" r="2"/><circle cx="88" cy="34" r="1.5"/><circle cx="143" cy="15" r="2"/><circle cx="231" cy="39" r="1.5"/></g>':rain?'<g fill="#d5ddda"><path d="M25 35q-4-16 15-17 9-17 26 0 18 0 14 17Z"/><path d="M150 30q2-20 21-17 14-12 27 6 15-1 16 11Z"/></g><g stroke="#718f99" stroke-width="2" stroke-linecap="round">'+Array.from({length:14},(_,i)=>'<path d="M'+(12+i*17)+' '+(42+i%3*8)+'l-5 11"/>').join('')+'</g>':'<circle cx="194" cy="30" r="19" fill="#f6e4b2" stroke="#c8a77a"/>';
+   let cottage='<g stroke="#776952" stroke-width="1.8" stroke-linejoin="round"><path d="M62 112V77l37-28 38 28v35Z" fill="#f2e0bb"/><path d="m55 77 44-35 46 35-8 5-38-29-36 29Z" fill="#bc7b69"/><path d="M89 111V88h19v23M69 83h14v15H69Zm45 0h14v15h-14Z" fill="#8fa89a"/><path d="M118 52V38h8v19" fill="#ac8d72"/></g>';
+   let train='<g stroke="#586c65" stroke-width="1.8"><rect x="22" y="83" width="179" height="29" rx="8" fill="#eae1be"/><path d="M22 99h179" stroke="#bd8f65" stroke-width="6"/><path d="M43 89h20v9H43Zm35 0h20v9H78Zm35 0h20v9h-20Zm35 0h20v9h-20Z" fill="#95b5af"/><path d="M9 120h233m-220 5h203" stroke="#7e8171"/><circle cx="50" cy="112" r="5" fill="#6d7162"/><circle cx="171" cy="112" r="5" fill="#6d7162"/></g>';
+   let mugs='<g stroke="#866e58" stroke-width="2"><path d="M70 78h44v29q-22 13-44 0Zm61 0h43v29q-22 13-43 0Z" fill="#d9a290"/><path d="M114 86h9q12 6-9 15m60-15h9q12 6-9 15" fill="none"/><path d="M84 72q-6-9 1-15m61 15q-6-9 1-15" stroke="#f6f0d7" stroke-width="3" fill="none"/></g>';
+   let windowArt='<rect width="250" height="140" fill="#efe2c4"/><rect x="28" y="11" width="194" height="99" rx="3" fill="#b6c9c3" stroke="#8a8269" stroke-width="3"/><path d="M125 12v98M29 62h193" stroke="#ede1c3" stroke-width="5"/><path d="M0 114h250v26H0Z" fill="#b79373"/>'+mugs;
+   return '<svg class="sb-postcard-art" viewBox="0 0 250 140" aria-hidden="true">'+(home?windowArt:'<rect width="250" height="140" fill="'+sky+'"/>'+sun+hills+(outing?train:together?mugs:cottage))+'<path d="M0 136h250" stroke="#b9a787" stroke-width="2"/></svg>';
  }
- const controls=document.createElement('section');controls.id='storybook-desk';controls.setAttribute('aria-label',loc('城堡手账','暮らしの手帳'));
+ function postcard(a){
+   const m=motifs.find(v=>v.id===a.id);if(!m)return '';
+   return `<article class="sb-postcard">${postcardArt(m)}<div class="sb-postmark">${icon(m.icon)}<small>${loc('第','')} ${a.day+1} ${loc('天','日目')}</small></div><div><b>${name(m)}</b><p>${tx(a.place)} · ${tx(a.clock)}</p><small>${tx(a.note)}</small></div></article>`;
+ }
+ const controls=document.createElement('section');controls.id='storybook-desk';controls.setAttribute('data-no-translate','');controls.setAttribute('aria-label',loc('城堡手账','暮らしの手帳'));
  const root=document.querySelector('.mapfooter');root.insertAdjacentElement('afterend',controls);
  let viewMode='';let selectedPlant='daisy';let last='';
  function desk(){
