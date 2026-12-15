@@ -71,7 +71,7 @@ if(p.id==='xixi')return h<7||h>=20?['room','cat','睡觉']:h<11?['room','sofa','
 if(p.id==='peng')return ['room','wheel',h<7||h>=21?'睡觉':h%3?'跑跑轮':'吃零食'];
 if(p.id==='bai')return ['shanghai',h<8||h>21?'home':h===12?'cafe':h<16?'street':'park',h<8||h>21?'休息':h===12?'吃午餐':'逛街'];
 if(h<7||h>=22)return p.id==='xiang'||p.id==='kou'?['room','bed','睡觉']:home==='kayo'?['kayo','lounge','休息']:[home,'park','休息'];
-if(i>=9&&i<=19||i>=23)return ['kayo',h<11?'hall':h<14?'cafe':h<18?'bbq':'lounge',h<11?'讨论研究':h<14?'喝茶':h<18?'准备聚餐':'休息'];
+if(i>=9&&i<=19||i>=23){const t=h+(i%4-1);return ['kayo',t<11?(i%5===0?'park':'hall'):t<14?'cafe':t<18?(i%4===0?'park':'bbq'):'lounge',t<11?(i%5===0?'散步':'讨论研究'):t<14?'喝茶':t<18?'准备聚餐':'休息']}
 if(h>=9+(i%3)&&h<17-(i%2))return [home,h===12+i%2?'cafe':i%2?'lab':'hall',h===12+i%2?'吃午餐':'阅读与研究'];
 if(p.id==='xiang'||p.id==='kou')return h>=20?['room','sofa','休息']:['town',h<9?'home':i%2?'cafe':'park',h<9?'准备出门':'散步'];
 return [home,h%3===0?'cafe':'park',h%3===0?'喝茶':'散步'];
@@ -111,13 +111,13 @@ const pig=['..kk......kk..','.kcck....kcck.','kcccckkkkcccck','kcccccccccccck','
 const cat=['..kk......kk..','.kcck....kcck.','.kccckkkkccck.','.kcccccccccck.','kcccccccccccck','kcckcccccckcck','kcccccccccccck','kcccpppppcccck','.kcccccccccck.','..kkkkkkkkkk..','...kcccccck...','..kcccccccck.k','..kcccccccckkc','...kcccccckcck','....kkkkkk.kk.','....kk..kk....'];
 const ham=['..............','..............','..kk......kk..','.kcckkkkkkcck.','.kcccccccccck.','kcccccccccccck','kcckcccccckcck','kcccccccccccck','kcccceeeecccck','.kcceeeeeccck.','..keeeeeeeek..','..keeeeeeeek..','...kkkkkkkk...','....kk..kk....'];
 const human=['...kkkkkkkk...','..khhhhhhhhk..','.khhhhhhhhhhk.','.khhccccchhhk.','.khccccccchhk.','.kcccccccccck.','.kcckcccckcck.','.kcccccccccck.','..kcccppcck...','...kkkkkkkk...','...kttttttk...','..kttttttttk..','..kttttttttk..','...kttttttk...','....k....k....','...kk....kk...'];
-function sprite(p,x,y,walking=false,frame=0,player=false){const stride=walking?Math.floor(frame/125)%2:0,bob=walking?stride:0,pat=p.kind==='pig'?pig:p.kind==='cat'?cat:p.kind==='ham'?ham:human;
+function sprite(p,x,y,walking=false,frame=0,player=false){g.save();g.translate(x,y);g.scale(1.5,1.5);x=0;y=0;const stride=walking?Math.floor(frame/125)%2:0,bob=walking?stride:0,pat=p.kind==='pig'?pig:p.kind==='cat'?cat:p.kind==='ham'?ham:human;
 rect(x-9,y-1,18,3,'#405d3b66');let cols={k:'#403e32',c:p.color,t:p.shirt,h:'#504136',p:p.kind==='pig'?'#c47c69':'#a86f5c',s:'#8f5e51',e:'#f2dfb1'};
 pix(x-7,y-pat.length-bob,pat,cols,1);
 if(p.kind==='long'||p.kind==='pony'||p.kind==='bun'){rect(x-7,y-13-bob,2,p.kind==='long'?7:4,cols.h);if(p.kind==='long')rect(x+5,y-13-bob,2,7,cols.h);if(p.kind==='pony')rect(x+7,y-12-bob,3,6,cols.h);if(p.kind==='bun')rect(x+3,y-18-bob,4,3,cols.h)}
 if(p.kind==='glass'){rect(x-4,y-10-bob,4,1,'#6b6554');rect(x+1,y-10-bob,4,1,'#6b6554');rect(x,y-9-bob,1,1,'#6b6554')}
 if(p.kind==='cat'){rect(x-1,y-14-bob,1,3,'#a87946');rect(x-3,y-13-bob,1,2,'#a87946');rect(x+2,y-13-bob,1,2,'#a87946')}
-if(player){rect(x-2,y-pat.length-7,5,2,'#f9e4aa');rect(x-1,y-pat.length-5,3,2,'#f9e4aa');rect(x,y-pat.length-3,1,2,'#f9e4aa')}
+if(player){rect(x-2,y-pat.length-7,5,2,'#f9e4aa');rect(x-1,y-pat.length-5,3,2,'#f9e4aa');rect(x,y-pat.length-3,1,2,'#f9e4aa')}g.restore();
 }
 function text(t,x,y,col='#f7eac4',bg='#3b523de8',size=8){g.font=`${size}px "PingFang SC","Microsoft YaHei",sans-serif`;g.textAlign='center';g.textBaseline='middle';let w=Math.min(125,Math.ceil(g.measureText(t).width)+8);rect(x-w/2,y-6,w,12,bg);g.fillStyle=col;g.fillText(t,x,y,w-4)}
 function pathLine(x,y,w,h){rect(x,y,w,h,'#a6a16b');rect(x+1,y+1,w-2,h-2,P.road);rect(x+3,y+3,w-6,h-6,P.road2)}
@@ -133,7 +133,7 @@ for(let i=0;i<12;i++){let x=[12,128,171,289,331,468][i%6],y=i<6?114:233;tree(x,y
 for(const sp of maps[S.map].spots){structure(sp.x,sp.y,sp.art);text(sp.label,sp.x,sp.y+15,'#344638','#f4e6b4',8)}
 if(!room){for(const [x,y] of [[9,174],[471,176],[8,282],[471,282]])tree(x,y,s===2?2:0,.85);}
 }
-function locationFor(p){let [m,id,act]=schedule(p);if(m!==S.map)return null;let sp=maps[m].spots.find(x=>x.id===id)||maps[m].spots[0];const i=roster.indexOf(p);return {x:sp.x+(i%5-2)*9,y:sp.y+27+((Math.floor(i/5)%3)*4),act}}
+function locationFor(p){let [m,id,act]=schedule(p);if(m!==S.map)return null;let sp=maps[m].spots.find(x=>x.id===id)||maps[m].spots[0];const peers=roster.filter(q=>{let a=schedule(q);return a[0]===m&&a[1]===id}),i=peers.indexOf(p),n=Math.min(5,peers.length),row=Math.floor(i/5);return {x:sp.x+((i%5)-(n-1)/2)*23,y:Math.min(271,sp.y+27+row*15),act}}
 function paint(now){
 g.clearRect(0,0,W,H);backdrop();
 visible=[];let draw=[];
@@ -170,9 +170,9 @@ if(page==='people'){h='<h3>伙伴</h3><small>点击名字即可了解伙伴，�
 if(page==='bag'){h='<h3>背包</h3>'+Object.entries(items).filter(([k])=>qty(k)>0).map(([k,v])=>`<div class="journal-row"><div><b>${v[0]} × ${qty(k)}</b><small>${k==='bench'||k==='lamp'?'可布置家具':'可收藏或赠送'}</small></div>${['bench','lamp'].includes(k)?button(S.decor[k]?'已布置':'布置','decorate',`data-id="${k}"`,S.decor[k]):['flower','pink'].includes(k)?button('出售','sell',`data-id="${k}"`):''}</div>`).join('')+`<div class="tools">${button('商店','shop')}${button('庭院','garden')}</div>`}
 if(page==='book'){h=`<h3>生活手账 · ${Object.keys(S.album).length}/${Object.keys(memories).length}</h3><div class="collection">${Object.entries(memories).map(([id,m])=>`<article style="${S.album[id]?'':'opacity:.48'}"><span class="badge-art">${S.album[id]?m[2]:'·'}</span><strong>${m[0]}</strong><small>${S.album[id]?'第 '+(S.album[id].day+1)+' 天':m[1]}</small></article>`).join('')}</div><h3>最近的小事</h3>${S.diary.slice(0,14).map(r=>`<div class="log"><small>第 ${r.day+1} 天</small> ${esc(r.text)}</div>`).join('')}`}
 if(page==='settings'){h=`<h3>设置</h3><p>自动保存于当前浏览器。${saveOK?'存档正常。':'存档失败，请导出备份。'}</p><div class="tools">${button('导出存档','export')}${button('导入存档','import')}${button('玩法说明','guide')}</div><div class="rule"></div><small>重制实验版使用独立存档，原版进度不会被覆盖。</small><p><a href="index.html">返回原版香香城堡</a></p>`}
-$('#content').innerHTML=h;
+if($('#content')._last!==h){$('#content').innerHTML=h;$('#content')._last=h}
 }
-canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let p=visible.slice().reverse().find(z=>Math.abs(x-z.x)<12&&y>=z.y-23&&y<=z.y+9);if(p){walkTo(p.x+13,p.y,()=>talk(p.p.id));return}let sp=maps[S.map].spots.find(s=>Math.abs(x-s.x)<47&&y>=s.y-72&&y<=s.y+18);if(sp)walkTo(sp.x,sp.y+26,()=>spotAction(sp));else walkTo(x,y)});
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let p=visible.slice().reverse().find(z=>Math.abs(x-z.x)<15&&y>=z.y-31&&y<=z.y+12);if(p){walkTo(p.x+13,p.y,()=>talk(p.p.id));return}let sp=maps[S.map].spots.find(s=>Math.abs(x-s.x)<47&&y>=s.y-72&&y<=s.y+18);if(sp)walkTo(sp.x,sp.y+26,()=>spotAction(sp));else walkTo(x,y)});
 canvas.addEventListener('keydown',e=>{let d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(d){e.preventDefault();walkTo(S.walk.x+d[0],S.walk.y+d[1])}});
 $('#mapButton').addEventListener('click',mapSheet);
 $('#advance').addEventListener('click',()=>{tick(30);observe();commit()});
@@ -197,5 +197,5 @@ if(a==='import'){open(title('恢复存档','仅支持小日子版本的存档。
 document.addEventListener('visibilitychange',()=>{save();lastTime=performance.now();carry=0});
 window.addEventListener('pagehide',save);
 function frame(now){let dt=Math.min(100,now-lastTime);lastTime=now;if(!document.hidden&&!$('#sheet').open&&S.speed>0){carry+=dt*S.speed;if(carry>=2500){carry-=2500;tick(10);observe();save()}}if(now-lastFrame>=1000/30){lastFrame=now;paint(now);renderUI()}requestAnimationFrame(frame)}
-observe();commit();requestAnimationFrame(frame);
+const offline=Math.max(0,Date.now()-(Number(S.lastSeen)||Date.now()));if(S.speed>0&&offline>2500){let n=Math.min(144,Math.floor(offline*S.speed/2500));if(n>0)tick(n*10)}observe();commit();requestAnimationFrame(frame);
 })();
