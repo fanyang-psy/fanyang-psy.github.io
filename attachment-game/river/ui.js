@@ -51,9 +51,9 @@ function sealIds(){const ids=read(stampKey);return [...new Set([...(Array.isArra
 let stampCache=[];
 const marksTitle=()=>t("结局与印章","Stamp book","結末とスタンプ");
 const milestones=()=>t(
- [["合照一张","给第一张合照贴上贴纸。"],["满天星","在任意小游戏里收获三颗星。"],["听见了","在同一局里回应三次请求，不限时也可以。"],["晚安","写下第一篇睡前日记。"],["走遍校园","在同一局里到访八个地点。"],["这一个月","走到第 30 天，读完结局。"]],
- [["First photo","Put a sticker on your first photo."],["Stargazer","Earn three stars in a mini-game."],["I hear you","Meet three requests in one story, with or without a timer."],["Good night","Write a journal entry before bed."],["Campus tour","Visit all eight places in one story."],["One month","Reach the ending on Day 30."]],
- [["初めての一枚","最初の写真にシールを貼る。"],["満天の星","ミニゲームで星を三つ集める。"],["聞こえたよ","一つの物語で三回お願いに応える。時間制限なしでも大丈夫。"],["おやすみ","寝る前に日記を書く。"],["学内めぐり","一つの物語で八か所すべてを訪れる。"],["ひと月","30日目に結末を迎える。"]]);
+ [["初次约会","记录第一个重要的相处时刻。"],["理解你","认真回应恋人的一次需要。"],["听见了","在同一局里回应三次需要。"],["晚安","写下第一篇睡前日记。"],["走遍校园","在同一局里到访八个地点。"],["这一个月","读完完整故事。"]],
+ [["First date","Record your first meaningful moment together."],["Understanding","Respond to a partner's need."],["I hear you","Respond to three needs in one story."],["Good night","Write a journal entry before bed."],["Campus tour","Visit all eight places in one story."],["One month","Reach the ending."]],
+ [["初めてのデート","二人の大切な時間を初めて記録する。"],["分かり合う","恋人の望みに応える。"],["聞こえたよ","一つの物語で三回望みに応える。"],["おやすみ","寝る前に日記を書く。"],["学内めぐり","一つの物語で八か所すべてを訪れる。"],["ひと月","結末を迎える。"]]);
 function collect(state,u){
  const games=Object.values(u.games),done=state.phase===2;
  const won=[!!u.recap[0]||u.games[0]?.stars>0,games.some(g=>g.stars===3||g.response?.matched),games.filter(g=>g.response?.matched===true||g.response?.matched===undefined&&g.response?.text&&g.response?.gain>0&&!g.response?.mismatch).length>=3,Object.keys(u.notes).some(d=>d!=="29"),u.found.length===8,done];
@@ -386,9 +386,9 @@ function quick(){
  const d=s.day;
  view("scene response",`${header()}<div class="frame"><div class="sequence">
  <div class="actors single">${portrait(1)}</div><article class="sheet speech">
- <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b>${btn("pass",t("跳过","Skip","スキップ"))}</div><div id="moment"></div></article></div></div>`);
+ <div class="ticket"><b>${I("heart")}${esc(s.cfg.pname)}</b></div><div id="moment"></div><div class="stack relational-boundary">${btn("requestSkip-explain",t("说明原因，稍后再回应","Explain and respond later","理由を伝えて後で応える"),"drawerItem")}${btn("requestSkip-silent",t("不回应，继续自己的事","Leave the request unanswered","返事をせず自分のことを続ける"),"drawerItem")}</div></article></div></div>`);
  cleanup=CampusTiming.mount($("#moment"),{day:d,l,t,I,finish:finishRequest,paused:()=>panel.open});
- $('[data-a="pass"]').onclick=()=>skipDialog("requestSkip");
+
 }
 function lessons(){return [
  t("每天直接进入恋爱情境；校园可自由浏览。","Begin with the relationship scene; campus exploration is optional.","毎日二人の場面から始まり、大学は自由に散策できます。"),
@@ -405,7 +405,7 @@ function showGuide(){
  const tag=document.createElement("div");tag.className="trainer";
  tag.innerHTML=`<b>${idx+1}/5</b><span>${lessons()[idx]}</span>${btn("dismiss",I("x"),"plain",t("关闭指引","Hide tips","ガイドを閉じる"))}`;
  if(idx===0||idx===1)box.prepend(tag);else if(idx===2)box.append(tag);else box.querySelector(".row,.replylabel")?.before(tag);
- const focus=[$('[data-a="walk"]'),$(".rc-range"),$("[data-timed]"),$(".options"),$('[data-a="night"]')][idx];
+ const focus=[$('[data-a="walk"]'),$(".rc-range"),$("#moment [data-catch]"),$(".options"),$('[data-a="night"]')][idx];
  focus?.classList.add("tipfocus")
 }
 function how(){open(`<h2>${t("第一次约会","Your first date","初めてのデート")}</h2>
