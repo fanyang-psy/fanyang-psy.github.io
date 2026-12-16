@@ -174,20 +174,51 @@ function rename(){
   }else render();
  };
 }
-function setup(reset){
- if(reset)config={g:1,pg:1,look:1,q:-1,name:defaults()[0],pname:defaults()[1]};
- const role=r=>`<section>${nameFields(r,config)}<div class="switch">${t(["女","男","非二元"],["Woman","Man","Nonbinary"],["女性","男性","ノンバイナリー"]).map((v,i)=>btn("set-"+r+"-"+i,v,(r?config.pg:config.g)===i?"chosen":"")).join("")}</div></section>`;
- view("setup",`<header>${icon("home","back",t("返回","Back","戻る"))}${nav()}</header>
- <div class="intro"><div class="pair">${[0,1].map(r=>`<div>${portrait(r,config)}<b id="tag${r}">${esc((r?config.pname:config.name)||defaults()[r])}</b></div>`).join("")}</div>
- <article class="sheet"><h2>${t("你和恋人","The two of you","ふたりのこと")}</h2>
- ${role(0)}${role(1)}
- <div class="switch looks">${t(["中国古风","现代校园","欧美风"],["Hanfu","Modern","Western"],["中国古風","現代","欧米風"]).map((v,i)=>btn("look-"+i,v,config.look===i?"chosen":"")).join("")}</div>
- <label class="traits">${t("恋人的依恋倾向","Partner tendencies","恋人の愛着傾向")}<select id="traits">${t(["随机邂逅","较安心","较担心被抛下","较倾向保持距离","两种顾虑都较强"],["Surprise me","More secure","Fears rejection","Prefers distance","Both concerns"],["おまかせ","安定寄り","見捨てられ不安が強め","距離を取りがち","どちらも強め"]).map((v,i)=>`<option value="${i-1}" ${i-1===config.q?"selected":""}>${v}</option>`).join("")}</select></label>
- ${btn("begin",t("开启第一个月","Begin our month","最初の一か月へ")+I("arrow"),"go")}</article></div>`);
- bindNames(config,"n",(r,value)=>$("#tag"+r).textContent=value);
- $("#traits").onchange=e=>config.q=+e.target.value
+const townNames=()=>t(["自由融合","中式生活","日式生活"],["Mixed traditions","Chinese-inspired","Japanese-inspired"],["文化ミックス","中華風の暮らし","和風の暮らし"]);
+const townNote=()=>t("故事发生在一座虚构的大学小镇——晴川镇。这里融合不同地方的文化，人物、节日和制度均为创作设定，并不对应现实中的任何城市。","This story takes place in Sunny River, a fictional university town blending different traditions. Its people, festivals and institutions are fictional, not representations of any real city.","物語の舞台は、さまざまな文化が交わる架空の大学町・晴川町。登場人物や行事、制度は創作であり、実在の都市を再現したものではありません。");
+const interests=()=>t(["不设定","阅读","摄影","音乐","美食","散步","运动","手作","游戏"],["Not specified","Reading","Photography","Music","Food","Walking","Sports","Crafts","Games"],["指定しない","読書","写真","音楽","グルメ","散歩","スポーツ","手作り","ゲーム"]);
+const profileLabels=()=>t(["你的资料","恋人的资料"],["Your profile","Partner’s profile"],["あなたのプロフィール","恋人のプロフィール"]);
+function profiles(c){
+ return [0,1].map(r=>{
+  const n=r?c.pname:c.name,age=c["age"+r],h=interests()[c["hobby"+r]||0];
+  const details=[age?t(age+"岁","Age "+age,age+"歳"):"",c["hobby"+r]?h:""].filter(Boolean);
+  return details.length?'<div class="profile38"><b>'+esc(n)+'</b><span>'+esc(details.join(" · "))+'</span></div>':"";
+ }).join("");
 }
-
+function townDetail(c,day){
+ const k=Number(c.town)||0;
+ const lines=[
+  ["小镇的周末集市有茶饮、手作摊和各地小吃。","镇上的留言墙又贴满了手绘明信片。","河边小店推出了不同地方的家常点心。"],
+  ["周末集市飘来糖炒栗子和桂花糕的香气。","小镇手作摊挂起了剪纸和纸灯。","河边小店推出了热乎乎的汤圆。"],
+  ["周末集市飘来烤团子和焙茶的香气。","小镇手作摊挂起了风铃和纸艺装饰。","河边小店推出了抹茶点心。"]
+ ];
+ const en=[["The weekend market has tea, craft stalls and snacks from many places.","The town noticeboard is full of illustrated postcards again.","The riverside shops are serving homestyle treats from different regions."],["The weekend market smells of roasted chestnuts and osmanthus cakes.","Paper cutouts and paper lanterns decorate the craft stalls.","The riverside shops are serving warm sweet rice dumplings."],["The weekend market smells of grilled dango and roasted tea.","Wind chimes and paper crafts decorate the stalls.","The riverside shops are serving matcha sweets."]];
+ const ja=[["週末の市にはお茶や手作りの品、各地のおやつが並ぶ。","町の掲示板には手描きの絵はがきがいっぱい。","川辺のお店に各地の家庭のおやつが並んだ。"],["週末の市には焼き栗とキンモクセイのお菓子の香りが漂う。","手作りの店先には切り絵や紙の灯りが飾られた。","川辺のお店では温かい湯圓が売られている。"],["週末の市には焼き団子とほうじ茶の香りが漂う。","手作りの店先には風鈴や紙細工が飾られた。","川辺のお店には抹茶のお菓子が並んだ。"]];
+ const j=[0,10,20].indexOf(day);return j<0?"":t(lines[k][j],en[k][j],ja[k][j]);
+}
+function setup(reset){
+ if(reset)config={g:null,pg:null,look:1,q:-1,name:defaults()[0],pname:defaults()[1],town:0,age0:"",age1:"",hobby0:0,hobby1:0,profileOpen:false};
+ const role=r=>{const g=r?config.pg:config.g;return `<section class="role38"><h3>${profileLabels()[r]}</h3>${nameFields(r,config)}<div class="genderLabel38">${t("性别（请选择）","Gender (choose one)","性別（選択してください）")}</div><div class="gender38" role="group" aria-label="${profileLabels()[r]}">${t(["女性","男性","非二元性别"],["Woman","Man","Nonbinary"],["女性","男性","ノンバイナリー"]).map((v,i)=>`<button type="button" data-a="set-${r}-${i}" class="genderOption38 ${g===i?"chosen":""}" aria-pressed="${g===i}">${v}</button>`).join("")}</div></section>`};
+ const optional=r=>`<div class="optional38"><b>${profileLabels()[r]}</b><label>${t("年龄（选填）","Age (optional)","年齢（任意）")}<input type="number" id="age${r}" min="18" max="99" inputmode="numeric" value="${esc(config["age"+r])}" placeholder="18+"></label><label>${t("爱好（选填）","Interest (optional)","趣味（任意）")}<select id="hobby${r}">${interests().map((v,i)=>`<option value="${i}" ${config["hobby"+r]===i?"selected":""}>${v}</option>`).join("")}</select></label></div>`;
+ const valid=Number.isInteger(config.g)&&Number.isInteger(config.pg);
+ view("setup setup38",`<header>${icon("home","back",t("返回","Back","戻る"))}${nav()}</header>
+ <div class="intro"><div class="pair">${[0,1].map(r=>`<div>${Number.isInteger(r?config.pg:config.g)?portrait(r,config):'<span class="empty38" aria-hidden="true">?</span>'}<b id="tag${r}">${esc((r?config.pname:config.name)||defaults()[r])}</b></div>`).join("")}</div>
+ <article class="sheet"><h2>${t("你和恋人","The two of you","ふたりのこと")}</h2><p class="townIntro38">${townNote()}</p>
+ ${role(0)}${role(1)}
+ <p class="equal38">${t("所有性别可自由组合，使用相同的依恋理论规则。","All gender combinations are available and follow the same attachment rules.","性別の組み合わせは自由で、愛着のルールは共通です。")}</p>
+ <div class="genderLabel38">${t("角色画风","Character style","キャラクターの画風")}</div><div class="switch looks">${t(["中国古风","现代校园","欧美风"],["Hanfu","Modern","Western"],["中国古風","現代","欧米風"]).map((v,i)=>btn("look-"+i,v,config.look===i?"chosen":"")).join("")}</div>
+ <div class="genderLabel38">${t("小镇文化氛围","Town atmosphere","町の文化")}</div><div class="gender38" role="group" aria-label="${t("小镇文化氛围","Town atmosphere","町の文化")}">${townNames().map((v,i)=>`<button data-a="town-${i}" class="genderOption38 ${config.town===i?"chosen":""}" aria-pressed="${config.town===i}">${v}</button>`).join("")}</div><p class="equal38">${t("影响小镇的生活细节，不改变依恋数值规则。","Changes everyday cultural details, not the attachment rules.","暮らしの描写が変わります。愛着のルールは共通です。")}</p>
+ <details class="profileDetails38" ${config.profileOpen?"open":""}><summary>${t("补充人物信息（可跳过）","More about you (optional)","プロフィールを追加（任意）")}</summary><p class="equal38">${t("你可以使用虚构资料，仅保存在本浏览器。","Use fictional details if you prefer. They stay in this browser.","架空の情報でも構いません。このブラウザ内にのみ保存します。")}</p>${[0,1].map(optional).join("")}</details>
+ <label class="traits">${t("恋人的依恋倾向","Partner tendencies","恋人の愛着傾向")}<select id="traits">${t(["随机邂逅","较安心","较担心被抛下","较倾向保持距离","两种顾虑都较强"],["Surprise me","More secure","Fears rejection","Prefers distance","Both concerns"],["おまかせ","安定寄り","見捨てられ不安が強め","距離を取りがち","どちらも強め"]).map((v,i)=>`<option value="${i-1}" ${i-1===config.q?"selected":""}>${v}</option>`).join("")}</select></label>
+ <button data-a="begin" class="go" ${valid?"":"disabled"}>${t("开启第一个月","Begin our month","最初の一か月へ")}${I("arrow")}</button></article></div>`);
+ bindNames(config,"n",(r,value)=>$("#tag"+r).textContent=value);
+ $("#traits").onchange=e=>config.q=+e.target.value;
+ $(".profileDetails38").ontoggle=e=>config.profileOpen=e.target.open;
+ for(const r of [0,1]){
+  $("#age"+r).oninput=e=>config["age"+r]=e.target.value;
+  $("#hobby"+r).onchange=e=>config["hobby"+r]=+e.target.value;
+ }
+}
 
 const unchanged=()=>t("恋人的状态没有变化","No change in your partner’s feelings","恋人の気持ちに変化なし");
 function moodLine(delta){
@@ -208,7 +239,7 @@ function book(){
 const backToBook=()=>btn("book",I("back")+notesTitle());
 function credits(){
  open(`${backToBook()}<h2>${t("我谈恋爱啦！","We’re Dating!","恋、はじめました！")}</h2>
- <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","付き合い始めてからの一か月。二人の選択で結末は6通りに分かれます。進み具合と日記はこのブラウザに保存されます。")}</p><p class="trackCredit">${I("song")} ${t("原创配乐《绕远十分钟》","Original score “Ten Extra Minutes”","オリジナル曲「遠回りの十分間」")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
+ <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","付き合い始めてからの一か月。二人の選択で結末は6通りに分かれます。進み具合と日記はこのブラウザに保存されます。")}</p><p>${townNote()}</p><p class="trackCredit">${I("song")} ${t("原创配乐《绕远十分钟》","Original score “Ten Extra Minutes”","オリジナル曲「遠回りの十分間」")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
 }
 function noteIndex(k=0){
  const groups=[[0,1,2,3,4],[5,6,7,8],[9,10,11]];
@@ -229,7 +260,7 @@ const statsTitle=()=>t("恋人的状态","Partner’s feelings","恋人の状態
 function stats(){
  open(`<h2>${statsTitle()}</h2>
  <div class="row namesLine"><b>${esc(s.cfg.name)}　♡　${esc(s.cfg.pname)}</b>${btn("rename",I("pen")+namePrompt())}</div>
- <div class="stack">${labels().map((v,i)=>btn("stat-"+i,`${feelIcon(i)}<span>${v}</span><span class="meter"><i style="width:${s.stats[i]}%"></i></span><b>${s.stats[i]}</b>${I("arrow")}`,"metric v"+i)).join("")}</div>
+ ${profiles(s.cfg)?`<div class="profileList38">${profiles(s.cfg)}</div>`:""}<div class="stack">${labels().map((v,i)=>btn("stat-"+i,`${feelIcon(i)}<span>${v}</span><span class="meter"><i style="width:${s.stats[i]}%"></i></span><b>${s.stats[i]}</b>${I("arrow")}`,"metric v"+i)).join("")}</div>
  <p class="fine">${t("点一项查看趋势。数值仅用于游戏。","Tap a score for its trend. All values are fictional.","項目をタップして推移を確認。数値はゲーム用です。")}</p>`)
 }
 function trend(i){
@@ -337,7 +368,10 @@ function save(){
 function stage(to){ux.stage=to;save();render()}
 function resume(){({s,ux}=saved);render()}
 function begin(){
+ if(!Number.isInteger(config.g)||!Number.isInteger(config.pg))return;
  const c={...config};["name","pname"].forEach((k,i)=>c[k]=c[k].trim()||defaults()[i]);
+ for(const r of [0,1]){const k="age"+r,n=Number(c[k]);c[k]=Number.isInteger(n)&&n>=18&&n<=99?String(n):"";}
+ delete c.profileOpen;
  s=D.start(c);ux={at:5,games:{},notes:{},found:[],recap:{},tutorial:0};stage("guide")
 }
 function render(){
@@ -368,7 +402,7 @@ const outings=[
 const outing=()=>outings[date().j];
 function morning(){
  const intro=s.day===0?t("昨天，你们绕了十分钟远路去买奶茶。回来的路上，终于把“下次一起”说成了“我们交往吧”。","Yesterday you walked ten extra minutes for tea. On the way back “next time” turned into “let’s date”.","昨日、二人でミルクティーを買いに10分だけ遠回りした。帰り道、いつもの「また今度」が、ついに「付き合おう」に変わった。"):s.day===10?t("相册的第二页空着。这个学期，除了合照，还想留下什么？","A blank album page. What else would you save from this term?","アルバムの2ページ目はまだ真っ白。今学期、ツーショットのほかに何を残そうか。"):s.day===20?t("手机震了一下。今天实习结果就要公布了。","The phone buzzes. Internship results are due today.","スマホが震えた。今日はインターンの結果発表だ。"):"";
- sheet(`<small>07:40 · ${nameDay()}</small><h2>${t("早安，","Morning, ","おはよう、")}${me()}</h2>${intro?`<p>${intro}</p>`:""}${ux.dawn?`<div class="wake">${T(ux.dawn.topic)}${change(ux.dawn.change)}</div>`:""}<h3>${t("今天想约恋人做什么？","What shall we do today?","今日は何する？")}</h3><div class="outings">${outings.map((o,i)=>btn("invite-"+i,I(o.icon)+T(o.name),"outing")).join("")}</div>`,"morning")
+ sheet(`<small>07:40 · ${nameDay()}</small><h2>${t("早安，","Morning, ","おはよう、")}${me()}</h2>${intro?`<p>${intro}</p>`:""}${townDetail(s.cfg,s.day)?`<p class="townScene38">${esc(townDetail(s.cfg,s.day))}</p>`:""}${s.day===0&&profiles(s.cfg)?`<div class="profileList38">${profiles(s.cfg)}</div>`:""}${ux.dawn?`<div class="wake">${T(ux.dawn.topic)}${change(ux.dawn.change)}</div>`:""}<h3>${t("今天想约恋人做什么？","What shall we do today?","今日は何する？")}</h3><div class="outings">${outings.map((o,i)=>btn("invite-"+i,I(o.icon)+T(o.name),"outing")).join("")}</div>`,"morning")
 }
 function invite(j){
  s.closed=s.weather[s.day]===0;const p=D.plan(s,j);
@@ -846,6 +880,7 @@ document.addEventListener("click",e=>{
  if(a==="confirm")begin();
  if(a==="look"){config.look=i;setup(false)}
  if(a==="set"){config[i?"pg":"g"]=+w;setup(false)}
+ if(a==="town"){config.town=i;setup(false)}
  if(a==="marks")stampBook(i||0);
  if(a==="seal")sealDetail(i);
  if(a==="index")noteIndex(i||0);
