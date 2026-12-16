@@ -128,7 +128,7 @@ function sealDetail(i){
 function home(){
  coverCast=(coverCast+1+Math.floor(Math.random()*(coverCast<0?6:5)))%6;
  const role=coverCast%2;
- view("cover rose39 rose40",`${nav(false,true)}<div class="coverFrame40" aria-hidden="true"></div><div class="coverStar side${role}">${CampusInk.portrait(Math.floor(coverCast/2),role,1,"")}</div><div class="blossom">${Array.from({length:16},(_,i)=>`<i style="left:${(i*43)%100}%;animation-delay:-${i*1.54}s;animation-duration:${10+i%8}s"></i>`).join("")}</div>
+ view("cover rose39 rose40 rose43",`${nav(false,true)}<div class="coverFrame40" aria-hidden="true"></div><a class="archive43" href="river/portrait-history43.html">${t("历史立绘","Past artwork","歴代イラスト")}</a><div class="coverStar side${role}">${CampusInk.portrait(Math.floor(coverCast/2),role,1,"")}</div><div class="blossom">${Array.from({length:16},(_,i)=>`<i style="left:${(i*43)%100}%;animation-delay:-${i*1.54}s;animation-duration:${10+i%8}s"></i>`).join("")}</div>
  <div class="logo"><div class="kicker">${t("恋爱之后的第一个月","Our first month together","ふたりの最初の一か月")}</div>
  <h1>${gameTitle().slice(0,-1)}<em>${gameTitle().slice(-1)}</em></h1>
  <svg viewBox="0 0 530 52" aria-hidden="true"><path d="M9 38Q122 15 244 17T432 22Q465 26 471 9C471 -3 451 6 477 36Q513 8 493 7Q482 6 479 19M502 23L521 25M496 36L507 45M496 12L507 4M103 33Q172 21 298 25"/></svg>
@@ -294,23 +294,14 @@ function closeMonth(i){
 }
 
 // Each cue refers to an exchange in this save. A repair doesn't rewrite the first answer.
-const echoes={
- 2:"r 你那天说，老师居然答应了一声？|Did your professor really answer to Mum?|先生、本当に返事したの？ / “嗯，还问我生活费够不够。现在想起来，倒是挺好笑的。”|“Yes! Then she asked if I needed pocket money. It’s funny now.”|「うん。仕送りは足りてるかって。今なら笑えるよ」",
- 4:"r 还记得咱们把群消息关掉的那两分钟吗？|Remember those two minutes with the chat muted?|あの時、通知を二分だけ切ったよね。 / “记得。后来每次要上台，我都会先给自己留两分钟。”|“I always give myself two quiet minutes before a talk now.”|「うん。あれから発表の前は二分だけ静かにしてるよ」",
- 8:"r 那次彩排，我一举手，你就慢下来了。|Remember slowing down the second I raised a finger?|リハーサルで指を一本立てたら、すぐ話すのがゆっくりになったね。 / “你一举手，我就知道，台下有人在认真听。”|“That was when I knew someone was really listening.”|「あの瞬間、ちゃんと聞いてくれてる人がいるって思ったんだ」",
- 11:"r 那天你要的靠窗座位，光线怎么样？|How was the light by the window in that seat I saved you?|あの日取っておいた窓際の席、光はどうだった？ / “刚刚好。照片拍完，我还在那儿晒了十分钟太阳。”|“Perfect. I sat in the sun for ten minutes after I took the picture.”|「ちょうどよかった。撮り終わってから十分くらい日なたぼっこしてた」",
- 14:"r 还记得差点交上去的那份《失眠报告》吗？|Remember nearly submitting that paper on ‘casual effects’?|あの「研究大賞」、覚えてる？ / “记得。你圈完那个错字，我就决定交完赶紧睡觉。”|“Once you circled that typo I knew I needed sleep.”|「うん。あの字に丸がついてるのを見て、提出したらすぐ寝ようって決めた」",
- 17:"r 你上车前咱们说的那个白板，你还记得吗？|Remember talking about the whiteboard just before your train?|乗る前に話したホワイトボードのこと、覚えてる？ / “嗯。我都没发现，你连我那天讲的例子都记得那么清楚。”|“I hadn’t realised you’d listened that closely to my rehearsal.”|「うん。練習の時の話、あんなに覚えててくれたんだね」",
- 22:"r 还记得咱俩一起找那封录取邮件吗？|Remember hunting for the offer email together?|二人で採用メールを探したよね。 / “这次我把它打印出来了。两份。现在得找找另一份在哪儿。”|“I printed two copies this time. Now I just need to find the other copy.”|「今度は二部印刷したよ。もう一部がどこにあるか探さなきゃ」",
- 25:"r 还记得那次说明会后，咱们一块听的歌吗？|Remember the song we played after orientation?|説明会のあとで一緒に聴いた曲、覚えてる？ / “今天在超市又听到了。听到副歌的时候，特别想你。”|“I heard it in the shop today. By the chorus I really missed you.”|「今日スーパーで流れてたよ。サビのところで、すごく会いたくなった」",
- 28:"r 还记得那晚，我悄悄念了相册最后一行吗？|Remember when I read you that last line, just between us?|アルバムの最後の一行、こっそり読んだね。 / “再绕十分钟。写的时候，我就想听你念一遍。”|“Ten more minutes. I wrote it hoping I’d hear you say it.”|「あと十分、遠回りしよう。書いた時から、その声で聞いてみたかった」"
-};
+const echoes={"2":["a","老师还答应了","那次组会后，你说自己不小心把老师叫成了妈妈。现在想起来，还觉得尴尬吗？|After that presentation you told me you accidentally called your professor Mum. Does it still feel embarrassing?|この前の発表で先生をお母さんって呼んじゃった話、今も恥ずかしい？ / “现在倒觉得挺好笑的。那天你肯听我说完，我就没那么难受了。”|“I can laugh about it now. It helped that you listened to me.”|「今は笑えるよ。あの日、最後まで聞いてくれて、少し楽になった」"],"4":["v","好多了","上次练习发言时，我们把群消息静音了两分钟。那样舒服一点吗？|We muted the group chat during rehearsal. Did it help?|練習の時に通知を切ったよね。少し楽だった？ / “嗯，安静下来以后就能专心了。”|“Yes. The quiet helped me focus.”|「うん。静かになって集中できた」"],"8":["a","放慢了语速","上次彩排时，我按你的意思举起手指提醒时间。那样有帮助吗？|I gave the one-minute signal you asked for during rehearsal. Did it help?|リハーサルで頼まれた通り合図をしたよね。役に立った？ / “嗯，既提醒了我，又没有打断我。”|“Yes, it reminded me without interrupting.”|「うん。話を遮らずに知らせてくれた」"],"11":["v","我拍完就来","那天你去拍照，我在图书馆给你留了靠窗的位置。你喜欢那样的安排吗？|I saved a window seat while you went to take photos. Did that arrangement work for you?|写真を撮りに行った日、窓際の席を取っておいたよね。あれでよかった？ / “喜欢。可以自己拍照，回来又能见到你。”|“Yes. I could take photos on my own and still meet you later.”|「うん。一人で写真を撮って、その後に会えたから」"],"14":["v","失眠报告","上次你让我只帮你圈错字，我们发现报告标题差点写错。后来改好了吗？|We found a typo in your report title when you asked me to proofread. Did you fix it?|前にレポートのタイトルの誤字を見つけたよね。直せた？ / “改好了。谢谢你只帮我找错字，内容还是我自己完成的。”|“Yes. Thanks for checking the typos and letting me finish it myself.”|「直せたよ。内容は自分で仕上げられた。ありがとう」"],"17":["a","松开了捏皱的车票","面试前我提到你用白板的故事讲得很好。后来有用上吗？|Before the interview I mentioned your whiteboard story. Did you use it?|面接前にホワイトボードの話を勧めたよね。使えた？ / “嗯，想起练习的时候，就没那么慌了。”|“Yes. Remembering our rehearsal helped me feel calmer.”|「うん。練習を思い出して落ち着いた」"],"22":["v","找到了","上次我们一起在邮箱里找到了录取通知，你现在还记得放在哪儿吗？|We found the offer email together. Do you remember where it is?|一緒に採用メールを探したね。今はどこにあるか覚えてる？ / “记得，就在星标邮件里。”|“Yes, in my starred mail.”|「うん。スターを付けたメールにあるよ」"],"25":["v","现在好多了","说明会那天，我们安静地听了一首歌。你觉得那样休息有用吗？|We listened to a song quietly after your orientation. Did it help you rest?|説明会のあと一緒に曲を聴いたよね。少し休めた？ / “嗯，不用马上说话就有人陪着，挺舒服的。”|“Yes. It was nice to have company without needing to talk.”|「うん。話さなくても一緒にいられてよかった」"],"28":["a","这么小都被你找到了","你在相册封底写了‘再绕十分钟’，我只念给你听。那句话有什么特别的意思吗？|You wrote 'Ten more minutes' in the album and I read it just to you. What does it mean to you?|アルバムの「あと十分、遠回りしよう」にはどんな意味があるの？ / “就是想和你再多待一会儿。谢谢你把它留给我们两个人。”|“I wanted a little more time together. Thanks for keeping it between us.”|「もう少し一緒にいたいってこと。二人だけの言葉にしてくれてありがとう」"]};
 function ourMemory(){
- const used=s.trace.filter(e=>e.kind==="night"&&e.tag==="r"&&!e.declined);
+ const used=s.trace.filter(e=>e.kind==='night'&&e.tag==='r'&&!e.declined);
  for(const e of [...s.trace].reverse()){
-  if(e.kind!=="quick"||!"av".includes(e.tag)||!echoes[e.day+1])continue;
-  const option=parseOption(echoes[e.day+1]);
-  if(!used.some(u=>u.choice?.[0]===option.choice[0]))return option
+ const item=echoes[e.day+1];
+ if(e.kind!=='quick'||!item||e.tag!==item[0]||!Array.isArray(e.text)||!e.text[0]?.includes(item[1]))continue;
+ const option=parseOption('r '+item[2]);
+ if(!used.some(u=>u.choice?.[0]===option.choice[0]))return option;
  }
 }
 function secondTry(){
@@ -667,13 +658,8 @@ function screenEcho(){
 
 
 const memoryThemes=[
- [
- "r 还记得我们第一次绕远去买奶茶吗？那天你一直陪我走到宿舍楼下。|Remember our first detour for tea? You walked me all the way to my dorm.|初めて遠回りしてお茶を買った日、寮の前まで送ってくれたよね。 / “我记得。到了楼下，你还陪我坐了好久，听我讲开学那点烦心事。”|“I remember. You sat outside with me for ages while I went on about everything that could go wrong in my first week.”|「覚えてるよ。寮の前でずっと新学期の愚痴に付き合ってくれたね」",
- "r 大一刚认识的时候，你还记得我们怎么搭上话的吗？|Remember how we got talking in first year?|一年の時、初めて話したきっかけって覚えてる？ / “我找不到教室，你带我过去。后来我才知道，你那天根本没课。”|“I was lost and you walked me to class. I found out later you had no lectures that day.”|「教室が分からなくて、連れていってくれたんだよね。あの日、授業なかったって後で知ったよ」",
- "r 想起咱俩在河边说喜欢那天了。你等了我好久吧？|I was thinking about that day by the river. Did I keep you waiting long?|川辺で好きって伝えた日、覚えてる？ 返事を待ってる間、すごくドキドキしたよ。 / “还好。最难忘的是我紧张得说不出话，你就陪我坐着，等我慢慢说。”|“A little. I was so nervous I couldn’t speak, and you sat with me until I could.”|「うん。緊張して言葉が出てこなくてさ。あの時、急かさずに隣で待ってくれたのがうれしかった」",
- "r 还记得期末那次，我们一起在图书馆熬到闭馆？|Remember staying in the library until closing during finals?|期末に閉館まで二人で図書館にいたの、覚えてる？ / “记得呀。我趴在桌上睡着了，醒来你还在，给我留了半个三明治。”|“I fell asleep at my desk. You were still there when I woke up, with half a sandwich for me.”|「机で寝ちゃって、起きたらまだ隣にいて、サンドイッチを半分残してくれてた」"
- ],
- [
+["r 最近相处时，有没有哪个小瞬间让你觉得安心？|Has there been a little moment lately when you felt safe with me?|最近一緒にいて、ほっとした瞬間はあった？ / “我想慢慢回想一下。能和你聊这个，本身就挺好的。”|“Let me think. It feels good to talk about this.”|「ゆっくり思い出してみるね。こうして話せるのもいいな」","r 回想以前遇到烦恼的时候，你希望我怎样陪着你？|Thinking back to difficult moments, how would you like me to be there for you?|以前悩んだ時のことを思い出して、どう寄り添ってほしい？ / “先问问我需要什么吧。有时想有人听，有时想一起想办法。”|“Ask what I need. Sometimes I want to be heard, sometimes I want help.”|「まず何が必要か聞いてほしいな。聞いてほしい時も、考えてほしい時もある」","r 想起我们在河边确认恋爱关系的那一天，你现在是什么感觉？|How do you feel remembering the day we became a couple by the river?|川辺で付き合うことになった日、今思い出すとどんな気持ち？ / “那是我们故事的开始。以后也想慢慢了解彼此。”|“That was our beginning. I want us to keep getting to know each other.”|「二人の始まりだね。これからも少しずつ知り合いたい」","r 最近有没有什么事，是你希望我们下次做得更好的？|Anything lately you would like us to do better next time?|最近のことで、次はもう少しこうしたいと思うことはある？ / “希望我们都能说出感受，也给彼此一点时间。”|“I hope we can share our feelings and give each other time.”|「お互いの気持ちを話して、考える時間も大事にしたい」"],
+[
  "i 想象一下，哪天咱俩都加班到很晚，回家会做什么？|Picture us getting home after a late shift. What’s the first thing we do?|いつか二人とも残業で遅くなったら、家で何をしようか？ / “你煮面，我煎蛋。吃完我洗碗，你坐旁边陪我聊天。”|“You cook noodles, I fry the eggs. I’ll wash up while you keep me company.”|「麺をゆでてくれたら、卵は任せて。食器を洗う間は隣でおしゃべりしよう」",
  "i 想一想，下次你忙完一整天，有人来接你。你希望我带什么？|Imagine I’m there to meet you after a long day. What should I bring?|今度、忙しくて帰りが遅くなったら迎えに行くよ。何か持ってきてほしいもの、ある？ / “带把大伞吧。就算下雨，也能慢慢走回去。”|“A big umbrella. Even if it rains, we can take our time walking home.”|「大きな傘がいいな。雨でもゆっくり歩いて帰れるから」",
  "i 要是以后工作不顺心，想不想一起去河边坐坐？|Picture a rough day at work. Want to sit by the river together?|いつか仕事で落ち込んだら、一緒に川辺に座ろうか？ / “想。先让我靠你肩上一会儿，等我想说了再说。”|“Yes. Let me lean on your shoulder. I’ll talk when I’m ready.”|「うん。ちょっと肩を貸して。話せそうになったら話すね」",
