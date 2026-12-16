@@ -375,7 +375,7 @@ function sheet(html,cls=""){
 }
 const explain=()=>[
  [I("cam"),t("先约个会吧","Ask them out","まずはお誘い"),t("每天早上选一项想和恋人做的事。对方答应后，点击地图上的约会地点。恋人也可能想休息，或留一点自己的时间。","Each morning pick a date. Tap your destination to meet up. Some days your partner may need time alone.","朝はデートに誘ってみよう。約束できたら地図の行き先をタップ。一人になりたい日もあるよ。")],
- [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("恋人会和你分享开心的事，也会向你诉说烦恼。选一句你想说的话，看看恋人的心情和反应。有些对话会倒计时，不想赶时间就选“慢慢想 · 不限时”。","Your partner shares joys and worries with you. Choose what you want to say and see how they feel and respond. Some conversations have a countdown; choose no time limit if you prefer.","恋人との会話で、自分ならどう答えるか選んでみよう。恋人の気持ちや反応がわかるよ。時間制限のある会話は、時間制限なしでも遊べます。")],
+ [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("恋人会和你分享开心的事，也会向你诉说烦恼。选一句你想说的话，看看恋人的心情和反应。有些时候，恋人会等着你的回应。就像平时聊天一样，跟着直觉回答吧。","Your partner shares joys and worries with you. Choose what you want to say and see how they feel and respond. Sometimes your partner is waiting for an answer. Respond naturally, as you would in a real conversation.","恋人との会話で、自分ならどう答えるか選んでみよう。恋人の気持ちや反応がわかるよ。返事を待っている時もあります。普段の会話のように、直感で答えてみよう。")],
  [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点击左上角的爱心，就能查看恋人的心情和关系状态。每五天一起回顾相处的变化，每十天还会收到恋人的来信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感や満足度をチェック。5日ごとに不安と回避の変化を振り返ろう。10日ごとに恋人からメッセージが届くよ。")]
 ];
 function guide(i){const [pic,title,text]=explain()[i];sheet(`<div class="guideLabel"><b>${I("book")} ${guideTitle()}</b><span>${i+1} / 3</span></div><h2>${pic} ${title}</h2><p>${text}</p><div class="row">${i<2?btn("go-morning",t("跳过","Skip","スキップ")):""}${next(i<2?"guide":"go-morning",i<2?t("下一步","Next","次へ"):t("第一天，起床！","Wake up on day one","最初の朝へ"))}</div>`,"learn")}
@@ -536,8 +536,9 @@ function story(){
  const attention=o.ref===1&&s.stats[2]>=55;
  const detail=attention&&s.day===3?(s.pressure>=38?t("手头的事越多，那个皱眉的表情就越让人分心。","With so much to juggle, that look keeps coming back.","忙しいほど、あの表情が頭から離れない。"):t("看了几秒，{p}又把注意力放回了讲稿上。","A glance, then attention shifts away.","表情に気づいてすぐ、視線をそらした。")):o.ref===3&&s.clarity>0?t("“等一下，我好像知道自己在意什么了。”","“Wait, I think I know what matters to me.”","「待って、何が気になるのか分かったかも」"):"";
  const intro=w?t("早晨 · 校园消息","Morning · Campus news","朝・学内ニュース"):endTen()?t("章节转折","Turning point","節目"):date().ok?t("约会之后","After your date","デートのあと"):t("晚些时候，重新联系","Catching up later","その後、連絡を取り合って");
- const options=q?`<div id="moment" class="stack">${btn("clock-1",I("play")+t("准备好了 · 8 秒回应","Ready · 8 seconds","準備完了・8秒で返す"),"go")}${btn("clock-0",t("慢慢想 · 不限时","No time limit","時間制限なし"))}</div>`:sup?`<div class="assist"><output>${T(o.choices[0].choice)}</output><input id="help" aria-label="${t("帮忙方式","Help","手伝い方")}" type="range" min="0" max="2" step="1" value="0"><div class="row">${I("gift")}${I("gift")+I("gift")}${I("gift").repeat(3)}</div>${btn("assist",t("就这样帮忙","Offer this help","この方法にする"),"go")}</div>`:choices(o.choices,"pick");
+ const options=q?`<div id="moment" class="stack"></div>`:sup?`<div class="assist"><output>${T(o.choices[0].choice)}</output><input id="help" aria-label="${t("帮忙方式","Help","手伝い方")}" type="range" min="0" max="2" step="1" value="0"><div class="row">${I("gift")}${I("gift")+I("gift")}${I("gift").repeat(3)}</div>${btn("assist",t("就这样帮忙","Offer this help","この方法にする"),"go")}</div>`:choices(o.choices,"pick");
  sheet(`<small>${intro}</small><h2>${T(o.title)}</h2>${sceneBody(o)}${detail?"<p class='fine'>"+T(detail)+"</p>":""}${options}`,w?"news":q?"rapid":"talk");
+ if(q)clock(true);
  if(sup)$("#help").oninput=e=>{$("output").textContent=o.choices[+e.target.value].choice[l];$("#help").setAttribute("aria-valuetext",$("output").textContent)}
 }
 function clock(timed){
