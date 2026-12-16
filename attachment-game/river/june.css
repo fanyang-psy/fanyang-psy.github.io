@@ -337,3 +337,20 @@
  #app.rose40 .frontLinks .notecard{min-height:32px;padding:5px 8px}
  #app.rose40 .kicker{font-size:12px;padding:3px 8px}
 }
+
+/* V41: brighter chibi portraits without changing the current story or controls. */
+#app .sunny41{filter:drop-shadow(0 3px 2px #85566e22);overflow:visible}
+#app .coverStar>.sunny41{filter:drop-shadow(2px 0 #fff7ed) drop-shadow(-2px 0 #fff7ed) drop-shadow(0 8px 13px #76414f35)}
+#app.cover.rose40{background-image:linear-gradient(90deg,rgba(255,246,230,.62) 0%,rgba(255,229,228,.24) 42%,rgba(255,206,213,.02) 76%),url(sunset.webp)}
+#app.rose40 .logo{padding:12px 13px 15px;border:1px solid #efd7bd;border-radius:24px;background:linear-gradient(135deg,#fff9eeec,#ffede6d9);box-shadow:0 12px 35px #7f43522b,inset 0 0 0 5px #fffaf3a8}
+#app.rose40 .logo h1{color:#a44765}
+#app.rose40 .coverStar{height:72%;bottom:7%}
+#app.rose40 .coverFrame40{outline-color:#f5d19b;outline-offset:-5px;border-color:#fff6de;box-shadow:inset 0 0 35px #8f5e6a1a}
+#app.rose40 .logo:after{content:"♡";position:absolute;right:12px;top:-15px;color:#d97d9d;background:#fff6eb;border:1px solid #e9bc99;border-radius:50%;width:30px;height:30px;line-height:28px;text-align:center;font-size:21px;box-shadow:0 2px 4px #8f5e6a20}
+@media(max-width:700px) and (orientation:portrait){
+ #app.cover.rose40{background-image:linear-gradient(180deg,#fff1e27d 0%,#ffdfda23 44%,#6a45503b 100%),url(sunset.webp)}
+ #app.rose40 .logo{box-sizing:border-box;width:91%;max-width:91%;padding:8px 7px 9px;border-radius:18px}
+ #app.rose40 .coverStar{height:43%;bottom:27%}
+}
+@media(max-height:650px) and (orientation:portrait){#app.rose40 .coverStar{height:35%;bottom:28%}}
+@media(max-height:530px) and (orientation:landscape){#app.rose40 .logo{padding:6px 9px;top:13%}#app.rose40 .coverStar{height:79%;bottom:7%}}
