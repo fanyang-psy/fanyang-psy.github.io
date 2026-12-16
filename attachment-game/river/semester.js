@@ -24,6 +24,9 @@ const grades={
 function act(s,kind,tag,topic,choice,text,ref,opts={}){
  const before=s.stats.slice(),[f,a,v,sat]=before;
  let [gain,like,self,rely]=grades[tag]||grades.z;
+ // A low-threat question about the day conveys care particularly at lower trust. Game units, not empirical effect sizes.
+ if(tag==="c"){gain=s.trust<45?3:1;like=s.trust<45?3:1;self=0;rely=0;}
+
  if(tag==="m"&&v>=55)[gain,like,rely]=[-3,-1,-1];
  if(tag==="l"&&v>=55)gain=0;
  if(tag==="h"&&v>=55)gain=5;
@@ -54,10 +57,19 @@ function act(s,kind,tag,topic,choice,text,ref,opts={}){
  s.stability=clamp(s.stability+(kind==="world"?Math.sign(gain)*4:0)+Math.sign(like)+Math.sign(self));
  s.trust=clamp(s.trust+rely*2+Math.sign(self));
  s.pressure=clamp(s.pressure+(opts.stress||0)-Math.sign(ds)*2);
- if(ref===3||ref===9||ref===11)s.clarity=clamp(s.clarity+Math.sign(self||gain),-4,5);
+ if(ref===3||ref===9)s.clarity=clamp(s.clarity+Math.sign(self||gain),-4,5);
+ if(tag==="c"&&!opts.private)s.trust=clamp(s.trust+1);
  if(tag==="r"||tag==="i")s.prime=opts.private?0:ds;
  if(kind==="turn")s.turns.push({day:s.day,tag,style:opts.style});
  const row={declined:!!opts.private,day:s.day,kind,tag,topic,choice,text,ref,before,after:s.stats.slice(),change:delta(before,s.stats),self,rely,fast:!!opts.fast};
+ if(opts.event){
+  // Separate the event appraisal and its possible longer-lived trace from the interaction itself.
+  const seed=((s.seed+7919*(s.day+1)+104729*(s.trace.length+1))%2147483647)*48271%2147483647;
+  const u=seed/2147483647, appraisal=clamp(opts.event+("avh".includes(tag)?1:-1)+(u<.33?-1:u>.67?1:0),-3,3);
+  const persistent=appraisal!==0&&((seed*16807)%2147483647)/2147483647<.25;
+  const life={day:s.day,appraisal,persistent,applied:false,axis:opts.eventAxis??0};
+  (s.lifeEvents??=[]).push(life);s.carry=clamp((s.carry||0)+appraisal,-5,5);row.life={...life};
+ }
  s.trace.push(row);return row
 }
 function dawn(s){
@@ -111,7 +123,11 @@ function check(s){
  // The 3-day signal is applied once at the next review, independently of the self pathway.
  const prior=s.stats[2];
  if(s.day===19&&s.screenPhoto?.removed&&s.screenPhoto.days===3)s.stats[2]=clamp(prior+3);
- const block={screenShift:s.stats[2]-prior,day:s.day,start:first,net:dif,counts:[wa,wv],scores:[a,v],before,after:s.stats.slice(),change:delta(before,s.stats)};
+ const screenShift=s.stats[2]-prior;
+ const eventBefore=s.stats.slice();
+ for(const life of s.lifeEvents||[]){if(life.persistent&&!life.applied&&s.day>=life.day+3){const k=life.axis===1?2:1;s.stats[k]=clamp(s.stats[k]-Math.sign(life.appraisal)*Math.min(2,Math.abs(life.appraisal)));life.applied=true}}
+ const eventShift=delta(eventBefore,s.stats).slice(1,3);
+ const block={screenShift,eventShift,day:s.day,start:first,net:dif,counts:[wa,wv],scores:[a,v],before,after:s.stats.slice(),change:delta(before,s.stats)};
  s.blocks.push(block);s.trace.push({...block,kind:"block",self:0,rely:0});return block
 }
 function plan(s,j){
@@ -229,6 +245,7 @@ RESEARCH[2].title=["帮忙搬器材，为什么搬一半反而尴尬？","Why mi
  caution:tri("研究三观察到的是组间平均变化，个体感受并不相同。游戏把短期的恋爱依恋回避变化折算到较慢的指标上。分值和结算日期由游戏设定，不能凭一张锁屏判断感情好坏。|Study 3 compared group averages. Individual reactions varied. The game translates short-term romantic avoidance into a slower score. The points and review date are fictional. A wallpaper choice cannot tell you how much someone cares.|研究3の結果は集団の平均で、感じ方には個人差がある。ゲームでは短期的な回避の変化を長期の指標に換算した。点数や集計日は創作で、待ち受けだけで愛情は判断できない。"),
  ref:"Conroy, K. E., &amp; Fraley, R. C. (2026). Security priming in everyday life: How do symbols of close others support attachment in adulthood? <i>Journal of Personality and Social Psychology, 130</i>(6), 1229–1247.",doi:"10.1037/pspp0000590"
  };
+ RESEARCH[12]=RESEARCH[11];
  RESEARCH[11]={
  title:tri("为什么有些日子，心情起伏特别大？|Why does security fluctuate more for some people?|安心感の揺れ方に個人差があるのは？"),
  example:tri("同样是等一条消息，有时你会放心去做自己的事，有时却总想看手机。点一下心形按钮，看看恋人的安全感这几天是怎么变的。|While waiting for a message you might get on with your day or keep checking your phone. Tap the heart to see your partner’s recent security levels.|返事を待つ間、いつも通りに過ごせる時も、何度もスマホを見てしまう時もある。ハートから恋人の安心感の推移を見てみよう。"),
@@ -237,6 +254,8 @@ RESEARCH[2].title=["帮忙搬器材，为什么搬一半反而尴尬？","Why mi
  caution:tri("研究考察日常波动。游戏只追踪一种短期依恋状态，即安全感。每天的分值、五天结算和具体对话的效果都是游戏设定。|The study examined everyday variation. Security is the game’s only short-term attachment state. The daily scores, five-day reviews and dialogue effects are invented.|研究が扱ったのは日常の変動。ゲームで追う短期の愛着状態は安心感のみ。点数、五日間の集計や台詞の効果は創作。"),
  ref:"Tammilehto, J., Kaurin, A., Bosmans, G., Kuppens, P., Flykt, M., Vänskä, M., Peltonen, K., &amp; Lindblom, J. (2025). Everyday state attachment: Dynamic features and role of trait attachment. <i>Journal of Personality, 93</i>(3), 781–795.",doi:"10.1111/jopy.12975"
  };
+ RESEARCH[12].explain=tri("睡前选择说说心事，可以先问恋人今天过得怎么样。信任较低时，这种轻松的关心会对满意度和当下安心产生较大的游戏加成；并非直接改变长期依恋。|In the bedtime chat, ask about your partner’s day. At lower trust, this low-pressure signal has a larger fictional effect on satisfaction and felt security, not a direct trait change.|寝る前に相手の一日について尋ねられます。信頼が低い時は満足度と安心感へのゲーム上の効果が大きくなります。長期的な愛着を直接変えるわけではありません。");
+ RESEARCH[8].explain=tri("排班变动、朋友离开、落选、实习录取等事件有独立的主观感受记录。多数余波随清晨逐渐减弱，少数经历在之后的五天回顾中留下更持久的倾向变化。具体概率、方向及分值均是创作，不是论文的个体预测。|Schedule changes, departures, rejection and internship offers have a separate appraisal record. Most aftereffects fade over successive mornings; some leave a longer-lived trace in a later review. Probabilities and scores are fictional, not individual predictions.|シフト変更、友人との別れ、不採用、合格には独立した受け止めの記録がある。多くの余韻は朝ごとに弱まり、一部は後の振り返りに残る。確率や点数は創作で個人を予測しない。");
  RESEARCH[4].explain=tri("睡前可以分别邀请恋人回想一段曾经感到安心的经历，或者想象将来相互陪伴的画面。恋人愿意参与时，两种方式对当下安全感的加成相同。第二天这份感受会逐渐淡去。|Before bed, invite your partner to recall a time they felt safe or imagine a future moment of closeness. When they take part, both give the same short-term security boost. It fades by morning.|寝る前に、安心できた記憶を振り返るか、二人で過ごす未来を想像するかを選べる。恋人が参加すると、どちらも同じだけ一時的に安心感が高まり、翌朝には薄れる。");
 })();
 
