@@ -384,7 +384,7 @@ function sheet(html,cls=""){
 }
 const explain=()=>[
  [I("cam"),t("先约个会吧","Ask them out","まずはお誘い"),t("每天早上选一项想和恋人做的事。对方答应后，点击地图上的约会地点。恋人也可能想休息，或留一点自己的时间。","Each morning pick a date. Tap your destination to meet up. Some days your partner may need time alone.","朝はデートに誘ってみよう。約束できたら地図の行き先をタップ。一人になりたい日もあるよ。")],
- [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("恋人会和你分享开心的事，也会向你诉说烦恼。选一句你想说的话，看看恋人的心情和反应。有些对话会倒计时，不想赶时间就选“不限时”。","Your partner shares joys and worries with you. Choose what you want to say and see how they feel and respond. Some conversations have a countdown; choose no time limit if you prefer.","恋人との会話で、自分ならどう答えるか選んでみよう。恋人の気持ちや反応がわかるよ。時間制限のある会話は、時間制限なしでも遊べます。")],
+ [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("恋人会和你分享开心的事，也会向你诉说烦恼。选一句你想说的话，看看恋人的心情和反应。有些对话会倒计时，不想赶时间就选“慢慢想 · 不限时”。","Your partner shares joys and worries with you. Choose what you want to say and see how they feel and respond. Some conversations have a countdown; choose no time limit if you prefer.","恋人との会話で、自分ならどう答えるか選んでみよう。恋人の気持ちや反応がわかるよ。時間制限のある会話は、時間制限なしでも遊べます。")],
  [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点击左上角的爱心，就能查看恋人的心情和关系状态。每五天一起回顾相处的变化，每十天还会收到恋人的来信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感や満足度をチェック。5日ごとに不安と回避の変化を振り返ろう。10日ごとに恋人からメッセージが届くよ。")]
 ];
 function guide(i){const [pic,title,text]=explain()[i];sheet(`<div class="guideLabel"><b>${I("book")} ${guideTitle()}</b><span>${i+1} / 3</span></div><h2>${pic} ${title}</h2><p>${text}</p><div class="row">${i<2?btn("go-morning",t("跳过","Skip","スキップ")):""}${next(i<2?"guide":"go-morning",i<2?t("下一步","Next","次へ"):t("第一天，起床！","Wake up on day one","最初の朝へ"))}</div>`,"learn")}
@@ -601,7 +601,7 @@ function result(){
  const content=`<span class="scoreDate">${nameDay()} · ${T(e.topic)}</span><h2>${t(lover()+"的状态","How "+lover()+" feels",lover()+"の気持ち")}</h2>
  <div aria-live="polite" aria-atomic="true">${first||`<p class="still">${I("heart")} ${t("这次没有数值变化。","No change this time.","今回は数値の変化なし。")}</p>`}${second}</div>
  ${review?blockView(b):""}
- <div class="tallyFoot"><label><input id="autoNext" type="checkbox" ${quick?"checked":""}>${t("自动继续","Auto-advance","自動で進む")}</label>${next("go-reaction",t("继续","Continue","続ける"))}</div><div class="readTime"></div>`;
+ <div class="tallyFoot"><label><input id="autoNext" type="checkbox" ${quick?"checked":""}>${t("自动继续","Auto-advance","自動で進む")}</label>${next("go-reaction",t("看看恋人的回应","See your partner’s response","恋人の反応を見る"))}</div><div class="readTime"></div>`;
  view("june tally"+(["night","letter","screen"].includes(e.kind)?" afterdark":""),header()+`<article class="scorePanel paper36">${content}</article>`);
  const toggle=$("#autoNext"),bar=$(".readTime");
  let elapsed=0,then=performance.now();
