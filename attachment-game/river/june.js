@@ -6,7 +6,7 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 let saved=read(key),l=read("riverLanguage")??0,s,ux,turns=[],map,cleanup,config,screen,sound=false;
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const t=(...a)=>a[l],T=a=>esc((typeof a==="string"?a:a?.[l])?.replaceAll("'","’")).replace(/\{(p|me)\}/g,(_,k)=>esc(k==="p"?s?.cfg.pname:s?.cfg.name));
-const labels=()=>t(["安全感","忧虑被弃","回避亲密","满意度"],["Security","Anxiety","Avoidance","Satisfaction"],["安心感","愛着不安","愛着回避","満足度"]);
+const labels=()=>t(["安全感","忧虑被弃","回避亲密","关系满意度"],["Security","Anxiety","Avoidance","Satisfaction"],["安心感","愛着不安","愛着回避","満足度"]);
 const defaults=()=>t(["小杨","小谭"],["Xiao Yang","Xiao Tan"],["楊ちゃん","譚ちゃん"]);
 const gameTitle=()=>t("我谈恋爱啦！","We’re Dating!","恋、はじめました！");
 const ix=d=>d??s.day;
@@ -68,7 +68,7 @@ let stampCache=[];
 const marksTitle=()=>t("结局与印章","Stamp book","結末とスタンプ");
 const milestones=()=>t(
  [["初次约会","记录第一个重要的相处时刻。"],["理解你","认真回应恋人的一次需要。"],["听见了","在同一局里回应三次需要。"],["晚安","写下第一篇睡前日记。"],["走遍校园","在同一局里到访八个地点。"],["这一个月","读完完整故事。"]],
- [["First date","Record your first meaningful moment together."],["Understanding","Respond to a partner’s need."],["I hear you","Respond to three needs in one story."],["Good night","Write a journal entry before bed."],["Campus tour","Visit all eight places in one story."],["One month","Reach the ending."]],
+ [["First date","Record your first meaningful moment together."],["Understanding","Respond to what your partner needs."],["I hear you","Respond to your partner three times in one story."],["Good night","Write a journal entry before bed."],["Campus tour","Visit all eight places in one story."],["One month","Reach the ending."]],
  [["初めてのデート","二人の大切な時間を初めて記録する。"],["分かり合う","恋人の望みに応える。"],["聞こえたよ","一つの物語で三回望みに応える。"],["おやすみ","寝る前に日記を書く。"],["学内めぐり","一つの物語で八か所すべてを訪れる。"],["ひと月","結末を迎える。"]]);
 function collect(state,u){
  const games=Object.values(u.games),done=state.phase===2;
@@ -119,7 +119,7 @@ function stampBook(tab=0){
 function sealDetail(i){
  const on=sealIds().includes(i),badge=i>=6;
  if(!badge&&!on)return;
- const [name,text]=badge?milestones()[i-6]:CampusStory.ends[i].map(x=>esc(x[l]).replaceAll("{p}",t("恋人","Your partner","恋人")));
+ const [name,text]=badge?milestones()[i-6]:endings37[i].map(x=>esc(x[l]).replaceAll("{p}",t("恋人","Your partner","恋人")));
  open(`${btn("marks-"+Number(badge),I("back")+marksTitle())}<div class="oneMark">${imprint(i,on)}<h2>${name}</h2><p>${text}</p></div>`,"passport")
 }
 
@@ -208,10 +208,10 @@ function book(){
 const backToBook=()=>btn("book",I("back")+notesTitle());
 function credits(){
  open(`${backToBook()}<h2>${t("我谈恋爱啦！","We’re Dating!","恋、はじめました！")}</h2>
- <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","最初の一か月を遊ぶ、6つの結末。進行と日記はこのブラウザに保存されます。")}</p><p class="trackCredit">${I("song")} ${t("原创配乐《绕远十分钟》","Original score “Ten Extra Minutes”","オリジナル曲「遠回りの十分間」")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
+ <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","付き合い始めてからの一か月。二人の選択で結末は6通りに分かれます。進み具合と日記はこのブラウザに保存されます。")}</p><p class="trackCredit">${I("song")} ${t("原创配乐《绕远十分钟》","Original score “Ten Extra Minutes”","オリジナル曲「遠回りの十分間」")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
 }
 function noteIndex(k=0){
- const groups=[[0,1,2,3,4],[5,6,7,8],[9]];
+ const groups=[[0,1,2,3,4],[5,6,7,8],[9,10,11]];
  open(`${backToBook()}<h2>${shelf()}</h2>
  <div class="switch topics">${t(["亲密相处","生活环境","日常体验"],["Being close","Context","Daily life"],["親密さ","生活環境","日常"]).map((name,i)=>btn("index-"+i,name,i===k?"chosen":"")).join("")}</div>
  <div class="entries">${groups[k].map(i=>btn("read-"+i,`<b>${String(i+1).padStart(2,"0")}</b><span>${T(RESEARCH[i].title)}</span>`,"entry")).join("")}</div>`)
@@ -233,52 +233,95 @@ function stats(){
  <p class="fine">${t("点一项查看趋势。数值仅用于游戏。","Tap a score for its trend. All values are fictional.","項目をタップして推移を確認。数値はゲーム用です。")}</p>`)
 }
 function trend(i){
- const points=[s.initial,...s.trace.map(e=>e.after),s.stats].map(x=>({partner:x.slice(0,3),satisfaction:x[3]}));
- const help=t(["当下觉得可以安心依靠恋人的程度。压力、互动和日常波动都可能改变它。","较长时间里，担心被拒绝或被抛下的程度。","较长时间里，对亲近或依赖伴侣感到不自在的程度。","到目前为止，对这段关系有多满意。"],["How safe it feels to rely on you now. Stress, interactions and daily fluctuations can shift it.","Longer-term concerns about rejection or abandonment.","Longer-term discomfort with closeness or dependence.","How satisfying the relationship feels so far."],["今、安心して頼れるか。負担ややりとり、日々の揺れによって変化する。","拒絶や見捨てられることへの持続的な不安。","親密さや相手を頼ることへの持続的な抵抗感。","これまでの関係にどの程度満足しているか。"]);
+ const points=[s.initial,...D.daily(s)].map(x=>({partner:x.slice(0,3),satisfaction:x[3]}));
+ const help=t(["当下觉得可以安心依靠恋人的程度。压力、互动和日常波动都可能改变它。","较长时间里，担心被拒绝或被抛下的程度。","较长时间里，对亲近或依赖伴侣感到不自在的程度。","到目前为止，对这段关系有多满意。"],["How safe it feels to rely on you now. Stress, interactions and daily fluctuations can shift it.","Longer-term concerns about rejection or abandonment.","Longer-term discomfort with closeness or dependence.","How satisfying the relationship feels so far."],["今、どれくらい安心してあなたを頼れるか。ストレスや二人のやりとりなどで日々変わります。","拒まれたり、見捨てられたりするのではと不安を感じやすい傾向。","人と親しくなったり、相手を頼ったりすることに抵抗を感じやすい傾向。","これまでの関係にどの程度満足しているか。"]);
  open(`${btn("stats",I("back")+statsTitle())}<h2>${labels()[i]}　${s.stats[i]}</h2><p>${help[i]}</p>
- <section class="stat v${i}"><svg viewBox="0 0 205 46" role="img" aria-label="${labels()[i]}"><polyline points="${points.map((r,j)=>[2+j*200/(points.length-1),44-(i===3?r.satisfaction:r.partner[i])*.42].join(",")).join(" ")}"/></svg></section>
- <div class="row"><small>${nameDay(0)}</small><small>${nameDay()}</small></div>
+ <section class="stat v${i}"><svg viewBox="0 0 205 46" role="img" aria-label="${labels()[i]}"><polyline points="${points.map((r,j)=>[2+j*200/Math.max(1,points.length-1),44-(i===3?r.satisfaction:r.partner[i])*.42].join(",")).join(" ")}"/></svg></section>
+ <div class="row"><small>${t("初始","Start","初日朝")}</small><small>${nameDay()}</small></div>
  ${btn("read-"+[4,0,2,5][i],I("book")+shelf())}`)
 }
 
 
 const D=Detours,{L,phases}=D;
 const units=LakeScripts;
+// The album contains a complete version of each ending even on a new phone save.
+const endings37=[
+ "“到了那边，一下车就给你打电话。”{p}牵着你走到宿舍门口，又指了指河边。“门禁还有二十分钟。再绕十分钟？”|“I’ll call as soon as I get off the train.” Outside your dorm, {p} takes your hand and points to the river. “Twenty minutes till curfew. Can we take the long way?”|「着いたらすぐ電話するよ」寮の前で、{p}が手をつないだまま川の方を指さした。「門限まであと二十分。十分だけ遠回りしない？」",
+ "你们在河边把话说完。回去时，{p}走向另一边，走出几步又回过头，认真地朝你挥了挥手。这次谁也没有说顺路。|You finish saying goodbye by the river. A few steps down the other path, {p} turns to give you a proper wave. For once, neither of you pretends to be going the same way.|川辺で別れの言葉を交わした。反対の道を少し歩いてから、{p}が振り返って大きく手を振った。今日はどちらも「帰り道が一緒だから」とは言わなかった。",
+ "“那就试试异地吧。”你们一起按下提交。后来，教学楼一楼挂出了那张照片。车窗里，一个人刚打完哈欠，另一个已经张开了嘴。下面并排印着你们的名字。|“Let’s try long distance.” You press Submit together. Weeks later the photo hangs in the main hall. In the bus window, one of you is finishing a yawn and the other is just starting. Both names are underneath.|「遠距離、やってみよう」一緒に応募ボタンを押した。後日、校舎の一階に飾られた写真。バスの窓には、あくびを終えた顔と、つられて口を開けた顔。その下に二人の名前が並んでいた。",
+ "“我还没想好。下周三，等我安顿好了，咱们再谈一次，好吗？”你在相册的空白页上写下了星期三。{p}接过笔，又添了两个字。晚上。|“I’m still figuring it out. Could we talk on Wednesday, once I’m settled?” You pencil Wednesday onto a blank page. {p} takes the pen and adds one word. Evening.|「まだ決められない。落ち着いたら、来週の水曜にもう一度話さない？」白いページに水曜日と書いた。{p}がペンを受け取って、その横に「夜」と書き足した。",
+ "“我知道你有你的理由。可有时候，我只是想把话说完。”这一次，你听完了。末班车从站牌前开走，{p}轻声说：“我们就到这儿吧。”|“I know you had your reasons. Sometimes all I wanted was to finish a sentence.” This time, you listen to the end. The last tram pulls away. “I think we should stop here.”|「理由があったのは分かるよ。ただ、最後まで話を聞いてほしい時もあった」今度は最後まで聞いた。最終電車がホームを離れた。「もう、ここまでにしよう」",
+ "“最近连见面都让我紧张。我想先一个人待一阵。”第二天，你独自走到河边，习惯性地往长椅的一侧挪了挪。坐了一会儿，你把背包放在了身边。|“Even meeting up makes me nervous lately. I need some time on my own.” The next day you sit by the river and slide over to make room out of habit. After a while you put your bag beside you.|「最近、会うのも緊張するんだ。しばらく一人でいたい」翌日、川辺のベンチに座って、いつもの癖で少し端に寄った。しばらくして、隣にかばんを置いた。"
+].map((x,i)=>[CampusStory.ends[i][0],L(x)]);
+function closeMonth(i){
+ const choice=s.turns.at(-1)?.tag,body=endings37[i][1];
+ if(i===2||choice==="x")return body;
+ const pre=choice==="v"?L("截止时间到了，你们还是没按下提交。|The deadline passes without either of you pressing Submit. |応募ボタンを押さないまま締め切りを迎えた。"):choice==="a"?L("你们把照片留在了自己的相册里。|You keep the photo just for yourselves. |写真は二人のアルバムだけに残した。"):L("投稿的页面关了。|You close the submission page. |応募画面を閉じた。");
+ const answer=i===1?choice==="b"?L("“我想过了。还是分开吧。”|“I’ve thought it over. Let’s part here.” |「考えてみたけど、やっぱり別れよう」"):L("“我知道你想继续。可是，我有点撑不住了。”|“I know you want to keep trying. I don’t think I can.” |「続けたい気持ちは分かったよ。でも、もう頑張れそうにないんだ」"):["","",""];
+ return body.map((x,k)=>pre[k]+answer[k]+x)
+}
+
+// Each cue refers to an exchange in this save. A repair doesn't rewrite the first answer.
+const echoes={
+ 2:"r 你那天说，老师居然答应了一声？|Did your professor really answer to Mum?|先生、本当に返事したの？ / “嗯，还问我生活费够不够。现在想起来，倒是挺好笑的。”|“Yes! Then she asked if I needed pocket money. It’s funny now.”|「うん。仕送りは足りてるかって。今なら笑えるよ」",
+ 4:"r 还记得咱们把群消息关掉的那两分钟吗？|Remember those two minutes with the chat muted?|あの時、通知を二分だけ切ったよね。 / “记得。后来每次要上台，我都会先给自己留两分钟。”|“I always give myself two quiet minutes before a talk now.”|「うん。あれから発表の前は二分だけ静かにしてるよ」",
+ 8:"r 那次彩排，我一举手，你就慢下来了。|Remember slowing down the second I raised a finger?|リハーサルで指を一本立てたら、すぐ話すのがゆっくりになったね。 / “你一举手，我就知道，台下有人在认真听。”|“That was when I knew someone was really listening.”|「あの瞬間、ちゃんと聞いてくれてる人がいるって思ったんだ」",
+ 11:"r 那天你要的靠窗座位，光线怎么样？|How was the light by the window in that seat I saved you?|あの日取っておいた窓際の席、光はどうだった？ / “刚刚好。照片拍完，我还在那儿晒了十分钟太阳。”|“Perfect. I sat in the sun for ten minutes after I took the picture.”|「ちょうどよかった。撮り終わってから十分くらい日なたぼっこしてた」",
+ 14:"r 还记得差点交上去的那份《失眠报告》吗？|Remember nearly submitting that paper on ‘casual effects’?|あの「研究大賞」、覚えてる？ / “记得。你圈完那个错字，我就决定交完赶紧睡觉。”|“Once you circled that typo I knew I needed sleep.”|「うん。あの字に丸がついてるのを見て、提出したらすぐ寝ようって決めた」",
+ 17:"r 你上车前咱们说的那个白板，你还记得吗？|Remember talking about the whiteboard just before your train?|乗る前に話したホワイトボードのこと、覚えてる？ / “嗯。我都没发现，你连我那天讲的例子都记得那么清楚。”|“I hadn’t realised you’d listened that closely to my rehearsal.”|「うん。練習の時の話、あんなに覚えててくれたんだね」",
+ 22:"r 还记得咱俩一起找那封录取邮件吗？|Remember hunting for the offer email together?|二人で採用メールを探したよね。 / “这次我把它打印出来了。两份。现在得找找另一份在哪儿。”|“I printed two copies this time. Now I just need to find the other copy.”|「今度は二部印刷したよ。もう一部がどこにあるか探さなきゃ」",
+ 25:"r 还记得那次说明会后，咱们一块听的歌吗？|Remember the song we played after orientation?|説明会のあとで一緒に聴いた曲、覚えてる？ / “今天在超市又听到了。听到副歌的时候，特别想你。”|“I heard it in the shop today. By the chorus I really missed you.”|「今日スーパーで流れてたよ。サビのところで、すごく会いたくなった」",
+ 28:"r 还记得那晚，我悄悄念了相册最后一行吗？|Remember when I read you that last line, just between us?|アルバムの最後の一行、こっそり読んだね。 / “再绕十分钟。写的时候，我就想听你念一遍。”|“Ten more minutes. I wrote it hoping I’d hear you say it.”|「あと十分、遠回りしよう。書いた時から、その声で聞いてみたかった」"
+};
+function ourMemory(){
+ const used=s.trace.filter(e=>e.kind==="night"&&e.tag==="r"&&!e.declined);
+ for(const e of [...s.trace].reverse()){
+  if(e.kind!=="quick"||!"av".includes(e.tag)||!echoes[e.day+1])continue;
+  const option=parseOption(echoes[e.day+1]);
+  if(!used.some(u=>u.choice?.[0]===option.choice[0]))return option
+ }
+}
+function secondTry(){
+ const options={
+  2:"刚刚打岔了。组会上发生什么了？|Sorry I cut in. What happened at the meeting?|遮ってごめん。発表で何があったの？ / “其实是上台时闹了个笑话。你别笑我啊。”|“I made a fool of myself up there. Promise you won’t laugh?”|「実は発表の時に失敗しちゃって。笑わないでね」",
+  4:"咱们先关掉通知，再练一次？|Shall we mute the chat and try again?|通知を切って、もう一度練習しようか？ / “好。让我从第一句开始。”|“Okay. From the top.”|「うん。最初の一文からね」",
+  8:"再来一遍？剩一分钟就给你打手势。|Another go? I’ll signal with one minute left.|もう一回どう？ 残り一分で合図するよ。 / “这次让我把最后一段讲完哦。”|“Let me get to the end this time, okay?”|「今度は最後まで話させてね」",
+  11:"刚才没听清。还需要靠窗的座位吗？|I missed that. Do you still need a window seat?|聞きそびれた。まだ窓際の席、必要？ / “我找到座位啦。谢谢你又问了一次。”|“I found one. Thanks for checking back.”|「もう見つけたよ。もう一度聞いてくれてありがとう」",
+  14:"我重新看一遍，只圈错字，好吗？|Can I try again and just mark typos?|もう一度、誤字だけ見てもいい？ / “嗯。还好我没关文档。”|“Yes. Good thing the file’s still open.”|「うん。まだファイルを閉じてなくてよかった」",
+  17:"想起来了，讲白板那段最生动。|It’s the whiteboard story. That’s your strongest one.|やっぱりホワイトボードの話が一番伝わるよ。 / “刚坐下就看到你这条。好，就讲它。”|“I just found my seat. I’ll go with that one.”|「今、席に着いたところ。うん、それにする」",
+  22:"先别翻箱子。咱俩一起搜邮件？|Before we unpack, shall we search your inbox?|荷物を出す前に、メールを一緒に探そうか？ / “嗯，先试试公司名。”|“Let’s try the company name.”|「うん、会社名で探してみよう」",
+  25:"刚刚没听明白。一起听首歌吧？|I missed what you needed. Can we listen to a song now?|さっきは気づけなくてごめん。一曲聴こうか？ / “好。让我挑一首慢的。”|“Okay. Let me pick a slow one.”|「うん。ゆっくりした曲を選ぶね」",
+  28:"刚才是我没留心。我想听你说说那句话。|I wasn’t paying attention. Can you tell me about that line?|ちゃんと聞けてなかった。あの一行のこと、教えてくれる？ / “我写的是‘再绕十分钟’。以后先问过我，再给别人看，好吗？”|“I wrote ‘Ten more minutes’. Please ask before showing anyone else, okay?”|「あと十分、遠回りしようって書いたんだ。ほかの人に見せる前には聞いてね」"
+ };
+ return parseOption("a "+options[s.day+1])
+}
+
+
 const clean=x=>T(x);
 function chapterTurn(){
  const d=s.day,j=Math.floor(d/10),type=D.style(s),high=s.stats[0]>=60;
- const title=[L("合照的另一半|The other half|写真のもう半分"),L("下一站，异地？|Next stop, distance?|次は遠距離？"),L("署名栏|The byline|署名欄")][j];
+ const title=[L("合照的另一半|The other half|写真のもう半分"),L("下一站，异地？|Can we do long distance?|次は遠距離？"),L("署名栏|Whose names go on the photo?|署名欄")][j];
  const situation=[
- ["相册攒了十天。你们放大第一张合照，发现玻璃里还映着两个傻笑的人。|Ten days in. You zoom in on the first photo. Two grinning faces look back from a window.|十日目。最初の写真を拡大すると、窓にも笑っている二人がいた。","相册攒了十天。{p}发现你还没给那张合照点过喜欢。|Ten days in, {p} notices you never liked the first photo.|十日目。最初の写真にあなたの「いいね」がないと{p}が気づいた。","整理相册时，{p}把合照移回了私人文件夹。|Sorting photos, {p} moves the selfie to a private folder.|整理中、{p}が二人の写真を非公開に戻した。","{p}连发了三次合照，又一张张撤回。|{p} sends the selfie three times, unsending each copy.|{p}が写真を三度送っては取り消した。","相册更新停了。{p}问：“我们拍照时比平时还开心，奇怪吧？”|The album has gone quiet. “Isn’t it odd that we seem happier in the pictures?”|更新が止まった。「写真の中の方が楽しそうって、変だね」"],
- ["实习结果明天公布。{p}已经查好了两边的车次。|Results come tomorrow. {p} has checked trains both ways.|結果発表は明日。{p}はもう往復の時刻を調べていた。","实习结果明天公布。{p}问了两次：“如果我走了，你还会等我吗？”|Results tomorrow. For the second time, {p} asks, “Will you still be here if I go?”|明日結果が出る。「離れても待ってくれる？」二度目の質問だ。","{p}把每日视频的提醒删掉了。“换个城市，我也需要自己的节奏。”|{p} deletes the daily call reminder. “I need my own rhythm in a new city.”|毎日通話の予定を消した。「新しい街では自分のペースも大切にしたい」","{p}刚说想天天见，又说别约定太多，怕自己做不到。|{p} wants to see you daily, then worries about promising too much.|毎日会いたい。でも守れない約束は怖い、と{p}は言った。","想到实习可能把你们分开，{p}问：“隔着屏幕，吵架会不会更累？”|With distance looming, {p} asks, “Will fighting over a screen wear us out?”|離れて暮らすかもしれない。「画面越しのけんかって、もっと疲れるかな」"],
- ["投稿页面只差署名。{p}把键盘推到中间，眼里带着笑。|Only the byline is blank. Smiling, {p} slides the keyboard between you.|残るは署名だけ。{p}が笑ってキーボードを真ん中に置いた。","最后一页，{p}的名字打了又删。“以后你的照片里，还会有我吗？”|{p} keeps deleting a name. “Will I still be in your pictures next month?”|名前を打っては消す。「来月の写真にも、私はいる？」","{p}把单人照和合影分开。“我怕最后连自己想拍什么都忘了。”|{p} separates your portraits. “I don’t want to forget what I wanted to photograph.”|写真を二つに分けた。「自分の撮りたかったものを忘れそうで怖い」","{p}既舍不得合影，又不敢签下两个人的名字。|{p} holds onto the selfie, hesitant to put down both names.|写真は手放せない。でも二人の名前を書くのはためらっている。","离截稿只剩十分钟。{p}低声说：“要不要先谈谈我们还想不想继续？”|Ten minutes left. “Can we talk about whether we both want to keep going?”|締切まで十分。「この先も一緒にいたいか、話さない？」"]
+ ["在一起第十天，你们把第一张合照放大。{p}笑了：“你闭着眼，倒显得我那剪刀手还挺自然。”|You zoom in on the first photo. {p} laughs. “With your eyes closed, my peace sign almost looks natural.”|最初の一枚を拡大して{p}が笑った。「目を閉じてくれたおかげで、こっちのピースが自然に見えるね」","翻到第一张合照，{p}小声说：“你一张都没给我点过赞呀。”|Ten days in, {p} notices you never liked the first photo.|付き合って十日。最初の写真にあなたの「いいね」がないことに、{p}が気づいた。","翻到合照，{p}没有勾选“公开展示”。|{p} stops at the selfie and leaves the public display box unchecked.|二人の写真を見て、{p}は「公開する」にチェックを入れなかった。","{p}连发了三次合照，又一张张撤回。|{p} sends the selfie three times, unsending each copy.|{p}から写真が届いては、すぐに消える。これで三度目だ。","相册更新停了。{p}问：“我们拍照时比平时还开心，奇怪吧？”|Neither of you has added a photo in a while. “Do you ever think we look happier in the pictures?”|アルバムの更新が止まった。「写真の中の二人の方が楽しそうって、なんか変だね」"],
+ ["实习结果明天公布。{p}已经查好了两边的车次。|Results come tomorrow. {p} has checked trains both ways.|インターンの結果が出るのは明日。{p}はもう行きと帰りの電車を調べていた。","实习结果明天公布。{p}问了两次：“如果我走了，你还会等我吗？”|Results tomorrow. For the second time, {p} asks, “Will you still be here if I go?”|明日はインターンの結果が出る。「離れても待っててくれる？」そう聞かれるのは今日二度目だ。","提到要不要每天视频，{p}摇摇头。“换个城市，我也需要自己的节奏。”|{p} hesitates at the idea of calling every day. “I need my own rhythm in a new city.”|毎晩のビデオ通話を提案すると、{p}は首を振った。「新しい街では自分のペースも大切にしたい」","{p}刚说想天天见，又说别约定太多，怕自己做不到。|{p} wants to see you daily, then worries about promising too much.|毎日会いたい。でも守れない約束は怖い、と{p}は言った。","想到实习可能把你们分开，{p}问：“隔着屏幕，吵架会不会更累？”|With distance looming, {p} asks, “Will fighting over a screen wear us out?”|離れて暮らすかもしれない。「画面越しのけんかって、もっと疲れるかな」"],
+ ["投稿页面只差署名。{p}把键盘推到中间，眼里带着笑。|Only the byline is blank. Smiling, {p} slides the keyboard between you.|残るは署名だけ。{p}が笑ってキーボードを真ん中に置いた。","最后一页，{p}的名字打了又删。“以后你的照片里，还会有我吗？”|{p} keeps deleting a name. “Will I still be in your pictures next month?”|署名欄に名前を打っては消す。「来月もこうして一緒に写真、撮れるかな？」","{p}把单人照和合影分开。“我怕最后连自己想拍什么都忘了。”|{p} separates your portraits. “I don’t want to forget what I wanted to photograph.”|一人で写っている写真とツーショットを分け始めた。「自分が何を撮りたかったのか、忘れそうで怖いんだ」","{p}既舍不得合影，又不敢签下两个人的名字。|{p} holds onto the selfie, hesitant to put down both names.|写真は手放せない。でも二人の名前を書くのはためらっている。","今晚就要截稿了。{p}低声说：“要不要先谈谈我们还想不想继续？”|The deadline is tonight. “Can we talk about whether we both want to keep going?”|締め切りまであと10分。「この先も一緒にいたいかどうか、ちゃんと話さない？」"]
  ][j][type];
- const question=high?L("“我想听你怎么想。”|“Tell me what you think.”|「気持ちを聞かせて」"):L("消息停在输入中，很久没动。|The typing dots hang there for a long time.|入力中の表示が長く続いた。");
+ const question=high?L("“你呢？你怎么想？”|“How do you feel about it?”|「どう思う？」"):L("{p}犹豫了一会儿，等你先开口。|{p} hesitates, waiting for you to speak.|{p}は少しためらい、あなたの言葉を待った。");
  const sets=[
- ["a 我挺喜欢里面的我们，你呢？|I love us in that shot. You?|この二人、好きだな。君は？ / “尤其是你闭眼那半秒。”|“Especially that blink.”|「特に半目のところ」","v 我们各挑一张，一起选怎么放。|Let’s each choose one and decide together.|一枚ずつ選んで、一緒に決めよう。 / 你们各自选出了同一张。|Somehow you pick the same one.|二人とも同じ写真を選んだ。","y 你别纠结了，我来定。|Leave it. I’ll decide.|もういいよ。私が決める。 / {p}缩回了指着屏幕的手。|{p} pulls back from the screen.|画面を指した手が引っ込んだ。"],
- ["v 先约一次通话，再慢慢调整。|Let’s plan one call and adjust.|まず一回、電話してから調整しよう。 / “那就先试一天。”|“One day at a time.”|「じゃあ一日試してみよう」","a 去不去你做主，我都想认真谈下去。|It’s your decision. I want us to keep trying.|行くかは任せる。これからも向き合いたい。 / {p}长长地舒了一口气。|{p} takes a long breath.|長く息を吐いた。","x 想去就是没认真考虑过我。|If you want to go, you haven’t considered me.|行きたいなら、私のことは考えてないんだ。 / 你们各自看着一张不同的时刻表。|You stare at separate timetables.|別々の時刻表を見つめた。"],
- ["v 邀请你一起署名，也一起试试异地。|Let’s sign together and try long distance.|連名で出して、遠距離も試したい。 / “这次让我也想一想。”光标在等。|“Let me think, too.” The cursor blinks.|「少し考えさせて」カーソルが点滅する。","a 先留给我们。我想跟你继续走。|Keep it for us. I want to stay together.|二人だけの一枚にして、これからも一緒に歩きたい。 / {p}把两张车票压在相册里。|{p} tucks the tickets inside the album.|切符を二枚、そっと挟んだ。","b 先别给答案，再给彼此一点时间。|Let’s give each other a little time.|答えは急がず、少し時間を置こう。 / {p}合上电脑。“先把今晚聊完吧。”|“Let’s talk tonight first.”|「まずは今夜、話そう」","x 我想就走到这里。|I’d like to part here.|ここでお別れしたい。 / 你们把相册复制成两份。|You make two copies of the album.|アルバムを二部作った。"]
+ ["a 我挺喜欢里面的我们，你呢？|I love that picture of us. Do you?|この二人、好きだな。君は？ / “我也喜欢。就这张，别换了。”|“Me too. Let’s keep this one.”|「うん、この一枚にしよう」","v 我们各挑一张，一起选怎么放。|Let’s each choose one and decide together.|一枚ずつ選んで、一緒に決めよう。 / “我想选第一张。你呢？”|“I’d pick the first. What about you?”|「最初のがいいな。そっちは？」","y 你别纠结了，我来定。|Leave it. I’ll decide.|もういいよ。こっちで決めるから。 / {p}缩回了指着屏幕的手。|{p} pulls back from the screen.|画面を指した手が引っ込んだ。"],
+ ["v 先约一次通话，再慢慢调整。|Let’s try one call and see how it goes.|まず一回、電話する日を決めよう。あとは様子を見ながらでどう？ / “好，先找个晚上试试。”|“One day at a time.”|「じゃあ一日試してみよう」","a 去不去你做主，我都想认真谈下去。|It’s your decision. I want us to keep trying.|行くかどうかは任せるよ。どっちでも、これからも一緒にいたい。 / {p}长长地舒了一口气。|{p} takes a long breath.|長く息を吐いた。","x 想去就是没认真考虑过我。|If you really want to go, where does that leave me?|行きたいってことは、こっちのことなんか考えてないんだね。 / 你们各自看着一张不同的时刻表。|You both go quiet, each staring at a different timetable.|別々の時刻表を見つめた。"],
+ ["v 咱俩一起署名吧。异地恋，我也想试试。|Let’s put both our names on it. I want to give long distance a try.|連名で出して、遠距離も試したい。 / “你愿意，我很高兴。也让我再想一会儿，好吗？”|“I need a minute to think too.” The cursor keeps blinking.|「少し考えさせて」カーソルが点滅する。","a 照片就留给咱们吧。以后我还想和你在一起。|Let’s keep the photo just for us. I still want to be together.|この写真は二人だけのものにしよう。これからも一緒にいたいな。 / {p}把两张车票压在相册里。|{p} tucks the tickets inside the album.|あの日の切符を二枚、そっとアルバムに挟んだ。","b 我还没想好，能再给彼此一点时间吗？|Let’s give each other a little time.|答えは急がず、少し時間を置こう。 / {p}合上电脑。“先把今晚聊完吧。”|“Can we talk it over tonight first?”|「まずは今夜、話そう」","x 我想就走到这里。|I think we should break up.|ここでお別れしたい。 / 你们把相册复制成两份。|You make two copies of the album.|アルバムをコピーして、一冊ずつ持ち帰ることにした。"]
  ];
- return {type,mode:"turn",ref:0,title,body:L(situation).map((x,i)=>x+" "+question[i]),choices:sets[j].map(parseOption)}
+ return {type,mode:"turn",ref:0,title,body:L(situation).map((x,i)=>(/[？?][”」]?$/u.test(x)||high&&type>0)?x:x+(i===1?" ":"")+question[i]),choices:sets[j].map(parseOption)}
 }
 function parseOption(x){const [choice,text]=x.slice(2).split(" / ");return {tag:x[0],choice:L(choice),text:L(text)}}
-const pasts=[
- "还记得那天多走的十分钟吗？我那时就想，原来有人愿意等我。|Remember that ten-minute detour? I realised someone wanted to wait for me.|あの十分の遠回り、覚えてる？ 待ってくれる人がいるって思ったんだ。",
- "想起第一次下雨时，你把伞往我这边挪了半寸。|I remember you tilting the umbrella my way the first time it rained.|初めて雨に降られた日、傘を少しこっちに傾けてくれたね。",
- "记得我们一个说错话，另一个也跟着说错，最后一起笑了吗？|Remember when we both tripped over our words and laughed?|二人とも言い間違えて笑った日、覚えてる？"
-].map(L);
-const futures=[
- "想象下次我晚下课，你坐在窗边，一抬头就能看见我。|Picture next time my class runs late. You look up from a window seat and see me.|今度授業が長引いたら、窓辺から顔を上げると私がいるよ。",
- "以后忙完的一天，咱们一人洗碗，一人负责把走调的歌唱完。|Picture us after a long day. One washes up, one finishes the song off-key.|忙しい日の夜、片方は皿洗い、片方は音を外しても歌い切るの。",
- "想象有人来接站，手里举着纸牌，上面写着你的小名。|Imagine someone meeting your train with your nickname on a sign.|駅に迎えに来た人が、あだ名を書いた紙を掲げてるのを想像して。"
-].map(L);
 const nightMenu=[
  ["r","回忆被照顾的时刻|Recall feeling cared for|支えてもらった記憶","“我也想起来了。”{p}把一个很小的细节讲了两遍。|“I remember too.” {p} tells the same tiny detail twice.|「思い出した」小さなことを二度話してくれた。"],
  ["i","想象相互陪伴的以后|Imagine being there for each other|支え合う未来を想像","“等一下，我要给这个画面加点东西。”{p}说着说着笑了。|“Wait, I want to add something.” {p} starts laughing.|「待って、そこに一つ足したい」話しながら笑い出した。"],
- ["a","我今天也有点怕被丢下，想听听你的心情。|I felt afraid of being left today. How was it for you?|今日は置いていかれそうで怖かった。そっちは？","“听你这么说，我也敢说害怕了。”|“Hearing that, I can say I’m scared too.”|「そう聞くと、私も怖いって言える」"],
- ["v","我想静一会儿。明早醒来给你留言。|I need some quiet. I’ll write in the morning.|少し一人になりたい。朝、連絡するね。","“好，明早见。”你们把手机放到了枕边。|“See you in the morning.” Both phones rest by the pillows.|「うん、また朝に」スマホを枕元に置いた。"],
- ["x","我不安。你得再保证一次不会离开。|I’m scared. Promise again you’ll never leave.|不安だから、離れないってもう一度約束して。","“我想让你放心，但好像怎么保证都不够。”|“I want to reassure you, but no promise seems enough.”|「安心してほしいけど、何度約束しても足りない気がする」"],
- ["y","我不想说了，直接挂断。|I’m done talking. Hang up.|もう話したくない。電話を切る。","{p}把没讲完的半句话留在了输入框。|Half a sentence stays in the text box.|言いかけた一言が入力欄に残った。"]
+ ["a","我今天也有点怕被丢下，想听听你的心情。|Today I got scared you might leave. How did you feel?|今日、置いていかれそうな気がして怖かったんだ。そっちはどうだった？","“听你这么说，我也敢说害怕了。”|“I’m scared too. I didn’t know how to say it until you did.”|「実はこっちも怖かった。先に言ってくれて、やっと言えたよ」"],
+ ["v","我想静一会儿。明早醒来给你留言。|I need a little time to myself. I’ll text you in the morning.|少し一人になりたい。朝、連絡するね。","“好，明早见。”你们把手机放到了枕边。|“Talk tomorrow.” You each put your phone down by your pillow.|「うん、また朝に」スマホを枕元に置いた。"],
+ ["x","我不安。你得再保证一次不会离开。|I’m scared. Promise again you’ll never leave.|不安だから、離れないってもう一度約束して。","“我想让你放心，但好像怎么保证都不够。”|“I want you to believe me. I just don’t know what else I can promise.”|「安心してほしいけど、何度約束しても足りない気がする」"],
+ ["y","我不想说了，直接挂断。|I’m done talking. I’m hanging up.|「もう話したくない」と電話を切る。","电话挂断了。那天晚上，你们没再通话。|The call ends. Neither of you calls back that night.|電話が切れた。その夜はもう話さなかった。"]
 ].map(([tag,a,b])=>({tag,choice:L(a),text:L(b)}));
 
 
@@ -298,46 +341,46 @@ function begin(){
  s=D.start(c);ux={at:5,games:{},notes:{},found:[],recap:{},tutorial:0};stage("guide")
 }
 function render(){
- ({guide:()=>guide(ux.tutorial),morning,world:story,map:campus,activity:activity,refuse,story,night,sleep,result,letter:()=>letter(ux.page),report:()=>report(s.reports.at(-1),true),ending:endScene})[ux.stage]()
+ ({guide:()=>guide(ux.tutorial),morning,world:story,map:campus,activity:activity,refuse,story,night,wall,compose,sleep,result,reaction,letter:()=>letter(ux.page),report:()=>report(s.reports.at(-1),true),ending:endScene})[ux.stage]()
 }
 function sheet(html,cls=""){
- const nightime=["night","letter","sleep","report"].includes(ux.stage)||["night","letter"].includes(ux.last?.kind)&&ux.stage==="result";
+ const nightime=["night","letter","sleep","report","wall","compose"].includes(ux.stage)||["night","letter","screen"].includes(ux.last?.kind)&&ux.stage==="reaction";
  view("june "+cls+(nightime?" afterdark":""),header()+`<section class="spread"><div class="vignette"><b>0${1+Math.floor(s.day/10)}　${chapter()}</b><div class="duet">${portrait(0)}${portrait(1)}</div></div><article class="paper36">${html}</article></section>`)
 }
 const explain=()=>[
  [I("cam"),t("先约个会吧","Ask them out","まずはお誘い"),t("每天早上挑一件想一起做的事。约好了，点地图上的目的地去见面。对方也有想独处的日子。","Each morning pick a date. Tap your destination to meet up. Some days your partner may need time alone.","朝はデートに誘ってみよう。約束できたら地図の行き先をタップ。一人になりたい日もあるよ。")],
- [I("chat"),t("听听对方需要什么","Listen for a need","何を望んでいるかな"),t("听到请求时，准备好再开始计时，也可以选择不限时。晚上回想今天，和恋人说说你的感受。","Read the request before starting the clock, or play untimed. At night, reflect and share how you felt.","お願いを読んでからタイマーを開始。時間制限なしでも遊べます。夜は一日を振り返って話そう。")],
- [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点左上角的心查看恋人的安全感和满意度。每五天回顾一次忧虑被弃和回避亲密。每十天，恋人会发来一封短信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感と満足度を確認。五日ごとに不安と回避を振り返り、十日ごとにメッセージが届きます。")]
+ [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("遇到限时回应，可以选不限时。选好后先看数值变化，再点“继续”看对方的回应。晚上可以一起回忆过去，或想象未来。","Timed replies are optional. After choosing, check the changes and tap Continue for the reply. At night, recall the past or imagine the future.","返事を選んだら、まず数値の変化を確認。「続ける」で恋人の返事が読めるよ。急がずに遊びたい時は「時間制限なし」を選んでね。")],
+ [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点左上角的心查看恋人的安全感和满意度。每五天回顾一次恋人有多担心被抛下、对亲近有多不自在。每十天，恋人会发来一封短信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感や満足度をチェック。5日ごとに不安と回避の変化を振り返ろう。10日ごとに恋人からメッセージが届くよ。")]
 ];
 function guide(i){const [pic,title,text]=explain()[i];sheet(`<div class="guideLabel"><b>${I("book")} ${guideTitle()}</b><span>${i+1} / 3</span></div><h2>${pic} ${title}</h2><p>${text}</p><div class="row">${i<2?btn("go-morning",t("跳过","Skip","スキップ")):""}${next(i<2?"guide":"go-morning",i<2?t("下一步","Next","次へ"):t("第一天，起床！","Wake up on day one","最初の朝へ"))}</div>`,"learn")}
 function how(){open(backToBook()+`<h2 class="guideIndex">${guideTitle()}</h2>`+explain().map(([pic,title,body])=>`<h3>${pic} ${title}</h3><p>${body}</p>`).join(""))}
 function method(){
- open(backToBook()+`<h2>${t("从研究到游戏","From research to play","研究からゲームへ")}</h2><p>${t("安全感会随情境改变。游戏让初始依恋焦虑和回避影响波动大小，让此刻的安全感缓冲冲突、放大相互支持的体验。","Security fluctuates. Here initial anxiety and avoidance change the size of fluctuations, and current security softens conflict and amplifies support.","安心感は揺れ動きます。ゲームでは初期の不安と回避が振れ幅を変え、今の安心感が衝突を和らげ、支え合いの効果を高めます。")}</p><p>${t("每五天统计安全感净变化，根据互动涉及自信与接纳、可靠与自主的比重，结合这些体验的好坏调整两个特质。每十天的关键情节和来信都取决于这段关系的走向。","Every five days the net shift in security is weighted by experiences of acceptance versus reliable support. Each trait also tracks the quality of those experiences. Turning points and letters reflect your relationship.","五日間の安心感の変化を、受容と頼れる経験の比重で分け、経験の質も合わせて二つの特性に反映。節目の出来事と手紙は関係の推移で変わります。")}</p><p>${t("计时、分值、五天周期、环境和结局都是创作设定。笔记中的研究结果不等同于现实中的因果预测，也不能据此判断自己或伴侣的依恋类型。","Timers, scores, cycles, context and endings are fictional. Research findings neither predict individual outcomes nor diagnose attachment.","制限時間、点数、周期、環境、結末は創作です。研究結果から個人の未来や愛着タイプは判断できません。")}</p>`+btn("index",shelf()))
+ open(backToBook()+`<h2>${t("从研究到游戏","From research to play","研究からゲームへ")}</h2><p>${t("安全感会随情境改变。游戏让初始依恋焦虑和回避影响波动大小，让此刻的安全感缓冲冲突、放大相互支持的体验。","Security fluctuates. Here initial anxiety and avoidance change the size of fluctuations, and current security softens conflict and amplifies support.","安心感は揺れ動きます。ゲームでは初期の不安と回避が振れ幅を変え、今の安心感が衝突を和らげ、支え合いの効果を高めます。")}</p><p>${t("每五天统计安全感净变化，根据互动涉及自信与接纳、可靠与自主的比重，结合这些体验的好坏调整两个特质。每十天的关键情节和来信都取决于这段关系的走向。","Every five days the net shift in security is weighted by experiences of acceptance versus reliable support. Each trait also tracks the quality of those experiences. Turning points and letters reflect your relationship.","5日ごとに安心感の変化を振り返ります。受け入れてもらえたか、相手を頼れたかによって、不安と回避への影響が変わります。節目の出来事やメッセージには、それまでの関係が反映されます。")}</p><p>${t("计时、分值、五天周期、环境和结局都是创作设定。笔记中的研究结果不等同于现实中的因果预测，也不能据此判断自己或伴侣的依恋类型。","Timers, scores, cycles, context and endings are fictional. Research findings neither predict individual outcomes nor diagnose attachment.","制限時間、点数、周期、環境、結末は創作です。研究結果から個人の未来や愛着タイプは判断できません。")}</p>`+btn("index",shelf()))
 }
 const outings=[
  ["film",7,0,"校园电影|Campus cinema|学内上映会","电影散场，借海报墙拍张纪念照。|Take a souvenir photo by the film poster.|映画の後はポスター前で記念撮影。"],
  ["gift",0,11,"逛街淘书|Go book shopping|街で本探し","在街角的旧书店，帮忙整理一摞书。|Help sort books at a secondhand shop.|街角の古本屋で本の整理を手伝おう。"],
  ["food",2,6,"一起吃饭|Share a meal|一緒にご飯","猜猜食堂循环播放的旋律。|Can you play the tune on repeat in the dining hall?|学食で流れているあの曲、弾けるかな。"],
- ["tea",1,1,"喝奶茶|Get bubble tea|お茶しよう","店员把调饮台让给了你们。|The barista offers you the counter.|今日は二人が一日店員。"],
+ ["tea",1,1,"喝奶茶|Get bubble tea|お茶しよう","店员把调饮台让给了你们。|The barista points out two seats at the counter.|今日は二人で一日店員に挑戦。"],
  ["bridge",6,2,"沿河散步|Walk by the river|川辺を散歩","石桥上起风了。|The wind picks up on the bridge.|石橋の上に風が吹く。"],
- ["book",5,26,"户外自习|Study outside|外で自習","复习十分钟，拍猫半小时。|Ten minutes studying. Thirty photographing cats.|勉強十分、猫の撮影三十分。"]
+ ["book",5,26,"户外自习|Study outside|外で自習","复习十分钟，拍猫半小时。|Ten minutes studying. Thirty photographing cats.|勉強は10分、猫の撮影は30分。"]
 ].map(([icon,goal,game,name,note])=>({icon,goal,game,name:L(name),note:L(note)}));
 const outing=()=>outings[date().j];
 function morning(){
- const intro=s.day===0?t("昨天，你们绕了十分钟远路去买奶茶。回来的路上，终于把“下次一起”说成了“我们交往吧”。","Yesterday you walked ten extra minutes for tea. On the way back “next time” turned into “let’s date”.","昨日、お茶を買いに十分遠回りした帰り道。「また今度」が「付き合おう」に変わった。"):s.day===10?t("相册的第二页空着。这个学期，除了合照，还想留下什么？","A blank album page. What else would you save from this term?","アルバムの二枚目は白紙。今学期、写真のほかに何を残そう。"):s.day===20?t("手机震了一下。今天实习结果就要公布了。","The phone buzzes. Internship results are due today.","スマホが震えた。今日はインターンの結果発表だ。"):"";
- sheet(`<small>07:40 · ${nameDay()}</small><h2>${t("早安，","Morning, ","おはよう、")}${me()}</h2>${intro?`<p>${intro}</p>`:""}${ux.dawn?`<div class="wake">${T(ux.dawn.topic)}${change(ux.dawn.change)}</div>`:""}<h3>${t("今天想约我去哪儿？","What shall we do today?","今日は何する？")}</h3><div class="outings">${outings.map((o,i)=>btn("invite-"+i,I(o.icon)+T(o.name),"outing")).join("")}</div>`,"morning")
+ const intro=s.day===0?t("昨天，你们绕了十分钟远路去买奶茶。回来的路上，终于把“下次一起”说成了“我们交往吧”。","Yesterday you walked ten extra minutes for tea. On the way back “next time” turned into “let’s date”.","昨日、二人でミルクティーを買いに10分だけ遠回りした。帰り道、いつもの「また今度」が、ついに「付き合おう」に変わった。"):s.day===10?t("相册的第二页空着。这个学期，除了合照，还想留下什么？","A blank album page. What else would you save from this term?","アルバムの2ページ目はまだ真っ白。今学期、ツーショットのほかに何を残そうか。"):s.day===20?t("手机震了一下。今天实习结果就要公布了。","The phone buzzes. Internship results are due today.","スマホが震えた。今日はインターンの結果発表だ。"):"";
+ sheet(`<small>07:40 · ${nameDay()}</small><h2>${t("早安，","Morning, ","おはよう、")}${me()}</h2>${intro?`<p>${intro}</p>`:""}${ux.dawn?`<div class="wake">${T(ux.dawn.topic)}${change(ux.dawn.change)}</div>`:""}<h3>${t("今天想约恋人做什么？","What shall we do today?","今日は何する？")}</h3><div class="outings">${outings.map((o,i)=>btn("invite-"+i,I(o.icon)+T(o.name),"outing")).join("")}</div>`,"morning")
 }
 function invite(j){
  s.closed=s.weather[s.day]===0;const p=D.plan(s,j);
  ux.goal=p.ok?"map":"refuse";stage(s.weather[s.day]!=null?"world":ux.goal)
 }
 function refuse(){
- const why=t(["今天脑袋开了太多窗口，想先关几个。","想留一点自己的时间。晚点聊好吗？","今天有事走不开。我们晚点联系？","今天先不出门啦，咱俩线上聊？"],["Too many tabs open in my head. Can I close a few?","I need time to myself. Talk later?","I’m tied up. Can we talk later?","Staying in today. Let’s talk online?"],["頭の中のタブを少し閉じたい。","一人の時間がほしい。後で話そう？","今日は用事があって。後でいい？","今日は出かけずに、後でオンラインで話そう？"])[date().why];
+ const why=t(["今天有点累，想早点回去歇歇。","想留一点自己的时间。晚点聊好吗？","今天有事走不开。我们晚点联系？","今天先不出门啦，咱俩线上聊？"],["I’m worn out. Can we call it an early night?","I need time to myself. Talk later?","I’m tied up. Can we talk later?","Staying in today. Let’s talk online?"],["今日は頭がいっぱいで。ちょっと一人でぼーっとしたいな。","一人の時間がほしい。後で話そう？","今日は用事があって。後でいい？","今日は出かけずに、後でオンラインで話そう？"])[date().why];
  sheet(`<small>${lover()} · ${T(outing().name)}</small><h2>${t("今天先改约吧","A rain check","また今度にしよう")}</h2><p>${why}</p>${choices(cancelOpts,"rain")}`)
 }
 const cancelOpts=[
  "v 行，晚点有空再联系。|Sure. Talk when you’re free.|うん、時間ができたらね。 / “好。我忙完找你。”|“Okay. I’ll call you.”|「うん、落ち着いたら連絡するね」",
- "a 我有点失落，不过谢谢你告诉我。|I’m disappointed, but thanks for telling me.|残念だけど、教えてくれてありがとう。 / “我也想见你。”|“I miss you too.”|「私も会いたいよ」",
+ "a 我有点失落，不过谢谢你告诉我。|I’m disappointed, but thanks for telling me.|残念だけど、教えてくれてありがとう。 / “我也想见你。”|“I miss you too.”|「会いたいのはこっちも一緒だよ」",
  "x 你是不是不想见我？|Do you even want to see me?|もう会いたくないの？ / “又要解释一遍吗？”|“Do I have to explain again?”|「また説明しないとだめ？」"
 ].map(parseOption);
 function campus(){
@@ -354,12 +397,12 @@ function activity(){
  cleanup=fn($("#task"),{...s.cfg,day,l,me:s.cfg.name,partner:s.cfg.pname,done:({stars=2})=>dateDone(stars),lamp:{body:0,motif:0},play:k=>Music.play(k),sound:()=>sound})
 }
 const dateLines=[
- ["片尾的灯亮了。你们还在认真等一部纪录片的彩蛋。|Lights on. You’re still waiting for a documentary’s post-credit scene.|照明がついた。ドキュメンタリーのおまけ映像を待つ二人。","散场后你们给路边的猫配了一整段旁白。|You narrate a street cat’s life on the walk home.|帰り道、猫にナレーションを付けた。","椅子太软，谁也没看懂中间二十分钟。|Blame the seats. Neither of you saw the middle twenty minutes.|椅子が快適すぎて真ん中の二十分が抜けている。"],
- ["两个人同时伸手拿同一本书。最后决定合租。|You reach for the same book and agree on joint custody.|同じ本に手が伸びて、交代で読むことに。","书里夹了张旧车票。你们开始猜它的终点。|An old ticket falls out. You guess its destination.|古い切符を見つけて、行き先を当てっこした。","为了免邮，你们走了三公里。|You walk three kilometres to save on delivery.|送料を浮かせようと三キロ歩いた。"],
- ["最后一只饺子被礼让了六次，终于凉了。|Six polite offers later the last dumpling is cold.|最後の餃子を六回譲り合ったら冷めた。","阿姨多给了一勺。“你俩复习费脑。”|“Studying takes fuel.” The cook adds a scoop.|「勉強には栄養よ」一さじおまけしてくれた。","你们给食堂的汤打分。满分十分，水分十一分。|Soup of the day gets eleven out of ten for water content.|スープの水分量は十点満点の十一点。"],
- ["一杯写着少糖，另一杯写着少生气。|One cup says less sugar. The other says less stress.|片方は甘さ控えめ、もう片方はイライラ控えめ。","你们排队太久，背会了整张菜单。|By the front of the queue you know the menu by heart.|並んでいる間にメニューを暗記した。","就为一粒珍珠，你们研究了五分钟吸管角度。|Five minutes finding the right straw angle for one pearl.|最後の一粒を求めてストローの角度を五分研究。"],
- ["你们越走越慢，路灯一盏盏地赶上来。|You slow to let the streetlights catch up.|歩みを緩めると街灯が一つずつ追いついた。","一只小狗加入散步，走了半圈才发现带错了人。|A dog walks you halfway before noticing it has the wrong humans.|犬が半周してから飼い主の違いに気づいた。","今天也同意了绕远路的提案。全票通过。|The motion to take the long way passes unanimously.|本日の遠回り案も全員一致で可決。"],
- ["猫把尾巴压在重点上。明天就考这里吧。|The cat marks a passage with its tail. Likely exam material.|しっぽで示された箇所はきっと試験に出る。","你们轮流给猫讲题。猫没有提出反对意见。|You tutor the cat in shifts. No objections raised.|交代で猫に解説。異議なし。","复习搭子翻了个身，又睡了。|Your study buddy rolls over and goes back to sleep.|勉強仲間の猫は寝返りを打ってまた眠った。"]
+ ["片尾的灯亮了。你们还在认真等一部纪录片的彩蛋。|The lights come on. You’re still waiting for a scene after the credits. It’s a documentary.|映画館の照明がついても、おまけ映像を期待して二人とも席を立たなかった。ドキュメンタリーなのに。","散场后你们给路边的猫配了一整段旁白。|You narrate a street cat’s life on the walk home.|帰り道、猫にナレーションを付けた。","椅子太软，谁也没看懂中间二十分钟。|Blame the seats. Neither of you saw the middle twenty minutes.|椅子が快適すぎて真ん中の二十分が抜けている。"],
+ ["你们同时伸手去拿同一本书。店员看了看你俩，默默递过来两张书签。|You both reach for the same book. The bookseller takes one look at you and quietly hands you two bookmarks.|同じ本に二人の手が伸びた。店員さんが顔を見比べて、そっとしおりを二枚くれた。","书里夹了张旧车票。你们开始猜它的终点。|An old ticket falls out. You guess its destination.|古い切符を見つけて、行き先を当てっこした。","为了免邮，你们走了三公里。|You walk three kilometres to save on delivery.|送料を節約しようと、本を抱えて3キロ歩いた。"],
+ ["最后一只饺子被礼让了六次，终于凉了。|Six polite offers later the last dumpling is cold.|最後の餃子を六回譲り合ったら冷めた。","阿姨多给了一勺。“你俩复习费脑。”|“Studying takes fuel.” The cook adds a scoop.|「勉強には栄養よ」一さじおまけしてくれた。","你们给食堂的汤打分。满分十分，水分十一分。|Soup of the day gets eleven out of ten for water content.|スープが薄すぎて、二人とも水を飲むのを忘れた。"],
+ ["一杯写着少糖，另一杯写着少生气。|One cup says less sugar. The other says less stress.|一口交換したら、二人とも相手の方が好きだった。そのまま交換成立。","你们排队太久，背会了整张菜单。|By the time you reach the front of the queue, you both know the menu by heart.|並んでいる間にメニューを暗記した。","就为一粒珍珠，你们研究了五分钟吸管角度。|You spend five minutes chasing one tapioca pearl with your straw.|最後の一粒を求めてストローの角度を五分研究。"],
+ ["你们越走越慢，路灯一盏盏地赶上来。|You slow down and watch the streetlights come on, one by one.|少しゆっくり歩いていたら、川沿いの街灯が一つずつ灯り始めた。","一只小狗加入散步，走了半圈才发现带错了人。|A dog walks you halfway before noticing it has the wrong humans.|ずっと後ろをついてきた犬が、半周したところで飼い主を間違えたことに気づいた。","今天也同意了绕远路的提案。全票通过。|The motion to take the long way passes unanimously.|本日の遠回り案も全員一致で可決。"],
+ ["猫把尾巴压在重点上。明天就考这里吧。|The cat marks a passage with its tail. Likely exam material.|しっぽで示された箇所はきっと試験に出る。","你们轮流给猫讲题。猫没有提出反对意见。|You tutor the cat in shifts. No objections raised.|交代で猫に授業の内容を説明した。質問はゼロ。あくびは三回。","复习搭子翻了个身，又睡了。|Your study buddy rolls over and goes back to sleep.|勉強仲間の猫は寝返りを打ってまた眠った。"]
 ];
 function dateDone(n){
  if(ux.stage!=="activity")return;
@@ -373,35 +416,102 @@ function dateDone(n){
 
 const leaving=()=>s.day===29&&s.turns.at(-1)?.tag==="x";
 const goodbyes=[
- "a 谢谢你认真喜欢过我。|Thank you for caring about me.|大切にしてくれてありがとう。 / “这一个月，我会记得的。”|“I’ll remember this month.”|「この一か月、覚えてるよ」",
+ "a 谢谢你认真喜欢过我。|Thank you for caring about me.|大切にしてくれてありがとう。 / “这一个月，我会记得的。”|“I’ll remember this month.”|「この一か月のこと、きっと忘れないよ」",
  "v 我们都不用急着说再见。|We don’t have to rush our goodbye.|お別れの言葉は、急がなくていいよ。 / “嗯，我想再坐一会儿。”|“I’d like to sit here a little longer.”|「うん、もう少し座っていたい」",
  "y 不再解释，收好手机。|Put the phone away without a word.|何も言わずにスマホをしまう。 / 还有几句话停在输入框里。|A few words remain unsent.|送れなかった言葉が残った。"
 ].map(parseOption);
 const farewells=[
- "a 那些开心的日子，对我也很重要。|The good days mattered to me too.|楽しかった日々は、私にも大切だよ。 / “嗯。那我就好好记住它们。”|“I’ll keep those memories close.”|「うん。大切に覚えておくね」",
+ "a 那些开心的日子，对我也很重要。|The good days mattered to me too.|一緒に笑った日々は、これからも大切な思い出だよ。 / “嗯。那我就好好记住它们。”|“I’ll keep those memories close.”|「うん。大切に覚えておくね」",
  "v 我尊重你的感受。照顾好自己。|I hear you. Take care of yourself.|気持ち、受け取ったよ。元気でね。 / “你也是。”|“You too.”|「そっちもね」",
  "y 到这里就好。|Let’s leave it here.|もうここまでにしよう。 / 对话慢慢安静下来。|The chat goes quiet.|静かに会話が終わった。"
 ].map(parseOption);
 const kindReplies=[
- "a 那我们轮流说，不急着给建议。|Let’s take turns and hold off on advice.|交代で話そう。すぐに助言しなくていいよね。 / “成交。下次换我听你讲。”|“Deal. I’ll listen next time.”|「うん。今度は私が聞く番ね」",
+ "a 那我们轮流说，不急着给建议。|Let’s take turns and hold off on advice.|お互い、まずは最後まで聞こう。アドバイスはその後でいいよね。 / “成交。下次换我听你讲。”|“Deal. I’ll listen next time.”|「うん。今度はこっちが聞く番だね」",
  "a 忙起来我会先告诉你，大概几点能回来。|I’ll tell you when I expect to be free.|忙しい時は、何時ごろ戻れるか伝えるね。 / “那我就不用一直盯着屏幕了。”|“Then I can stop checking my phone.”|「それならずっと画面を見てなくて済むね」",
  "v 以后帮忙前我会先问，决定权留给你。|I’ll ask before helping. You decide.|手伝う前に聞くね。決めるのは君だよ。 / “嗯。需要的时候我会开口。”|“I’ll ask when I need you.”|「うん。必要な時は頼むね」",
  "v 好，我会问一声，也给你留点时间。|I’ll check in and leave you some room.|声をかけて、少し待つね。 / “慢一点就好。”|“Slow is good.”|「ゆっくりがいいね」",
- "v 好，暂停前先约好什么时候再聊。|We’ll pick a time to come back before we pause.|休む前に、また話す時間を決めよう。 / “这样我就不会以为你走了。”|“Then I won’t think you’ve gone.”|「それなら、もう戻らないのかと心配せずに済む」",
- "a 那就从晚安开始吧。忙也发个小月亮。|Start with goodnight. Even a little moon will do.|まずおやすみから。忙しい時は月の絵文字でも。 / “今晚的先给你。☽”|“Here’s tonight’s. ☽”|「今夜の分、送るね。☽」"
+ "v 好，暂停前先约好什么时候再聊。|Before we take a break, let’s agree on when to talk again.|休む前に、また話す時間を決めよう。 / “这样我就不会以为你走了。”|“That way I’ll know you’re coming back.”|「うん。もう話せないかもって心配しなくて済むね」",
+ "a 那就从晚安开始吧。忙也发个小月亮。|Let’s start with a goodnight text. Even a moon emoji counts.|まずおやすみから。忙しい時は月の絵文字でも。 / “今晚的先给你。☽”|“Here’s tonight’s. ☽”|「今夜の分、送るね。☽」"
 ].map(parseOption);
 
 
 
 const choices=(list,k)=>`<div class="stack">${list.map((o,i)=>btn(k+"-"+i,T(o.choice),"bubble")).join("")}</div>`;
-const today=()=>ux.stage==="world"?units["w"+s.weather[s.day]]:endTen()?chapterTurn():units[s.day+1];
+
+const eventOf=n=>s.trace.find(e=>e.day===n-1&&["story","turn","quick"].includes(e.kind));
+const madeUp=n=>s.trace.some(e=>e.day===n-1&&e.kind==="repair");
+const warm=n=>["a","v","h"].includes(eventOf(n)?.tag)||madeUp(n);
+function episode(){
+ if(ux.stage==="world")return units["w"+s.weather[s.day]];
+ const n=s.day+1,away=!date().ok;
+ const base=endTen()?chapterTurn():units[n];
+ const o={...base,choices:base.choices.map(x=>({...x}))};
+ const body=x=>o.body=L(x),answer=(i,x)=>o.choices[i]=parseOption(o.choices[i].tag+" "+x);
+ if(n===1&&away)body("约会改了期，晚上你们打了个视频电话。{p}截了张图，你刚好闭着眼，旁边还有个歪歪的剪刀手。“第一张合照……还留吗？”|Your date is postponed. On a video call that evening, {p} takes a screenshot. Your eyes are shut next to a lopsided peace sign. “Our first picture. Keep it?”|デートは延期。夜のビデオ通話で{p}が撮ったスクリーンショットには、目を閉じたあなたと斜めのピース。「初めてのツーショット……残す？」");
+ if(n===6&&away)body("你把前两天试拍的照片发给{p}，手指挡住了三分之一的画面。回信里只有一个标题。《山的那边》。|You send {p} an old test shot. Your finger covers a third of it. A title comes back. Beyond the Mountain.|前に試し撮りした写真を送った。三分の一があなたの指だ。{p}から題名だけが返ってきた。「山の向こう」");
+ if(n===4){
+  if(warm(2))body("上次发完那几条语音，{p}决定再试一次。可组长刚在群里发了个皱眉的表情。“先帮我把通知关两分钟吧，我想练练开头。”|After talking to you the other day, {p} decided to try again. Then a frown arrived in the group chat. “Could you mute the chat for two minutes so I can practise the opening?”|この前話した後、{p}はもう一度挑戦することにした。そこへグループにしかめ顔の絵文字が届いた。「出だしを練習したいから、二分だけ通知を切ってくれる？」");
+  if(away){
+   body("视频接通了。组长在群里发了个皱眉的表情，{p}一直惦记着。“我想先练练开场白，你能教我怎么把通知关掉吗？”|On video, {p} keeps thinking about a frown in the group chat. “I need to practise. Can you show me how to mute the chat?”|ビデオ通話中も、グループのしかめ顔が気になる様子。「出だしを練習したいから、通知の切り方を教えてくれる？」");
+   answer(0,"边演示边等对方关掉通知。|Walk {p} through muting the chat.|画面を見せながら通知の切り方を教える。 / “安静多了。先听我讲一遍？”|“Much quieter. Can I run it by you?”|「静かになった。一回聞いてくれる？」")
+  }
+ }
+ if(n===7&&away)body("约会改天再说，摄影社的器材今天得还。{p}发来两箱器材的照片。“我还得准备试讲。要是自己搬两趟，怕是没空练了。”|The date can wait, but the club needs its equipment today. {p} sends a photo of two cases. “Two trips and I’ll have no time to rehearse.”|デートは延期でも、機材の返却は今日まで。二箱の写真が届いた。「一人で二往復したら、練習の時間がなくなりそう」");
+ if(n===8){
+  const ready=eventOf(7)?.tag==="h";
+  if(ready||away)body((ready?"昨天腾出的时间总算没白费。|Yesterday’s extra practice paid off. |昨日、練習の時間が取れてよかった。":"||").split("|").map((x,i)=>x+L("{p}发来视频邀请。“我再练一遍。还剩一分钟时，能竖根手指提醒我吗？”|{p} starts a video call. “One more rehearsal. Hold up one finger when I have a minute left?”|{p}からビデオ通話。「もう一回練習するね。残り一分で指を一本立ててくれる？」")[i]).join("|"))
+ }
+ if(n===9&&warm(8))body("试讲顺利结束。{p}发来一条消息：“你那个手势比倒计时好用多了。”你问要不要吃点东西，收到一句“好的，老师”。三秒后，消息撤回了。|The talk goes well. “Your signal worked better than a timer!” You suggest a snack. {p} answers, “Yes, Professor.” Three seconds later the reply disappears.|発表は無事終了。「指の合図、タイマーより分かりやすかった！」おやつに誘うと「分かりました、先生」。三秒後、送信が取り消された。");
+ if(n===11&&away){
+  body("约会改天再说，{p}想先一个人出去拍照。“你也在看图书馆的预约页面吧？能帮我留个靠窗的座位吗？”|The date is off. {p} wants a solo photo walk. “Are you still on the library website? Could you reserve a window seat for me?”|今日は一人で写真を撮りたいという{p}から連絡が来た。「図書館の予約ページを見てるなら、窓際の席を取ってくれる？」");
+  answer(0,"订好座位，把座位号发过去。|Book the seat and send the number.|席を予約して番号を送る。 / “谢谢，正好能看见那座桥。”|“Thank you. I’ll be able to see the bridge.”|「ありがとう。橋が見える席だね」");
+  answer(2,"你自己订吧，我不管了。|Book it yourself. I’m done.|自分で取って。もう知らない。 / “嗯，那我自己看看。”|“Okay, I’ll take a look.”|「うん、自分で探してみる」")
+ }
+ if(n===12){
+  if(eventOf(11)?.tag==="v")body("昨天你帮忙留的座位，成了{p}镜头里的主角。“那把椅子我拍了好几张。想选一张，用我自己的名字投稿。”|The seat you saved is the subject of {p}’s new photo. “I took a few shots of that chair. I’d like to submit one under my own name.”|昨日取っておいた席が、{p}の写真の主役になった。「あの椅子を何枚か撮ったんだ。一枚、自分の名前で出してみたい」");
+  else answer(0,"你为什么会选这张？|What drew you to this shot?|どうしてこの一枚を選んだの？ / “那天我想自己待会儿，可看到空椅子，又有点想你。”|“I wanted time alone. Then I saw that empty chair and missed you.”|「一人になりたかったのに、空いた椅子を見たら会いたくなった」")
+ }
+ if(n===13&&away)answer(1,"我有点失落。再挑个咱们都空的日子？|I’m disappointed. Shall we find another day?|ちょっと残念。二人とも空いてる日を探そうか。 / 你们各自发来一张日历截图，圈的都是下周六。|Two screenshots. You’ve both circled next Saturday.|送り合ったカレンダーには、どちらも来週の土曜に丸が付いていた。");
+ if(n===15&&eventOf(14)?.tag==="v")body("“昨天你圈的错字我都改好啦。”{p}刚交完报告，又转来一封外地的实习面试通知。“坐车要两小时。真去了，周末可能也回不来。”|“I fixed the typos you marked.” The report is in. Now {p} forwards an internship interview invite. “Two hours by train. I might not get home on weekends.”|「昨日、丸を付けてくれたところ、直したよ」レポートを出した{p}からインターン面接の案内が転送されてきた。「電車で二時間。週末も帰れないかも」");
+ if(n===16){
+  body("明天就要面试。{p}想讲上次投影仪坏了，自己用白板救场的事。可刚练到“我很擅长应对压力”，铅笔芯就断了三次。|The interview is tomorrow. {p} plans to tell the story of a broken projector and a whiteboard. Three pencil leads snap during “I work well under pressure.”|明日は面接。{p}はプロジェクターの故障をホワイトボードで乗り切った話をするつもりだ。「プレッシャーには強いです」と練習する間に、三回も芯が折れた。");
+ }
+ if(n===17&&!warm(16)){
+  body("去面试的车快到了。{p}还有些紧张。“昨天练的那几个例子，你觉得讲哪一个最合适？”|The train is due. {p} still sounds nervous. “Which example from yesterday should I use?”|もうすぐ電車が来る。緊張した様子の{p}から「昨日練習した例の中で、どの話をするのがいいと思う？」と届いた。")
+ }
+ if(n===19&&eventOf(13)?.tag==="x")answer(0,"这次对好日期，挑个周末见面吧。|Let’s check the dates together this time.|今度は日付を確認して、週末に会おう。 / “那把日期发给我吧，我也记下来。”|“Send me the date. I’ll write it down too.”|「日付を送って。私も予定に入れるね」");
+ if(n===22&&away){
+  body("视频里，{p}刚把行李箱拉上，突然想起还没找到录取通知。“先帮我想个邮箱搜索词吧，我不想再翻一遍箱子了。”|On video, {p} zips up the case. “I can’t find the offer letter. What should I search for in my inbox? I’d hate to unpack.”|ビデオ通話の向こうで{p}が荷造りを終えた。「採用通知がない。メールで何て検索すればいいかな。荷物を出し直したくないよ」");
+  answer(1,"让对方把箱子倒出来找。|Suggest emptying the case.|荷物を全部出してみたらと言う。 / “可我刚收拾完……”|“But I’ve just packed…”|「せっかく詰めたのに……」");
+  answer(2,"我就说早点打印吧。|I told you to print it earlier.|だから早く印刷してって言ったのに。 / “嗯，我自己再找找。”|“Okay. I’ll keep looking.”|「うん、もう少し自分で探すね」")
+ }
+ if(n===24&&eventOf(5)?.tag==="a")body("还记得{p}最想拍的公交车窗吗？你们总算拍到了，连两个人打哈欠的样子都映得清清楚楚。“这几张，真的能拿去参展吗？”|Remember that bus window {p} wanted to photograph? You got the shot, right down to both your yawns. “Can we really show these?”|{p}が撮りたがっていたバスの窓。ようやく撮れたけど、二人のあくびまでくっきり。「これ、本当に展示していいかな？」");
+ if(n===24&&away)body("你们翻出上周在公交车上连拍的照片。车窗里，两个人正一个接一个地打哈欠。“这样的照片也能拿去参展吗？”|You look through last week’s bus photos. In the window the two of you yawn one after the other. “Can we really exhibit this?”|先週バスで連写した写真を見返すと、窓には順番にあくびをする二人。「これ、写真展に出してもいいのかな？」");
+ if(n===25&&away)body("四个小时的说明会刚结束，{p}发来一首歌。“先别问我开了什么会。咱们数到三，一起按播放，好吗？”|After a four-hour orientation, {p} sends a song. “Can we save the questions and press play together on three?”|四時間の説明会を終えた{p}から曲が届いた。「何の話だったかは後にして、せーので一緒に再生しない？」");
+ if(n===28){
+  body("相册终于排好了。{p}发来一张封底的截图。“右下角有一行小字，能念给我听吗？这句话只写给你，别发到群里哦。”|The layout is finished. {p} sends a screenshot of the back cover. “Can you read out the tiny line at the bottom right? It’s just for you. Please don’t share it with the group.”|レイアウトが完成し、裏表紙の画像が届いた。「右下の小さな文字を読んでくれる？ 君だけに書いたから、グループには送らないでね」")
+ }
+ if(n===29&&eventOf(28)?.tag==="y"&&!madeUp(28))body("昨晚你把封底转进群后，{p}就没再发照片。今天终于来了消息。“我不想再为投稿吵了。可去实习之前，咱俩的事能谈谈吗？”|After you shared the back cover, {p} stopped sending photos. Today a message arrives. “Let’s leave the exhibition aside. Can we talk about us before I go?”|裏表紙をグループに送ってから、{p}の写真が途絶えた。今日ようやく「展示のことはもういい。出発前に二人のことを話せる？」と届いた。");
+ if(n===30&&away)o.body=o.body.map((x,i)=>L("白天没能见面。晚上你们约在机房，最后看一遍参展的照片。|You couldn’t meet earlier. That evening you meet in the computer lab to review your entry. |昼に会えなかった二人は、夜、パソコン室で応募する写真を見直した。")[i]+x);
+ return o
+}
+const today=episode;
+function sceneBody(o){
+ const raw=o.body[l],idx=raw.lastIndexOf(l===2?"「":"“");
+ if(idx<0||o.mode==="turn"||!raw.endsWith(l===2?"」":"”"))return `<p class="context37">${T(o.body)}</p>`;
+ const intro=raw.slice(0,idx).trim();
+ if(/[：:、,]$/.test(intro)||intro&&!/[。.!?！？]$/.test(intro))return `<p class="context37">${T(o.body)}</p>`;
+ const speech=raw.slice(idx+1,-1);
+ if(!speech||speech.includes(l===2?"」":"”"))return `<p class="context37">${T(o.body)}</p>`;
+ return `${intro?`<p class="context37">${T(intro)}</p>`:""}<div class="conversation"><b>${lover()}</b><p>${T(speech)}</p></div>`
+}
 function story(){
  const o=today(),w=ux.stage==="world",q=o.mode==="q",sup=o.mode==="support";
  const attention=o.ref===1&&s.stats[2]>=55;
- const detail=attention?(s.pressure>=38?t("事情一多，那一眼就总在脑海里打转。","With so much to juggle, that look keeps coming back.","忙しいほど、あの表情が頭から離れない。"):t("留意到表情后，很快又把注意力转开了。","A glance, then attention shifts away.","表情に気づいてすぐ、視線をそらした。")):o.ref===3&&s.clarity>0?t("“等一下，我好像知道自己在意什么了。”","“Wait, I think I know what matters to me.”","「待って、何が気になるのか分かったかも」"):"";
+ const detail=attention&&s.day===3?(s.pressure>=38?t("手头的事越多，那个皱眉的表情就越让人分心。","With so much to juggle, that look keeps coming back.","忙しいほど、あの表情が頭から離れない。"):t("看了几秒，{p}又把注意力放回了讲稿上。","A glance, then attention shifts away.","表情に気づいてすぐ、視線をそらした。")):o.ref===3&&s.clarity>0?t("“等一下，我好像知道自己在意什么了。”","“Wait, I think I know what matters to me.”","「待って、何が気になるのか分かったかも」"):"";
  const intro=w?t("早晨 · 校园消息","Morning · Campus news","朝・学内ニュース"):endTen()?t("章节转折","Turning point","節目"):date().ok?t("约会之后","After your date","デートのあと"):t("晚些时候，重新联系","Catching up later","その後、連絡を取り合って");
  const options=q?`<div id="moment" class="stack">${btn("clock-1",I("play")+t("准备好了 · 8 秒回应","Ready · 8 seconds","準備完了・8秒で返す"),"go")}${btn("clock-0",t("慢慢想 · 不限时","No time limit","時間制限なし"))}</div>`:sup?`<div class="assist"><output>${T(o.choices[0].choice)}</output><input id="help" aria-label="${t("帮忙方式","Help","手伝い方")}" type="range" min="0" max="2" step="1" value="0"><div class="row">${I("gift")}${I("gift")+I("gift")}${I("gift").repeat(3)}</div>${btn("assist",t("就这样帮忙","Offer this help","この方法にする"),"go")}</div>`:choices(o.choices,"pick");
- sheet(`<small>${intro}</small><h2>${T(o.title)}</h2><p>${T(o.body)}</p>${detail?"<p class='fine'>"+detail+"</p>":""}${options}`,w?"news":q?"rapid":"talk");
+ sheet(`<small>${intro}</small><h2>${T(o.title)}</h2>${sceneBody(o)}${detail?"<p class='fine'>"+T(detail)+"</p>":""}${options}`,w?"news":q?"rapid":"talk");
  if(sup)$("#help").oninput=e=>{$("output").textContent=o.choices[+e.target.value].choice[l];$("#help").setAttribute("aria-valuetext",$("output").textContent)}
 }
 function clock(timed){
@@ -420,7 +530,7 @@ function clock(timed){
 }
 function choose(i){
  const u=today(),w=ux.stage==="world",q=u.mode==="q",turn=u.mode==="turn";
- const o=u.choices[i]||parseOption("u 没能及时接话|No reply in time|返事が間に合わなかった / “你还在吗？”隔了一会儿，屏幕暗了。|“Still there?” The screen dims.|「まだいる？」しばらくして画面が消えた。");
+ const o=u.choices[i]||parseOption("u 没能及时接话|No reply in time|返事が間に合わなかった / {p}等了几秒。“算了，我先自己试试。”|{p} waits a few seconds. “Never mind. I’ll try on my own.”|{p}は少し待ってから「大丈夫、まずは自分でやってみるね」と言った。");
  const options={style:u.type,fast:q&&i===0&&ux.timed};
  let txt=o.text;
  if(w){
@@ -428,46 +538,146 @@ function choose(i){
  if([3,4,5].includes(k))s.stability=Math.max(0,Math.min(100,s.stability+(k===3?4:-4)));
  if([6,7,9].includes(k))s.carry=Math.sign("av".includes(o.tag)?1:-1)*(D.rand(s)<.5?3:1)
  }
- if(o.tag==="m"&&s.stats[2]>=55)txt=L("“还是得中途停下来。我知道你想帮忙，可现在更怕做不完了。”|“I still have to stop halfway. I know you’re helping, but now I’m even more worried I won’t finish.”|「結局、手を止めなきゃ。気持ちはうれしいけど、間に合うか余計に不安になった」");
+ if(o.tag==="m"&&s.stats[2]>=55)txt=L("“还是得中途停下来。我知道你想帮忙，可现在更怕做不完了。”|“I’ll still have to stop halfway. I know you’re trying to help, but now I’m even more worried I won’t make it.”|「手伝おうとしてくれたのはうれしいよ。でもこっちの作業も止まっちゃって、間に合うか余計に心配になってきた」");
  if(!w&&[0,5,11,23].includes(s.day)&&"av".includes(o.tag))s.photos++;
  if(q)(ux.games[s.day]??={}).response={matched:i===0};
  const row=D.act(s,w?"world":q?"quick":turn?"turn":"story",o.tag,u.title,o.choice,txt,u.ref,options);
  if(!w)ux.recap[s.day]=row.topic;
  showRow(row,w?ux.goal:"night")
 }
+
 function showRow(row,after){
  ux.last=row;ux.after=after;stage("result")
 }
-const nightly=L("晚安之前|Before sleep|おやすみの前に");
+const nightly=L("睡前聊一会儿|A bedtime chat|おやすみの前に");
+const repeatKey="river-auto-results";
 function result(){
+ const e=ux.last,b=s.blocks.at(-1);
+ const review=b?.day===e.day&&["night","letter"].includes(e.kind);
+ const values=labels().map((title,i)=>{
+   const end=review?b.after[i]:e.after[i],start=e.before[i],diff=end-start;
+   if(!diff)return "";
+   return `<li class="scoreLine v${i}">${feelIcon(i)}<b>${title}</b><span>${start} → ${end}</span><strong>${signed(diff)}</strong><div class="tallyTrack"><i style="--begin:${start}%;--now:${end}%"></i></div></li>`
+ });
+ const group=(arr,label)=>arr.some(Boolean)?`<small>${label}</small><ul class="scoreLines">${arr.join("")}</ul>`:"";
+ const quick=read(repeatKey)===true;
+ const first=group([values[0],values[3]],t("这次互动","This moment","今回の変化"));
+ const second=review?(group([values[1],values[2]],t("五天回顾","Five-day review","五日間の振り返り"))||`<p class="still">${t("这五天，两项长期倾向都没有变化。","Both longer-term tendencies held steady over five days.","五日間で二つの長期的な傾向に変化はありません。")}</p>`):"";
+ const content=`<span class="scoreDate">${nameDay()} · ${T(e.topic)}</span><h2>${t(lover()+"的状态","How "+lover()+" feels",lover()+"の気持ち")}</h2>
+ <div aria-live="polite" aria-atomic="true">${first||`<p class="still">${I("heart")} ${t("这次没有数值变化。","No change this time.","今回は数値の変化なし。")}</p>`}${second}</div>
+ ${review?blockView(b):""}
+ <div class="tallyFoot"><label><input id="autoNext" type="checkbox" ${quick?"checked":""}>${t("自动继续","Auto-advance","自動で進む")}</label>${next("go-reaction",t("继续","Continue","続ける"))}</div><div class="readTime"></div>`;
+ view("june tally"+(["night","letter","screen"].includes(e.kind)?" afterdark":""),header()+`<article class="scorePanel paper36">${content}</article>`);
+ const toggle=$("#autoNext"),bar=$(".readTime");
+ let elapsed=0,then=performance.now();
+ toggle.onchange=()=>{write(repeatKey,toggle.checked);elapsed=0;bar.style.width="0"};
+ const handle=setInterval(()=>{
+   const n=performance.now(),dt=n-then;then=n;
+   if(!toggle.checked||document.hidden||panel.open||$(".tally details[open]"))return;
+   elapsed+=Math.min(100,dt);
+   const p=Math.min(1,elapsed/(review?4600:2500));
+   bar.style.width=p*100+"%";
+   if(p===1&&ux.stage==="result")stage("reaction")
+ },50);
+ cleanup=()=>clearInterval(handle)
+}
+function reaction(){
  const e=ux.last,failed=e.kind==="quick"&&"xyu".includes(e.tag);
- const b=s.blocks.at(-1),settle=b?.day===s.day&&["night","letter"].includes(e.kind);
- const buttons={map:t("查看邀约回复","Check invitation","返事を見る"),refuse:t("查看邀约回复","Check invitation","返事を見る"),story:t("看看后续","Later today","その後"),night:t("晚上 · 聊聊今天","Evening chat","夜の会話へ"),sleep:t("准备睡觉","Wind down","就寝前へ"),letter:t("读一条新短信","New message","新着メッセージ"),report:t("翻开十日小结","Ten-day report","十日間の記録")};
- const tag=e.fast?t("及时回应","In time","間に合った"):e.kind==="date"&&e.stars?"★".repeat(e.stars):lover();
- sheet(`<small>${tag} · ${T(e.topic)}</small><blockquote>${T(e.choice)}</blockquote><p>${T(e.text)}</p><div class="inkdelta"><small>${statsTitle()}</small>${change(e.change)}${settle?`<small>${t("五天回顾","Five-day check","五日間の振り返り")}</small>${change(b.change)}${blockView(b)}`:""}</div>${failed?btn("repair",t("等等，我想再听你说说。","Wait, I’d like to listen.","待って、もう少し聞かせて。"),"bubble"):""}<div class="row">${icon("read-"+e.ref,"book",shelf())}${next("go-"+ux.after,buttons[ux.after])}</div>`,"feedback")
+ const to=ux.after==="night"&&[5,15].includes(s.day)&&!(s.day===5?s.screenPhoto?.first:s.screenPhoto?.trial)?"wall":ux.after;
+ const ask=t("看看约会的回复","Check the invitation","誘いの返事を見る");
+ const titles={map:ask,refuse:ask,story:t("继续今天的故事","Later today","その後"),night:t("睡前聊一会儿","Bedtime chat","夜の会話へ"),sleep:t("结束今天","End the day","一日を終える"),letter:t("读新消息","Read message","メッセージを読む"),report:t("查看十天小结","Ten-day review","十日間の記録"),wall:t("看看恋人的手机","See their screen","待ち受けを見る")};
+ const iconTag=e.kind==="date"?"cam":e.kind==="night"?"moon":"chat";
+ const tag=e.fast?t("及时回应","In time","間に合った"):e.kind==="date"&&e.stars?"★".repeat(e.stars):nameDay();
+ sheet(`<div class="cueHead">${I(iconTag)} ${T(e.topic)}<small>${tag}</small></div>
+ <div class="line37">${T(e.text)}</div>
+ ${failed?btn("repair",T(secondTry().choice),"bubble"):""}
+ <div class="row">${icon("read-"+e.ref,"book",shelf())}${next("go-"+to,titles[to])}</div>`,"reaction")
 }
 function repair(){
- const o=parseOption("a 刚才没接上你的话。愿意再说一次吗？|I missed that. Want to tell me again?|さっきはごめん。もう一度聞いてもいい？ / “嗯。让我慢慢说。”这次你一直听到了最后。|“Okay. Give me a moment.” This time you stay to the end.|「うん、ゆっくり話すね」今度は最後まで聞いた。");
+ const o=secondTry();
  showRow(D.act(s,"repair",o.tag,ux.last.topic,o.choice,o.text,0,{gain:2,like:1}),"night")
 }
-function night(){
- if(leaving())return sheet(`<small>22:30 · ${lover()}</small><h2>${t("最后，想对你说","Before we go","最後に伝えたいこと")}</h2><p>${t("两个人都没起身。还有什么话，想在今晚说完？","Neither of you gets up. What would you like to say tonight?","どちらも立ち上がらない。今夜、何を伝えたい？")}</p>${choices(goodbyes,"night")}`,"reflect");
- const e=ux.last;
- sheet(`<small>${I("moon")} 22:30</small><h2>${T(nightly)}</h2><p>${T(e.topic)}　${T(e.text)}</p><div class="stack">${btn("chat-0",I("album")+t("回忆或想象","Remember or imagine","思い出と未来"),"bubble")}${btn("chat-1",I("heart")+t("说说我的感受","Share how I feel","気持ちを伝える"),"bubble")}${btn("chat-2",I("moon")+t("说声晚安","Say goodnight","おやすみを言う"),"bubble")}</div>`,"reflect")
+const phoneTitle=L("手机上的那张照片|The photo on your phone|待ち受けの一枚");
+function lockOptions(){
+ const p=s.screenPhoto,first=s.day===5,had=p.photo;
+ const question=first?(p.preferred?L("“这张合照我越看越喜欢。想拿来当锁屏，你介意吗？”|“I keep coming back to this photo of us. Would you mind if I put it on my lock screen?”|「この写真、見るたびに好きになる。待ち受けにしてもいい？」"):L("“我平时的锁屏是学校那座桥。你觉得要不要试试咱们的合照？”|“I usually have the campus bridge on my lock screen. Think I should try our selfie?”|「いつも待ち受けは大学の橋なんだけど、二人の写真も試してみようかな？」")):had?L("“这张合照我用了十天了。摄影社让大家选一张图当三天的锁屏，写写感受。要不要换回那座桥试试？”|“Our selfie’s been on my lock screen for ten days. The photo club wants us to try a wallpaper for three days and write about how it feels. Should I switch back to the bridge?”|「二人の写真にして十日だね。写真部で三日間同じ待ち受けを使って感想を書くんだ。橋の写真に戻してみようかな？」"):L("“摄影社要我们选张照片当三天的锁屏，写写感受。我一直用这座桥，这回换成咱俩怎么样？”|“The photo club wants us to pick a lock screen for three days and write about how it feels. I’ve always had the bridge. Should I try our selfie?”|「写真部で三日間同じ待ち受けを使って感想を書くんだ。ずっと橋だったけど、今度は二人の写真にしようかな？」");
+ const pair=first||!had?"z 试试合照吧，我也喜欢这张。|Try our selfie. I like it too.|その写真、いいよね。二人で写ってるのにしようよ。 / “那就这张了。”{p}挪了挪照片，好让时钟别挡住你的眼睛。|“This one it is.” {p} nudges the photo so the clock won’t cover your eyes.|「じゃあ、これにしよう」時計が目にかからないよう、{p}が写真を少しずらした。":"z 还是这张吧，看习惯了也挺好。|Keep this one. It’s nice having something familiar.|見慣れた一枚もいいね。このままにしよう。 / “好。我想写写，每天看见同一张照片，会不会发现新的细节。”|“Okay. I wonder if I’ll notice something new in the same photo.”|「うん。毎日同じ写真を見て、新しく気づいたことを書こうかな」";
+ const bridge=had?"z 换回小桥试试？三天后说说感受。|How about the bridge? Tell me how it feels in three days.|三日間だけ橋に戻して、感想を聞かせてよ。 / {p}换上了桥的照片。“还真有点不习惯。以前一亮屏就能看见你。”|{p} switches to the bridge. “That feels strange. I’m used to seeing you when I pick up my phone.”|橋の写真に切り替えた。「なんだか変な感じ。画面をつけると、いつも君がいたから」":"z 我挺喜欢那座桥的，合照留在相册里吧。|I like the bridge. Let’s keep our selfie in the album.|橋の写真が好きだな。二人の写真はアルバムに残そう。 / “也好。那天我们就是从这儿绕路回去的。”|“I like that. That’s where we took the long way home.”|「そうだね。あの日、ここから遠回りしたんだよね」";
+ return {question,items:[parseOption(pair),parseOption(bridge)]}
 }
-function chat(i){
- const list=[[0,1],[2,4],[3,5]][i];
- const preview=k=>k<2?T([pasts,futures][k][s.day%3]):T(nightMenu[k].choice);
- sheet(`<small>22:45 · ${me()}</small><h2>${t("想怎么说？","What will you say?","どう伝える？")}</h2><div class="stack">${list.map(k=>btn("night-"+k,preview(k),"bubble")).join("")}</div>${btn("go-night",I("back")+t("想想别的","Go back","戻る"))}`,"reflect")
+function wall(){
+ D.lockStart(s);save();
+ const {question,items}=lockOptions();
+ const lock=(i)=>`<span class="phone37 ${i?"river37":"pair37"}"><span>21:10</span>${i?"":`<i>${portrait(0)}${portrait(1)}</i>`}</span>`;
+ sheet(`<div class="cueHead">${I("cam")} ${lover()}<small>21:10</small></div><p>${T(question)}</p>
+ <div class="wallChoices">${items.map((o,i)=>btn("wall-"+i,lock(i)+`<span>${T(o.choice)}</span>`,"bubble")).join("")}</div>`,"phoneScene")
+}
+function wallpaper(i){
+ if(ux.stage!=="wall")return;
+ const item=lockOptions().items[i];
+ const row=D.lockPick(s,i===0,phoneTitle,item.choice,item.text);
+ if(row)showRow(row,"night")
+}
+function screenEcho(){
+ const p=s.screenPhoto;
+ if(!p?.trial||s.day<16||s.day>18)return "";
+ const text=p.removed?[
+ "“早上想看一眼你，结果愣是盯着那座桥看了几秒。”|“I went to look at your face and ended up staring at a bridge for a few seconds.”|「朝、君の顔を見ようとして、橋をしばらく眺めちゃった」",
+ "“今天解锁的时候，我顺手点开了咱俩的相册。”|“I opened our album out of habit when I unlocked my phone today.”|「今日はスマホを開いたら、つい二人のアルバムを見ちゃった」",
+ "“第三天了。想找你说点小事的时候，最近总会多犹豫一下。”|“It’s been three days. I’ve noticed I’m thinking twice before texting you about little things.”|「待ち受けを変えて三日目。ちょっとしたことでも、話しかける前に一瞬迷うんだよね」"
+ ][s.day-16]:s.day===18?(p.photo?"“三天了，我才发现合照后面有只猫。”|“Three days in and I just noticed a cat in the background.”|「三日目にして、後ろに猫がいるのを発見したよ」":"“看了三天才发现，桥上有个人举着跟我一样的伞。”|“Three days in, I just noticed someone on the bridge has the same umbrella as me.”|「三日目にして発見。橋の上の人が差してる傘、うちにあるのとおそろいだ！」"):"";
+ return text?`<details class="echo37"><summary>${I("cam")} ${t("锁屏日记","Lock screen diary","待ち受け日記")} · ${s.day-15}/3</summary><p>${T(L(text))}</p>${btn("read-10",I("book")+shelf())}</details>`:""
+}
+
+
+
+const memoryThemes=[
+ [
+ "r 还记得我们第一次绕远去买奶茶吗？那天你一直陪我走到宿舍楼下。|Remember our first detour for tea? You walked me all the way to my dorm.|初めて遠回りしてお茶を買った日、寮の前まで送ってくれたよね。 / “我记得。到了楼下，你还陪我坐了好久，听我讲开学那点烦心事。”|“I remember. You sat outside with me for ages while I went on about everything that could go wrong in my first week.”|「覚えてるよ。寮の前でずっと新学期の愚痴に付き合ってくれたね」",
+ "r 大一刚认识的时候，你还记得我们怎么搭上话的吗？|Remember how we got talking in first year?|一年の時、初めて話したきっかけって覚えてる？ / “我找不到教室，你带我过去。后来我才知道，你那天根本没课。”|“I was lost and you walked me to class. I found out later you had no lectures that day.”|「教室が分からなくて、連れていってくれたんだよね。あの日、授業なかったって後で知ったよ」",
+ "r 想起咱俩在河边说喜欢那天了。你等了我好久吧？|I was thinking about that day by the river. Did I keep you waiting long?|川辺で好きって伝えた日、覚えてる？ 返事を待ってる間、すごくドキドキしたよ。 / “还好。最难忘的是我紧张得说不出话，你就陪我坐着，等我慢慢说。”|“A little. I was so nervous I couldn’t speak, and you sat with me until I could.”|「うん。緊張して言葉が出てこなくてさ。あの時、急かさずに隣で待ってくれたのがうれしかった」",
+ "r 还记得期末那次，我们一起在图书馆熬到闭馆？|Remember staying in the library until closing during finals?|期末に閉館まで二人で図書館にいたの、覚えてる？ / “记得呀。我趴在桌上睡着了，醒来你还在，给我留了半个三明治。”|“I fell asleep at my desk. You were still there when I woke up, with half a sandwich for me.”|「机で寝ちゃって、起きたらまだ隣にいて、サンドイッチを半分残してくれてた」"
+ ],
+ [
+ "i 想象一下，哪天咱俩都加班到很晚，回家会做什么？|Picture us getting home after a late shift. What’s the first thing we do?|いつか二人とも残業で遅くなったら、家で何をしようか？ / “你煮面，我煎蛋。吃完我洗碗，你坐旁边陪我聊天。”|“You cook noodles, I fry the eggs. I’ll wash up while you keep me company.”|「麺をゆでてくれたら、卵は任せて。食器を洗う間は隣でおしゃべりしよう」",
+ "i 想一想，下次你忙完一整天，有人来接你。你希望我带什么？|Imagine I’m there to meet you after a long day. What should I bring?|今度、忙しくて帰りが遅くなったら迎えに行くよ。何か持ってきてほしいもの、ある？ / “带把大伞吧。就算下雨，也能慢慢走回去。”|“A big umbrella. Even if it rains, we can take our time walking home.”|「大きな傘がいいな。雨でもゆっくり歩いて帰れるから」",
+ "i 要是以后工作不顺心，想不想一起去河边坐坐？|Picture a rough day at work. Want to sit by the river together?|いつか仕事で落ち込んだら、一緒に川辺に座ろうか？ / “想。先让我靠你肩上一会儿，等我想说了再说。”|“Yes. Let me lean on your shoulder. I’ll talk when I’m ready.”|「うん。ちょっと肩を貸して。話せそうになったら話すね」",
+ "i 想象以后有个空闲的周末，我们会去哪儿？|Picture a free weekend together. Where do we go?|二人とも休みの週末を想像してみて。どこに行く？ / “想坐公交去看海。路上要是睡着了，你到站记得叫我。”|“The seaside by bus. If I fall asleep, wake me at our stop, okay?”|「バスで海を見に行きたい。寝ちゃったら、着いた時に起こしてね」"
+ ]
+].map(list=>list.map(parseOption));
+const nightIdeas=[
+ L("回忆过去|Remember the past|過去を振り返る"),L("想象未来|Imagine the future|未来を想像する"),
+ L("说说心事|Open up|気持ちを話す"),L("道声晚安|Say goodnight|おやすみを言う")
+];
+function night(){
+ if(leaving())return sheet(`<small>22:30 · ${lover()}</small><h2>${t("临别前","Before we go","お別れの前に")}</h2><p>${t("两个人都没起身。还有什么话想说吗？","Neither of you gets up. Anything else you’d like to say?","どちらも立ち上がらない。まだ伝えたいことはある？")}</p>${choices(goodbyes,"night")}`,"reflect");
+ sheet(`<div class="cueHead">${I("moon")} 22:30<small>${nameDay()}</small></div><h2>${T(nightly)}</h2>
+ <div class="night37">${nightIdeas.map((x,k)=>btn("chat-"+k,I(["album","train","heart","moon"][k])+T(x),"bubble")).join("")}</div>${screenEcho()}`,"reflect")
+}
+function talkList(k){
+ if(k>=2)return k===2?[nightMenu[2],nightMenu[4]]:[nightMenu[3],nightMenu[5]];
+ const a=memoryThemes[k],n=(s.day+Math.floor(s.day/4))%a.length;
+ return [(k===0&&ourMemory())||a[n],a[(n+1)%a.length]]
+}
+function chat(k){
+ ux.chat=k;stage("compose")
+}
+function compose(){
+ const k=ux.chat;
+ sheet(`<div class="cueHead">${I("chat")} ${me()}<small>22:45</small></div><h2>${T(nightIdeas[k])}</h2>${choices(talkList(k),"night")}
+ ${btn("go-night",I("back")+t("换个话题","Choose another topic","話題を変える"))}`,"reflect")
 }
 function sendNight(i){
- const o=leaving()?goodbyes[i]:nightMenu[i],decline=!leaving()&&i<2&&D.rand(s)<(s.pressure>48||s.stats[0]<35?.45:.09);
- const choice=!leaving()&&i<2?[pasts,futures][i][s.day%3]:o.choice;
- const text=decline?L("“今晚脑子装不下了，改天再一起想吧。”|“My head is full. Can we try another night?”|「今日はもう頭がいっぱい。また今度にしよう」"):o.text;
- const e=D.act(s,"night",o.tag,nightly,choice,text,!leaving()&&i<2?4:0,{private:decline});
+ const o=leaving()?goodbyes[i]:talkList(ux.chat)[i];
+ const prime=["r","i"].includes(o.tag);
+ const decline=prime&&D.rand(s)<(s.pressure>48||s.stats[0]<35?.45:.09);
+ const text=o.tag==="y"&&endTen()&&!leaving()?L("电话断了。隔了一会儿，{p}发来一条短信。“有些话，我还是写下来吧。”|The call ends. A little later, {p} texts. “Some things are easier to write.”|電話が切れた。しばらくして、{p}からメッセージ。「やっぱり、文章で伝えるね」"):decline?L("“今天太困了，咱们改天再聊这个，好吗？”|“I’m falling asleep. Could we talk about this another night?”|「今日はもう眠くて。また今度ゆっくり話してもいい？」"):o.text;
+ const e=D.act(s,"night",o.tag,prime?nightIdeas[ux.chat]:nightly,o.choice,text,prime?4:0,{private:decline});
  if(endTen()){s.letter=D.feel(s);ux.page="letter"}else D.check(s);
  showRow(e,endTen()?"letter":"sleep")
 }
+
+
 function sendReply(i){
  const r=s.letter,o=replyChoices(r)[i],row=D.act(s,"letter",o.tag,phases[Math.floor(s.day/10)],o.choice,o.text,0);
  r.reply=o.tag;r.replyText=o.choice;D.check(s);r.after=s.stats.slice();s.reports.push(r);
@@ -475,7 +685,7 @@ function sendReply(i){
 }
 function sleep(){
  const a=s.trace.find(e=>e.day===s.day).before;
- sheet(`<small>23:30 · ${nameDay()}</small><h2>${t("今天就到这里","That’s today","今日はここまで")}</h2><p>${t("一整天下来","Over the whole day","今日一日の変化")}</p>${change(D.delta(a,s.stats))}<label class="diary36">${I("pen")} ${t("写一句日记（可选）","Journal (optional)","ひとこと日記（任意）")}<textarea rows="2" maxlength="250">${esc(ux.notes[s.day])}</textarea></label>${next("advance",t("睡觉，迎来明天","Sleep until tomorrow","寝て明日へ"))}`,"rest");
+ sheet(`<small>23:30 · ${nameDay()}</small><h2>${t("今天就到这里","Time for bed","今日はここまで")}</h2><p>${t("今天是恋爱的第 ","Day ","二人の") }${s.day+1}${t(" 天。"," complete.","日目が終わりました。")}</p><details><summary>${t("今天的变化","Today’s changes","今日の変化")}</summary>${change(D.delta(a,s.stats))}</details><label class="diary36">${I("pen")} ${t("写一句日记（可选）","Journal (optional)","ひとこと日記（任意）")}<textarea rows="2" maxlength="250">${esc(ux.notes[s.day])}</textarea></label>${next("advance",t("睡觉，明天见","Sleep until tomorrow","寝て明日へ"))}`,"rest");
  $("textarea").oninput=e=>{ux.notes[s.day]=e.target.value;if(!ux.notes[s.day].trim())delete ux.notes[s.day];save()}
 }
 function advance(){
@@ -486,7 +696,7 @@ function album(){
  open(`<h2>${I("album")} ${t("绕远路","Detours","遠回り")}</h2><div class="stack">${s.reports.map((r,i)=>btn("report-"+i,I("chat")+chapterName(r)+I("arrow"),"drawerItem")).join("")}</div><div class="days36">${Array.from({length:s.day+1},(_,i)=>btn("day-"+i,dayNo(i),"plain")).join("")}</div><p>${I("gift")} ${ux.found.map(i=>place()[i]).join(" · ")}　${ux.found.length}/8</p>`+btn("marks",marksTitle()))
 }
 function journal(i){
- open(btn("album",I("back")+nameDay(i))+`<h2>${T(ux.recap[i]||phases[Math.floor(i/10)])}</h2><p>${esc(ux.notes[i])}</p>`+s.trace.filter(x=>x.day===i).map(x=>x.kind==="block"?blockView(x):`<details><summary>${T(x.topic)}</summary>${x.choice?`<p>${T(x.choice)}<br>${T(x.text)}</p>`:""}${change(x.change)}</details>`).join(""))
+ open(btn("album",I("back")+nameDay(i))+`<h2>${T(ux.recap[i]||phases[Math.floor(i/10)])}</h2><p>${esc(ux.notes[i])}</p>`+s.trace.filter(x=>x.day===i&&!(ux.stage==="result"&&x===s.trace.filter(t=>t.kind!=="block").at(-1))).map(x=>x.kind==="block"?blockView(x):`<details><summary>${T(x.topic)}</summary>${x.choice?`<p>${T(x.choice)}<br>${T(x.text)}</p>`:""}${change(x.change)}</details>`).join(""))
 }
 
 
@@ -494,23 +704,26 @@ function journal(i){
 function thoughtFor(e,fallback){
  const good=e.change[0]>0,bad=e.change[0]<0;
  if(e.kind==="quick"){
-  const wishes={
-   1:L("听我吐槽|to vent|愚痴を聞いてほしかった"),
-   3:L("先关掉消息|to mute the chat|通知を切りたかった"),
-   7:L("提醒时间|a time cue|残り時間を教えてほしかった"),
-   10:L("一个人拍照|time alone with my camera|一人で撮りたかった"),
-   13:L("只看错字|a check for typos only|誤字だけ見てほしかった"),
-   16:L("听一句具体的肯定|a specific word of encouragement|具体的に励ましてほしかった"),
-   21:L("先查邮件|to check the email first|まずメールを確認したかった"),
-   24:L("安静一首歌的时间|one quiet song|一曲分だけ静かにしたかった"),
-   27:L("把那句话留给我们|to keep that line between us|あの一言を二人だけの秘密にしたかった")
+  const pair={
+   1:["组会那天我心里特丧。你没急着帮我改报告，听我把糗事讲完，我一下就没那么难受了。|I was miserable after that presentation. You listened to my embarrassing story before trying to fix anything. That was a relief.|発表の後、落ち込んでたけど、直す話より先に失敗談を聞いてくれて気が楽になった。","我知道报告该怎么改。可那天我最想要的，是有个人肯听我说说自己有多难堪。|I knew how to fix the slides. I wanted someone to hear how embarrassed I was.|直すところは分かってた。ただ、あの時どんなに恥ずかしかったか聞いてほしかった。"],
+   3:["那天你帮我把通知关了。原来再小的事，我说了你也会放在心上。|You helped me mute the chat. Even a small request mattered to you.|あの時、通知を切るのを手伝ってくれた。小さなお願いもちゃんと聞いてくれるんだね。","那个表情已经让我紧张了。我只想清静两分钟，后来却更在意别人怎么看我了。|That frown had me on edge. I needed two quiet minutes, but ended up worrying more about what everyone thought.|あの絵文字で緊張してた。二分だけ静かにしたかったのに、周りの目が余計に気になった。"],
+   7:["彩排时看到你竖起手指，我就知道还有一分钟。我们说好了，你也真的记得。|When you held up that finger, I knew I had a minute left. You remembered exactly what we’d agreed.|リハーサルで指を一本立ててくれた時、あと一分だって分かった。約束、覚えててくれたんだね。","我练了好久的结尾，彩排时却没讲完。下次我可能还是自己看表吧。|I’d practised that ending so much and never got to finish it. I might just watch the clock myself next time.|何度も練習した結論を言えなかった。今度は自分で時計を見ようかな。"],
+   10:["我想一个人拍照，你就帮我留了座。我可以自己待一会儿，也知道你还惦记着我。|You saved that seat while I went off with my camera. I had time to myself and still felt cared for.|一人で撮りに行く間、席を取ってくれた。一人の時間も、気にかけてもらえる安心感もあった。","我想一个人拍几张照片，跟想不想见你是两回事。那天我怕一开口，你就觉得我在躲你。|Wanting to take a few pictures alone didn’t mean I didn’t want to see you. I worried you’d take it that way.|一人で撮りたい気持ちと、会いたい気持ちは両方あるよ。避けてるって思われるのが怖かった。"],
+   13:["你只圈了错字，别的都留给我自己改。那一刻我觉得，找你帮忙也能保留自己的想法。|You marked the typos and left the rest to me. I could ask for help and still have my own say.|誤字だけ囲んで、あとは任せてくれた。頼っても、自分の考えを大事にできると思った。","我只是想请你看看错字。下次再赶报告，我可能宁愿自己从头检查一遍。|I only needed a check for typos. Next time I might just read it all through myself.|見てほしかったのは誤字だけ。次は一人で最初から見直すかも。"],
+   16:["面试前你提起白板那件事，我才想起自己也有临场发挥得不错的时候。|Before the interview you reminded me about the whiteboard. I remembered I’m actually good at thinking on my feet.|面接の前にホワイトボードの話をしてくれて、とっさの対応ができた自分を思い出せた。","上车前，我想听你说一件我做得好的事。没听到的时候，我连自己准备得怎么样都没底了。|I wanted to hear one thing I’d done well. Without that, I started doubting how ready I was.|乗る前に、うまくできたところを一つ聞きたかった。聞けなくて自信がなくなった。"],
+   21:["找不到录取通知时，你陪我一起搜邮件，没动我的行李。慌的时候我也能放心请你帮忙。|You helped me search my email without touching my packing. I could count on you when I was flustered.|荷物には触れずに、一緒にメールを探してくれた。慌ててる時も頼れると思った。","我都快急哭了，只想先找邮件。那会儿我有点后悔开口求助了。|I was close to tears and wanted to look through my email first. I almost regretted asking for help.|泣きそうで、まずはメールを探したかった。頼まなければよかったかなと思った。"],
+   24:["那天你陪我听完一首歌，没催我说话。原来在你面前，我连安静一会儿都不用解释。|You listened to the song with me without pushing me to talk. I didn’t have to explain why I needed quiet.|急かさずに一曲聴いてくれた。黙っていたい理由まで説明しなくてもいいんだね。","开了四个小时的会，我真的只想安静一会儿。那天我有点怕，连休息也得先解释清楚。|After four hours in a meeting I needed a little quiet. I worried I’d have to justify even that.|四時間の説明会の後、少し静かにしたかっただけ。休む理由まで説明しなきゃいけないのかと不安になった。"],
+   27:["封底那句小字，你只念给我听了。我喜欢我们俩有个小秘密的感觉。|You read that line on the back cover just to me. I loved having a little secret together.|裏表紙の一言を二人だけのものにしてくれた。小さな秘密ができてうれしかった。","封底那句话，我写了好久。那天过后，再写这种话给你，我会有点犹豫。|I spent ages on that line. Now I’d hesitate before writing something so personal again.|あの一言、ずっと考えて書いたんだ。次に書く時は少しためらうと思う。"]
   };
-  const need=T(wishes[e.day]);
-  if(e.tag==="u")return t("那阵沉默里，我不知道你还在不在。后来再开口，就有点犹豫。","In the silence I couldn’t tell if you were still there. I hesitated to ask again.","沈黙の間、まだそこにいるのか分からなかった。次は少し頼みにくくなった。");
-  return t("那天我的愿望很小，就是“"+need+"”。","That day I wanted "+need+". ","あの日は"+need+"。")+(bad?t("我没觉得你听懂了。下次遇到难处，我可能会先想想能不能自己扛。","I didn’t feel heard. Next time I might try to manage alone first.","伝わらなかった気がした。次は一人で何とかしようと思うかも。"):e.fast?t("你一下就懂了。原来我可以直接告诉你我需要什么。","You got it right away. It felt safe to say what I needed.","すぐ分かってくれた。望みをそのまま言ってもいいんだね。"):t("你认真听了，我才敢放心开口。","You listened. I could ask without worrying.","聞いてくれて、安心して頼めた。"))
+  const missed=["x","y","u"].includes(e.tag);
+  const extra=missed&&madeUp(e.day+1)?t("不过你后来又回来问我了，这点我也记得。"," I also remember you came back to ask what I needed.","でも、その後でもう一度聞いてくれたことも覚えてるよ。"):"";
+  if(e.tag==="u")return t("那天等了一阵没等到回音，我开始担心自己是不是打扰到你了。","When I didn’t hear back, I wondered if I’d bothered you.","返事を待っている間、邪魔したかなって心配になった。")+extra;
+  return (pair[e.day]?T(L(pair[e.day][Number(missed)])):fallback)+extra
  }
- if(e.kind==="rain")return bad?t("有事去不了的时候，我还得证明自己想见你。以后我会有点怕说不。","I had to prove I still wanted to see you. It makes saying no harder.","会いたい気持ちまで証明しないといけない気がして、断るのが怖くなった。"):t("没能赴约，你还是愿意听我说。原来我可以说不，明天也还能见你。","I could turn down a plan and still look forward to seeing you.","断っても聞いてくれた。明日また会えると思えた。");
- if(e.kind==="night"&&e.day===29&&leaving())return bad?t("最后那阵沉默让我有点难过。","That last silence hurt.","最後の沈黙は少しつらかった。"):t("就算告别，你也给我时间说完。我很珍惜。","Even at goodbye you let me finish. That matters to me.","最後まで話を聞いてくれたこと、大切に思うよ。");
+
+
+ if(e.kind==="rain")return bad?t("有事去不了的时候，我还得证明自己想见你。以后我会有点怕说不。","I had to prove I still wanted to see you. It makes saying no harder.","会いたい気持ちまで証明しないといけない気がして、断るのが怖くなった。"):t("没能赴约，你还是愿意听我说。原来我可以说不，明天也还能见你。","I could turn down a plan and still look forward to seeing you.","断っても、ちゃんと話を聞いてくれた。明日また会えるって思えたよ。");
+ if(e.kind==="night"&&e.day===29&&leaving())return bad?t("最后那阵沉默让我有点难过。","That last silence hurt.","最後の沈黙は少しつらかった。"):t("就算告别，你也给我时间说完。我很珍惜。","Even at goodbye you let me finish. That matters to me.","最後まで話を聞いてくれて、うれしかったよ。");
  if(e.kind==="night")return ({
  a:t("你愿意承认自己也会害怕。我忽然觉得，不用装得特别懂事，你也会喜欢我。","You let me see you were afraid too. Maybe I don’t have to seem fine all the time.","不安だと言ってくれた。無理して平気な顔をしなくていいと思えた。"),
  v:t("你要安静一会儿，也告诉我什么时候再联系。我就不用守着手机猜了。","You needed space and said when we’d talk. I could stop watching the phone.","一人になりたい時も、いつ話せるか分かると、スマホを見続けずに済むよ。"),
@@ -520,9 +733,9 @@ function thoughtFor(e,fallback){
  i:t("想象我们以后还能陪着彼此，那一刻心就静了一点。","Picturing us still there for each other made me feel calmer.","支え合う未来を想像したら、少し落ち着いた。")
  })[e.tag]||fallback;
  if(e.kind==="repair")return t("开始我以为你不想听。你回来再问了一遍，我又愿意说了。","I thought you didn’t want to listen. When you came back I could try again.","聞く気がないのかなと思ったけど、戻ってきてくれてまた話せた。");
- if(e.tag==="h"||e.tag==="m")return bad?t("那会儿既要协调分工，又放不下自己的事。我反而想自己来算了。","Coordinating the help interrupted my own work. I almost wished I’d done it alone.","分担の調整で自分の作業も止まって、一人でやりたくなった。"):t("你先听了我的打算，又真的帮上了忙。我不用把所有事都交给你，也能靠一靠你。","You heard my plan and helped. I could rely on you without handing everything over.","希望を聞いて手を貸してくれた。全部任せなくても頼れるんだね。");
+ if(e.tag==="h"||e.tag==="m")return bad?t("那会儿既要协调分工，又放不下自己的事。我反而想自己来算了。","Coordinating the help interrupted my own work. I almost wished I’d done it alone.","分担を決めてる間にこっちの手も止まっちゃって、一人でやった方が早いかなって思った。"):t("你先听了我的打算，又真的帮上了忙。我不用把所有事都交给你，也能靠一靠你。","You heard my plan and helped. I could rely on you without handing everything over.","どこを手伝ってほしいか聞いてくれたよね。全部任せなくても、頼っていいんだって思えた。");
  if(e.kind==="turn"&&e.tag==="x"&&e.day===29)return t("听到你想道别，我心里一下空了。至少现在知道你真实的想法了。","Hearing you wanted to part left me feeling empty. At least I understand how you feel.","お別れしたいと聞いて心に穴が開いた。でも今の気持ちは分かった。");
- if(e.kind==="turn"&&e.tag==="v")return t("你给我留了说出想法的位置。那一刻我觉得，两个人商量也不用放弃自己的节奏。","You left room for my answer. I could make plans with you without losing my pace.","私の答えを待ってくれた。自分のペースのまま一緒に考えていいんだね。");
+ if(e.kind==="turn"&&e.tag==="v")return t("你给我留了说出想法的位置。那一刻我觉得，两个人商量也不用放弃自己的节奏。","You left room for my answer. I could make plans with you without losing my pace.","答えが出るまで待ってくれて、ほっとした。焦らずに、二人で考えていけばいいんだね。");
  return fallback
 }
 
@@ -536,17 +749,17 @@ const feelings=[
  ["有几天我能放心地撒个娇，另几天又要先猜你有没有空。我们还在摸索吧。","这段时间好的时候特别好，落空的时候也会失落。我想要一点能预料的节奏。","这个月有很多值得留住的瞬间。我也还没完全想好，下个月的我们会是什么样。"]
 ];
 const feelingsEn=[
- ["I’m starting to trust you with my worries. Even on busy days, I know I can come back to you.","I’ve started enjoying the quiet between us. We don’t have to keep finding things to say.","Next month still scares me a bit. These ten days make me think we can figure things out together."],
- ["I want to be close, but I’m afraid of being too much. When I’m waiting for a reply I wonder what I did wrong.","The more I care, the more I reread a tiny reply. I just want to know I matter.","I’m afraid distance will make you used to life without me. I almost unsent this."],
- ["I love being with you. Asking for help can feel like handing over my choices, though.","I often think I’d find it easier alone. Then I feel sad about pushing you away.","I want someone to lean on and room to set my own pace. Can both be true?"],
- ["I wait for your message and then hide when the phone lights up. Both feelings are real.","Sometimes I’m scared you’ll leave. Sometimes I’m scared you’ll see too much of me.","I fear losing you and I fear promises that leave no room to breathe. Can we go slowly?"],
- ["Lately I wonder if we’ll get stuck again before we even start talking. I’m tired.","We’ve said so much. Somehow I’m saying less about what I actually need.","It’s hard to let go, and I’m tired. Before we say forever, I want to be honest."],
- ["Some days I can lean in. On others I have to guess if you have room for me. We’re still learning.","The good times are good. The letdowns sting too. I’d love a rhythm we can count on.","I want to keep so many moments from this month. I’m still working out what next month could look like."]
+ ["I’m starting to trust you with my worries. Even on busy days, I know I can come back to you.","I’ve started enjoying the quiet between us. We don’t have to keep finding things to say.","I’m still a bit nervous about next month. But after these ten days, I think we can figure it out together."],
+ ["I want to be close, but I’m afraid of being too much. When I’m waiting for a reply I wonder what I did wrong.","The more I like you, the more I read into a one-word reply. I just want to know I matter to you.","I’m scared you’ll get used to life without me when we’re apart. I almost deleted this."],
+ ["I love being with you. It’s just hard to ask for help when I’m worried I’ll lose my say in things.","Sometimes I think it’d be easier on my own. Then I push you away and miss you.","I want to be able to lean on you and still go at my own pace. Can we do both?"],
+ ["I wait all day for you to text. Then my phone lights up and I want to hide.","Sometimes I’m scared you’ll leave. Sometimes I’m scared you’ll see too much of me.","I’m scared of losing you, but big promises make me feel like I can’t breathe. Can we take it slow?"],
+ ["Lately, before we even start talking, I’m already wondering if we’ll go round in circles again. It’s tiring.","We’ve said so much. Somehow I’m saying less about what I actually need.","It’s hard to let go, and I’m tired. Before we say forever, I want to be honest."],
+ ["Some days it’s easy to reach out. Other days I can’t tell if you’ve got time for me. We’re still figuring it out.","I love the good days. It still hurts when plans fall through. I wish I knew what to count on.","There’s so much about this month I want to remember. I’m still trying to picture us next month."]
 ];
 const feelingsJa=[
  ["心配事も少しずつ話せるようになった。忙しい日があっても、また戻ってこられるって思えるよ。","一緒に黙っている時間も好きになった。話題を探さなくていいって楽だね。","来月はやっぱり緊張する。でもこの十日間で、二人で考えられる気がしてきた。"],
  ["近づきたいけど、重いかなって。返事を待つ間に、何か悪いことしたかなって思っちゃう。","好きになるほど、短い返事を何度も読んじゃう。大切に思ってくれてるか知りたいんだ。","離れたら、私のいない毎日に慣れてしまいそうで怖い。これも送信を取り消しかけた。"],
- ["一緒にいるのは好き。でも頼ると、自分で決める権利まで渡す気がして。","一人の方が楽って思うことが多かった。でも遠ざけると寂しいんだ。","頼れる人がほしいし、自分のペースも大切にしたい。両方あってもいい？"],
+ ["一緒にいるのは好きだよ。でも、頼ったら最後、自分のことまで自分で決められなくなりそうで。","一人の方が楽って思うことが多かった。でも遠ざけると寂しいんだ。","頼れる人がほしいし、自分のペースも大切にしたい。両方あってもいい？"],
  ["連絡を待ってるのに、画面が光ると隠れたくなる。どちらも本当の気持ち。","離れていくのも、自分のことを知られすぎるのも怖い。行ったり来たりだね。","待ってくれないのも、約束で息苦しくなるのも心配。ゆっくり進みたい。"],
  ["また話がかみ合わなかったらどうしようって、始める前から疲れちゃう。","たくさん話したけど、本当にほしいものは前より言えなくなった。","名残惜しいし、本当に疲れた。ずっと先の約束より、今は正直でいたい。"],
  ["素直に甘えられる日と、余裕があるか探ってしまう日。まだ手探りだね。","楽しいときはすごく楽しい。その分、すれ違うと寂しい。少し先が見えるといいな。","今月は大切にしたい瞬間がたくさんあった。来月の二人は、まだ考え中。"]
@@ -554,12 +767,18 @@ const feelingsJa=[
 const titleFor=r=>r.farewell?t("认真道别","Saying goodbye","お別れ"):t(["能安心靠近","想被惦记","需要一点空间","靠近又犹豫","有些疲惫","仍在磨合"],["At ease","Wanting reassurance","Room to breathe","Pulled both ways","Feeling worn out","Finding a rhythm"],["安心して近づける","大切にされたい","余白がほしい","揺れる気持ち","少し疲れた","手探りの日々"])[r.mood];
 const msg=r=>r.farewell?(r.atLetter[3]>=56?t("这十天里，我有过很多可以放心做自己的时候。现在舍不得，也还是很庆幸我们认真喜欢过彼此。","I often felt free to be myself these ten days. It’s hard to say goodbye. I’m still glad we cared so much.","この十日間、素直でいられる瞬間がたくさんあった。寂しいけど、好きになれてよかった。"):t("这十天，我常觉得有点累。想到要告别，还是会舍不得。原来这两种心情可以一起出现。","These ten days have been tiring. Saying goodbye still hurts. I didn’t know I could feel both.","この十日間、疲れたなと思うことが多かった。それでも別れは寂しい。どちらも本当なんだね。")):[feelings,feelingsEn,feelingsJa][l][r.mood][Math.floor(r.day/10)];
 const chapterName=r=>T(phases[Math.floor(r.day/10)]);
-const followNeed=r=>r.farewell?t("能不能把美好的部分也留下来？我不想因为分别，就否定整个月。","Could we keep the good parts? I don’t want goodbye to erase the month.","いい思い出も残しておきたい。別れでこの一か月を否定したくないんだ。"):t(["能继续听我说完，也告诉我你的想法吗？","忙的时候告诉我什么时候方便。等得到和猜不到，感觉很不一样。","帮忙之前能让我选一下吗？我也想试试自己能做到哪一步。","靠近之前先问一句，给我一点时间，也别突然消失。","下次快吵起来的时候，我们能暂停一下，约个时间再聊吗？","定一个我们都能做到的小约定，哪怕只是一句晚安。"],["Could we keep listening to each other, even when it takes a while?","If you’re busy, tell me when we can talk. Knowing when is different from guessing.","Can I choose how you help? I want to see what I can do myself.","Ask before coming closer. Give me time without disappearing.","When we’re about to fight, can we pause and agree when to come back?","Could we make one small promise we can keep, even just a goodnight?"],["これからも最後まで聞いて、お互いの考えを話そう。","忙しい時はいつ話せるか教えて。分かって待つのは違うんだ。","手伝う前に選ばせてほしい。自分でどこまでできるか試したい。","近づく前に一言聞いて。少し待って、急にいなくならないで。","けんかになりそうな時は、次に話す時間を決めて休もう。","おやすみの一言でも、守れる約束を一つしたい。"])[r.mood];
-function reason(e){
- if(!e)return followNeed(s.letter);
+const followNeed=r=>r.farewell?t("能不能把美好的部分也留下来？我不想因为分别，就否定整个月。","Could we keep the good parts? I don’t want goodbye to erase the month.","いい思い出も残しておきたい。別れでこの一か月を否定したくないんだ。"):t(["能继续听我说完，也告诉我你的想法吗？","忙的时候告诉我什么时候方便。等得到和猜不到，感觉很不一样。","帮忙之前能让我选一下吗？我也想试试自己能做到哪一步。","靠近之前先问一句，给我一点时间，也别突然消失。","下次快吵起来的时候，我们能暂停一下，约个时间再聊吗？","定一个我们都能做到的小约定，哪怕只是一句晚安。"],["Could we keep listening to each other, even when it takes a while?","If you’re busy, tell me when we can talk. Knowing when is different from guessing.","Can I choose how you help? I want to see what I can do myself.","Ask before coming closer. Give me time without disappearing.","When we’re about to fight, can we pause and agree when to come back?","Could we make one small promise we can keep, even just a goodnight?"],["これからも最後まで聞いて、お互いの考えを話そう。","忙しい時は、次にいつ話せそうか教えてほしいな。それだけで待ってる間の気持ちが全然違うんだ。","手伝う前に選ばせてほしい。自分でどこまでできるか試したい。","そばに来てもいいか、ひと言聞いてほしい。すぐに答えられなくても、もう少し待っててくれる？","けんかになりそうな時は、次に話す時間を決めて休もう。","おやすみの一言でも、守れる約束を一つしたい。"])[r.mood];
+function reason(e,r=s.letter){
+ if(!e)return followNeed(r);
+ if(e.kind==="screen"){
+  const memory=e.wallpaper?t("最近等车的时候，一点亮手机就看见咱俩那张合照。每次都想起你说话时的样子。","At the bus stop I keep seeing our photo on my phone. I can almost hear your voice.","バスを待ちながらスマホを開くと二人の写真が見えて、話してる時の声まで思い出すんだ。"):t("换回那座桥才发现，原来我每天会看那么多次咱俩的合照。现在有件小事想告诉你，有时倒要先犹豫一下。","I hadn’t realised how often I looked at us until I put the bridge back. Sometimes I pause now before texting you a little thing.","橋の写真に戻して、毎日何度も二人の写真を見てたって気づいたよ。ちょっとしたことを伝える時にも、最近は一瞬迷うんだ。");
+  const lead=!r?.farewell&&r?.first===s.trace.indexOf(e)&&r.mood!==0&&!bad&&e.change[0]>0?t("不过，也有让我松了口气的时候。","There were moments of relief, too. ","でも、ほっとしたこともあったよ。"):r?.second===s.trace.indexOf(e)&&s.trace[r.first]?.change[0]*e.change[0]<0?t("还有一次，感受刚好相反。","Another time I felt quite the opposite. ","逆の気持ちになったこともあるよ。"):"";
+ return `<small>${nameDay(e.day)} · ${T(e.topic)}</small><blockquote>${esc(s.cfg.name)}　${T(e.choice)}</blockquote><p>${memory}</p>`
+ }
  const bad=e.change[0]<0,axis=Math.abs(e.self)>Math.abs(e.rely),num=bad?(axis?0:1):e.change[0]>0?(axis?2:3):4;
  const thought=t(["那时我有点怀疑，自己是不是不值得你认真听。","那一刻我拿不准，开口求助以后还能不能自己做主。","那让我觉得，就算我有点笨拙，也值得你认真对待。","那一刻我觉得，可以放心把一小部分事情交给你。","那时我还得想想，自己究竟需要什么。"],["I wondered if I was worth hearing out.","I wasn’t sure I could ask for help and still have a say.","I felt I mattered even when I fumbled.","For a moment it felt safe to rely on you.","I still needed time to work out what I wanted."],["ちゃんと聞いてもらえるほど大切なのかなって、不安になった。","頼ったあとも自分で決められるのか迷った。","不器用でも大切にしてもらえると思えた。","あの時は少し任せても大丈夫だと思った。","自分が何を望んでるか、まだ考えたかった。"])[num];
- return `<small>${nameDay(e.day)} · ${T(e.topic)}</small><blockquote>${esc(s.cfg.name)}　${T(e.choice)}</blockquote><p>${thoughtFor(e,thought)}</p>`
+ const lead=!r?.farewell&&r?.first===s.trace.indexOf(e)&&r.mood!==0&&!bad&&e.change[0]>0?t("不过，也有让我松了口气的时候。","There were moments of relief, too. ","でも、ほっとしたこともあったよ。"):r?.second===s.trace.indexOf(e)&&s.trace[r.first]?.change[0]*e.change[0]<0?t("还有一次，感受刚好相反。","Another time I felt quite the opposite. ","逆の気持ちになったこともあるよ。"):"";
+ return `<small>${nameDay(e.day)} · ${T(e.topic)}</small><blockquote>${esc(s.cfg.name)}　${T(e.choice)}</blockquote><p>${lead}${thoughtFor(e,thought)}</p>`
 }
 function letter(page="letter"){
  const r=s.letter,j=Math.floor(r.day/10),initial=page==="letter",answering=page==="reply";
@@ -571,41 +790,43 @@ function letter(page="letter"){
 }
 function replyChoices(r){
  if(r.farewell)return farewells;
- const self=[["我也很喜欢现在的我们。","你对我很重要。我忙的时候会告诉你。","我会尊重你的选择。","不用急着给我一个答案。","我愿意听你说累在哪里。","有顾虑也可以跟我说。"],["I like what we have too.","You matter to me. I’ll tell you when I’m busy.","I respect your choices.","You don’t owe me an answer right now.","I’d like to hear what’s been tiring you out.","You can tell me when you’re unsure."],["今の二人、私も好き。","大切に思ってる。忙しい時は伝えるね。","自分で選ぶことを大切にするね。","今すぐ答えなくていいよ。","何がつらかったか聞きたい。","心配なことも話してね。"]].map(a=>a[r.mood]);
+ const self=[["我也很喜欢现在的我们。","你对我很重要。我忙的时候会告诉你。","我会尊重你的选择。","不用急着给我一个答案。","我愿意听你说累在哪里。","有顾虑也可以跟我说。"],["I like what we have too.","You matter to me. I’ll tell you when I’m busy.","I respect your choices.","You don’t owe me an answer right now.","I’d like to hear what’s been tiring you out.","You can tell me when you’re unsure."],["うん。今の二人、いいよね。","大切に思ってる。忙しい時は伝えるね。","自分で決めたいことは、ちゃんと任せるね。","今すぐ答えなくていいよ。","何がつらかったか聞きたい。","心配なことも話してね。"]].map(a=>a[r.mood]);
  return [
  r.asked?kindReplies[r.mood]:{tag:"a",choice:self,text:L("“嗯。能说出来，心里松快了一点。”|“It’s a relief to say it out loud.”|「うん。言葉にできて少し楽になった」")},
- {tag:"v",choice:L("下次先问你需要什么，再一起决定。|I’ll ask what you need and we’ll decide together.|次は希望を聞いて、一緒に決めよう。"),text:L("“好。我也会试着直接说。”|“Okay. I’ll try to say it directly too.”|「うん。私も素直に言ってみる」")},
+ {tag:"v",choice:L("下次先问你需要什么，再一起决定。|I’ll ask what you need and we’ll decide together.|次は希望を聞いて、一緒に決めよう。"),text:L("“好。我也会试着直接说。”|“Okay. I’ll try to tell you what I need too.”|「うん。今度は素直に言ってみるね」")},
  {tag:"y",choice:L("今天别聊这些了。|Enough of this for tonight.|今日はもうやめよう。"),text:L("对话框安静了。|The chat falls silent.|会話が静かに途切れた。")}]
 }
 function report(r,live=false){
  const lines=labels().map((v,i)=>`<div class="reportline v${i}">${feelIcon(i)}<b>${v}</b><span>${r.base[i]} → ${r.after[i]}</span><strong>${signed(r.after[i]-r.base[i])}</strong></div>`).join("");
- const content=`<small>${nameDay(r.day-9)} – ${nameDay(r.day)}</small><h2>${chapterName(r)}</h2><div class="handline">${titleFor(r)}</div>${lines}<details><summary>${t("重读来信","Read the message","メッセージを再読")}</summary><p>${msg(r)}</p><details><summary>${t("是什么让你有这种感觉？","What made you feel that way?","きっかけはあった？")}</summary>${reason(s.trace[r.first])}${r.second>=0?reason(s.trace[r.second]):""}<p>${followNeed(r)}</p></details><blockquote>${T(r.replyText)}</blockquote></details>${s.blocks.filter(b=>b.day>r.day-10&&b.day<=r.day).map(b=>blockView(b)).join("")}`;
+ const content=`<small>${nameDay(r.day-9)} – ${nameDay(r.day)}</small><h2>${chapterName(r)}</h2><div class="handline">${titleFor(r)}</div>${lines}<details><summary>${t("重读来信","Read the message","メッセージを読み返す")}</summary><p>${msg(r)}</p><details><summary>${t("是什么让你有这种感觉？","What made you feel that way?","きっかけはあった？")}</summary>${reason(s.trace[r.first],r)}${r.second>=0?reason(s.trace[r.second],r):""}<p>${followNeed(r)}</p></details><blockquote>${T(r.replyText)}</blockquote></details>${s.blocks.filter(b=>b.day>r.day-10&&b.day<=r.day).map(b=>blockView(b)).join("")}`;
  if(live)sheet(content+btn("advance",r.day===29?t("揭开结局","Reveal ending","結末へ"):t("进入下一章","Next chapter","次の章へ"),"go"),"report");
  else open(btn("album",I("back")+t("相册","Album","アルバム"))+content)
 }
 function blockView(b){
  return `<details class="blockDetail"><summary>${nameDay(b.day-4)} – ${nameDay(b.day)} · ${labels()[0]} ${signed(b.net)}</summary>
- <p>${t("这五天里，关于自信和被接纳的经历主要影响忧虑被弃，关于能否依靠对方的经历主要影响回避亲密。","Over five days, confidence and acceptance weigh on abandonment fears. Experiences of relying on each other weigh on avoidance.","五日間の自信と受容は見捨てられ不安に、頼れた経験は親密さの回避に主に関わる。")}</p>
+ <p>${t("这五天里，关于自信和被接纳的经历主要影响忧虑被弃，关于能否依靠对方的经历主要影响回避亲密。","Over five days, confidence and acceptance weigh on abandonment fears. Experiences of relying on each other weigh on avoidance.","この5日間で、自信を持てたか、受け入れてもらえたかは主に見捨てられ不安に、あなたを頼れたかは主に親密さの回避に影響します。")}</p>
+ ${b.screenShift?`<p>${t("换下用惯的合照三天后，回避亲密额外增加了","After three days without the familiar photo, the extra change in avoidance was","待ち受けを二人の写真から橋の写真に替えて3日。親密さの回避の追加変化量")} ${signed(b.screenShift)}　${btn("read-10",I("book")+shelf())}</p>`:""}
  ${b.scores.map((score,i)=>`<div class="reportline"><span>${t(["自信与接纳","可靠与自主"],["Confidence","Reliability"],["自信と受容","信頼と自律"])[i]} ${signed(score)}</span><b>${labels()[i+1]} ${signed(b.change[i+1])}</b></div>`).join("")}</details>`
 }
 
 
 function endScene(){
- const i=s.ending,[title,text]=CampusStory.ends[i];
+ const i=s.ending,title=endings37[i][0],text=closeMonth(i);
  const v=[["bridge","tea"],["train","moon"],["cam","heart"],["book","pen"],["moon","train"],["bench","cam"]][i];
  const sprites=Array.from({length:17},(_,n)=>`<i style="--x:${n*6}%;--lag:${n%7*.34}s;--size:${n%4+5}px"></i>`).join("");
  view("june finale fin"+i,header()+`<div class="petals" aria-hidden="true">${sprites}</div><section class="spread"><div class="souvenir"><div class="duet">${portrait(0)}${i===5?"":portrait(1)}</div><div class="route36">${I(v[0])}<svg viewBox="0 0 210 40"><path d="M2 21 Q51 1 92 24 C128 51 117 -11 104 11 C96 -9 74 22 116 25 Q137 27 208 14"/></svg>${I(v[1])}</div>${imprint(i)}</div><article class="paper36"><small>${t("结局","Ending","結末")}　0${i+1} / 06</small><h2>${T(title)}</h2><p>${T(text)}</p>
  <details><summary>${t("怎么走到了这里？","How did we get here?","ここまでの道のり")}</summary><p>${t([
  "你明确想继续，多次在关键时刻一起商量。此刻的安全感和满意度也足以支持下一步。","你们谈到了分别，或在几次分歧后，已经很难再满意地走下去。","你们留下了共同作品，关键时刻愿意商量，也认真回应过来信。两个人都准备好在照片上署名。","也许你选择了等等，也许此刻的状态还不足以让对方答应下一步。","几次重要的对话没能接上。满意度低落，心里的不安也没能缓下来。","能依靠彼此的机会渐渐变少。亲密带来的不适和失落让见面变得更难。"],
- ["You chose to continue. Support at turning points, security and satisfaction sustain that choice.","You chose to part, or satisfaction fell too far after disagreements.","Shared work, collaborative decisions, caring replies and the confidence to sign together.","Someone asked for time or wasn’t quite ready for the next step.","Repeated missed connections left low satisfaction and unresolved fears.","Few chances to rely on each other, discomfort with intimacy and low satisfaction made meeting harder."],
- ["大事な時に話し合い、続けたいと伝えた。安心感と満足度もその気持ちを支えた。","別れを選んだか、すれ違いの中で満足度が下がった。","二人で作品を残し、大事な時に話し合い、手紙にも向き合った。連名で踏み出せる気持ちが育った。","時間が必要だったか、今の気持ちではまだ決められなかった。","すれ違いが重なり、満足度が下がって不安が残った。","頼り合える機会が減り、親密さへの抵抗と寂しさで会いにくくなった。"])[i]}</p>${s.trace.filter(e=>e.kind==="turn").map(e=>`<blockquote>${nameDay(e.day)}　${T(e.choice)}</blockquote>`).join("")}${btn("stats",statsTitle())}</details><div class="row">${btn("marks",marksTitle())}${icon("replay","film",t("重播","Replay","再生"))}${btn("home",I("home")+t("封面","Home","表紙"),"go")}</div></article></section>`);
+ ["You chose to stay together. Showing up for each other when it mattered helped your partner feel secure and happy in the relationship.","You chose to break up, or your partner’s satisfaction fell too low after repeated disagreements.","You shared the work, made decisions together and listened when it mattered. By the end, you were ready to put both names on the photo.","Someone asked for time or wasn’t quite ready for the next step.","You kept missing each other. Your partner’s worries lingered and satisfaction stayed low.","You had few chances to lean on each other. As closeness grew uncomfortable and satisfaction fell, it got harder to make plans together."],
+ ["大事な時に話し合い、続けたいと伝えた。安心感と満足度もその気持ちを支えた。","別れを選んだか、すれ違いの中で満足度が下がった。","一緒に作品を作り、節目ごとに話し合い、メッセージにも返事をした。そうやって、二人の名前を並べて出そうと思えるようになった。","時間が必要だったか、今の気持ちではまだ決められなかった。","すれ違いが重なり、満足度が下がって不安が残った。","頼り合える機会が減り、親密さへの抵抗と寂しさで会いにくくなった。"])[i]}</p>${s.trace.filter(e=>e.kind==="turn").map(e=>`<blockquote>${nameDay(e.day)}　${T(e.choice)}</blockquote>`).join("")}${btn("stats",statsTitle())}</details><div class="row">${btn("marks",marksTitle())}${icon("replay","film",t("重播","Replay","再生"))}${btn("home",I("home")+t("封面","Home","表紙"),"go")}</div></article></section>`);
  Music.play("tap")
 }
 
 
 document.addEventListener("click",e=>{
- let b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+ let b=e.target.closest("[data-a]");if(!b||b.disabled||!b.isConnected)return;
  const [a,v,w]=b.dataset.a.split("-"),i=Number(v);
+ if(e.detail>1&&["go","night","chat","pick","send","wall","advance","fast","guide"].includes(a))return;
  if(a==="audio"){
    const wanted=!sound;
    musicUI(Music.set(wanted));
@@ -654,8 +875,9 @@ document.addEventListener("click",e=>{
  if(a==="pick"||a==="fast")choose(i);
  if(a==="assist")choose(+$("#help").value);
  if(a==="repair")repair();
+ if(a==="wall")wallpaper(i);
  if(a==="chat")chat(i);
- if(a==="night")sendNight(i);
+ if(a==="night"&&["night","compose"].includes(ux.stage))sendNight(i);
  if(a==="post"){if(v==="wish")s.letter.asked=true;ux.page=v;stage("letter")}
  if(a==="send")sendReply(i);
  if(a==="advance")advance();

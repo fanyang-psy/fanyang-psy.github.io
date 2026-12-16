@@ -132,3 +132,70 @@
 @media(max-width:364px){
  #app.cover>nav .audio span{display:none}
 }
+
+
+/* Dialogue and the change in scores each have their own page. */
+.cueHead,.guideLabel,.tallyFoot,.night37 button,.scoreLine,.scoreDate{display:flex;align-items:center}
+.cueHead{gap:9px;color:#19677a;font-size:16px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+.cueHead small{margin-left:auto;flex-shrink:0}
+.june.reaction .line37{font-size:clamp(18px,1.5vw,21px);line-height:1.82;margin:22px 0 13px;overflow-wrap:anywhere}
+.june.reaction .paper36>.bubble{width:100%}
+.june .paper36 .stack>.bubble{display:flex;gap:12px;align-items:center;justify-content:flex-start}
+.june .paper36 .stack>.bubble::before{content:"";border:1.5px solid #346481;border-radius:50% 44% 56% 47%;width:9px;height:9px;flex:0 0 9px;rotate:10deg}
+.june .paper36 .stack>.bubble:focus-visible::before{background:#23667b}
+.june .paper36 .stack>.bubble:active::before{background:#23667b}
+.june .paper36 .conversation{margin:16px 0;padding:13px 16px;border-radius:3px 16px 18px 15px;background:#e5f6f6;line-height:1.75}
+.paper36 .context37{font-size:16px;line-height:1.68}
+.june .paper36 .conversation b{font-size:14px;display:block;margin-bottom:5px;color:#16647b}
+.june .paper36 .conversation p{margin:0}
+#app.june.tally{background-image:linear-gradient(#ddf5ff70,#cdf9ef90),url(campus.webp)}
+#app.june.tally.afterdark{background-image:linear-gradient(#5e5b974d,#f4e7fd80),url(poster.webp)}
+.tally{padding:92px 18px 35px}
+.tally .scorePanel{width:min(100%,458px);margin:auto;padding:clamp(20px,3vw,35px);animation:stamp37 .25s ease-out}
+.tally .scoreDate{font-size:14px;color:#356481;font-weight:600}
+.tally .paper36 h2{font-size:clamp(25px,3.4vw,33px);margin:10px 0 18px}
+.scorePanel small{display:block;padding-top:6px}
+.scorePanel .still{font-size:16px;margin:11px 0 15px}
+.scoreLines{padding:0;margin:0 0 10px;list-style:none}
+.scoreLine{font-size:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;line-height:1.25;padding:12px 0;color:#244763;font-variant-numeric:tabular-nums;--p:#2f987d}
+.scoreLine.v1{--p:#d27759}.scoreLine.v2{--p:#9578c9}.scoreLine.v3{--p:#d45174}
+.scoreLine .ic{color:var(--p)}
+.scoreLine strong{padding:6px 8px;min-width:43px;font-size:19px;text-align:center;border-radius:57% 44% 55% 43%;border:2px solid var(--p);animation:stamp37 .36s ease-out both}
+.tallyTrack{grid-column:1/-1;background:#e2ecf2;height:9px;border-radius:13px 7px 9px 6px;overflow:hidden}
+.tallyTrack i{display:block;width:var(--now);height:100%;border-radius:inherit;background:var(--p);animation:trace37 .55s .15s ease both}
+.tallyFoot{justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.tallyFoot label{display:flex;gap:7px;align-items:center;font-size:14px;cursor:pointer;color:#3b586c;padding:8px 0}
+.tallyFoot input{width:17px;height:17px;accent-color:#217a7d}
+.readTime{height:3px;background:#57a8ae;width:0;position:absolute;bottom:5px;left:0;border-radius:6px}
+.night37{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px;margin-top:23px}
+.night37 button.bubble{min-height:78px;flex-direction:column;text-align:center;justify-content:center;gap:7px}
+.night37 button.bubble .ic{margin:0;color:#246586;width:28px;height:28px}
+.night37 button:nth-child(3) .ic,.night37 button:nth-child(4) .ic{color:#a74867}
+.paper36 .echo37{margin-top:19px}
+.wallChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wallChoices button.bubble{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:left;font-size:15px}
+.phone37{position:relative;width:104px;aspect-ratio:9/15;background:#9cd9f4 url(poster.webp) 34% center/cover;display:block;overflow:hidden;border:4px solid #183e58;border-radius:17px;box-shadow:1px 2px #83afc2}
+.phone37.river37{background-position:45% center}
+.phone37>span{position:absolute;left:0;width:100%;top:7%;color:#fff;font-size:24px;font-family:"Segoe UI",sans-serif;font-weight:600;display:block;text-align:center;text-shadow:0 1px 4px #1e456eaa}
+.phone37>i{display:flex;position:absolute;bottom:0;left:-18%;width:136%;justify-content:center}
+.phone37>i .cast36{width:55%;height:auto;flex:none}
+@keyframes trace37{from{width:var(--begin)}to{width:var(--now)}}
+@keyframes stamp37{from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-width:540px){
+ .paper36 .context37{font-size:15px}
+ .june .paper36 .stack>.bubble{gap:9px}
+ .june .paper36 .conversation{margin:12px 0}
+ .night37{gap:10px}
+ .night37 button.bubble{font-size:14px}
+ .wallChoices button.bubble{font-size:14px;line-height:1.45;padding:10px}
+ .phone37{width:min(100%,89px)}
+ .scoreLine{font-size:14px;gap:6px}
+ .scoreLine strong{font-size:17px}
+ .june.reaction .line37{font-size:17px}
+}
+@media(max-width:370px){.scoreLine{grid-template-columns:minmax(0,1fr) auto auto}.scoreLine .ic{display:none}}
+#app.june .wallChoices .bubble>.phone37{display:block;flex:0 0 auto;width:min(104px,90%);height:152px;aspect-ratio:auto;position:relative;overflow:hidden;max-height:none;padding:0}
+#app.june .phone37>span{display:block;flex:none;line-height:1.15;color:white;font-size:22px}
+#app.june .phone37>i>.cast36{height:auto;width:55%;position:static;max-width:none;transform:none}
+@media(max-width:600px),(max-height:670px){#app.june .wallChoices .bubble>.phone37{height:126px;width:79px}}
+
