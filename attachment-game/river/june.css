@@ -224,3 +224,56 @@
 .profile38{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;border-bottom:1px dashed #a3c4cc;padding:6px 0;color:#31576b;overflow-wrap:anywhere}
 .paper36 p.townScene38{font-size:14px;color:#356477;margin:8px 0 12px}
 @media(max-width:850px){#app.setup38 .intro{align-items:center;gap:8px}#app.setup38 .intro .sheet{width:min(100%,545px);flex:none}#app.setup38 .pair{position:relative;top:auto;align-self:center;width:min(100%,510px)}#app.setup38 .genderOption38{font-size:13px}#app.setup38 .empty38{inset:4% 18% 30%}}
+
+/* v39: restored comic art, rose stationery, compact setup */
+#app.cover.rose39{background:radial-gradient(ellipse at 68% 34%,#fff8e9 0%,#fff8e900 43%),linear-gradient(145deg,#fff1e2 0%,#fbd5df 46%,#e8bad9 100%);color:#79394f;--rule:#a65e79}
+#app.rose39:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 22%,#fff9f2 0 2px,transparent 3px),radial-gradient(circle at 75% 72%,#fff4ee 0 2px,transparent 3px);background-size:61px 73px,93px 81px;opacity:.55}
+#app.rose39 .logo{z-index:3;color:#943b5c;filter:drop-shadow(0 3px #b86e8c25)}
+#app.rose39 .logo h1{-webkit-text-stroke:.075em #fff9ef;text-shadow:1px 3px #fff1e7}
+#app.rose39 .logo h1 em{color:#e66a89}
+#app.rose39 .logo>svg{stroke:#c85b7b}
+#app.rose39 .kicker{display:inline-block;color:#9b4b64;background:#fff5eacc;padding:4px 13px;border-radius:24px;font-weight:750}
+#app.rose39 .coverLine39{font-size:clamp(12px,2vw,19px);font-weight:650;letter-spacing:.06em;margin:3px 0;color:#8d4760}
+#app.rose39 .mainBtn{background:#a84869;color:white;border-color:#80374f;box-shadow:3px 4px #80374f}
+#app.rose39 .again,#app.rose39 .notecard{background:#fff8ef;color:#813b58;border-color:#a65e79;box-shadow:2px 3px #bb7892}
+#app.rose39 .coverStar{filter:drop-shadow(3px 0 #fffaf1) drop-shadow(-3px 0 #fffaf1) drop-shadow(0 -3px #fffaf1);opacity:1}
+#app.rose39 .blossom i{background:#fff7f3;box-shadow:1px 1px 3px #e28ba3}
+#app.rose39 footer,#app.rose39 footer a{color:#773d58;text-shadow:0 1px #fff6ef}
+#app.setup38{overflow:hidden;background:linear-gradient(145deg,#fff3e5,#fbd9e3 55%,#ebd2e7)}
+#app.setup38 .intro{box-sizing:border-box;height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,510px);align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);padding:76px 4vw 20px;overflow:hidden}
+#app.setup38 .pair{position:relative;top:auto;align-self:center;width:100%;height:min(68vh,600px);overflow:hidden;min-height:0}
+#app.setup38 .pair>div{height:100%;width:50%;margin:0;align-self:end}
+#app.setup38 .pair .inkface{width:100%;height:100%;max-width:none;max-height:none;display:block}
+#app.setup38 .pair>div b{bottom:5%;rotate:0deg;font-size:clamp(13px,2vw,18px);max-width:95%}
+#app.setup38 .intro .sheet{box-sizing:border-box;width:100%;max-width:100%;max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-self:center;padding:19px 20px;box-shadow:2px 3px #a65e79;background-color:#fffaf5}
+#app.setup38 .sheet:before,#app.setup38 .sheet:after{display:none}
+#app.setup38 .sheet h2{font-size:21px;margin:0 0 8px}
+#app.setup38 .townIntro38{background:none;padding:0;color:#805269;font-size:12px;margin:0 0 5px}
+#app.setup38 .role38{padding:8px 0;margin:0}
+#app.setup38 .gender38{margin-top:5px;gap:5px}
+#app.setup38 .genderOption38{min-height:36px;padding:5px 3px;font-size:13px}
+#app.setup38 .profileDetails38{padding:8px 10px;margin:9px 0;background:#fff5f8;border-color:#d6a5b7}
+#app.setup38 .profileDetails38 summary{color:#92516b;font-size:13px}
+#app.setup38 .go{margin-top:6px;min-height:43px}
+#app.setup38 .empty38{inset:16% 15% 16%}
+@media(max-width:850px){
+ #app.setup38 .intro{grid-template-columns:minmax(0,520px);grid-template-rows:clamp(110px,23dvh,190px) minmax(0,1fr);gap:7px;padding:58px 12px max(12px,env(safe-area-inset-bottom));align-items:stretch}
+ #app.setup38 .pair{width:min(100%,350px);height:100%;justify-self:center;align-self:stretch}
+ #app.setup38 .pair>div{height:100%;width:50%;align-self:stretch}
+ #app.setup38 .pair>div b{bottom:2%;font-size:13px}
+ #app.setup38 .intro .sheet{align-self:stretch;padding:12px 14px;max-height:100%}
+ #app.setup38 .role38{padding:5px 0}
+ #app.setup38 .sheet h2{font-size:18px;margin-bottom:4px}
+ #app.setup38 .townIntro38{font-size:11.5px;line-height:1.35}
+ #app.setup38 .nameField{font-size:13px}
+ #app.setup38 .namebox input{font-size:14px;padding-block:4px}
+ #app.setup38 .empty38{inset:3% 13% 12%}
+ #app.rose39 .logo{top:12%}
+ #app.rose39 .coverLine39{font-size:12px;letter-spacing:0}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #app.setup38 .intro{grid-template-columns:minmax(0,1fr) minmax(280px,450px);grid-template-rows:minmax(0,1fr);padding:52px 12px 8px}
+ #app.setup38 .pair{height:100%}
+ #app.setup38 .intro .sheet{padding:10px}
+ #app.rose39 .coverLine39{display:none}
+}
