@@ -128,11 +128,11 @@ function sealDetail(i){
 function home(){
  coverCast=(coverCast+1+Math.floor(Math.random()*(coverCast<0?6:5)))%6;
  const role=coverCast%2;
- view("cover",`${nav(false,true)}<div class="coverStar side${role}">${CampusInk.portrait(Math.floor(coverCast/2),role,1,"")}</div><div class="blossom">${Array.from({length:16},(_,i)=>`<i style="left:${(i*43)%100}%;animation-delay:-${i*1.54}s;animation-duration:${10+i%8}s"></i>`).join("")}</div>
- <div class="logo"><div class="kicker">${t("恋爱的第一个月","Our first month","ふたりの最初の一か月")}</div>
+ view("cover rose39",`${nav(false,true)}<div class="coverStar side${role}">${CampusInk.portrait(Math.floor(coverCast/2),role,1,"")}</div><div class="blossom">${Array.from({length:16},(_,i)=>`<i style="left:${(i*43)%100}%;animation-delay:-${i*1.54}s;animation-duration:${10+i%8}s"></i>`).join("")}</div>
+ <div class="logo"><div class="kicker">${t("恋爱之后的第一个月","Our first month together","ふたりの最初の一か月")}</div>
  <h1>${gameTitle().slice(0,-1)}<em>${gameTitle().slice(-1)}</em></h1>
  <svg viewBox="0 0 530 52" aria-hidden="true"><path d="M9 38Q122 15 244 17T432 22Q465 26 471 9C471 -3 451 6 477 36Q513 8 493 7Q482 6 479 19M502 23L521 25M496 36L507 45M496 12L507 4M103 33Q172 21 298 25"/></svg>
- </div><div class="start">${saved?btn("resume",I("play")+t("继续恋爱","Continue","つづきから"),"go mainBtn"):""}${btn("setup",I("cam")+t("开始恋爱","Start dating","恋をはじめる"),saved?"plain again":"go mainBtn")}${frontLinks()}</div>
+ <p class="coverLine39">${t("一段关于爱、陪伴与依恋的故事","A story of love, closeness and attachment","愛と寄り添い、愛着を育む物語")}</p></div><div class="start">${saved?btn("resume",I("play")+t("继续恋爱","Continue","つづきから"),"go mainBtn"):""}${btn("setup",I("cam")+t("开始恋爱","Start dating","恋をはじめる"),saved?"plain again":"go mainBtn")}${frontLinks()}</div>
  <footer>${credit()}</footer>`)
 }
 const nameFields=(r,c,tag="n")=>{
@@ -175,7 +175,7 @@ function rename(){
  };
 }
 const townNames=()=>t(["自由融合","中式生活","日式生活"],["Mixed traditions","Chinese-inspired","Japanese-inspired"],["文化ミックス","中華風の暮らし","和風の暮らし"]);
-const townNote=()=>t("故事发生在一座虚构的大学小镇——晴川镇。这里融合不同地方的文化，人物、节日和制度均为创作设定，并不对应现实中的任何城市。","This story takes place in Sunny River, a fictional university town blending different traditions. Its people, festivals and institutions are fictional, not representations of any real city.","物語の舞台は、さまざまな文化が交わる架空の大学町・晴川町。登場人物や行事、制度は創作であり、実在の都市を再現したものではありません。");
+const townNote=()=>t("欢迎来到晴川镇，一座融合不同文化的架空大学小镇。","Welcome to Sunny River, a fictional university town where cultures meet.","ようこそ晴川町へ。さまざまな文化が交わる架空の大学町です。");
 const interests=()=>t(["不设定","阅读","摄影","音乐","美食","散步","运动","手作","游戏"],["Not specified","Reading","Photography","Music","Food","Walking","Sports","Crafts","Games"],["指定しない","読書","写真","音楽","グルメ","散歩","スポーツ","手作り","ゲーム"]);
 const profileLabels=()=>t(["你的资料","恋人的资料"],["Your profile","Partner’s profile"],["あなたのプロフィール","恋人のプロフィール"]);
 function profiles(c){
@@ -197,21 +197,22 @@ function townDetail(c,day){
  const j=[0,10,20].indexOf(day);return j<0?"":t(lines[k][j],en[k][j],ja[k][j]);
 }
 function setup(reset){
+ const priorScroll=reset?0:($(".setup38 .sheet")?.scrollTop||0);
  if(reset)config={g:null,pg:null,look:1,q:-1,name:defaults()[0],pname:defaults()[1],town:0,age0:"",age1:"",hobby0:0,hobby1:0,profileOpen:false};
- const role=r=>{const g=r?config.pg:config.g;return `<section class="role38"><h3>${profileLabels()[r]}</h3>${nameFields(r,config)}<div class="genderLabel38">${t("性别（请选择）","Gender (choose one)","性別（選択してください）")}</div><div class="gender38" role="group" aria-label="${profileLabels()[r]}">${t(["女性","男性","非二元性别"],["Woman","Man","Nonbinary"],["女性","男性","ノンバイナリー"]).map((v,i)=>`<button type="button" data-a="set-${r}-${i}" class="genderOption38 ${g===i?"chosen":""}" aria-pressed="${g===i}">${v}</button>`).join("")}</div></section>`};
+ const role=r=>{const g=r?config.pg:config.g;return `<section class="role38">${nameFields(r,config)}<div class="gender38" role="group" aria-label="${profileLabels()[r]}">${t(["女性","男性","非二元性别"],["Woman","Man","Nonbinary"],["女性","男性","ノンバイナリー"]).map((v,i)=>`<button type="button" data-a="set-${r}-${i}" class="genderOption38 ${g===i?"chosen":""}" aria-pressed="${g===i}">${v}</button>`).join("")}</div></section>`};
  const optional=r=>`<div class="optional38"><b>${profileLabels()[r]}</b><label>${t("年龄（选填）","Age (optional)","年齢（任意）")}<input type="number" id="age${r}" min="18" max="99" inputmode="numeric" value="${esc(config["age"+r])}" placeholder="18+"></label><label>${t("爱好（选填）","Interest (optional)","趣味（任意）")}<select id="hobby${r}">${interests().map((v,i)=>`<option value="${i}" ${config["hobby"+r]===i?"selected":""}>${v}</option>`).join("")}</select></label></div>`;
  const valid=Number.isInteger(config.g)&&Number.isInteger(config.pg);
  view("setup setup38",`<header>${icon("home","back",t("返回","Back","戻る"))}${nav()}</header>
  <div class="intro"><div class="pair">${[0,1].map(r=>`<div>${Number.isInteger(r?config.pg:config.g)?portrait(r,config):'<span class="empty38" aria-hidden="true">?</span>'}<b id="tag${r}">${esc((r?config.pname:config.name)||defaults()[r])}</b></div>`).join("")}</div>
  <article class="sheet"><h2>${t("你和恋人","The two of you","ふたりのこと")}</h2><p class="townIntro38">${townNote()}</p>
  ${role(0)}${role(1)}
- <p class="equal38">${t("所有性别可自由组合，使用相同的依恋理论规则。","All gender combinations are available and follow the same attachment rules.","性別の組み合わせは自由で、愛着のルールは共通です。")}</p>
- <div class="genderLabel38">${t("角色画风","Character style","キャラクターの画風")}</div><div class="switch looks">${t(["中国古风","现代校园","欧美风"],["Hanfu","Modern","Western"],["中国古風","現代","欧米風"]).map((v,i)=>btn("look-"+i,v,config.look===i?"chosen":"")).join("")}</div>
- <div class="genderLabel38">${t("小镇文化氛围","Town atmosphere","町の文化")}</div><div class="gender38" role="group" aria-label="${t("小镇文化氛围","Town atmosphere","町の文化")}">${townNames().map((v,i)=>`<button data-a="town-${i}" class="genderOption38 ${config.town===i?"chosen":""}" aria-pressed="${config.town===i}">${v}</button>`).join("")}</div><p class="equal38">${t("影响小镇的生活细节，不改变依恋数值规则。","Changes everyday cultural details, not the attachment rules.","暮らしの描写が変わります。愛着のルールは共通です。")}</p>
- <details class="profileDetails38" ${config.profileOpen?"open":""}><summary>${t("补充人物信息（可跳过）","More about you (optional)","プロフィールを追加（任意）")}</summary><p class="equal38">${t("你可以使用虚构资料，仅保存在本浏览器。","Use fictional details if you prefer. They stay in this browser.","架空の情報でも構いません。このブラウザ内にのみ保存します。")}</p>${[0,1].map(optional).join("")}</details>
+ <details class="profileDetails38" ${config.profileOpen?"open":""}><summary>${t("更多设置（选填）","More options (optional)","詳細設定（任意）")}</summary> <div class="genderLabel38">${t("服装风格","Outfit style","服装のスタイル")}</div><div class="switch looks">${t(["中国古风","现代校园","欧美风"],["Hanfu","Modern","Western"],["中国古風","現代","欧米風"]).map((v,i)=>btn("look-"+i,v,config.look===i?"chosen":"")).join("")}</div>
+ <div class="genderLabel38">${t("小镇文化氛围","Town atmosphere","町の文化")}</div><div class="gender38" role="group" aria-label="${t("小镇文化氛围","Town atmosphere","町の文化")}">${townNames().map((v,i)=>`<button data-a="town-${i}" class="genderOption38 ${config.town===i?"chosen":""}" aria-pressed="${config.town===i}">${v}</button>`).join("")}</div>
  <label class="traits">${t("恋人的依恋倾向","Partner tendencies","恋人の愛着傾向")}<select id="traits">${t(["随机邂逅","较安心","较担心被抛下","较倾向保持距离","两种顾虑都较强"],["Surprise me","More secure","Fears rejection","Prefers distance","Both concerns"],["おまかせ","安定寄り","見捨てられ不安が強め","距離を取りがち","どちらも強め"]).map((v,i)=>`<option value="${i-1}" ${i-1===config.q?"selected":""}>${v}</option>`).join("")}</select></label>
+${[0,1].map(optional).join("")}<p class="equal38">${t("资料只保存在本浏览器。性别、文化不影响依恋规则。","Profiles stay in this browser. Gender and culture do not alter attachment rules.","プロフィールはこのブラウザ内に保存されます。性別・文化で愛着のルールは変わりません。")}</p></details>
  <button data-a="begin" class="go" ${valid?"":"disabled"}>${t("开启第一个月","Begin our month","最初の一か月へ")}${I("arrow")}</button></article></div>`);
  bindNames(config,"n",(r,value)=>$("#tag"+r).textContent=value);
+ $(".setup38 .sheet").scrollTop=priorScroll;
  $("#traits").onchange=e=>config.q=+e.target.value;
  $(".profileDetails38").ontoggle=e=>config.profileOpen=e.target.open;
  for(const r of [0,1]){
@@ -382,9 +383,9 @@ function sheet(html,cls=""){
  view("june "+cls+(nightime?" afterdark":""),header()+`<section class="spread"><div class="vignette"><b>0${1+Math.floor(s.day/10)}　${chapter()}</b><div class="duet">${portrait(0)}${portrait(1)}</div></div><article class="paper36">${html}</article></section>`)
 }
 const explain=()=>[
- [I("cam"),t("先约个会吧","Ask them out","まずはお誘い"),t("每天早上挑一件想一起做的事。约好了，点地图上的目的地去见面。对方也有想独处的日子。","Each morning pick a date. Tap your destination to meet up. Some days your partner may need time alone.","朝はデートに誘ってみよう。約束できたら地図の行き先をタップ。一人になりたい日もあるよ。")],
- [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("遇到限时回应，可以选不限时。选好后先看数值变化，再点“继续”看对方的回应。晚上可以一起回忆过去，或想象未来。","Timed replies are optional. After choosing, check the changes and tap Continue for the reply. At night, recall the past or imagine the future.","返事を選んだら、まず数値の変化を確認。「続ける」で恋人の返事が読めるよ。急がずに遊びたい時は「時間制限なし」を選んでね。")],
- [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点左上角的心查看恋人的安全感和满意度。每五天回顾一次恋人有多担心被抛下、对亲近有多不自在。每十天，恋人会发来一封短信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感や満足度をチェック。5日ごとに不安と回避の変化を振り返ろう。10日ごとに恋人からメッセージが届くよ。")]
+ [I("cam"),t("先约个会吧","Ask them out","まずはお誘い"),t("每天早上选一项想和恋人做的事。对方答应后，点击地图上的约会地点。恋人也可能想休息，或留一点自己的时间。","Each morning pick a date. Tap your destination to meet up. Some days your partner may need time alone.","朝はデートに誘ってみよう。約束できたら地図の行き先をタップ。一人になりたい日もあるよ。")],
+ [I("chat"),t("听听对方需要什么","Listen for a need","どうしてほしいのかな？"),t("恋人会和你分享开心的事，也会向你诉说烦恼。选一句你想说的话，看看恋人的心情和反应。有些对话会倒计时，不想赶时间就选“不限时”。","Your partner shares joys and worries with you. Choose what you want to say and see how they feel and respond. Some conversations have a countdown; choose no time limit if you prefer.","恋人との会話で、自分ならどう答えるか選んでみよう。恋人の気持ちや反応がわかるよ。時間制限のある会話は、時間制限なしでも遊べます。")],
+ [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点击左上角的爱心，就能查看恋人的心情和关系状态。每五天一起回顾相处的变化，每十天还会收到恋人的来信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感や満足度をチェック。5日ごとに不安と回避の変化を振り返ろう。10日ごとに恋人からメッセージが届くよ。")]
 ];
 function guide(i){const [pic,title,text]=explain()[i];sheet(`<div class="guideLabel"><b>${I("book")} ${guideTitle()}</b><span>${i+1} / 3</span></div><h2>${pic} ${title}</h2><p>${text}</p><div class="row">${i<2?btn("go-morning",t("跳过","Skip","スキップ")):""}${next(i<2?"guide":"go-morning",i<2?t("下一步","Next","次へ"):t("第一天，起床！","Wake up on day one","最初の朝へ"))}</div>`,"learn")}
 function how(){open(backToBook()+`<h2 class="guideIndex">${guideTitle()}</h2>`+explain().map(([pic,title,body])=>`<h3>${pic} ${title}</h3><p>${body}</p>`).join(""))}
