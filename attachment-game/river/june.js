@@ -40,7 +40,7 @@ const icon=(a,k,tip)=>btn(a,I(k),"round "+a,tip);
 const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a> <a class="researchmap" target="_blank" rel="noopener" href="https://researchmap.jp/fan.yang?lang=${l===2?"ja":"en"}">researchmap</a></div>`;
 const portrait=(r,c=s.cfg,mood="")=>CampusInk.portrait(r?c.pg:c.g,r,c.look??1,mood);
 let coverCast=-1;
-function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k;panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle();
+function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k.split(" ")[0];panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle();
  Music.scene(k==="activity"&&s?.plans[s.day]?.j===2?"listen":k.includes("finale")?"ending":k.includes("afterdark")?"evening":k.includes("rapid")?"quick":"day")
 }
 const trackName=()=>t("绕远十分钟","Ten Extra Minutes","遠回りの十分間");
