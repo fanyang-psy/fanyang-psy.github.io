@@ -62,7 +62,7 @@ function act(s,kind,tag,topic,choice,text,ref,opts={}){
  if(tag==="r"||tag==="i")s.prime=opts.private?0:ds;
  if(kind==="turn")s.turns.push({day:s.day,tag,style:opts.style});
  const row={declined:!!opts.private,day:s.day,kind,tag,topic,choice,text,ref,before,after:s.stats.slice(),change:delta(before,s.stats),self,rely,fast:!!opts.fast};
- if(opts.event){
+ if(opts.event!=null){
   // Separate the event appraisal and its possible longer-lived trace from the interaction itself.
   const seed=((s.seed+7919*(s.day+1)+104729*(s.trace.length+1))%2147483647)*48271%2147483647;
   const u=seed/2147483647, appraisal=clamp(opts.event+("avh".includes(tag)?1:-1)+(u<.33?-1:u>.67?1:0),-3,3);
