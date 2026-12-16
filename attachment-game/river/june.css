@@ -21,19 +21,19 @@
 .paper36 .row{justify-content:space-between;flex-wrap:wrap}
 .paper36 .go{min-height:45px;padding:10px 18px;font-size:16px;width:auto;white-space:normal}
 .paper36>.go,.paper36 .stack>.go{width:100%}
-.june .bubble,.june .outing{position:relative;text-align:start;line-height:1.5;min-height:49px;padding:11px 15px;font-size:16px;border:1.65px solid var(--rule);border-radius:var(--squircle);background:#eff9fe;box-shadow:1px 2px #28415b;transition:translate .14s;overflow-wrap:anywhere}
-.june .bubble:hover,.june .outing:hover,.june .bubble:focus-visible{background:#fff1b8;translate:0 -2px}
+.june .bubble,.june .outing{position:relative;text-align:start;line-height:1.5;min-height:49px;padding:11px 15px;font-size:16px;border:1.65px solid var(--rule);border-radius:var(--squircle);background:#eff9fe;box-shadow:1px 2px #28415b;transition:box-shadow .14s;overflow-wrap:anywhere}
+
 .june .bubble .ic,.diary36 .ic{margin-right:9px}
 .june .message{color:#274b6a}
 .message .paper36{background:#fffdfb}
 .message .paper36>p,.message .paper36>blockquote,.paper36 blockquote,dialog blockquote{padding:12px 16px;border-radius:2px 18px 18px 16px;background:#e7f5fc;margin:10px 0;overflow-wrap:anywhere}
 .message .paper36>blockquote,.feedback .paper36>blockquote,dialog blockquote{background:#e3f9ed;border-radius:16px 2px 16px 18px;margin-left:9%}
-.message .bubble{background:#fff2f5}
+
 .outings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .june .outing{display:flex;align-items:center;gap:10px;min-height:65px}
 .outing .ic{width:34px;height:34px;stroke-width:1.55;rotate:-7deg}
-.june .outing:nth-child(2),.june .outing:nth-child(5){background:#fff2d6}
-.june .outing:nth-child(4),.june .outing:nth-child(3){background:#ffeaf0}
+
+
 .june .outing:nth-child(even) .ic{rotate:7deg}
 .wake,.inkdelta{margin:8px 0;padding:8px 0;color:#446478;border-block:1.4px dashed #8faab7}
 .wake{font-size:14px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
@@ -99,4 +99,36 @@
 @media(prefers-reduced-motion:reduce){#app *{animation:none!important;transition:none!important}.petals{display:none}}
 
 .june .bubble:hover,.june .outing:hover,.june .bubble:focus-visible{translate:none}
-@media(max-width:780px){.vignette>b{top:-13px}.campus .tools{top:66px;flex-direction:row;left:13px;right:auto}.campus .tools .mini{height:36px}}.message .ticket{justify-content:flex-start;gap:7px}.message .bubble{background:#f1fafb}.vignette{margin-top:16px}.fin4 .souvenir,.fin1 .souvenir{filter:saturate(.66)}
+@media(max-width:780px){.vignette>b{top:-13px}.campus .tools{top:66px;flex-direction:row;left:13px;right:auto}.campus .tools .mini{height:36px}}.message .ticket{justify-content:flex-start;gap:7px}.vignette{margin-top:16px}.fin4 .souvenir,.fin1 .souvenir{filter:saturate(.66)}
+
+/* The pointer can stay above a different answer after replacing a card.
+   Keep the fill constant, including on devices with sticky hover. */
+#app.june .bubble,#app.june .outing{background:#f2faff;translate:none;filter:none}
+#app.cover .notecard:not(.researchLink){background:#fff;box-shadow:inset 6px 0 #74d2c6,2px 4px 0 var(--rule)}
+#app.message .bubble{background:#f1fafb}
+#app.june .bubble:focus-visible,#app.june .outing:focus-visible{outline:3px solid #137b84;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+ #app.june .bubble:hover,#app.june .outing:hover{box-shadow:1px 2px #28415b,inset 0 0 0 1px #5494a2}
+}
+#app.june .bubble:active,#app.june .outing:active{box-shadow:0 0 0 1px #244968}
+.june .outing:nth-child(3n+1) .ic{color:#b74767}
+.june .outing:nth-child(3n+2) .ic{color:#157681}
+.guideLabel,.guideLabel b{display:flex;align-items:center;gap:9px}
+.guideLabel{color:var(--accent);justify-content:space-between;padding-bottom:11px;margin-bottom:19px;border-bottom:1.5px dashed #9dbcc4}
+.guideLabel b{font-size:17px;font-weight:750}
+.guideLabel span{font-size:15px;font-weight:700;letter-spacing:.05em}
+#panel .guideIndex{margin-top:14px}
+#app .audio span{display:none}
+#app.cover>nav .audio{display:flex;gap:6px;width:auto;padding:0 14px;align-items:center}
+#app.cover>nav .audio:after{left:12px}
+#app.cover>nav .audio span{display:inline;font-size:14px;white-space:nowrap}
+.music #app .audio{color:#146776;background:#eafff8}
+.trackCredit{font-weight:650;color:#156375}
+@media(max-width:565px){
+ #app.cover>nav .audio{padding:0 10px;gap:5px}
+ #app.cover>nav .audio:after{left:8px}
+ #app.cover>nav .audio span{font-size:12px}
+}
+@media(max-width:364px){
+ #app.cover>nav .audio span{display:none}
+}

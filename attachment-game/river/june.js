@@ -40,8 +40,24 @@ const icon=(a,k,tip)=>btn(a,I(k),"round "+a,tip);
 const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a> <a class="researchmap" target="_blank" rel="noopener" href="https://researchmap.jp/fan.yang?lang=${l===2?"ja":"en"}">researchmap</a></div>`;
 const portrait=(r,c=s.cfg,mood="")=>CampusInk.portrait(r?c.pg:c.g,r,c.look??1,mood);
 let coverCast=-1;
-function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k;panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle()}
-const soundBtn=()=>icon("audio","song",sound?t("关闭音乐","Mute","消音"):t("打开音乐","Sound on","音を出す"));
+function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k;panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle();
+ Music.scene(k==="activity"&&s?.plans[s.day]?.j===2?"listen":k.includes("finale")?"ending":k.includes("afterdark")?"evening":k.includes("rapid")?"quick":"day")
+}
+const trackName=()=>t("绕远十分钟","Ten Extra Minutes","遠回りの十分間");
+const guideTitle=()=>t("新手指引","How to play","はじめてガイド");
+const musicKey="river-music-v1";
+function soundBtn(){
+ const action=sound?t("暂停音乐","Pause music","音楽を一時停止"):t("播放音乐","Play music","音楽を再生");
+ const label=action+" · "+trackName();
+ return `<button class="round audio" data-a="audio" aria-pressed="${sound}" title="${label}" aria-label="${label}">${I("song")}<span>${sound?trackName():action}</span></button>`
+}
+function musicUI(active){
+ sound=active;
+ document.body.classList.toggle("music",active);
+ const el=app.querySelector('[data-a="audio"]');
+ if(el){const focus=el===document.activeElement;el.outerHTML=soundBtn();if(focus)app.querySelector('[data-a="audio"]').focus({preventScroll:true})}
+}
+document.addEventListener("musicblocked",()=>musicUI(false));
 const nav=(inGame=false,front=false)=>`<nav>${inGame&&s?.phase===0&&!["map","explore"].includes(ux?.stage)&&ux?.stage!=="responded"&&ux?.stage!=="result"?icon("explore","bridge",t("浏览校园","Explore campus","大学を散策")):""}${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${["中文","EN","日本語"].map((v,i)=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
 function open(html,cls=""){panel.className=cls;panel.innerHTML=icon("close","x",t("关闭","Close","閉じる"))+html;if(!panel.open)panel.showModal();panel.scrollTop=0}
 function header(){return `<header><div class="day"><span>${nameDay()}<small> / 30</small></span>${btn("stats",I("heart")+"<span>"+esc(s.cfg.pname)+"</span>","mini",statsTitle())}</div>${nav(true)}</header>`}
@@ -183,7 +199,7 @@ const shelf=()=>t("研究笔记","Research notes","研究ノート");
 function book(){
  open(`<h2>${notesTitle()}</h2>
  <div class="stack">${[
- ["how","play",t("新手指引","How to play","はじめてガイド")],
+ ["how","play",guideTitle()],
  ["index","book",shelf()],
  ["method","heart",t("研究与游戏的区别","Research and fiction","研究とゲームの違い")],
  ["credits","album",t("关于游戏","About this game","ゲームについて")]
@@ -192,7 +208,7 @@ function book(){
 const backToBook=()=>btn("book",I("back")+notesTitle());
 function credits(){
  open(`${backToBook()}<h2>${t("我谈恋爱啦！","We’re Dating!","恋、はじめました！")}</h2>
- <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","最初の一か月を遊ぶ、6つの結末。進行と日記はこのブラウザに保存されます。")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
+ <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","最初の一か月を遊ぶ、6つの結末。進行と日記はこのブラウザに保存されます。")}</p><p class="trackCredit">${I("song")} ${t("原创配乐《绕远十分钟》","Original score “Ten Extra Minutes”","オリジナル曲「遠回りの十分間」")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
 }
 function noteIndex(k=0){
  const groups=[[0,1,2,3,4],[5,6,7,8],[9]];
@@ -293,8 +309,8 @@ const explain=()=>[
  [I("chat"),t("听听对方需要什么","Listen for a need","何を望んでいるかな"),t("听到请求时，准备好再开始计时，也可以选择不限时。晚上回想今天，和恋人说说你的感受。","Read the request before starting the clock, or play untimed. At night, reflect and share how you felt.","お願いを読んでからタイマーを開始。時間制限なしでも遊べます。夜は一日を振り返って話そう。")],
  [I("heart"),t("看看恋人的心情","Check in","恋人の気持ち"),t("点左上角的心查看恋人的安全感和满意度。每五天回顾一次忧虑被弃和回避亲密。每十天，恋人会发来一封短信。","Tap the heart for security and satisfaction. Every five days, check longer-term anxiety and avoidance. Every ten days a message arrives.","左上のハートで安心感と満足度を確認。五日ごとに不安と回避を振り返り、十日ごとにメッセージが届きます。")]
 ];
-function guide(i){const [pic,title,text]=explain()[i];sheet(`<small>${i+1} / 3</small><h2>${pic} ${title}</h2><p>${text}</p><div class="row">${i<2?btn("go-morning",t("跳过","Skip","スキップ")):""}${next(i<2?"guide":"go-morning",i<2?t("下一步","Next","次へ"):t("第一天，起床！","Wake up on day one","最初の朝へ"))}</div>`,"learn")}
-function how(){open(backToBook()+explain().map(([pic,title,body])=>`<h3>${pic} ${title}</h3><p>${body}</p>`).join(""))}
+function guide(i){const [pic,title,text]=explain()[i];sheet(`<div class="guideLabel"><b>${I("book")} ${guideTitle()}</b><span>${i+1} / 3</span></div><h2>${pic} ${title}</h2><p>${text}</p><div class="row">${i<2?btn("go-morning",t("跳过","Skip","スキップ")):""}${next(i<2?"guide":"go-morning",i<2?t("下一步","Next","次へ"):t("第一天，起床！","Wake up on day one","最初の朝へ"))}</div>`,"learn")}
+function how(){open(backToBook()+`<h2 class="guideIndex">${guideTitle()}</h2>`+explain().map(([pic,title,body])=>`<h3>${pic} ${title}</h3><p>${body}</p>`).join(""))}
 function method(){
  open(backToBook()+`<h2>${t("从研究到游戏","From research to play","研究からゲームへ")}</h2><p>${t("安全感会随情境改变。游戏让初始依恋焦虑和回避影响波动大小，让此刻的安全感缓冲冲突、放大相互支持的体验。","Security fluctuates. Here initial anxiety and avoidance change the size of fluctuations, and current security softens conflict and amplifies support.","安心感は揺れ動きます。ゲームでは初期の不安と回避が振れ幅を変え、今の安心感が衝突を和らげ、支え合いの効果を高めます。")}</p><p>${t("每五天统计安全感净变化，根据互动涉及自信与接纳、可靠与自主的比重，结合这些体验的好坏调整两个特质。每十天的关键情节和来信都取决于这段关系的走向。","Every five days the net shift in security is weighted by experiences of acceptance versus reliable support. Each trait also tracks the quality of those experiences. Turning points and letters reflect your relationship.","五日間の安心感の変化を、受容と頼れる経験の比重で分け、経験の質も合わせて二つの特性に反映。節目の出来事と手紙は関係の推移で変わります。")}</p><p>${t("计时、分值、五天周期、环境和结局都是创作设定。笔记中的研究结果不等同于现实中的因果预测，也不能据此判断自己或伴侣的依恋类型。","Timers, scores, cycles, context and endings are fictional. Research findings neither predict individual outcomes nor diagnose attachment.","制限時間、点数、周期、環境、結末は創作です。研究結果から個人の未来や愛着タイプは判断できません。")}</p>`+btn("index",shelf()))
 }
@@ -590,8 +606,15 @@ function endScene(){
 document.addEventListener("click",e=>{
  let b=e.target.closest("[data-a]");if(!b||b.disabled)return;
  const [a,v,w]=b.dataset.a.split("-"),i=Number(v);
- if(a!=="audio")Music.play("tap");
- if(a==="audio"){sound=Music.set(!sound);b.outerHTML=soundBtn();document.body.classList.toggle("music",sound)}
+ if(a==="audio"){
+   const wanted=!sound;
+   musicUI(Music.set(wanted));
+   if(sound===wanted)write(musicKey,wanted);
+   else open(`<p>${t("浏览器暂时无法播放音乐，仍可继续游戏。","Audio is unavailable in this browser. You can still play.","このブラウザでは音楽を再生できません。ゲームは続けられます。")}</p>`);
+   return
+ }
+ if(["setup","resume","begin"].includes(a)&&!sound&&read(musicKey)!==false)musicUI(Music.set(true));
+ Music.play("tap");
  if(a==="lang"){
  if(screen==="setup")["name","pname"].forEach((k,j)=>{if(config[k]===defaults()[j])config[k]=[["小杨","小谭"],["Xiao Yang","Xiao Tan"],["楊ちゃん","譚ちゃん"]][i][j]});
  l=i;write("riverLanguage",l);screen==="setup"?setup(false):home()}
