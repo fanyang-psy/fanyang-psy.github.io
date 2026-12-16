@@ -354,3 +354,12 @@
 }
 @media(max-height:650px) and (orientation:portrait){#app.rose40 .coverStar{height:35%;bottom:28%}}
 @media(max-height:530px) and (orientation:landscape){#app.rose40 .logo{padding:6px 9px;top:13%}#app.rose40 .coverStar{height:79%;bottom:7%}}
+
+/* V42: scale the original round-faced illustrations rather than redrawing them. */
+#app .original42{filter:drop-shadow(0 3px 3px #845d6d22)}
+#app.rose40 .coverStar>.original42{filter:drop-shadow(2px 0 #fff7ed) drop-shadow(-2px 0 #fff7ed) drop-shadow(0 8px 12px #76414f35)}
+#app.rose40 .coverStar{height:76%;bottom:5%}
+#app.setup38 .pair .original42{object-fit:contain}
+@media(max-width:700px) and (orientation:portrait){#app.rose40 .coverStar{height:45%;bottom:27%}}
+@media(max-height:650px) and (orientation:portrait){#app.rose40 .coverStar{height:35%;bottom:28%}}
+@media(max-height:530px) and (orientation:landscape){#app.rose40 .coverStar{height:79%;bottom:7%}}
