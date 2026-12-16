@@ -243,7 +243,7 @@ function credits(){
  <p>${t("恋爱的第一个月，30 个日子，6 种结局。进度和日记自动保存在这个浏览器里。","One month, 30 playable days and six endings. Progress and notes stay in this browser.","付き合い始めてからの一か月。二人の選択で結末は6通りに分かれます。進み具合と日記はこのブラウザに保存されます。")}</p><p>${townNote()}</p><p class="trackCredit">${I("song")} ${t("原创配乐《绕远十分钟》","Original score “Ten Extra Minutes”","オリジナル曲「遠回りの十分間」")}</p>${credit()}<a class="past" href="spring35.html">${t("打开早期版本与旧存档","Previous game & saves","以前のバージョンとセーブ")}</a>`)
 }
 function noteIndex(k=0){
- const groups=[[0,1,2,3,4],[5,6,7,8],[9,10,11]];
+ const groups=[[0,1,2,3,4],[5,6,7,8],[9,10,11,12]];
  open(`${backToBook()}<h2>${shelf()}</h2>
  <div class="switch topics">${t(["亲密相处","生活环境","日常体验"],["Being close","Context","Daily life"],["親密さ","生活環境","日常"]).map((name,i)=>btn("index-"+i,name,i===k?"chosen":"")).join("")}</div>
  <div class="entries">${groups[k].map(i=>btn("read-"+i,`<b>${String(i+1).padStart(2,"0")}</b><span>${T(RESEARCH[i].title)}</span>`,"entry")).join("")}</div>`)
@@ -563,8 +563,9 @@ function choose(i){
  if(w){
  const k=s.weather[s.day];options.stress=[0,1,8].includes(k)?15:7;
  if([3,4,5].includes(k))s.stability=Math.max(0,Math.min(100,s.stability+(k===3?4:-4)));
- if([6,7,9].includes(k))s.carry=Math.sign("av".includes(o.tag)?1:-1)*(D.rand(s)<.5?3:1)
+ if([6,7,9].includes(k)){options.event=k===6?0:-1;options.eventAxis=k===7?1:0}
  }
+ if(!w&&s.day===20){options.event=1;options.eventAxis=0}
  if(o.tag==="m"&&s.stats[2]>=55)txt=L("“还是得中途停下来。我知道你想帮忙，可现在更怕做不完了。”|“I’ll still have to stop halfway. I know you’re trying to help, but now I’m even more worried I won’t make it.”|「手伝おうとしてくれたのはうれしいよ。でもこっちの作業も止まっちゃって、間に合うか余計に心配になってきた」");
  if(!w&&[0,5,11,23].includes(s.day)&&"av".includes(o.tag))s.photos++;
  if(q)(ux.games[s.day]??={}).response={matched:i===0};
@@ -677,7 +678,7 @@ function night(){
  <div class="night37">${nightIdeas.map((x,k)=>btn("chat-"+k,I(["album","train","heart","moon"][k])+T(x),"bubble")).join("")}</div>${screenEcho()}`,"reflect")
 }
 function talkList(k){
- if(k>=2)return k===2?[nightMenu[2],nightMenu[4]]:[nightMenu[3],nightMenu[5]];
+ if(k>=2)return k===2?[parseOption("c 今天过得怎么样呀？有没有什么想跟我说的？|How was your day? Anything you’d like to tell me?|今日はどうだった？ 何か話したいことある？ / “今天啊……其实有件小事一直想跟你说。”|“Well, there is this little thing I’ve been wanting to tell you.”|「今日はね……ちょっと話したかったことがあるんだ」"),nightMenu[2],nightMenu[4]]:[nightMenu[3],nightMenu[5]];
  const a=memoryThemes[k],n=(s.day+Math.floor(s.day/4))%a.length;
  return [(k===0&&ourMemory())||a[n],a[(n+1)%a.length]]
 }
@@ -694,7 +695,7 @@ function sendNight(i){
  const prime=["r","i"].includes(o.tag);
  const decline=prime&&D.rand(s)<(s.pressure>48||s.stats[0]<35?.45:.09);
  const text=o.tag==="y"&&endTen()&&!leaving()?L("电话断了。隔了一会儿，{p}发来一条短信。“有些话，我还是写下来吧。”|The call ends. A little later, {p} texts. “Some things are easier to write.”|電話が切れた。しばらくして、{p}からメッセージ。「やっぱり、文章で伝えるね」"):decline?L("“今天太困了，咱们改天再聊这个，好吗？”|“I’m falling asleep. Could we talk about this another night?”|「今日はもう眠くて。また今度ゆっくり話してもいい？」"):o.text;
- const e=D.act(s,"night",o.tag,prime?nightIdeas[ux.chat]:nightly,o.choice,text,prime?4:0,{private:decline});
+ const e=D.act(s,"night",o.tag,prime?nightIdeas[ux.chat]:nightly,o.choice,text,prime?4:o.tag==="c"?12:0,{private:decline});
  if(endTen()){s.letter=D.feel(s);ux.page="letter"}else D.check(s);
  showRow(e,endTen()?"letter":"sleep")
 }
@@ -828,6 +829,7 @@ function blockView(b){
  return `<details class="blockDetail"><summary>${nameDay(b.day-4)} – ${nameDay(b.day)} · ${labels()[0]} ${signed(b.net)}</summary>
  <p>${t("这五天里，关于自信和被接纳的经历主要影响忧虑被弃，关于能否依靠对方的经历主要影响回避亲密。","Over five days, confidence and acceptance weigh on abandonment fears. Experiences of relying on each other weigh on avoidance.","この5日間で、自信を持てたか、受け入れてもらえたかは主に見捨てられ不安に、あなたを頼れたかは主に親密さの回避に影響します。")}</p>
  ${b.screenShift?`<p>${t("换下用惯的合照三天后，回避亲密额外增加了","After three days without the familiar photo, the extra change in avoidance was","待ち受けを二人の写真から橋の写真に替えて3日。親密さの回避の追加変化量")} ${signed(b.screenShift)}　${btn("read-10",I("book")+shelf())}</p>`:""}
+ ${b.eventShift?.some(Boolean)?`<p class="lifeTrace48">${I("book")} ${t("有些生活变化仍留在心里","Some life changes are still lingering","生活の変化がまだ心に残っている")} · ${b.eventShift.map((x,i)=>x?labels()[i+1]+" "+signed(x):"").filter(Boolean).join(" · ")} ${btn("read-8",shelf())}</p>`:""}
  ${b.scores.map((score,i)=>`<div class="reportline"><span>${t(["自信与接纳","可靠与自主"],["Confidence","Reliability"],["自信と受容","信頼と自律"])[i]} ${signed(score)}</span><b>${labels()[i+1]} ${signed(b.change[i+1])}</b></div>`).join("")}</details>`
 }
 
