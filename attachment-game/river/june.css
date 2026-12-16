@@ -277,3 +277,63 @@
  #app.setup38 .intro .sheet{padding:10px}
  #app.rose39 .coverLine39{display:none}
 }
+
+/* v40 — an illustrated sunset cover, framed like a clothbound romance album. */
+#app.cover.rose40{
+ background-image:linear-gradient(90deg,rgba(255,242,227,.92) 0%,rgba(255,226,221,.66) 36%,rgba(239,182,193,.12) 73%,rgba(105,54,86,.08) 100%),url(sunset.webp);
+ background-color:#e6b4be;background-position:center,center;background-size:cover,cover;
+ color:#71394e;--rule:#a66c70;
+}
+#app.rose40:before{inset:0;opacity:.68;background:radial-gradient(ellipse at 67% 30%,#fff7cf99 0%,transparent 38%),linear-gradient(0deg,#572c4d27,transparent 27%);background-size:cover}
+#app.rose40 .coverFrame40{position:absolute;z-index:1;pointer-events:none;inset:clamp(8px,1.6vw,22px);border:1px solid #fff5dccf;outline:1px solid #c39976a0;outline-offset:-6px;border-radius:18px;box-shadow:inset 0 0 40px #b77d6b20}
+#app.rose40 .coverFrame40:before,#app.rose40 .coverFrame40:after{content:"";position:absolute;width:78px;height:78px;border:1px solid #fff6daab;border-radius:0 0 100% 0;top:7px;left:7px;transform:rotate(0deg)}
+#app.rose40 .coverFrame40:after{top:auto;left:auto;bottom:7px;right:7px;transform:rotate(180deg)}
+#app.rose40 .logo{left:31%;top:17%;width:min(56%,720px);max-width:56%;transform:translateX(-50%);filter:none;color:#76374c}
+#app.rose40 .logo h1{font-size:clamp(34px,7.1vw,108px);letter-spacing:-.06em;line-height:1.15;-webkit-text-stroke:.055em #fff5e9;text-shadow:0 3px 10px #98645020;margin:9px 0}
+#app.rose40 .logo h1 em{color:#ae4665}
+#app.rose40 .logo>svg{width:74%;stroke:#b16f78;stroke-width:2.4;opacity:.88;filter:none}
+#app.rose40 .kicker{background:none;border-block:1px solid #ad787682;border-radius:0;padding:6px 15px;color:#7f4659;letter-spacing:.1em;font-size:clamp(12px,1.6vw,19px)}
+#app.rose40 .coverLine39{font-weight:500;color:#7b4355;letter-spacing:.07em;line-height:1.6}
+#app.rose40 .coverStar{position:absolute;z-index:1;right:3%;bottom:6%;width:min(48%,590px);height:70%;filter:drop-shadow(0 8px 14px #65384435) drop-shadow(1px 0 #fff4e6);display:flex;align-items:flex-end;justify-content:center;transform:none}
+#app.rose40 .coverStar>.inkface{height:100%;width:100%;display:block;overflow:visible}
+#app.rose40 .start{left:31%;bottom:14%;transform:translateX(-50%);align-items:center;gap:12px;width:min(54%,680px)}
+#app.rose40 .mainBtn{border:1px solid #f5d5ac;border-radius:14px;background:linear-gradient(135deg,#a65b70,#82405b);box-shadow:0 4px 0 #71334d,0 8px 20px #82405b44;color:#fff7e7;rotate:none;padding:12px 28px}
+#app.rose40 .mainBtn:before{display:none}
+#app.rose40 .again{rotate:none;border:1px solid #ae777d}
+#app.rose40 .frontLinks{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px;width:100%}
+#app.rose40 .frontLinks .notecard{background:#fff9f1e8;border:1px solid #c59a8b;border-radius:11px;box-shadow:0 3px 7px #98645025;color:#754052;rotate:none;min-height:49px}
+#app.rose40 .notecard.researchLink{box-shadow:inset 4px 0 #c996a4,0 3px 7px #98645025}
+#app.rose40 .blossom{z-index:2;opacity:.8}
+#app.rose40 .blossom i{background:#fff1e5;box-shadow:0 0 6px #e5a4a9}
+#app.rose40 footer{background:#fff7e9bd;padding:4px 12px;border-radius:10px;bottom:max(12px,env(safe-area-inset-bottom))}
+#app.rose40 footer,#app.rose40 footer a{color:#66394e;text-shadow:none}
+:lang(en) #app.rose40 .logo h1{font-size:clamp(32px,6.4vw,90px);letter-spacing:-.055em}
+:lang(ja) #app.rose40 .logo h1{font-size:clamp(28px,5.7vw,86px)}
+@media(max-width:700px) and (orientation:portrait){
+ #app.cover.rose40{background-image:linear-gradient(180deg,#fff1e2de 0%,#ffdfda8f 34%,#f5c6cb12 64%,#6a455044 100%),url(sunset.webp);background-position:center,60% center}
+ #app.rose40 .logo{left:50%;top:max(11%,72px);max-width:94%;width:94%;transform:translateX(-50%)}
+ #app.rose40 .logo h1{font-size:clamp(33px,12.2vw,72px);margin:7px 0}
+ :lang(en) #app.rose40 .logo h1{font-size:clamp(32px,10.8vw,67px)}
+ :lang(ja) #app.rose40 .logo h1{font-size:clamp(29px,9.8vw,62px)}
+ #app.rose40 .coverLine39{font-size:12px;margin:2px 0}
+ #app.rose40 .coverStar{height:43%;width:79%;right:10.5%;bottom:28%}
+ #app.rose40 .start{left:50%;bottom:10%;width:90%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:8px}
+ #app.rose40 .mainBtn{font-size:17px;padding:10px 26px}
+ #app.rose40 .frontLinks{gap:7px;margin-top:2px}
+ #app.rose40 .frontLinks .notecard{min-height:40px;padding:6px 9px;font-size:12px}
+ #app.rose40 footer{bottom:max(9px,env(safe-area-inset-bottom));max-width:93%;padding:2px 7px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #app.rose40 .logo{top:65px}
+ #app.rose40 .coverStar{height:35%;bottom:28%}
+ #app.rose40 .start{bottom:12%;gap:6px}
+ #app.rose40 .logo .coverLine39{display:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #app.rose40 .logo{top:14%}
+ #app.rose40 .logo h1,:lang(en) #app.rose40 .logo h1,:lang(ja) #app.rose40 .logo h1{font-size:clamp(26px,12vh,58px)}
+ #app.rose40 .coverStar{height:78%;bottom:8%;right:2%}
+ #app.rose40 .start{bottom:12%;gap:7px}
+ #app.rose40 .frontLinks .notecard{min-height:32px;padding:5px 8px}
+ #app.rose40 .kicker{font-size:12px;padding:3px 8px}
+}
