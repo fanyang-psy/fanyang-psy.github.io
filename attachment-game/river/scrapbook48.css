@@ -1,0 +1,87 @@
+
+/* V48: a coordinated, illustrated stationery system. No gameplay selectors or dimensions removed. */
+:root{--rose48:#a74e69;--roseInk48:#733e53;--leaf48:#527d70;--paper48:#fffaf0;--edge48:#c99e99;--ink48:#433d4a}
+#app:not(.cover){--rule:#9b7780;--tape:#ebacc0;--accent:#8c4b61;--paper:#fffaf0;color:var(--ink48)}
+#app.june{background-color:#f7e3dc;background-image:linear-gradient(135deg,#fff5e8b8,#f7d5dd72),url(comic-cover44.svg);background-size:cover;background-position:center}
+#app.june.talk,#app.june.rapid,#app.june.feedback{background-image:linear-gradient(135deg,#fff4e8bd,#f4d1d975),url(lecture.webp)}
+#app.june.news{background-image:linear-gradient(135deg,#fff4e9b5,#f1d9e477),url(tea.webp)}
+#app.june.afterdark{background-color:#c4b5d2;background-image:linear-gradient(145deg,#52436266,#8b628862),url(poster.webp);--tape:#f4b7c9;--accent:#84516a}
+#app.june.finale{background-image:linear-gradient(135deg,#fff1dcc2,#f6c8db6b),url(comic-cover44.svg)}
+#app.june.fin1,#app.june.fin4,#app.june.fin5{background-image:linear-gradient(135deg,#dfd2e5ac,#f6d8d58c),url(sunset.webp)}
+#app .paper36,#app .sheet,#panel,#app .ping{
+ color:var(--ink48);background-color:var(--paper48);background-image:radial-gradient(#c8959a13 .75px,transparent 1.15px);background-size:13px 13px;
+ border:1.5px solid #c79a99;border-radius:22px 24px 23px 20px;
+ box-shadow:0 3px #dcb8ae,0 10px 28px #67465325,inset 0 0 0 5px #fffdf7;
+}
+#app .paper36:before,#app .sheet:before{background:repeating-linear-gradient(115deg,#fff9 0 2px,transparent 2px 8px),#efb9c7;box-shadow:0 1px 2px #89586a25}
+#app .paper36 h2,#app .sheet h2,#panel h2{color:#80465d;font-weight:800;letter-spacing:.015em;background:linear-gradient(transparent 83%,#f5c4ce96 83% 96%,transparent 96%);padding-bottom:4px;line-height:1.3}
+#app .paper36 p,#panel p,#app .sheet p{line-height:1.65}
+#app .paper36 small,#app .cueHead,#app .guideLabel,#app .scoreDate,#app .ticket,#panel summary,#app summary{color:#865365}
+#app .vignette{border-radius:24px 25px 12px 12px;background:linear-gradient(150deg,#ffefdf80,#efcddc64);border:1px solid #fff8e7;box-shadow:0 5px 18px #81455e19}
+#app .vignette>b{color:#80465d;transform:rotate(-2deg);background:#fff8e7;border-radius:8px;clip-path:none;border:1px solid #d4aa99;box-shadow:0 2px #dec0b4;padding:5px 18px}
+#app .duet{border-bottom-color:#c18b99;filter:drop-shadow(0 2px #fff7ee)}
+#app .duet>.cast36{filter:drop-shadow(1.4px 0 #fffcf3) drop-shadow(-1.4px -1px #fffcf3)}
+#app .go,#panel .go{background:#a74e69;color:#fffaf1;border:1.5px solid #87415a;border-radius:15px;box-shadow:0 3px #783d53,0 5px 10px #8d4c6420;font-weight:750}
+#app .go:disabled,#panel .go:disabled{opacity:.5;box-shadow:none}
+#app .go:not(:disabled):active,#panel .go:not(:disabled):active{box-shadow:0 1px #783d53;translate:0 2px}
+#app.june .bubble,#app.june .outing,#panel .drawerItem,#panel .entry,#panel .metric,#app .genderOption38{
+ background:#fffcf5;color:#4f4350;border:1.5px solid #d9b7af;border-radius:13px 16px 15px 12px;box-shadow:0 2px #e3c7be;transition:box-shadow .12s,border-color .12s;
+}
+#app.june .bubble,#app.june .outing{position:relative;padding-inline-start:17px}
+#app.june .outing:nth-child(3n+1){background:#fff2ef}
+#app.june .outing:nth-child(3n+2){background:#f1f7eb}
+#app.june .outing:nth-child(3n){background:#f5f0fa}
+#app .outing .ic{color:#8c526a;stroke-width:1.75}
+#app .outing:nth-child(3n+2) .ic{color:#4e8071}
+#app .outing:nth-child(3n) .ic{color:#766397}
+#app .june .bubble:focus-visible,#app button:focus-visible,#panel button:focus-visible{outline:3px solid #87659a;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){#app.june .bubble:hover,#app.june .outing:hover,#panel .entry:hover{border-color:#ac7186;box-shadow:0 3px #d6a9aa}}
+#app.june .bubble:active,#app.june .outing:active{box-shadow:inset 0 1px 3px #9e62732b}
+#app .plain,#panel .plain,#app .round,#app .mini,#panel .round{border-color:#c49c98;background:#fff9ed;color:#784e60;box-shadow:0 2px #e0bcb1}
+#app .lang button.chosen,#app .switch .chosen,#app .genderOption38.chosen,#panel .switch .chosen{background:#f7d4dc;border-color:#a76a7e;color:#723d54;box-shadow:0 2px #d5a3ad}
+#app .day,#app .day .mini{color:#793f55}
+#app .day>span{background:#fff7e8eb;border:1px solid #d7ada0;border-radius:14px;padding:5px 10px}
+#app .guideLabel{border-color:#dcb5ad}
+#app .line37,#app .message .paper36>p,#app .paper36 blockquote,#panel blockquote{background:#fcebe8;border:1px solid #ebc8c2;border-radius:5px 17px 16px 17px;color:#644354}
+#app .paper36>p.fine,#app .still,#panel .fine{color:#776578}
+#app .wake,#app .inkdelta{border-color:#dbb8b0;color:#735d68}
+#app .assist output{background:#f7e5eb;color:#7d4f66;border:1px solid #e6c1ce}
+#app .assist input{accent-color:#a74e69}
+#app .paper36 progress{appearance:none;border:0;border-radius:99px;height:8px;overflow:hidden;background:#f0ddd6;accent-color:#b75d79}
+#app .paper36 progress::-webkit-progress-bar{background:#f0ddd6;border-radius:99px}
+#app .paper36 progress::-webkit-progress-value{background:#b75d79;border-radius:99px}
+#app .paper36 progress::-moz-progress-bar{background:#b75d79;border-radius:99px}
+#app .scorePanel{background-color:#fffaf1}
+#app .scoreLine{border-color:#e4c5ba}
+#app .tallyTrack,#panel .meter{background:#eee0d7;border-radius:99px}
+#app .scoreLine.v0 .tallyTrack i,#panel .metric.v0 .meter i{background:#5f9a85}
+#app .scoreLine.v1 .tallyTrack i,#panel .metric.v1 .meter i{background:#d18d79}
+#app .scoreLine.v2 .tallyTrack i,#panel .metric.v2 .meter i{background:#9a87b2}
+#app .scoreLine.v3 .tallyTrack i,#panel .metric.v3 .meter i{background:#d398a8}
+#app .lifeTrace48{padding:9px 12px;border:1px dashed #c6a38f;border-radius:12px;background:#fff4de;font-size:14px}
+#app .diary36 textarea,#app .namebox input,#app .optional38 input,#app .optional38 select,#app .traits select,#panel input{color:#4f4350;background:#fffdf6;border-color:#d3b3a8;border-radius:10px}
+#app .phone37{box-shadow:0 3px 8px #56414f2e;border-color:#6a5664}
+#app .night37 .bubble{background:#faf0f6}
+#app .night37 .bubble .ic{color:#926c9e}
+#app .days36 button,#panel .days36 button{background:#fff3e9;border-color:#d6b1a6;color:#7b4c60;box-shadow:0 1px #e0bfb5}
+#panel{max-height:min(85dvh,850px);overscroll-behavior:contain}
+#panel::backdrop{background:#43324366;backdrop-filter:blur(3px)}
+#app .rp-game .rp-scene,#app #task .rc-board{border:1px solid #d3b19e;box-shadow:0 3px #e0c7b5;border-radius:18px}
+#app .rp-game .rp-controls button{border:1px solid #d7b8a7;background:#fff3e5;border-radius:12px}
+#app .rp-game .rp-controls button.rp-main{background:#528675;color:#fffaf0;border-color:#467465}
+#app .rp-game .rp-controls button.rp-hot{background:#b75f78;color:#fffaf0;border-color:#a34c67}
+#app .activity-purpose{color:#79586a}
+#app .campus .ping,.campus .ping{background-color:#fff9ed}
+#app .ping .avatar{border:1px solid #d9b6aa;border-radius:14px;background:#f9e1e2}
+#app .ping p{color:#695465}
+#app .pins button{border-color:#a87581;background-color:#fff5e6;color:#684555}
+#app.setup38{background:linear-gradient(145deg,#fff2df,#f4d6dc 56%,#e3dfeb)}
+#app.setup38 .intro .sheet{background-color:#fffaf0;border-color:#d1a4a6;box-shadow:0 3px #e1bbb1,0 10px 20px #80506022}
+#app.setup38 .pair{background:linear-gradient(135deg,#ffeae3b5,#e7e9f1a3);border-radius:24px;border:1px solid #fff9ed}
+#app.setup38 .profileDetails38{background:#fcf0ed;border-color:#d9b0b0}
+#app .souvenir{background:#fffcf4;box-shadow:0 5px 22px #74475b30;border:1px solid #ddbaae;padding:12px}
+#app .souvenir .duet{background: url(comic-cover44.svg) center/cover;border-radius:7px}
+#app .route36{color:#956577}
+@media(max-width:780px){#app .paper36,#app .sheet,#panel{border-radius:18px;box-shadow:0 2px #dcb8ae,0 7px 16px #6746531a,inset 0 0 0 3px #fffdf7}#app .vignette{border-radius:18px 18px 6px 6px}#app .vignette>b{padding:3px 10px}#app .june .bubble{padding-inline-start:12px}#app .day>span{padding:3px 6px}#app .paper36 h2,#app .sheet h2{line-height:1.25}}
+@media(max-height:570px) and (min-width:630px){#app .vignette>b{top:-8px}#app .paper36,#app .sheet{padding:14px}}
+@media(prefers-reduced-motion:reduce){#app *,#panel *{animation:none!important;transition:none!important}}
