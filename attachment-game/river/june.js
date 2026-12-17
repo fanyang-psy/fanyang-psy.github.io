@@ -3,7 +3,10 @@
 const $=q=>document.querySelector(q),app=$("#app"),panel=$("#panel"),key="river-30-days-v36";
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let saved=read(key),l=read("riverLanguage")??0,s,ux,turns=[],map,cleanup,config,screen,sound=false;
+const languageIndex=value=>({en:1,zh:0,"zh-hans":0,ja:2})[String(value??"").toLowerCase()];
+const requestedLanguage=languageIndex(new URLSearchParams(location.search).get("lang"));
+const storedLanguage=read("riverLanguage");
+let saved=read(key),l=[0,1,2].includes(requestedLanguage)?requestedLanguage:([0,1,2].includes(storedLanguage)?storedLanguage:1),s,ux,turns=[],map,cleanup,config,screen,sound=false;
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const t=(...a)=>a[l],T=a=>esc((typeof a==="string"?a:a?.[l])?.replaceAll("'","’")).replace(/\{(p|me)\}/g,(_,k)=>esc(k==="p"?s?.cfg.pname:s?.cfg.name));
 const labels=()=>t(["安全感","忧虑被弃","回避亲密","关系满意度"],["Security","Anxiety","Avoidance","Satisfaction"],["安心感","愛着不安","愛着回避","満足度"]);
@@ -63,7 +66,7 @@ function musicUI(active){
  if(el){const focus=el===document.activeElement;el.outerHTML=soundBtn();if(focus)app.querySelector('[data-a="audio"]').focus({preventScroll:true})}
 }
 document.addEventListener("musicblocked",()=>musicUI(false));
-const nav=(inGame=false,front=false)=>`<nav>${inGame&&s?.phase===0&&!["map","explore"].includes(ux?.stage)&&ux?.stage!=="responded"&&ux?.stage!=="result"?icon("explore","bridge",t("浏览校园","Explore campus","大学を散策")):""}${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${["中文","EN","日本語"].map((v,i)=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
+const nav=(inGame=false,front=false)=>`<nav>${inGame&&s?.phase===0&&!["map","explore"].includes(ux?.stage)&&ux?.stage!=="responded"&&ux?.stage!=="result"?icon("explore","bridge",t("浏览校园","Explore campus","大学を散策")):""}${inGame?icon("album","album",t("相册","Album","アルバム")):`<div class="lang">${[[1,"EN"],[0,"中文"],[2,"日本語"]].map(([i,v])=>btn("lang-"+i,v,i===l?"chosen":"")).join("")}</div>`}${soundBtn()}${front?"":icon("book","book",t("玩法与心理学","Guide & research","遊び方・心理学"))}${inGame?icon("home","home",t("回到封面","Home","表紙")):""}</nav>`;
 function open(html,cls=""){panel.className=cls;panel.innerHTML=icon("close","x",t("关闭","Close","閉じる"))+html;if(!panel.open)panel.showModal();panel.scrollTop=0}
 function header(){return `<header><div class="day"><span>${nameDay()}<small> / 30</small></span>${btn("stats",I("heart")+"<span>"+esc(s.cfg.pname)+"</span>","mini",statsTitle())}</div>${nav(true)}</header>`}
 // The stamp book belongs to the browser, outside the resettable story slot.
@@ -881,7 +884,7 @@ document.addEventListener("click",e=>{
  Music.play("tap");
  if(a==="lang"){
  if(screen==="setup")["name","pname"].forEach((k,j)=>{if(config[k]===defaults()[j])config[k]=[["小杨","小谭"],["Xiao Yang","Xiao Tan"],["楊ちゃん","譚ちゃん"]][i][j]});
- l=i;write("riverLanguage",l);screen==="setup"?setup(false):home()}
+ l=i;write("riverLanguage",l);if([0,1,2].includes(requestedLanguage)){const url=new URL(location.href);url.searchParams.set("lang",["zh","en","ja"][l]);try{history.replaceState(null,"",url)}catch{}}screen==="setup"?setup(false):home()}
  if(a==="home")home();
  if(a==="resume")resume();
  if(a==="setup")setup(true);
