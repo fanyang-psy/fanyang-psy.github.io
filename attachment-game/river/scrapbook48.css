@@ -153,6 +153,20 @@
 #app .vignette .duet>.inkface[data-gender="1"] .warm51{animation:male-warm51 .65s ease-out both}
 #app .vignette .duet>.inkface[data-gender="1"] .quiet51{animation:male-quiet51 .55s ease-out both}
 @keyframes male-enter51{from{opacity:.72;translate:0 5px}to{opacity:1;translate:0 0}}
-@keyframes male-warm51{0%{translate:0 3px}45%{translate:0 -3px;scale:1 1.008}100%{translate:0 0;scale:1}}
+@keyframes male-warm51{0%{translate:0 3px}45%{translate:0 -3px;scale:1.008}100%{translate:0 0;scale:1}}
 @keyframes male-quiet51{from{translate:0 -2px}to{translate:0 1px}}
 @media(prefers-reduced-motion:reduce){#app .malePose51{animation:none!important;translate:none;scale:none}}
+
+/* V52: keep native portrait proportions at every viewport. */
+#app .vignette .duet:has(>.inkface[data-gender="1"])>.inkface{
+ flex:0 0 auto;width:49.5%;height:auto;aspect-ratio:320/410;max-width:100%;margin-inline:0;
+}
+#app .coverStar>.inkface[data-gender="1"]{aspect-ratio:320/410;object-fit:contain}
+@media(max-width:780px){
+ #app .vignette .duet:has(>.inkface[data-gender="1"])>.inkface{
+  width:min(49.5%,20.29dvh);height:auto;max-height:26dvh;
+ }
+}
+@media(max-height:570px) and (min-width:630px){
+ #app .vignette .duet:has(>.inkface[data-gender="1"])>.inkface{width:49.5%;max-height:none}
+}
