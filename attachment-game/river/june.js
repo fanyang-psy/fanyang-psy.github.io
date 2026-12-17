@@ -371,7 +371,7 @@ function render(){
 }
 function sheet(html,cls=""){
  const nightime=["night","letter","sleep","report","wall","compose"].includes(ux.stage)||["night","letter","screen"].includes(ux.last?.kind)&&ux.stage==="reaction";
- view("june "+cls+(nightime?" afterdark":""),header()+`<section class="spread"><div class="vignette"><b>0${1+Math.floor(s.day/10)}　${chapter()}</b><div class="duet">${portrait(0)}${portrait(1)}</div></div><article class="paper36">${html}</article></section>`)
+ view("june "+cls+(nightime?" afterdark":""),header()+`<section class="spread"><div class="vignette"><b>0${1+Math.floor(s.day/10)}　${chapter()}</b><div class="duet">${portrait(0,s.cfg,"")}${portrait(1,s.cfg,ux.stage==="reaction"?(ux.last?.change?.[0]>0?"high":ux.last?.change?.[0]<0?"low":""):"")}</div></div><article class="paper36">${html}</article></section>`)
 }
 const explain=()=>[
  [I("cam"),t("先约个会吧","Ask them out","まずはお誘い"),t("每天早上选一项想和恋人做的事。对方答应后，点击地图上的约会地点。恋人也可能想休息，或留一点自己的时间。","Each morning pick a date. Tap your destination to meet up. Some days your partner may need time alone.","朝はデートに誘ってみよう。約束できたら地図の行き先をタップ。一人になりたい日もあるよ。")],
