@@ -131,3 +131,15 @@
  #app.modern49 .logo>svg{height:19px}
  #app.modern49 .start{gap:5px}
 }
+
+/* V50: understated character motion, restricted to the live male portrait.
+   Do not animate keepsakes, lock-screen images, or map markers. */
+#app .coverStar>.inkface[data-gender="1"] .malePose50,
+#app .vignette .duet>.inkface[data-gender="1"] .malePose50{
+ transform-box:view-box;transform-origin:50% 98%;
+ animation:male-arrive50 .45s cubic-bezier(.22,.8,.32,1) both;
+}
+#app .coverStar>.inkface[data-gender="1"]{filter:drop-shadow(0 4px 8px #51374526)}
+#app .vignette .duet>.inkface[data-gender="1"]{margin-inline:-.2%}
+@keyframes male-arrive50{from{opacity:.72;translate:0 3px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#app .malePose50{animation:none!important}}
