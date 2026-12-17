@@ -2,10 +2,19 @@
 window.CampusInk=(()=>{
  function character(g,r,look=1,mood="") {
   if(g===1){
-   // Keep the original painted faces and outfits; avoid the oversized, clipped shoulder crop.
-   const y=[515,0,1024][look],h=[508,510,511][look],w=506,W=r?326:332,H=r?382:378;
-   const angle=(r?-1:1)*(mood==="high"?2.1:mood==="low"?0.65:1.4);
-   return `<g class="malePose50" transform="rotate(${angle} 160 405)"><svg x="${(320-W)/2}" y="${410-H}" width="${W}" height="${H}" viewBox="${3+512*r} ${y} ${w} ${h}" overflow="hidden" preserveAspectRatio="none"><image href="river/men37.webp" width="1024" height="1536"/></svg></g>`
+   // Painted three-quarter views, not a rotated frontal photograph.
+   // The player looks right and the partner looks left in modern/period scenes.
+   const modern=look===1,period=look===0;
+   if(modern||period){
+    const source=modern?"cast36":mood==="high"?"looks36":"looks37";
+    const sx=modern?3+530*r:2+Math.round(313.5*r),sy=1;
+    const sw=modern?1060:1254,sh=modern?1484:1254,cw=modern?524:309,ch=modern?485:399;
+    const W=modern?332:284,H=modern?354:367;
+    return `<g class="malePose51 ${mood==="high"?"warm51":mood==="low"?"quiet51":""}"><svg x="${(320-W)/2}" y="${410-H}" width="${W}" height="${H}" viewBox="${sx} ${sy} ${cw} ${ch}" overflow="hidden" preserveAspectRatio="none"><image href="river/${source}.webp" width="${sw}" height="${sh}"/></svg></g>`
+   }
+   // Preserve the unique western outfits; don't substitute a different costume.
+   const y=1024,h=511,w=506,W=326,H=378;
+   return `<g class="malePose51 ${mood==="high"?"warm51":mood==="low"?"quiet51":""}"><svg x="${(320-W)/2}" y="${410-H}" width="${W}" height="${H}" viewBox="${3+512*r} ${y} ${w} ${h}" overflow="hidden" preserveAspectRatio="none"><image href="river/men37.webp" width="1024" height="1536"/></svg></g>`
   }
   const a=look===1,k=g===0?1:g===1?0:2;
   const y=(a?[1,514,1026]:[1,419,837])[k],w=a?505:309,h=a?506:399;
