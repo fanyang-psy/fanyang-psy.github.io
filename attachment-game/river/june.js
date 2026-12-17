@@ -423,6 +423,11 @@ function campus(){
  }})
 }
 function activity(){
+ const event=DateVariety54.at(s);
+ if(event){
+  const order=[0,1,2,3].map(k=>(k+s.day)%4);
+  return sheet(`<small>${I(outing().icon)} ${T(outing().name)}</small><h2>${T(event.title)}</h2>${sceneBody(event)}<div class="stack dateVariety54">${order.map(k=>btn("dateevent-"+k,T(event.choices[k].choice),"bubble")).join("")}</div>`,"talk dateEvent54");
+ }
  const o=outing(),day=o.game,fn=day===0?RiverCraft:[6,26].includes(day)?RiverExtra:RiverPlay;
  view("activity",`${header()}<div class="frame"><section class="sheet arcade"><div class="ticket"><b>${I(o.icon)}${T(o.name)}</b>${btn("skip",t("轻松约会","Just hang out","のんびり過ごす"))}</div><p class="activity-purpose">${T(o.note)}</p><div id="task"></div></section></div>`);
  cleanup=fn($("#task"),{...s.cfg,day,l,me:s.cfg.name,partner:s.cfg.pname,done:({stars=2})=>dateDone(stars),lamp:{body:0,motif:0},play:k=>Music.play(k),sound:()=>sound})
@@ -435,6 +440,15 @@ const dateLines=[
  ["你们越走越慢，路灯一盏盏地赶上来。|You slow down and watch the streetlights come on, one by one.|少しゆっくり歩いていたら、川沿いの街灯が一つずつ灯り始めた。","一只小狗加入散步，走了半圈才发现带错了人。|A dog walks you halfway before noticing it has the wrong humans.|ずっと後ろをついてきた犬が、半周したところで飼い主を間違えたことに気づいた。","今天也同意了绕远路的提案。全票通过。|The motion to take the long way passes unanimously.|本日の遠回り案も全員一致で可決。"],
  ["猫把尾巴压在重点上。明天就考这里吧。|The cat marks a passage with its tail. Likely exam material.|しっぽで示された箇所はきっと試験に出る。","你们轮流给猫讲题。猫没有提出反对意见。|You tutor the cat in shifts. No objections raised.|交代で猫に授業の内容を説明した。質問はゼロ。あくびは三回。","复习搭子翻了个身，又睡了。|Your study buddy rolls over and goes back to sleep.|勉強仲間の猫は寝返りを打ってまた眠った。"]
 ];
+function dateEvent54(k){
+ if(ux.stage!=="activity")return;
+ const event=DateVariety54.at(s),o=event?.choices[k];if(!o)return;
+ (ux.games[s.day]??={}).dateEvent=event.id;
+ const gain=[3,-2,-1,-3][k],like=[2,-1,-1,-2][k];
+ const row=D.act(s,"date",o.tag,event.title,o.choice,o.text,0,{gain,like});
+ row.need=event.need;row.understood=o.understood;row.responded=o.responded;row.dateEvent=event.id;
+ showRow(row,"story")
+}
 function dateDone(n){
  if(ux.stage!=="activity")return;
  const p=date(),o=outing();ux.games[s.day]={stars:n};
@@ -900,6 +914,7 @@ document.addEventListener("click",e=>{
  if(a==="zoom")map.zoom();
  if(a==="walk")map.move(outing().goal);
  if(a==="rain"){const o=cancelOpts[i];showRow(D.act(s,"rain",o.tag,outing().name,o.choice,o.text,0),"story")}
+ if(a==="dateevent")dateEvent54(i);
  if(a==="skip")dateDone(0);
  if(a==="clock")clock(!!i);
  if(a==="pick"||a==="fast")choose(i);
