@@ -174,3 +174,7 @@
 /* V53: wardrobe ornaments are contained within the portrait SVG; no text overlap. */
 #app .inkface[data-form53]{overflow:hidden;isolation:isolate}
 #app .inkface[data-form53] use{pointer-events:none}
+
+/* V54: allow any length of translated date dialogue. */
+#app .dateVariety54{grid-template-columns:minmax(0,1fr);gap:9px}
+#app .dateVariety54>.bubble{width:100%;min-height:46px;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.5;padding:11px 15px}
