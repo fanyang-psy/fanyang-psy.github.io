@@ -2,11 +2,11 @@
 /* V48: a coordinated, illustrated stationery system. No gameplay selectors or dimensions removed. */
 :root{--rose48:#a74e69;--roseInk48:#733e53;--leaf48:#527d70;--paper48:#fffaf0;--edge48:#c99e99;--ink48:#433d4a}
 #app:not(.cover){--rule:#9b7780;--tape:#ebacc0;--accent:#8c4b61;--paper:#fffaf0;color:var(--ink48)}
-#app.june{background-color:#f7e3dc;background-image:linear-gradient(135deg,#fff5e8b8,#f7d5dd72),url(comic-cover44.svg);background-size:cover;background-position:center}
+#app.june{background-color:#f7e3dc;background-image:linear-gradient(135deg,#fff5e8b8,#f7d5dd72),url(sunset.webp);background-size:cover;background-position:center}
 #app.june.talk,#app.june.rapid,#app.june.feedback{background-image:linear-gradient(135deg,#fff4e8bd,#f4d1d975),url(lecture.webp)}
 #app.june.news{background-image:linear-gradient(135deg,#fff4e9b5,#f1d9e477),url(tea.webp)}
 #app.june.afterdark{background-color:#c4b5d2;background-image:linear-gradient(145deg,#52436266,#8b628862),url(poster.webp);--tape:#f4b7c9;--accent:#84516a}
-#app.june.finale{background-image:linear-gradient(135deg,#fff1dcc2,#f6c8db6b),url(comic-cover44.svg)}
+#app.june.finale{background-image:linear-gradient(135deg,#fff1dcc2,#f6c8db6b),url(sunset.webp)}
 #app.june.fin1,#app.june.fin4,#app.june.fin5{background-image:linear-gradient(135deg,#dfd2e5ac,#f6d8d58c),url(sunset.webp)}
 #app .paper36,#app .sheet,#panel,#app .ping{
  color:var(--ink48);background-color:var(--paper48);background-image:radial-gradient(#c8959a13 .75px,transparent 1.15px);background-size:13px 13px;
@@ -80,8 +80,54 @@
 #app.setup38 .pair{background:linear-gradient(135deg,#ffeae3b5,#e7e9f1a3);border-radius:24px;border:1px solid #fff9ed}
 #app.setup38 .profileDetails38{background:#fcf0ed;border-color:#d9b0b0}
 #app .souvenir{background:#fffcf4;box-shadow:0 5px 22px #74475b30;border:1px solid #ddbaae;padding:12px}
-#app .souvenir .duet{background: url(comic-cover44.svg) center/cover;border-radius:7px}
+#app .souvenir .duet{background: url(sunset.webp) center/cover;border-radius:7px}
 #app .route36{color:#956577}
 @media(max-width:780px){#app .paper36,#app .sheet,#panel{border-radius:18px;box-shadow:0 2px #dcb8ae,0 7px 16px #6746531a,inset 0 0 0 3px #fffdf7}#app .vignette{border-radius:18px 18px 6px 6px}#app .vignette>b{padding:3px 10px}#app .june .bubble{padding-inline-start:12px}#app .day>span{padding:3px 6px}#app .paper36 h2,#app .sheet h2{line-height:1.25}}
 @media(max-height:570px) and (min-width:630px){#app .vignette>b{top:-8px}#app .paper36,#app .sheet{padding:14px}}
 @media(prefers-reduced-motion:reduce){#app *,#panel *{animation:none!important;transition:none!important}}
+
+/* V49: restore the pre-retro illustrated cast, retain the V48 stationery UI.
+   Cover content uses non-overlapping grid tracks; short screens may scroll. */
+#app.cover.modern49{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"title cast" "actions cast" "credit credit";align-content:center;align-items:center;gap:12px 3%;padding:clamp(66px,9vh,100px) 5% max(22px,env(safe-area-inset-bottom));box-sizing:border-box;min-height:100dvh;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;background:linear-gradient(90deg,#fff6e9d9 0%,#ffe9df87 40%,#ffdce020 70%),url(sunset.webp) center/cover no-repeat}
+#app.cover.modern49:before{background:linear-gradient(180deg,#ffeddf20,transparent 60%,#76516522);pointer-events:none}
+#app.modern49 .coverFrame40{position:absolute;z-index:0;pointer-events:none}
+#app.modern49 .logo{grid-area:title;position:relative;inset:auto!important;transform:none!important;width:100%;max-width:100%;align-self:end;padding:12px 0;background:none;box-shadow:none;filter:none;text-align:center;min-width:0}
+#app.modern49 .logo h1{font-size:clamp(34px,6.6vw,96px);line-height:1.16;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:normal;color:#963e5e;text-shadow:0 3px 9px #88536c30;-webkit-text-stroke:.045em #fff6e9}
+#app.modern49 .logo .kicker{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+#app.modern49 .coverLine39{line-height:1.55;max-width:100%;overflow-wrap:anywhere}
+#app.modern49 .coverStar{grid-area:cast;position:relative;inset:auto!important;transform:none!important;align-self:center;justify-self:center;width:100%;max-width:640px;height:min(70dvh,680px);min-width:0;max-height:none;filter:drop-shadow(0 10px 20px #56354733)}
+#app.modern49 .coverStar>.inkface{width:100%;height:100%;max-width:100%;max-height:100%;overflow:hidden;filter:none}
+#app.modern49 .start{grid-area:actions;position:relative;inset:auto!important;transform:none!important;display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;max-width:100%;min-width:0;gap:10px;align-self:start}
+#app.modern49 .start button{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#app.modern49 .frontLinks{width:100%;flex-wrap:wrap;justify-content:center}
+#app.modern49 footer{grid-area:credit;position:relative;inset:auto!important;transform:none!important;justify-self:center;max-width:100%;width:max-content;text-align:center;overflow-wrap:anywhere;z-index:3}
+#app.modern49 footer .credits{white-space:normal;overflow-wrap:anywhere}
+#app.modern49 .blossom{pointer-events:none;position:absolute}
+#app .paper36,#app .sheet,#panel,#app .ping{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;word-break:normal}
+#app .paper36 :is(p,blockquote,h2,h3,small,.line37,.conversation,.context37,.cueHead,.ticket),#panel :is(p,blockquote,h2,h3,summary),#app .stack,#app .row{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#app .paper36 :is(.bubble,.go,.plain),#panel button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.45;box-sizing:border-box}
+#app .paper36 .stack>.bubble{min-height:46px;padding:10px 14px;text-align:left}
+#app .paper36 .conversation{padding:12px 15px;box-sizing:border-box}
+#app .paper36 .conversation p{margin:.4em 0 0}
+#app .spread{min-width:0;box-sizing:border-box}
+#app .vignette{min-width:0;max-width:100%}
+@media(max-width:700px) and (orientation:portrait){
+ #app.cover.modern49{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"title" "cast" "actions" "credit";gap:9px;padding:62px 5% max(16px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#fff3e4ba,#ffe6dd35 45%,#fff1e6b0),url(sunset.webp) 62% center/cover no-repeat}
+ #app.modern49 .logo{padding:0;align-self:center}
+ #app.modern49 .logo h1{font-size:clamp(31px,11vw,68px);margin:5px 0}
+ #app.modern49 .logo>svg{height:24px}
+ #app.modern49 .coverStar{height:clamp(140px,35dvh,340px);width:95%;max-width:380px}
+ #app.modern49 .start{gap:7px}
+ #app.modern49 footer{font-size:11px}
+ #app.june .spread{gap:14px}
+ #app.june .paper36{width:100%;padding:18px 15px}
+ #app.june .vignette{margin-bottom:0}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #app.cover.modern49{padding:50px 4% 10px;gap:6px 3%}
+ #app.modern49 .coverStar{height:72dvh}
+ #app.modern49 .logo h1{font-size:clamp(25px,11vh,60px)}
+ #app.modern49 .logo{padding:0}
+ #app.modern49 .logo>svg{height:19px}
+ #app.modern49 .start{gap:5px}
+}
