@@ -128,7 +128,7 @@ function sealDetail(i){
 function home(){
  coverCast=(coverCast+1+Math.floor(Math.random()*(coverCast<0?6:5)))%6;
  const role=coverCast%2;
- view("cover rose39 rose40 rose43 comic44",`${nav(false,true)}<div class="coverFrame40" aria-hidden="true"></div><div class="coverStar side${role}">${CampusInk.portrait(Math.floor(coverCast/2),role,1,"high")}</div><div class="blossom">${Array.from({length:16},(_,i)=>`<i style="left:${(i*43)%100}%;animation-delay:-${i*1.54}s;animation-duration:${10+i%8}s"></i>`).join("")}</div>
+ view("cover rose39 rose40 rose43 modern49",`${nav(false,true)}<div class="coverFrame40" aria-hidden="true"></div><div class="coverStar side${role}">${CampusInk.portrait(Math.floor(coverCast/2),role,1,"high")}</div><div class="blossom">${Array.from({length:16},(_,i)=>`<i style="left:${(i*43)%100}%;animation-delay:-${i*1.54}s;animation-duration:${10+i%8}s"></i>`).join("")}</div>
  <div class="logo"><div class="kicker">${t("恋爱之后的第一个月","Our first month together","ふたりの最初の一か月")}</div>
  <h1>${gameTitle().slice(0,-1)}<em>${gameTitle().slice(-1)}</em></h1>
  <svg viewBox="0 0 530 52" aria-hidden="true"><path d="M9 38Q122 15 244 17T432 22Q465 26 471 9C471 -3 451 6 477 36Q513 8 493 7Q482 6 479 19M502 23L521 25M496 36L507 45M496 12L507 4M103 33Q172 21 298 25"/></svg>
