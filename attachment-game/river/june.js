@@ -38,7 +38,12 @@ const spots=["book","tea","food","flower","train","bench","bridge","school"];
 const btn=(a,v,c="plain",tip="")=>`<button class="${c}" data-a="${a}" ${tip?'title="'+tip+'" aria-label="'+tip+'"':""}>${v}</button>`;
 const icon=(a,k,tip)=>btn(a,I(k),"round "+a,tip);
 const credit=()=>`<div class="credits">${t("杨帆（Fan Yang） · 早稻田大学 · 借助 AI 制作","Fan Yang · Waseda University · Created with AI assistance","楊帆（Fan Yang） · 早稲田大学 · AI を活用して制作")} <a href="mailto:psy.fyang@gmail.com">psy.fyang@gmail.com</a> <a class="researchmap" target="_blank" rel="noopener" href="https://researchmap.jp/fan.yang?lang=${l===2?"ja":"en"}">researchmap</a></div>`;
-const portrait=(r,c=s.cfg,mood="")=>CampusInk.portrait(r?c.pg:c.g,r,c.look??1,mood);
+const portrait=(r,c=s.cfg,mood="")=>{
+ const active=r===1&&s&&c===s.cfg,look=c.look??1,form=active?RelationshipLooks.at(s):null;
+ const expression=mood||(form==="bright"?"high":form==="tired"||form==="private"||form==="uncertain"?"low":"");
+ const svg=CampusInk.portrait(r?c.pg:c.g,r,look,expression);
+ return form?RelationshipLooks.decorate(svg,form,look,expression):svg;
+};
 let coverCast=-1;
 function view(k,v){cleanup?.();cleanup=null;map?.stop();map=null;screen=k.split(" ")[0];panel.close();app.className=k;app.innerHTML=v;app.scrollTop=0;document.documentElement.lang=["zh-Hans","en","ja"][l];document.title=gameTitle();
  Music.scene(k==="activity"&&s?.plans[s.day]?.j===2?"listen":k.includes("finale")?"ending":k.includes("afterdark")?"evening":k.includes("rapid")?"quick":"day")
@@ -358,13 +363,13 @@ function save(){
  if(!write(key,saved))app.classList.add("unsaved")
 }
 function stage(to){ux.stage=to;save();render()}
-function resume(){({s,ux}=saved);render()}
+function resume(){({s,ux}=saved);RelationshipLooks.at(s);save();render()}
 function begin(){
  if(!Number.isInteger(config.g)||!Number.isInteger(config.pg))return;
  const c={...config};["name","pname"].forEach((k,i)=>c[k]=c[k].trim()||defaults()[i]);
  for(const r of [0,1]){const k="age"+r,n=Number(c[k]);c[k]=Number.isInteger(n)&&n>=18&&n<=99?String(n):"";}
  delete c.profileOpen;
- s=D.start(c);ux={at:5,games:{},notes:{},found:[],recap:{},tutorial:0};stage("guide")
+ s=D.start(c);RelationshipLooks.at(s);ux={at:5,games:{},notes:{},found:[],recap:{},tutorial:0};stage("guide")
 }
 function render(){
  ({guide:()=>guide(ux.tutorial),morning,world:story,map:campus,activity:activity,refuse,story,night,wall,compose,sleep,result,reaction,letter:()=>letter(ux.page),report:()=>report(s.reports.at(-1),true),ending:endScene})[ux.stage]()
@@ -712,8 +717,8 @@ function sleep(){
  $("textarea").oninput=e=>{ux.notes[s.day]=e.target.value;if(!ux.notes[s.day].trim())delete ux.notes[s.day];save()}
 }
 function advance(){
- if(s.day===29){s.ending=D.ending(s);s.phase=2;return stage("ending")}
- s.day++;ux.dawn=D.dawn(s);ux.last=null;stage("morning")
+ if(s.day===29){s.ending=D.ending(s);s.phase=2;RelationshipLooks.at(s);return stage("ending")}
+ s.day++;RelationshipLooks.at(s);ux.dawn=D.dawn(s);ux.last=null;stage("morning")
 }
 function album(){
  open(`<h2>${I("album")} ${t("绕远路","Detours","遠回り")}</h2><div class="stack">${s.reports.map((r,i)=>btn("report-"+i,I("chat")+chapterName(r)+I("arrow"),"drawerItem")).join("")}</div><div class="days36">${Array.from({length:s.day+1},(_,i)=>btn("day-"+i,dayNo(i),"plain")).join("")}</div><p>${I("gift")} ${ux.found.map(i=>place()[i]).join(" · ")}　${ux.found.length}/8</p>`+btn("marks",marksTitle()))
