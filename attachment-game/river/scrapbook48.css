@@ -170,3 +170,7 @@
 @media(max-height:570px) and (min-width:630px){
  #app .vignette .duet:has(>.inkface[data-gender="1"])>.inkface{width:49.5%;max-height:none}
 }
+
+/* V53: wardrobe ornaments are contained within the portrait SVG; no text overlap. */
+#app .inkface[data-form53]{overflow:hidden;isolation:isolate}
+#app .inkface[data-form53] use{pointer-events:none}
