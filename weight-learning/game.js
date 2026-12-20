@@ -51,7 +51,7 @@ const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const totalQuestions=LESSONS.reduce((a,l)=>a+l.quiz.length,0);
 const completed=()=>saved.done.length;
 const lesson=()=>LESSONS[state.lesson];
-const avatar=(cls='guide')=>'<img class="'+cls+'" src="dr-yang.webp" alt="卡通杨帆博士" width="100" height="100">';
+const avatar=(cls='guide')=>'<img class="'+cls+'" src="'+(window.inlineGuideImage||'dr-yang.webp')+'" alt="卡通杨帆博士" width="100" height="100">';
 const sourceLinks='<details class="sources"><summary>知识来源与计算说明</summary><ul><li><a target="_blank" rel="noopener" href="https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf">国家卫生健康委《体重管理指导原则（2024年版）》</a></li><li><a target="_blank" rel="noopener" href="https://www.chinacdc.cn/jkkp/mxfcrb/lnjk/202408/t20240823_295135.html">中国疾控中心 · BMI 适宜范围与体重管理</a></li><li><a target="_blank" rel="noopener" href="https://www.nia.nih.gov/health/maintaining-healthy-weight">美国国立卫生研究院 · 保持健康体重</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.1093/ajcn/51.2.241">Mifflin 等（1990）：静息能量消耗估算方程</a></li><li><a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/bwp">NIDDK：体重管理与能量消耗估算工具</a></li></ul></details>';
 function goHome(){
  state={view:'home',lesson:0,card:0,q:0,wrong:0,feedback:null,review:false,reviewIndex:0,reviewList:[]};currentSpeech='';
