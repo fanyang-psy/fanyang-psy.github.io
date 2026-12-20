@@ -48,7 +48,7 @@ function showLesson(auto=false){
  const last=state.card===l.cards.length-1;
  const forward=!special&&!part?'看个例子 →':last?(state.lesson===1?'开始计算 →':STORY_MINIS[state.lesson]?'互动任务 →':'开始小测验 →'):'下一页 →';
  const reading=title+'。'+text+(c.art==='bmi-cards'?'。'+BMI_BANDS.map(b=>b.name+'，'+b.range).join('。'):c.art==='bmi-formula'?'。六十公斤，身高一点六五米，体质指数约二十二。':c.art==='bmi-ruler'?'。分界点是十八点五、二十四和二十八。':'');
- scenePage({place:STORY_PLACES[state.lesson],progress:'第 '+(state.lesson+1)+' 关 · '+(state.card+1)+' / '+l.cards.length+(part?' · 例子':''),title,text,sub:special?'博士的手账':part?'生活小例子':l.name,reading,inner,nav:pageButtons(part||state.card>0,true,forward),auto});
+ scenePage({place:STORY_PLACES[state.lesson],progress:'第 '+(state.lesson+1)+' 关 · '+(state.card+1)+' / '+l.cards.length+(part?' · 例子':''),title,text,sub:c.art==='bmi-cards'?'中国成人参考分类':special?'博士的手账':part?'生活小例子':l.name,reading,inner,nav:pageButtons(part||state.card>0,true,forward),auto});
  const track=$('.track');const pc=(state.card+1)/(l.cards.length+l.quiz.length)*100;track.setAttribute('aria-valuenow',String(Math.round(pc)));track.firstElementChild.style.width=pc+'%';
  linkPages(()=>{if(part){state.part=0;}else if(state.card>0){state.card--;state.part=lesson().cards[state.card].art.startsWith('bmi-')?0:1;}showLesson(true);},()=>{if(!special&&!part){state.part=1;showLesson(true);}else nextLearningCard();});
 };
@@ -77,10 +77,10 @@ function showCalculator(){
 }
 function showCalcStep(n){
  state.view='calculator';formPage=n;const pages=[
- {title:'先填写两项信息',text:'只在当前游戏页面计算，不会上传或保存。',body:'<label class="field">年龄（岁）<input name="age" type="number" inputmode="numeric" autocomplete="off" min="18" max="110" step="1" required value="'+fieldValue('age')+'"></label><label class="field">性别（用于估算公式）<select name="sex" required>'+option('','请选择')+option('f','女性')+option('m','男性')+option('none','不选择，只看 BMI')+'</select></label>'},
- {title:'再填写身高与体重',text:'大致数值即可。',body:'<label class="field">身高（厘米）<input name="height" inputmode="decimal" type="number" min="100" max="230" step="0.1" required value="'+fieldValue('height')+'"></label><label class="field">体重（公斤）<input name="weight" inputmode="decimal" type="number" min="25" max="250" step="0.1" required value="'+fieldValue('weight')+'"></label>'},
+ {title:'先填写两项信息',text:'只在本页计算，资料不上传。',body:'<label class="field">年龄（岁）<input name="age" type="number" inputmode="numeric" autocomplete="off" min="18" max="110" step="1" required value="'+fieldValue('age')+'"></label><label class="field">性别（用于估算公式）<select name="sex" required>'+option('','请选择')+option('f','女性')+option('m','男性')+option('none','不选择，只看 BMI')+'</select></label>'},
+ {title:'填写身高与体重',text:'大致数值即可。',body:'<label class="field">身高（厘米）<input name="height" inputmode="decimal" type="number" min="100" max="230" step="0.1" required value="'+fieldValue('height')+'"></label><label class="field">体重（公斤）<input name="weight" inputmode="decimal" type="number" min="25" max="250" step="0.1" required value="'+fieldValue('weight')+'"></label>'},
  {title:'平时活动量如何？',text:'请选择最接近自己日常生活的一项。',body:'<div class="activity-picks">'+[['low','较少','大部分时间坐着或休息'],['medium','一般','家务、散步或日常外出'],['high','较多','经常运动或体力活动']].map(([v,t,d])=>'<label class="choice"><input name="activity" type="radio" value="'+v+'" required'+pick('activity',v)+'><span><strong>'+t+'</strong><small>'+d+'</small></span></label>').join('')+'</div>'},
- {title:'准备好了吗？',text:'我将为你估计身体消耗与 BMI。',body:'<div class="note">适用于健康成年人了解身体数据。孕期、患病、身体虚弱或近期无故变轻时，先向专业人士咨询。</div><label class="choice"><input type="checkbox" name="eligible" required'+(calcDraft.eligible?' checked':'')+'>我了解估算不是个人饮食计划。</label>'}
+ {title:'准备好了吗？',text:'我将为你估计身体消耗与 BMI。',body:'<div class="note">孕期、患病、身体虚弱或近期无故变轻时，请先咨询专业人士。</div><label class="choice"><input type="checkbox" name="eligible" required'+(calcDraft.eligible?' checked':'')+'>我了解这只是估算。</label>'}
  ];
  const p=pages[n];const readFields=['填写年龄和性别。也可以只看体质指数。','身高请填厘米，体重请填公斤。','较少，大部分时间坐着或休息。一般，家务、散步或日常外出。较多，经常运动或体力活动。','适用于健康成年人。孕期、患病、身体虚弱或近期无故变轻时，先向专业人士咨询。'];scenePage({reading:p.title+'。'+p.text+readFields[n],progress:'个人手账 · '+(n+1)+' / 4',percent:(n+1)*25,title:p.title,text:p.text,sub:'博士帮你计算',kind:'task-scene',inner:'<form class="calc-wizard" id="calcForm" autocomplete="off">'+p.body+'<div class="page-turn navigation">'+(n?'<button type="button" class="btn secondary" id="calcPrev">上一页</button>':'')+'<button class="btn" type="submit">'+(n===3?'计算 →':'下一页 →')+'</button></div></form><button class="skip-link" id="skipCalc">跳过计算，开始小测验</button>',auto:true});
  const form=$('#calcForm');form.addEventListener('input',e=>{const t=e.target;if(t.name)calcDraft[t.name]=t.type==='checkbox'?t.checked:t.value;});
@@ -117,7 +117,7 @@ function showCalcResult(n,auto=true){
  {title:'一天的总消耗',text:available?'加入活动、消化等日常能量开销，总消耗比静息消耗多。':'总消耗包括休息、活动和食物消化，本次暂不估算数值。',inner:available?bigNumber('每日总消耗估算范围',kcal(r.lo)+'～'+kcal(r.hi),'千卡 / 天')+'<p class="small">这不是每日进食上限。</p>':'',read:available?'每日总消耗粗略估计在 '+r.lo+' 到 '+r.hi+' 千卡之间。这不是每日进食上限。':''},
  {title:'我的 BMI 在哪里？',text:r.bmi<14?'你的数值在标尺左端以外。':r.bmi>33?'你的数值在标尺右端以外。':'小红旗标出了你的位置。',inner:bigNumber('当前 BMI',r.bmi.toFixed(1), '一般成人分类：'+r.category)+notebookRuler(r.bmi),read:'你的 BMI 约为 '+r.bmi.toFixed(1)+'，一般成人分类属于'+r.category+'。'},
  {title:'适合自己的参考区间',text:'绿线标出了你的参考区间。',inner:bigNumber('当前 BMI',r.bmi.toFixed(1))+notebookRuler(r.bmi,ref)+'<p class="small">健康还要结合营养、肌肉与身体状况判断。</p>',read:'结合你填写的资料，BMI 参考区间为 '+ref.label+'。不是越低越好。'},
- {title:'收下完整的身体手账',text:'刚才了解的数字都整理在这里。',inner:calcMarkup(r),read:'静息消耗约 '+r.ree+' 千卡，每日总消耗约 '+r.lo+' 到 '+r.hi+' 千卡。你的 BMI 为 '+r.bmi.toFixed(1)+'，个人参考范围是 '+ref.label+'。'}
+ {title:'我的身体手账',text:'刚才了解的数字都整理在这里。',inner:calcMarkup(r),read:'静息消耗约 '+r.ree+' 千卡，每日总消耗约 '+r.lo+' 到 '+r.hi+' 千卡。你的 BMI 为 '+r.bmi.toFixed(1)+'，个人参考范围是 '+ref.label+'。'}
  ];
  if(!available){pages.splice(0,2);pages[0].text='本次只看 BMI。'+pages[0].text;pages[2].read='你的 BMI 约为 '+r.bmi.toFixed(1)+'，个人参考区间为 '+ref.label+'。';}
  const p=pages[n];scenePage({progress:'计算结果 · '+(n+1)+' / '+pages.length,percent:(n+1)/pages.length*100,title:p.title,text:p.text,sub:n===0?'计算完成！':'我的身体手账',inner:p.inner,nav:pageButtons(true,true,n===pages.length-1?'继续小测验 →':'下一页 →'),reading:p.title+'。'+p.text+'。'+p.read,auto,kind:'task-scene'});
@@ -132,7 +132,7 @@ function renderSummaryPage(n,auto=true){
  if(n===0){
   title=all?'八朵智慧花都开了！':'我的健康知识成果';text='你已掌握 '+completed()+' / '+LESSONS.length+' 关。每一朵花都是你的学习成果！';
   inner='<div class="final-garden">'+icons+'</div><div class="summary-review">'+(saved.missed.length?'<button class="btn secondary" id="reviewMissed">复习 '+saved.missed.length+' 道错题</button>':'')+'<button class="btn secondary" id="reviewAll">重做所有 '+totalQuestions+' 道测验</button>'+(saved.done.includes('labels')?'<button class="btn secondary" id="reviewFood">重看食物知识清单</button>':'')+'</div>';
- }else if(n===1){title='带走你的身体手账';text=estimate?'这是刚才的个人计算结果。':'这次没有保留个人计算结果。';inner=estimate?calcMarkup(estimate):'<div class="health-note"><span>📝</span><strong>你已经学会如何理解身体能量和 BMI。</strong></div>';}
+ }else if(n===1){title='我的身体手账';text=estimate?'这是刚才的个人计算结果。':'这次没有保留个人计算结果。';inner=estimate?calcMarkup(estimate):'<div class="health-note"><span>📝</span><strong>你已经学会如何理解身体能量和 BMI。</strong></div>';}
  else{
   title='把知识带回生活';text='选一选，你愿意开始哪些小习惯？';inner='<div class="choices habit-picks">'+habits.map((h,i)=>'<label class="choice"><input type="checkbox" value="'+i+'" '+(choices.includes(i)?'checked':'')+'>'+h+'</label>').join('')+'</div>';
  }
@@ -141,4 +141,22 @@ function renderSummaryPage(n,auto=true){
  if($('#reviewMissed'))$('#reviewMissed').onclick=()=>startReview();if($('#reviewAll'))$('#reviewAll').onclick=()=>startReview(true);if($('#reviewFood'))$('#reviewFood').onclick=()=>showFoodList(true);
  document.querySelectorAll('.choices input').forEach(x=>x.onchange=()=>{choices=[...document.querySelectorAll('.choices input:checked')].map(y=>Number(y.value));});
 }
+// Account for browser chrome, orientation changes and the optional large-text setting.
+function fitReadingPage(){
+ const body=document.body;
+ body.classList.remove('compact-page','tight-page');
+ if(!body.classList.contains('in-story')||window.innerWidth>540)return;
+ const over=()=>document.querySelector('.topbar').offsetHeight+app.offsetHeight>window.innerHeight+1;
+ if(over())body.classList.add('compact-page');
+ if(over())body.classList.add('tight-page');
+}
+let fitFrame;
+function scheduleFit(){
+ cancelAnimationFrame(fitFrame);
+ fitFrame=requestAnimationFrame(fitReadingPage);
+}
+new MutationObserver(scheduleFit).observe(app,{childList:true,subtree:true});
+window.addEventListener('resize',scheduleFit);
+$('#moreText').addEventListener('click',scheduleFit);
+document.fonts?.ready.then(scheduleFit);
 goHome();

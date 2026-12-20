@@ -277,3 +277,72 @@ body.in-story{--gutter:clamp(10px,1.8vw,22px)}
  .in-story .speech-panel>.lead{font-size:20px}
  .in-story .scene-location{display:none}
 }
+/* Favor a complete page with a visible next button. Keep the numbers and reading size. */
+.band-swatch{display:none}
+.notebook-recap .reference-key,.notebook-recap .small{display:none}
+.notebook-recap .recap-grid .notebook-number:last-child{box-shadow:inset 0 -4px #34714c}
+.in-story .notebook-recap .personal-track{margin-bottom:3px}
+.in-story .speech-panel:has(.notebook-recap)>.story-sub{display:none}
+.in-story .speech-panel:has(.notebook-recap)>h2{padding-right:115px;min-height:39px;display:flex;align-items:center}
+.in-story .speech-panel .notebook-recap .notebook-number>span{line-height:1.23}
+.in-story .speech-panel .notebook-recap .notebook-number strong{font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .in-story .vn-stage{min-height:calc(100svh - 115px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .in-story .speech-panel:has(.notebook-recap)>h2{padding-right:89px;min-height:34px;font-size:clamp(20px,5.8vw,25px)}
+ .in-story .speech-panel:has(.notebook-recap){gap:5px}
+ .in-story .speech-panel:has(.notebook-recap) .scene-content{gap:8px}
+ .in-story .speech-panel .notebook-recap .notebook-number{padding:6px 1px;gap:2px}
+ .in-story .speech-panel:has(.notebook-recap) .notebook-ruler{padding-top:28px}
+ .in-story .notebook-recap .personal-track{margin-top:1px}
+ .in-story .notebook-recap .ruler-labels{height:30px}
+ .in-story .speech-panel:has(.personal-track):not(:has(.notebook-recap)) .notebook-number{display:flex;gap:12px;justify-content:center;padding:12px 5px 7px}
+ .in-story .speech-panel:has(.personal-track):not(:has(.notebook-recap))>.lead{display:none}
+ .in-story .activity-picks .choice span{display:flex;flex-wrap:nowrap;flex:1;gap:10px;line-height:1.32}
+ .in-story .activity-picks .choice strong{white-space:nowrap}
+ .in-story .activity-picks .choice small{font-size:17px}
+ .in-story .activity-picks .choice{min-height:50px}
+ .in-story .speech-panel:has(.activity-picks)>.lead{display:none}
+ .in-story .speech-panel:has(.calc-wizard .note)>.lead{display:none}
+ .in-story .calc-wizard .note{padding:9px 12px}
+ .in-story .speech-panel:has(.notebook-bands)>.lead{display:none}
+ .in-story .speech-panel:has(.notebook-bands) .band-card{justify-content:space-between}
+ .in-story .notebook-bands{padding-left:25px}
+ .in-story .notebook-recap{padding-bottom:6px}
+ .in-story .speech-panel .calc-wizard .field{gap:2px}
+ .in-story .speech-panel .recap-grid .notebook-number strong{max-width:100%}
+ .in-story .notebook-content .skip-link{min-height:40px}
+ .in-story.compact-page .vn-stage{padding-block:5px 9px}
+ .in-story.compact-page .actor-wrap{height:clamp(54px,10svh,105px)}
+ .in-story.compact-page .vn-stage .stage-actor{max-height:clamp(54px,10svh,105px)!important}
+ .in-story.compact-page .speech-panel{padding-block:8px 10px;gap:6px}
+ .in-story.compact-page .speech-panel>.listen{top:5px;min-height:37px}
+ .in-story.compact-page .speech-panel .scene-content{gap:6px}
+ .in-story.compact-page .speech-panel .lead{line-height:1.4}
+ .in-story.compact-page .speech-panel .page-turn{padding:0}
+ .in-story.compact-page .speech-panel .page-turn .btn{min-height:46px;padding-block:7px}
+ .in-story.compact-page .speech-panel .notebook-number{padding-block:8px;gap:2px}
+ .in-story.compact-page .notebook-recap .recap-grid .notebook-number{padding:4px 0}
+ .in-story.compact-page .speech-panel .notebook-recap{margin:2px 0 1px}
+ .in-story.compact-page .speech-panel .notebook-recap .ruler-track{height:38px}
+ .in-story.compact-page .speech-panel .notebook-recap .ruler-labels{height:27px}
+ .in-story.compact-page .speech-panel .calc-wizard{gap:6px}
+ .in-story.compact-page .speech-panel .notebook-content .skip-link{font-size:17px;min-height:38px}
+ .in-story.tight-page .speech-panel:has(.calc-wizard)>.lead{display:none}
+ .in-story.tight-page .speech-panel .notebook-content .calc-wizard .choice{padding:6px;font-size:18px;min-height:44px}
+ .in-story.tight-page .speech-panel .calc-wizard .note{font-size:17px;line-height:1.4}
+ .in-story.tight-page .speech-panel .scene-content .mini-result{font-size:17px;line-height:1.4}
+ .in-story.tight-page .speech-panel .notebook-content .small{font-size:17px}
+ .in-story.tight-page .speech-panel .lead{font-size:19px}
+ .in-story.tight-page .vn-stage .scene-location{font-size:15px;top:6px}
+ .in-story.tight-page .speech-panel h2{font-size:22px}
+ .in-story.tight-page .speech-panel .food-list-item{gap:2px 6px}
+ .in-story.tight-page .speech-panel .food-list-item p{font-size:15px}
+}
+@media(max-width:360px){
+ .in-story .speech-panel:has(.notebook-recap)>h2{font-size:20px;min-height:32px}
+ .in-story .notebook-recap .recap-grid .notebook-number strong{font-size:17px}
+ .in-story .speech-panel .notebook-recap .recap-grid .notebook-number:nth-child(2) strong{font-size:16px}
+ .in-story .speech-panel .activity-picks .choice strong{font-size:17px}
+ .in-story .speech-panel .activity-picks .choice small{font-size:16px}
+ .in-story .speech-panel .activity-picks .choice span{gap:6px}
+}
