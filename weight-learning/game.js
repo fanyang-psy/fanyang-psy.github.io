@@ -1,12 +1,12 @@
 'use strict';
 const app=document.querySelector('#app');
 const key='yang-health-garden-v1';
-let saved={done:[],missed:[],voice:true,large:false,session:null};
+let saved={done:[],missed:[],voice:true,voiceName:'',large:false,session:null};
 try{const val=JSON.parse(localStorage.getItem(key));if(val && typeof val==='object') saved={...saved,...val};}catch{}
 saved.done=Array.isArray(saved.done)?saved.done.filter(x=>LESSONS.some(l=>l.id===x)):[];
 saved.missed=Array.isArray(saved.missed)?saved.missed.filter(x=>typeof x==='string'):[];
 let state={view:'home',lesson:0,card:0,q:0,wrong:0,feedback:null,review:false,reviewIndex:0,reviewList:[]};
-let estimate=null, choices=[], speaking=false, audioCtx=null, currentSpeech='';
+let estimate=null, choices=[], speaking=false, audioCtx=null, currentSpeech='',confettiTimer=null;
 const $=s=>document.querySelector(s);
 const commit=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{}};
 function clearSpeech(){if('speechSynthesis' in window){window.speechSynthesis.cancel();}speaking=false;setSpeechButton();}
@@ -15,10 +15,19 @@ function speak(text,force=false){
  if(!text || (!saved.voice&&!force))return;
  if(!('speechSynthesis' in window)){ $('#speechStatus').textContent='此设备暂不支持语音朗读，请阅读屏幕上的文字。';const b=$('#listen');if(b)b.textContent='此设备不支持朗读';return;}
  clearSpeech();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.83;u.pitch=1.03;
- const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^zh[-_]CN/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
- if(voice)u.voice=voice;
+ const voices=chineseVoices();const voice=voices.find(v=>v.voiceURI===saved.voiceName)||voices.find(isMaleVoice)||voices.find(v=>/^zh[-_]CN/i.test(v.lang))||voices[0];
+ if(voice){u.voice=voice;u.lang=voice.lang;}
  u.onend=()=>{speaking=false;setSpeechButton();};u.onerror=()=>{speaking=false;setSpeechButton();};
  speaking=true;setSpeechButton();window.speechSynthesis.speak(u);
+}
+function chineseVoices(){return 'speechSynthesis' in window?window.speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang)):[];}
+function isMaleVoice(v){return /male|男声|男士|云希|云扬|云健|云泽|云皓|云峰|云哲|云风|康康|Yunxi|Yunyang|Yunjian|Yunze|Yunhao|Yunfeng|Yunzhe|Kangkang|Li-Mu|Yush[uū]|Yu-shu/i.test(v.name)&&!/female|女声/i.test(v.name);}
+function voiceOptions(){
+ const voices=chineseVoices(),select=$('#voiceSelect');if(!select)return;
+ select.replaceChildren();const auto=document.createElement('option');auto.value='';auto.textContent='自动选择（优先普通话男声）';select.append(auto);
+ [...voices].sort((a,b)=>Number(isMaleVoice(b))-Number(isMaleVoice(a))).forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=(isMaleVoice(v)?'男声优先 · ':'')+v.name+' ('+v.lang+')';select.append(o);});
+ select.value=voices.some(v=>v.voiceURI===saved.voiceName)?saved.voiceName:'';
+ $('#voiceNotice').textContent=voices.length?(voices.some(isMaleVoice)?'已识别到可能的男声，可点击试听确认。':'系统未标明中文男声，请试听并选择；可能需要在手机系统中下载普通话男声。'):'暂未发现系统中文语音，请检查设备的朗读设置。';
 }
 function readButton(text){currentSpeech=text;return '<button type="button" class="listen" id="listen">🔊 听博士讲解</button>';}
 function bindListen(auto=false){const b=$('#listen');if(b)b.onclick=()=>speaking?clearSpeech():speak(currentSpeech,true);if(auto&&saved.voice)speak(currentSpeech);}
@@ -29,6 +38,11 @@ function updateTools(){
 }
 $('#moreText').onclick=()=>{saved.large=!saved.large;commit();updateTools();};
 $('#voiceToggle').onclick=()=>{saved.voice=!saved.voice;commit();updateTools();if(!saved.voice)clearSpeech();else if(currentSpeech)speak(currentSpeech);};
+$('#voiceSettings').onclick=()=>{voiceOptions();$('#voiceDialog').showModal();};
+$('#voiceSelect').onchange=()=>{saved.voiceName=$('#voiceSelect').value;commit();clearSpeech();};
+$('#previewVoice').onclick=()=>speak('你好，我是杨帆博士。欢迎来到健康智慧花园。让我们慢慢学习，一起照顾好自己的身体。',true);
+$('#closeVoice').onclick=()=>{clearSpeech();$('#voiceDialog').close();};
+if('speechSynthesis' in window)window.speechSynthesis.addEventListener('voiceschanged',voiceOptions);
 $('#homeLink').onclick=e=>{e.preventDefault();goHome();};updateTools();
 function setPage(html,auto=false){
  clearSpeech();app.innerHTML=html;app.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});bindListen(auto);
@@ -120,10 +134,10 @@ function activeQuestion(){
 }
 function burst(big=false){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const container=$('#confetti');container.replaceChildren();const colors=['#f0c15e','#6baf76','#e37e85','#6da2c8','#b58fd5','#f6a96c'];const n=big?76:38;
+ const container=$('#confetti');clearTimeout(confettiTimer);container.replaceChildren();const colors=['#f0c15e','#6baf76','#e37e85','#6da2c8','#b58fd5','#f6a96c'];const n=big?76:38;
  const frag=document.createDocumentFragment();
  for(let i=0;i<n;i++){const p=document.createElement('span');p.className='particle'+(i%5===0?' star-shape':'');if(i%5===0)p.textContent=i%10===0?'🌸':'⭐';p.style.cssText='--x:'+(50+(Math.random()-.5)*25)+'%;--y:'+(38+Math.random()*18)+'%;--color:'+colors[i%colors.length]+';--time:'+(900+Math.random()*900)+'ms;--dx:'+((Math.random()-.5)*innerWidth*1.2)+'px;--dy:'+((Math.random()-.18)*innerHeight*.85)+'px;--spin:'+((Math.random()-.5)*1000)+'deg';frag.append(p);}
- container.append(frag);setTimeout(()=>container.replaceChildren(),2100);
+ container.append(frag);confettiTimer=setTimeout(()=>container.replaceChildren(),2100);
 }
 function chime(big=false){
  if(!saved.voice)return;

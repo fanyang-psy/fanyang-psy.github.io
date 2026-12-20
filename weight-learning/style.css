@@ -106,3 +106,8 @@ p{margin:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hi
 .reference-axis{height:9px;border-radius:6px;background:#e8ecdf;position:relative}.reference-axis span{position:absolute;background:#2e7650;height:100%;border-radius:6px}
 .bmi-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:18px}.bmi-legend span:nth-child(1){color:#285d76}.bmi-legend span:nth-child(2){color:#3f6234}.bmi-legend span:nth-child(3){color:#7d5616}.bmi-legend span:nth-child(4){color:#8b4433}
 @media(max-width:540px){.bmi-legend{grid-template-columns:1fr}.bmi-ticks{font-size:15px}.bmi-box{padding:25px 10px 13px}}
+dialog{max-width:min(600px,calc(100vw - 26px));width:100%;border:2px solid #c2d1b6;border-radius:24px;background:#fffdf7;color:var(--ink);padding:24px;box-shadow:0 15px 50px #233d3250}
+dialog::backdrop{background:#23382b88}
+dialog h2{font-size:32px;margin-bottom:12px}
+dialog p,dialog .field{margin-bottom:14px}
+dialog .actions .btn{flex:1}
