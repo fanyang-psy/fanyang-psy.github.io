@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#fbf6e9">
   <meta name="description" content="杨帆博士的减重经验：通过大字、语音和互动测验，了解健康体重管理的基本知识。">
   <title>杨帆博士的减重经验 · 健康智慧花园</title>
+  <link rel="preload" as="image" href="art/stickers.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="dr-yang.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="art/garden.webp">
   <link rel="stylesheet" href="style.css?v=20261220h">
   <link rel="stylesheet" href="story.css?v=20261220h">
   <link rel="stylesheet" href="notebook.css?v=20261220h">
@@ -35,5 +38,20 @@
     <div class="actions"><button id="previewVoice" class="btn secondary" type="button">试听声音</button><button id="closeVoice" class="btn" type="button">确定</button></div>
   </dialog>
   <noscript>请开启浏览器 JavaScript，以体验大字语音课程与互动测验。</noscript>
+  <script>
+    window.addEventListener('load', function () {
+      const warm = function () {
+        window.sceneImageCache = ['study', 'kitchen', 'room', 'river'].map(function (scene) {
+          const img = new Image();
+          img.fetchPriority = 'low';
+          img.src = 'art/' + scene + '.webp';
+          if (img.decode) img.decode().catch(function () {});
+          return img;
+        });
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(warm, {timeout: 1500});
+      else setTimeout(warm, 100);
+    }, {once: true});
+  </script>
 </body>
 </html>
