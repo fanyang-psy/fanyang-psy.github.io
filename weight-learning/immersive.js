@@ -11,10 +11,10 @@ const STORY_PLACES=[
  {name:'活力步道',scene:'river',intro:'沿着小河散散步，聊聊如何保持肌肉与活力。'}
 ];
 const STORY_MINIS={
- 0:{title:'能量天平',text:'用积木代表虚拟能量。点一下三种收支情况，观察天平的方向。'},
- 4:{title:'晨间体重日记',text:'这是一位虚拟角色的记录。点开一天的体重，再看一周的平均值，比较两种观察方式。'},
- 5:{title:'食品标签小侦探',text:'找到包装上的单位，把千焦换成千卡。点击标签上的能量一行，试试转换。'},
- 6:{title:'搭建一桌丰富的饭菜',text:'在食物篮里点击不同食物，把它们放上餐桌。均衡饮食既要种类丰富，也需要足够营养。'}
+ 0:{title:'能量天平',text:'把三种情况都点一遍，看看天平往哪边倾斜。'},
+ 4:{title:'晨间体重日记',text:'点开一天的体重，再看一周的平均值。'},
+ 5:{title:'食品标签小侦探',text:'点一下营养表里的能量，看看它是多少千卡。'},
+ 6:{title:'搭建一桌丰富的饭菜',text:'选出至少四类食物，搭配一桌饭菜。'}
 };
 function storyStage(place,headline,body,sub='',reading='',kind=''){
  const p=place||STORY_PLACES[0];
@@ -34,7 +34,7 @@ function wrapCelebration(scene='garden'){
  shell.insertBefore(stage,card);stage.querySelector('.speech-panel').append(card);
 }
 function storyHud(){
- const crumb=$('.crumb');if(crumb){const b=$('#backHome');if(b)b.textContent='← 暂停旅程';const h=document.createElement('span');h.className='hud-flower';h.textContent='🌼 '+completed()+' / 8';crumb.append(h);}
+ const crumb=$('.crumb');if(crumb){const b=$('#backHome');if(b)b.textContent='暂停';const h=document.createElement('span');h.className='hud-flower';h.textContent='🌼 '+completed()+' / 8';crumb.append(h);}
 }
 function makeScene(place,kind,includeLead){
  const shell=$('.lesson-shell'),card=$('.lesson-card'),intro=card?.querySelector('.lesson-intro');
@@ -66,30 +66,16 @@ goHome=function(){
  });
  const start=$('#start');if(next<0){start.textContent='欣赏我的智慧花园';const restart=document.createElement('button');restart.type='button';restart.className='btn secondary';restart.textContent='重新开始故事';restart.onclick=()=>{if(confirm('重新开始会清除这台设备上已有的学习进度，确定吗？')){saved.done=[];saved.missed=[];saved.session=null;estimate=null;choices=[];commit();goHome();}};start.parentElement.append(restart);}else if(saved.session)start.textContent='继续我的旅程 →';else start.textContent='🌿 开始故事 →';
 };
-const baseLesson=showLesson;
-showLesson=function(auto=false){
- baseLesson(auto);const p=STORY_PLACES[state.lesson],l=lesson();
- makeScene(p,'lesson-scene',true);
- if(state.card===0){const panel=$('.speech-panel');const intro=document.createElement('p');intro.className='scene-intro-line';intro.textContent=p.intro;panel.querySelector('h2').before(intro);}
- const field=$('.fieldbook');field.insertAdjacentHTML('afterbegin','<div class="fieldbook-heading">🍃 博士的观察笔记</div>');
- const next=$('#next');
- if(state.card<l.cards.length-1)next.textContent='继续对话 →';
- else if(state.lesson===1)next.textContent='和博士一起计算 →';
- else if(STORY_MINIS[state.lesson]){next.textContent='体验互动任务 →';next.onclick=showStoryMini;}
- else next.textContent='走进智慧挑战 →';
-};
 const baseQuiz=showQuiz;
 showQuiz=function(auto=false){
  baseQuiz(auto);const info=activeQuestion();
  makeScene(STORY_PLACES[info.li],'quiz-scene',false);
  const no=$('.question-no');if(no)no.textContent='轮到你回答啦';
- if(state.feedback){const box=$('.feedback');if(box){box.classList.add('reply-bubble');box.scrollIntoView({block:'nearest',behavior:'instant'});}}
+ 
 };
-const baseCalculator=showCalculator;
-showCalculator=function(){baseCalculator();makeScene(STORY_PLACES[1],'task-scene',false);};
 const baseReward=showReward;
 const baseFinal=showFinal;
-const baseSummary=showSummary;
+
 let foodIndex=0,foodAnswered=false,foodDisplay=false;
 showReward=function(){
  if(!state.review&&state.lesson===5&&!foodDisplay){
@@ -99,18 +85,18 @@ showReward=function(){
  storyHud();foodDisplay=false;
 };
 showFinal=function(){baseFinal();wrapCelebration('garden');};
-showSummary=function(auto=false){baseSummary(auto);makeScene(STORY_PLACES[7],'summary-scene',false);const card=$('.scene-content');document.querySelectorAll('.note').forEach(n=>{if(n.textContent.includes('回到第 2 关进行计算'))n.textContent='本次没有保留能量与 BMI 计算结果。个人信息仅在当前页面运算，退出后不保留。';});storyHud();if(saved.done.includes('labels')){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent='🍚 重看食物能量知识清单';b.onclick=()=>showFoodList(true);$('#reviewAll')?.after(b);}};
 function beginMiniQuiz(){state.q=0;state.wrong=0;state.feedback=null;showQuiz(true);}
+function tiles(n){return '<i class="ledger-tile"></i>'.repeat(n);}
 function showStoryMini(){
  state.view='mini';const m=STORY_MINIS[state.lesson],htmls={
- 0:'<div class="balance-play"><div class="balance-visual"><div class="beam" id="beam"><div class="pan left"><span>食物摄入</span><div id="inTokens">🟩🟩🟩🟩</div></div><div class="pan right"><span>能量消耗</span><div id="outTokens">🟨🟨🟨🟨</div></div></div><div class="balance-stand"></div></div><div class="mini-controls"><button class="btn secondary" data-balance="0">摄入较多</button><button class="btn secondary" data-balance="1">两边相同</button><button class="btn secondary" data-balance="2">消耗较多</button></div><div class="mini-result" id="miniResult">逐个选择三种情况，让天平动起来。</div></div>',
+ 0:'<div class="balance-play"><div class="balance-visual"><div class="beam" id="beam"><div class="pan left"><span>食物摄入</span><div id="inTokens">'+tiles(4)+'</div></div><div class="pan right"><span>能量消耗</span><div id="outTokens">'+tiles(4)+'</div></div></div><div class="balance-stand"></div></div><div class="mini-controls"><button class="btn secondary" data-balance="0">摄入较多</button><button class="btn secondary" data-balance="1">两边相同</button><button class="btn secondary" data-balance="2">消耗较多</button></div><div class="mini-result" id="miniResult">逐个选择三种情况，让天平动起来。</div></div>',
  4:'<div class="week-play"><div class="week-grid">'+[70.1,70.4,70.0,70.3,69.9,70.2,70.1].map((n,i)=>'<button class="day-tile" data-day="'+i+'" data-value="'+n.toFixed(1)+'">星期'+['一','二','三','四','五','六','日'][i]+'<span>⚖️</span><strong>点击查看</strong></button>').join('')+'</div><button class="btn secondary wide" id="revealAverage">查看一周平均值</button><div class="mini-result" id="miniResult">点开一张日记卡片。</div></div>',
  5:'<div class="label-play"><div class="food-box"><span class="food-illustration">🥛</span><p>示例食品包装</p><div class="nutrition-label"><h3>营养成分表</h3><p>每 100 毫升</p><button class="label-line" id="convertLabel">能量 <strong>418.4 kJ</strong> <span>点击换算 →</span></button><p>蛋白质　3.0 g</p></div></div><div class="mini-result" id="miniResult">请点击标签里的能量一行。</div></div>',
  6:'<div class="meal-play"><div class="meal-table"><span class="meal-caption">我的营养餐桌</span><div class="plate-target" id="plateTarget"><span>点击食物，把它们放到餐桌上。</span></div></div><div class="food-basket">'+[['🍚','米饭或杂粮'],['🥦','蔬菜'],['🐟','鱼、肉或蛋'],['🍎','水果'],['🥛','牛奶或豆类'],['🫗','适量油脂']].map(([emoji,name],i)=>'<button data-food="'+i+'" class="food-card" aria-pressed="false"><span>'+emoji+'</span><strong>'+name+'</strong></button>').join('')+'</div><div id="miniResult" class="mini-result">选择多种食物，学习它们各自的营养作用。</div></div>'
  };
- setPage('<div class="lesson-shell immersive">'+progressHeader('第 '+(state.lesson+1)+' 站 · 互动任务',55)+storyStage(STORY_PLACES[state.lesson],m.title,m.text,'花园任务',m.title+'。'+m.text,'task-scene')+'<article class="fieldbook mini-board">'+htmls[state.lesson]+'<button class="btn gold wide" id="completeMini" disabled>完成任务，接受智慧挑战 →</button></article></div>',true);
+ setPage('<div class="lesson-shell immersive">'+progressHeader('第 '+(state.lesson+1)+' 站 · 互动任务',55)+storyStage(STORY_PLACES[state.lesson],m.title,m.text,'花园任务',m.title+'。'+m.text,'task-scene')+'<article class="fieldbook mini-board">'+htmls[state.lesson]+'<button class="btn gold wide" id="completeMini" disabled>开始小测验 →</button></article></div>',true);
  bindHome();attachSceneControls();storyHud();const unlock=()=>{$('#completeMini').disabled=false;};$('#completeMini').onclick=beginMiniQuiz;
- if(state.lesson===0){const seen=new Set();document.querySelectorAll('[data-balance]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.balance);seen.add(n);const vals=[[5,3],[4,4],[3,5]][n];$('#inTokens').textContent='🟩'.repeat(vals[0]);$('#outTokens').textContent='🟨'.repeat(vals[1]);$('#beam').style.transform='rotate('+[-7,0,7][n]+'deg)';document.querySelectorAll('[data-balance]').forEach(x=>x.classList.toggle('selected',x===b));$('#miniResult').textContent=['长期摄入多于消耗时，可能逐渐储存更多能量。','能量大致平衡。','消耗超过摄入就有能量缺口。'][n];speak($('#miniResult').textContent);if(seen.size===3)unlock();});}
+ if(state.lesson===0){const seen=new Set();document.querySelectorAll('[data-balance]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.balance);seen.add(n);const vals=[[5,3],[4,4],[3,5]][n];$('#inTokens').innerHTML=tiles(vals[0]);$('#outTokens').innerHTML=tiles(vals[1]);$('#beam').style.transform='rotate('+[-7,0,7][n]+'deg)';document.querySelectorAll('[data-balance]').forEach(x=>x.classList.toggle('selected',x===b));$('#miniResult').textContent=['长期摄入多于消耗时，可能逐渐储存更多能量。','能量大致平衡。','消耗超过摄入就有能量缺口。'][n];speak($('#miniResult').textContent);if(seen.size===3)unlock();});}
  if(state.lesson===4){document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{b.querySelector('strong').textContent=b.dataset.value+' kg';b.classList.add('selected');$('#miniResult').textContent='这是单日体重，可能受水分等影响。';});$('#revealAverage').onclick=()=>{document.querySelectorAll('[data-day]').forEach(b=>{b.querySelector('strong').textContent=b.dataset.value+' kg';b.classList.add('selected');});$('#miniResult').textContent='一周平均约 70.1 kg。与只看一天相比，平均值更能反映总体变化。';speak($('#miniResult').textContent);unlock();};}
  if(state.lesson===5){$('#convertLabel').onclick=()=>{$('#miniResult').textContent='418.4 千焦 ÷ 4.184 ≈ 100 千卡。你找到能量单位啦！';$('#convertLabel').classList.add('selected');speak($('#miniResult').textContent);unlock();};}
  if(state.lesson===6){const foods=new Set();document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.food);if(foods.has(i))foods.delete(i);else foods.add(i);b.setAttribute('aria-pressed',String(foods.has(i)));b.classList.toggle('selected',foods.has(i));$('#plateTarget').innerHTML=foods.size?[...foods].map(x=>'<span class="plate-food">'+['🍚','🥦','🐟','🍎','🥛','🫗'][x]+'</span>').join(''):'<span>点击食物，把它们放到餐桌上。</span>';$('#miniResult').textContent=foods.size>=4?'真丰富！各种食物帮助提供不同营养。还需要保证适当份量。':'已选择 '+foods.size+' 种食物，可以再添加不同种类。';$('#completeMini').disabled=foods.size<4;});}
@@ -125,27 +111,26 @@ const FOOD_CARDS=[
  {emoji:'🍊',name:'一个橘子',portion:'约 100 克可食果肉，不含皮',options:['约 50 千卡','约 300 千卡','约 450 千卡'],c:0,range:'约 45～65 千卡',reason:'橘子大小、品种和成熟度会影响热量。水果也提供水分、维生素和膳食纤维。',source:'中国食物成分查询平台：柑橘均值约52千卡／100克可食部。'}
 ];
 function showFoodPuzzle(auto=true){
- state.view='food';const f=FOOD_CARDS[foodIndex];const speech=f.name+'。'+f.portion+'。你猜大概有多少千卡？'+f.options.join('。');
+ state.view='food';foodAnswered=false;
+ const f=FOOD_CARDS[foodIndex],progress='食物猜谜 · '+(foodIndex+1)+' / '+FOOD_CARDS.length;
  const answers=f.options.map((a,i)=>'<button data-food-answer="'+i+'" type="button" class="answer"><span class="letter">'+['A','B','C'][i]+'</span><span>'+a+'</span></button>').join('');
- setPage('<div class="lesson-shell immersive">'+progressHeader('食品小市集 · 猜热量 '+(foodIndex+1)+' / '+FOOD_CARDS.length,70+foodIndex/FOOD_CARDS.length*27)+storyStage(STORY_PLACES[5],'猜一猜，这份食物大概有多少能量？','请选择最接近的估算值。','博士的食品猜谜',speech,'quiz-scene')+'<article class="fieldbook food-puzzle"><div class="food-focus"><span>'+f.emoji+'</span><div><h3>'+f.name+'</h3><p>'+f.portion+'</p></div></div><div class="answers">'+answers+'</div><div id="foodFeedback"></div></article></div>',auto);
- bindHome();attachSceneControls();storyHud();foodAnswered=false;
+ scenePage({place:STORY_PLACES[5],progress,title:'猜猜有多少千卡？',sub:'食物猜谜',inner:'<div class="food-focus"><span>'+f.emoji+'</span><div><h3>'+f.name+'</h3><p>'+f.portion+'</p></div></div><div class="answers">'+answers+'</div>',reading:f.name+'。'+f.portion+'。猜猜有多少千卡？'+f.options.join('。'),auto,kind:'quiz-scene',percent:70+foodIndex/FOOD_CARDS.length*27});
  document.querySelectorAll('[data-food-answer]').forEach(b=>b.onclick=()=>{
   if(foodAnswered)return;foodAnswered=true;const good=Number(b.dataset.foodAnswer)===f.c;
-  document.querySelectorAll('[data-food-answer]').forEach(x=>{x.disabled=true;if(Number(x.dataset.foodAnswer)===f.c)x.classList.add('correct');else if(x===b)x.classList.add('chosen-wrong');});
-  $('#foodFeedback').innerHTML='<div class="feedback '+(good?'':'wrong')+'"><div class="feedback-header">'+avatar(good?'guide-jump':'guide')+'<div><h3>'+(good?'太棒了，猜得很接近！':'没关系，博士告诉你答案！')+'</h3><p class="star">'+f.range+'</p></div></div><p>'+f.reason+'</p><p class="small">'+f.source+'</p><button id="foodNext" class="btn gold wide">'+(foodIndex===FOOD_CARDS.length-1?'查看食物知识清单 →':'下一道猜谜 →')+'</button></div>';
+  const title=good?'猜对啦！':'一起看看答案吧';
+  scenePage({place:STORY_PLACES[5],progress,title,sub:'食物猜谜',inner:'<div class="food-focus"><span>'+f.emoji+'</span><div><h3>'+f.name+'</h3><strong>'+f.range+'</strong></div></div><p>'+f.reason+'</p><button id="foodNext" class="btn gold wide">'+(foodIndex===FOOD_CARDS.length-1?'查看清单 →':'下一题 →')+'</button><details class="sources"><summary>估算依据</summary><p>'+f.source+'</p></details>',reading:title+'。'+f.name+f.range+'。'+f.reason,kind:'quiz-scene',percent:70+(foodIndex+1)/FOOD_CARDS.length*27});
   if(good){chime();burst();}
-  speak((good?'太棒了，猜得很接近！':'没关系。正确的粗略范围是。')+f.range+'。'+f.reason);
-  $('#foodFeedback').scrollIntoView({block:'nearest',behavior:'instant'});
   $('#foodNext').onclick=()=>{if(foodIndex+1<FOOD_CARDS.length){foodIndex++;showFoodPuzzle();}else showFoodList();};
  });
 }
-function showFoodList(fromSummary=false){
+function showFoodList(fromSummary=false,n=0){
  foodDisplay=!fromSummary;state.view='foodlist';
- setPage('<div class="lesson-shell immersive">'+progressHeader('食品小市集 · 食物知识清单',100)+storyStage(STORY_PLACES[5],'把食物小知识带回家！','恭喜你完成了七道热量猜谜！记住这些食物的大致份量和能量，实际数值会因分量和配料而不同。','智慧笔记', '恭喜你完成食物猜谜。现在来看看七份食物的能量知识清单。'+FOOD_CARDS.map(f=>f.name+'，'+f.portion+'，'+f.range).join('。'),'lesson-scene')+'<article class="fieldbook food-reference"><h3>常见食物的能量估算</h3><div class="food-list">'+FOOD_CARDS.map(f=>'<div class="food-list-item"><span class="food-list-icon">'+f.emoji+'</span><div><strong>'+f.name+'</strong><p>'+f.portion+'</p></div><b>'+f.range+'</b></div>').join('')+'</div><div class="note">学会观察份量，而不是追求较低的数字。每种食物都有自身的营养与生活价值。</div><details class="sources"><summary>热量估算来源</summary><ul><li><a href="https://nlc.chinanutri.cn/fq/foodinfo/1103.html" target="_blank" rel="noopener">中国食物成分查询平台：河蟹</a></li><li><a href="https://nlc.chinanutri.cn/food/rSBBvQ14S8u6-DhZgnSoRg.html" target="_blank" rel="noopener">预包装食品营养标签：芹菜猪肉水饺示例</a></li><li><a href="https://www.nckfhsm.com/products/xian-lao-sui-yin-zi" target="_blank" rel="noopener">第三方饮品资料：咸酪碎银子</a></li><li><a href="https://www.starbucks.com/menu/product/407/hot/nutrition" target="_blank" rel="noopener">星巴克：拿铁营养信息示例</a></li><li><a href="https://nlc.chinanutri.cn/fq/foodinfo/287.html" target="_blank" rel="noopener">米饭</a> · <a href="https://nlc.chinanutri.cn/fq/foodinfo/739.html" target="_blank" rel="noopener">西瓜</a> · <a href="https://nlc.chinanutri.cn/fq/foodinfo/705.html" target="_blank" rel="noopener">柑橘</a></li></ul></details><button class="btn gold wide" id="finishFood">'+(fromSummary?'返回学习成果 →':'收下智慧笔记 →')+'</button></article></div>',true);
- bindHome();attachSceneControls();storyHud();$('#finishFood').onclick=()=>fromSummary?showSummary():showReward();
+ const list=FOOD_CARDS.slice([0,2,4][n],[2,4,7][n]);
+ const lines=list.map(f=>'<div class="food-list-item"><span class="food-list-icon">'+f.emoji+'</span><div><strong>'+f.name+'</strong><p>'+f.portion+'</p></div><b>'+f.range+'</b></div>').join('');
+ scenePage({place:STORY_PLACES[5],progress:'食物手账 · '+(n+1)+' / 3',title:['螃蟹和水饺','两杯饮品','米饭和水果'][n],sub:'常见食物能量估算',inner:'<div class="food-list">'+lines+'</div>'+pageButtons(n>0,true,n<2?'下一页 →':fromSummary?'返回成果 →':'收下手账 →')+(n===2?'<details class="sources"><summary>热量估算来源</summary><ul><li><a href="https://nlc.chinanutri.cn/fq/foodinfo/1103.html" target="_blank" rel="noopener">中国食物成分查询平台：河蟹</a></li><li><a href="https://nlc.chinanutri.cn/food/rSBBvQ14S8u6-DhZgnSoRg.html" target="_blank" rel="noopener">预包装食品营养标签：芹菜猪肉水饺示例</a></li><li><a href="https://www.nckfhsm.com/products/xian-lao-sui-yin-zi" target="_blank" rel="noopener">第三方饮品资料：咸酪碎银子</a></li><li><a href="https://www.starbucks.com/menu/product/407/hot/nutrition" target="_blank" rel="noopener">星巴克：拿铁营养信息示例</a></li><li><a href="https://nlc.chinanutri.cn/fq/foodinfo/287.html" target="_blank" rel="noopener">米饭</a> · <a href="https://nlc.chinanutri.cn/fq/foodinfo/739.html" target="_blank" rel="noopener">西瓜</a> · <a href="https://nlc.chinanutri.cn/fq/foodinfo/705.html" target="_blank" rel="noopener">柑橘</a></li></ul></details>':''),reading:list.map(f=>f.name+'，'+f.portion+'，'+f.range).join('。'),percent:100});
+ linkPages(()=>showFoodList(fromSummary,n-1),()=>n<2?showFoodList(fromSummary,n+1):fromSummary?showSummary():showReward());
 }
 // Linear journey always continues from the first unfinished station; previous learning may be reviewed at the end.
-goHome();
 /* Original hand-painted icon atlas. Match whole emoji sequences, preserving surrounding text. */
 const STICKER_ATLAS={
  '⚖':[0,0,'天平'],'❤':[1,0,'心脏'],'📱':[2,0,'手机'],'📷':[2,0,'手机'],
