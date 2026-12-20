@@ -51,7 +51,7 @@ goHome=function(){
   item.innerHTML='<span class="route-dot" aria-hidden="true">'+(done?'🌼':i===next?'🍃':'🌱')+'</span><div class="route-details"><strong>'+STORY_PLACES[i].name+'</strong><span>'+LESSONS[i].name+'</span><span class="route-status">'+(done?'✓ 已完成':next===i?'下一站':'待开启')+'</span></div>';
   old.replaceWith(item);
  });
- const start=$('#start');if(next<0)start.textContent='欣赏我的智慧花园';else if(saved.session)start.textContent='继续我的旅程 →';else start.textContent='🌿 开始故事 →';
+ const start=$('#start');if(next<0){start.textContent='欣赏我的智慧花园';const restart=document.createElement('button');restart.type='button';restart.className='btn secondary';restart.textContent='重新开始故事';restart.onclick=()=>{if(confirm('重新开始会清除这台设备上已有的学习进度，确定吗？')){saved.done=[];saved.missed=[];saved.session=null;estimate=null;choices=[];commit();goHome();}};start.parentElement.append(restart);}else if(saved.session)start.textContent='继续我的旅程 →';else start.textContent='🌿 开始故事 →';
 };
 const baseLesson=showLesson;
 showLesson=function(auto=false){
@@ -86,7 +86,7 @@ showReward=function(){
  storyHud();foodDisplay=false;
 };
 showFinal=function(){baseFinal();$('.reward-card')?.classList.add('scenic-reward','scene-garden','grand-finale');};
-showSummary=function(auto=false){baseSummary(auto);const card=$('.lesson-card');card?.classList.add('fieldbook');storyHud();if(saved.done.includes('labels')){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent='🍚 重看食物能量知识清单';b.onclick=()=>showFoodList(true);$('#reviewAll')?.after(b);}};
+showSummary=function(auto=false){baseSummary(auto);const card=$('.lesson-card');card?.classList.add('fieldbook');document.querySelectorAll('.note').forEach(n=>{if(n.textContent.includes('回到第 2 关进行计算'))n.textContent='本次没有保留能量与 BMI 计算结果。个人信息仅在当前页面运算，退出后不保留。';});storyHud();if(saved.done.includes('labels')){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent='🍚 重看食物能量知识清单';b.onclick=()=>showFoodList(true);$('#reviewAll')?.after(b);}};
 function beginMiniQuiz(){state.q=0;state.wrong=0;state.feedback=null;showQuiz(true);}
 function showStoryMini(){
  state.view='mini';const m=STORY_MINIS[state.lesson],htmls={
