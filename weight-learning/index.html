@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf6e9">
+  <meta name="description" content="杨帆博士的减重经验：通过大字、语音和互动测验，了解健康体重管理的基本知识。">
+  <title>杨帆博士的减重经验 · 健康智慧花园</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lessons.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" id="homeLink"><span aria-hidden="true">🌿</span><span>健康智慧花园</span></a>
+    <div class="tools">
+      <button id="moreText" type="button" class="tool" aria-pressed="false">A<sup>+</sup><span> 大字</span></button>
+      <button id="voiceToggle" type="button" class="tool" aria-pressed="true">🔊 <span>语音开</span></button>
+    </div>
+  </header>
+  <main id="app" tabindex="-1" aria-live="polite"></main>
+  <footer><span>杨帆博士的健康知识分享 · 不替代医生或营养师的个体化建议</span></footer>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <div id="speechStatus" class="sr-only" role="status"></div>
+  <noscript>请开启浏览器 JavaScript，以体验大字语音课程与互动测验。</noscript>
+</body>
+</html>
