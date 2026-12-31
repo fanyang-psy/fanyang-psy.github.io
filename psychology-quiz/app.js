@@ -53,7 +53,7 @@ const rays = `<svg class="rays" aria-hidden="true" viewBox="0 0 60 52" fill="#f7
 function chrome() {
   w=words[lang];
   document.documentElement.lang=w.lang;
-  document.title=w.title+' · '+w.credit;
+  document.title=w.title;
   mast.innerHTML=`<div class="wrap nav">
     <div class="brand"><img src="assets/cat.svg" width="45" height="39" alt="">${w.brand}</div>
     <div class="controls">
