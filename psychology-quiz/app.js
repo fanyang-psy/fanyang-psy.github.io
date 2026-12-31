@@ -1,4 +1,4 @@
-import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=9';
+import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=11';
 import {words} from './words.js?v=9';
 
 const $ = (selector) => document.querySelector(selector);
