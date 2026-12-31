@@ -1,5 +1,5 @@
 import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=2';
-import {words} from './words.js?v=2';
+import {words} from './words.js?v=3';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
@@ -44,7 +44,7 @@ const rays = `<svg class="rays" aria-hidden="true" viewBox="0 0 60 52" fill="#f7
 function chrome() {
   w=words[lang];
   document.documentElement.lang=w.lang;
-  document.title=w.title+' · '+w.name;
+  document.title=w.title+' · '+w.credit;
   mast.innerHTML=`<div class="wrap nav">
     <div class="brand"><img src="assets/cat.svg" width="45" height="39" alt="">${w.brand}</div>
     <div class="controls">
@@ -60,12 +60,15 @@ function author() {
   const gs='https://scholar.google.com/citations?user=OyVh94cAAAAJ&amp;hl='+({zh:'zh-CN',ja:'ja',en:'en'}[lang]);
   const profile = 'https://fanyang-psy.github.io/'+(lang==='en'?'':lang+'.html');
   return `<section class="author" aria-label="${w.author}">
-    <a class="identity" href="${profile}" aria-label="${w.profile} · ${w.name}" target="_blank" rel="noopener noreferrer">
+    <a class="identity" href="${profile}" aria-label="${w.profile} · ${w.credit}" target="_blank" rel="noopener noreferrer">
       <img class="portrait" src="assets/yang.webp" alt="" width="92" height="92">
       <span><small>${w.author}</small><strong>${w.name}</strong><span class="roman">${w.roman}</span></span>
     </a>
     <div class="profiles">${out(rm,'researchmap')}${out(gs,'Google Scholar')}</div>
   </section>`;
+}
+function notice() {
+  return `<small class="disclaimer">${w.note.join(lang==='en'?' ':'')}</small>`;
 }
 function home() {
   return `<div class="wrap cover">
@@ -73,7 +76,7 @@ function home() {
       <div class="kicker">${icon('cards')}${w.scenes}<i></i>${icon('clock')}${w.duration}</div>
       <h1>${w.headline.replace('</em>',stroke+'</em>').replace('<br>',rays+'<br>')}</h1>
       <p>${w.intro}</p>
-      <div class="cover-action"><button class="primary" data-act="start">${w.start}${icon('right')}</button></div>
+      <div class="cover-action"><button class="primary" data-act="start">${w.start}${icon('right')}</button>${notice()}</div>
       <img class="art cover-art" src="assets/cover.webp" alt="" width="1280" height="853" fetchpriority="high" draggable="false">
     </section>
     ${author()}
@@ -136,6 +139,7 @@ function result() {
         <p class="tip">${top.length>1?w.bonus:w.tip}</p>
       </section>
     </div>
+    ${notice()}
     <div class="result-actions">
       <button class="primary small" data-act="save">${icon('save')}${w.save}</button>
       <button class="secondary" data-act="start">${icon('reset')}${w.again}</button>
@@ -161,7 +165,7 @@ function render(focus=true) {
   const mode = page==='home' ? home : page==='quiz' ? question : result;
   document.body.dataset.page=page;
   main.innerHTML=mode();
-  footer.innerHTML=`<div class="wrap foot"><span>${page==='quiz'?w.author+' · '+w.name:w.note}</span>
+  footer.innerHTML=`<div class="wrap foot">${page==='quiz'?`<span>${w.author} · ${w.credit}</span>`:''}
     <button class="quiet" data-act="info">${icon('info')}${w.about}</button></div>`;
   if(focus){ main.focus({preventScroll:true}); window.scrollTo(0,0) }
   if(page==='home') preload('01');
@@ -220,7 +224,7 @@ function showField(id) {
     </div><p>${detail}</p><blockquote>${example}</blockquote>`;
 }
 function info() {
-  popup('info',w.about,w.explain.map(([title,p])=>`<h3>${title}</h3><p>${p}</p>`).join('')+
+  popup('info',w.about,notice()+w.explain.map(([title,p])=>`<h3>${title}</h3><p>${p}</p>`).join('')+
     `<h3>${w.read}</h3><div class="sources">${out('https://www.apa.org/education-career/guide/subfields',w.introSource)}
      ${out('https://dictionary.apa.org/personality-psychology',w.personalitySource)}</div>`);
 }
@@ -228,7 +232,7 @@ async function saveCard(){
   const version=++cardVersion;
   popup('poster',w.saveTitle,`<p>${w.loading}</p>`);
   try{
-    const {makeCard}=await import('./card.js');
+    const {makeCard}=await import('./card.js?v=3');
     const data=await makeCard({w, lang, fields, colors, winner, guide:guide[lang], summary:describe(lang,winner,answers), ...leading(answers)});
     if(!dialog.open || version!==cardVersion)return;
     $('.modal-content').innerHTML=`<img class="share-img" alt="${w.saveTitle} · ${guide[lang][winner][0]}" src="${data}">

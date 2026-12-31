@@ -46,7 +46,7 @@ export async function makeCard({w,lang,fields,colors,winner,guide,summary,counts
   const [field,author]=await Promise.all([loadImage(winner),loadImage('yang')]);
   const canvas=document.createElement('canvas');
   canvas.width=1080;
-  canvas.height=1470;
+  canvas.height=1566;
   const c=canvas.getContext('2d');
   const font = (size,weight=700) => {
     c.font=weight+' '+size+'px '+({zh:'"PingFang SC","Noto Sans CJK SC","Microsoft YaHei"',ja:'"Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic"',en:'"Avenir Next","Trebuchet MS",Arial,"DejaVu Sans","PingFang SC","Noto Sans CJK SC"'}[lang])+',Arial,sans-serif';
@@ -87,8 +87,8 @@ export async function makeCard({w,lang,fields,colors,winner,guide,summary,counts
     }
     c.closePath(); c.fillStyle='#ffd24b';c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();
   }
-  c.fillStyle=paper;c.fillRect(0,0,1080,1470);
-  rect(27,27,1026,1416,36,paper,5);
+  c.fillStyle=paper;c.fillRect(0,0,canvas.width,canvas.height);
+  rect(27,27,1026,canvas.height-54,36,paper,5);
   text(w.card,78,97,38,925,ink,800);
   c.strokeStyle=ink;c.lineWidth=2;c.setLineDash([9,10]);c.beginPath();c.moveTo(74,150);c.lineTo(1000,150);c.stroke();c.setLineDash([]);
   c.drawImage(field,64,182,282,282);
@@ -118,10 +118,12 @@ export async function makeCard({w,lang,fields,colors,winner,guide,summary,counts
     text(counts[id]+' / 5',963,y,29,88,ink,800,'right');
   });
   text(top.length>1?w.bonus:w.tip,540,1218,24,918,'#605f63',500,'center');
+  w.note.forEach((line,i)=>text(line,540,1274+i*37,27,920,'#494750',500,'center'));
+  c.translate(0,96);
   c.save();c.beginPath();c.arc(149,1330,62,0,Math.PI*2);c.clip();c.drawImage(author,87,1268,124,124);c.restore();
   c.lineWidth=3;c.strokeStyle=ink;c.beginPath();c.arc(149,1330,62,0,Math.PI*2);c.stroke();
-  text(w.author,241,1302,24,366,blue);
-  text(w.name+'  ·  '+w.roman,241,1356,39,385,ink,800);
+  text(w.author,235,1302,24,366,blue);
+  text(w.name+'  ·  '+w.roman,235,1356,35,395,ink,800);
   text(w.scan,818,1323,22,181,ink,600,'right');
   const module=4;
   c.fillStyle='#fff';c.fillRect(834,1251,164,164);
