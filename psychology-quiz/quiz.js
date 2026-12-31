@@ -2,7 +2,7 @@
 // The ten triples form a 2-(6,3,2) design. Each field occurs five times.
 // Each language uses the same scoring keys and the same option order.
 export const fields = [...'CDSPLE'];
-export const blocks = 'ECS DSP CPL ECD SEL PSC CLD DPE LDS PLE'.split(' ');
+export const blocks = 'PSC DSP CPL ECD SEL ECS CLD DPE LDS PLE'.split(' ');
 
 export function leading(answers) {
   const counts = Object.fromEntries(fields.map(id => [id, 0]));
@@ -23,133 +23,193 @@ export function deviceLanguage(languages) {
 
 // In each row the first string is the situation. The next three correspond
 // to the letters in the block above. No response measures ability or distress.
-export const methodOrder = { 3: "EIQ", 5: "IQE", 8: "QIE", 9: "QEI" };
+export const methodOrder = {};
 export const scenes = {
-  zh: [
-    ["自习时，一声提示音，大家都去摸手机。",
-      "把手机放到教室外，能让学生学得更好吗？",
-      "看完一条消息，为什么会忘了刚才要做什么？",
-      "看到别人拿起手机，自己也会更想看吗？"],
-    ["开学第一天，两个新同学聊了起来。",
-      "从小学到大学，交朋友的方式会怎么变？",
-      "有共同的朋友在场，两个人会更快熟起来吗？",
-      "换到不同的班级，主动搭话的总是同一类人吗？"],
-    ["灯关了，脑子里还在回放白天的事。",
-      "越想把一件事抛到脑后，为什么反而越想得起来？",
-      "睡前爱反复琢磨的人，白天也常这样吗？",
-      "当担忧长期影响睡眠，什么样的帮助能改善睡眠？"],
-    ["路过面包店，一阵香味让你想起了小时候。",
-      "比较看示范和亲手练习，哪种更能教会新手做面包。",
-      "听大家讲，一阵香味是怎样唤起一段往事的。",
-      "比较不同年龄的人最容易被哪些气味勾起回忆。"],
-    ["过山车缓缓爬上了最高点。",
-      "朋友们都说敢坐，一个人会更愿意试试吗？",
-      "用过山车来讲物理，会比只看课本更容易懂吗？",
-      "有人怕高到连天桥都不敢过，怎样帮他恢复日常出行？"],
-    ["菜单翻了好几遍，还是没点好菜。",
-      "和爱点新菜的人聊聊，他们旅行时是否也爱尝鲜。",
-      "调查大家因同伴推荐而改变选择的频率。",
-      "改变菜单上菜品的数量，看点菜用时会不会变。"],
-    ["考卷发下来了，熟悉的答案突然想不起来了。",
-      "紧张的时候，为什么学过的东西会想不起来？",
-      "怎样判断心理辅导有没有减轻考试焦虑？",
-      "随着年龄增长，学生应对考试压力的方式会怎么变？"],
-    ["学吉他一个月了，有人还在天天练。",
-      "孩子长大后，会怎样学着自己安排练习？",
-      "能坚持练琴的人，做别的事也更有毅力吗？",
-      "老师边听边纠正，还是等弹完再说，哪种更能帮人进步？"],
-    ["消息发到群里，过了很久也没人回。",
-      "了解害怕被拒绝的困扰和回避社交的程度有何关联。",
-      "听青少年和成年人分别谈谈，他们怎样理解这阵沉默。",
-      "改变模拟群聊的人数，看看人多时大家会不会等别人先回。"],
-    ["一盘棋输了，只差最后一步。",
-      "调查一个人在不同事情上受挫后，是否都能很快振作。",
-      "和专业团队一起比较，哪种支持更能缓解输棋后持续的低落。",
-      "请学棋的人聊聊，输棋后怎样复盘最能帮助自己进步。"]
+  "zh": [
+    [
+      "和朋友一起吃饭，大家翻着菜单，有人很快点好了菜，有人却迟迟拿不定主意。",
+      "点菜时容易犹豫的人，在其他场合也更难做决定吗？",
+      "朋友点的菜会影响自己的选择吗？",
+      "菜单上的选项越多，人就越难做决定吗？"
+    ],
+    [
+      "开学第一天，大家都不太熟悉，有些人却很快交到了朋友。",
+      "从童年到成年，人们交朋友的方式会怎样变化？",
+      "有共同的朋友在场，两个人会更快熟悉起来吗？",
+      "在不同的群体里，总是同一些人更愿意主动搭话吗？"
+    ],
+    [
+      "晚上躺在床上，有人忍不住反复回想白天发生的不愉快的事。",
+      "为什么越想忘掉一件事，反而越容易想起它？",
+      "容易反复琢磨烦心事的人，在不同情境中也有这种倾向吗？",
+      "当反复回想长期影响睡眠时，怎样的心理干预能帮助改善？"
+    ],
+    [
+      "一家人一起学做面包，有人看一遍就记住了步骤，有人需要反复练习。",
+      "看示范和亲手练习，哪种学习方式更有效？",
+      "为什么有些制作步骤比其他步骤更容易被记住？",
+      "儿童和成年人学习新操作时，记忆步骤的方式有什么不同？"
+    ],
+    [
+      "课堂上要做小组展示，有些学生很期待，有些学生却十分紧张。",
+      "同伴的支持或评价会怎样影响学生上台的意愿？",
+      "怎样的演讲练习和教师反馈最能帮助学生提高表达能力？",
+      "如果害怕发言已经严重影响上课，什么样的心理干预能够减轻这种困扰？"
+    ],
+    [
+      "自习时，手机突然响了，有人看完消息就很难继续学习。",
+      "怎样安排学习环境才能减少手机对学习效果的影响？",
+      "为什么被消息打断后，人会忘记刚才正在做什么？",
+      "看到周围的人都在看手机，会让自己也更想看吗？"
+    ],
+    [
+      "考试开始了，有些学生明明复习过，却紧张得想不起答案。",
+      "紧张为什么会妨碍记忆提取？",
+      "怎样的心理辅导能缓解严重的考试焦虑？",
+      "从儿童期到成年期，人们应对考试压力的方式会怎样变化？"
+    ],
+    [
+      "学吉他一个月后，有些人依然每天练习，有些人已经放弃。",
+      "随着年龄增长，孩子怎样逐渐学会自己安排练习？",
+      "能坚持练琴的人，在其他活动中也更有毅力吗？",
+      "练习时及时纠正错误和练习结束后再反馈，哪种更能促进学习？"
+    ],
+    [
+      "有人在群聊里发了一条消息，过了很久都没有收到回复。",
+      "如果对被忽视的担忧长期导致社交回避，怎样的心理干预能够帮助改善？",
+      "青少年和成年人会怎样理解没有收到回复这件事？",
+      "群里的人越多，大家是否越容易等别人先回复？"
+    ],
+    [
+      "学棋的人连续输了几局，有人很快重新振作，有人却久久无法释怀。",
+      "在棋局中容易从失败中恢复的人，在其他挫折面前也一样吗？",
+      "如果失败引发持续的自责和低落，怎样的心理干预能够帮助改善？",
+      "输棋后独自复盘和接受老师指导，哪种方式更能帮助棋手进步？"
+    ]
   ],
-  ja: [
-    ["自習中。通知音が鳴ると、みんながポケットに手を伸ばした。",
-      "スマホを教室の外に置くと、学習の成果は上がる？",
-      "メッセージを読むと、さっきまで何をしようとしていたか忘れるのはなぜ？",
-      "周りの人がスマホを手にすると、自分も見たくなる？"],
-    ["新学期。初めて会った二人が話し始めた。",
-      "小学生から大学生になるまでに、友達の作り方はどう変わる？",
-      "共通の友達がその場にいると、打ち解けるのは早くなる？",
-      "クラスが替わっても、自分から話しかけるのはいつも同じタイプの人？"],
-    ["電気を消しても、昼間の出来事が頭をぐるぐる。",
-      "忘れようとするほど、かえって思い出すのはなぜ？",
-      "寝る前にあれこれ考え込む人は、昼間もそうしやすい？",
-      "心配で眠れない日が続くとき、どんな支援が睡眠の改善につながる？"],
-    ["パン屋の香りで、子どもの頃をふと思い出した。",
-      "パン作りの初心者が、実演を見る場合と自分で作る場合で、上達の度合いを比べる。",
-      "香りをきっかけに、どうやって思い出がよみがえったかを聞く。",
-      "どんな香りで昔を思い出すのか、年代別に比べる。"],
-    ["ジェットコースターがゆっくり頂上へ。",
-      "友達がみんな乗ると言ったら、自分も挑戦したくなる？",
-      "ジェットコースターを例に物理を教えると、教科書だけで学ぶよりわかりやすい？",
-      "高い所が怖くて歩道橋も渡れない人に、どんな支援が役立つ？"],
-    ["何度メニューを見ても、注文が決まらない。",
-      "初めての料理を頼む人に、旅先でも新しいことに挑戦するかを聞く。",
-      "友達の勧めで注文を変えることがどれくらいあるかを調べる。",
-      "メニューの品数を変えて、注文するまでの時間を比べる。"],
-    ["試験が始まった。覚えたはずの答えが出てこない。",
-      "緊張すると、覚えたことが思い出せなくなるのはなぜ？",
-      "カウンセリングで試験への不安が和らいだか、どう確かめる？",
-      "年齢とともに、試験のプレッシャーへの対処はどう変わる？"],
-    ["ギターを始めて１か月。今も毎日練習する人がいる。",
-      "子どもは成長するにつれて、どうやって自分で練習の予定を立てるようになる？",
-      "練習を続けられる人は、ほかのことにも粘り強く取り組む？",
-      "演奏中に直し方を教わるのと、弾き終えてから教わるのとでは、どちらが上達する？"],
-    ["グループチャットに投稿しても、返事が来ない。",
-      "拒絶されることへの不安と、人付き合いを避ける傾向との関連を調べる。",
-      "中高生と大人に、返信が来ないことをどう受け止めるかを聞く。",
-      "模擬チャットの人数を変え、自分から返信する人の割合を比べる。"],
-    ["チェスであと一手のところで負けてしまった。",
-      "同じ人が別の場面で失敗したときにも、すぐ立ち直れるかを調べる。",
-      "専門家と一緒に、長引く落ち込みを和らげる二つの支援方法の効果を比べる。",
-      "チェスを習っている人に、負けた試合をどう振り返ると上達につながるかを聞く。"]
+  "ja": [
+    [
+      "友達と食事に来ました。すぐに注文を決める人もいれば、なかなか決められない人もいます。",
+      "注文に迷いやすい人は、ほかの場面でも決断に迷いやすい？",
+      "友達の注文は自分の選択に影響する？",
+      "メニューの選択肢が多いほど決めにくくなる？"
+    ],
+    [
+      "新学期。まだ互いをよく知らない中、すぐに友達を作る人がいます。",
+      "子どもから大人になるまでに友達の作り方はどう変わる？",
+      "共通の友達がいると打ち解けやすくなる？",
+      "集団が変わっても同じ人が積極的に話しかける？"
+    ],
+    [
+      "夜、布団に入っても昼間の嫌な出来事を何度も思い返してしまう人がいます。",
+      "忘れようとするほど思い出してしまうのはなぜ？",
+      "嫌なことを繰り返し考える人は、ほかの場面でもそうしやすい？",
+      "考え込みが長く睡眠を妨げるとき、どんな心理的支援が役立つ？"
+    ],
+    [
+      "家族でパン作りを習っています。一度で手順を覚える人も、何度も練習する人もいます。",
+      "実演を見るのと自分で作るのでは、どちらが効果的に学べる？",
+      "覚えやすい手順と覚えにくい手順があるのはなぜ？",
+      "子どもと大人では新しい作業の手順の覚え方がどう違う？"
+    ],
+    [
+      "授業でグループ発表をします。楽しみにする学生も、強く緊張する学生もいます。",
+      "仲間の支えや評価は発表への意欲にどう影響する？",
+      "どんな練習や教師の助言が発表技能の向上に役立つ？",
+      "発表への恐怖が授業参加を妨げるとき、どんな心理的支援が役立つ？"
+    ],
+    [
+      "自習中にスマホが鳴り、メッセージを見た後、勉強に戻れない人がいます。",
+      "どんな学習環境ならスマホによる学習への影響を減らせる？",
+      "通知で中断されると直前の作業を忘れるのはなぜ？",
+      "周りがスマホを見ると自分も見たくなる？"
+    ],
+    [
+      "試験が始まり、緊張で勉強した内容を思い出せない学生がいます。",
+      "緊張はなぜ記憶の想起を妨げる？",
+      "強い試験不安にはどんな心理的支援が役立つ？",
+      "成長とともに試験のプレッシャーへの対処はどう変わる？"
+    ],
+    [
+      "ギターを始めて一か月。毎日練習する人も、やめた人もいます。",
+      "子どもは成長とともにどうやって自分で練習を計画するようになる？",
+      "練習を続ける人はほかの活動でも粘り強い？",
+      "練習中の修正と練習後の助言ではどちらが上達につながる？"
+    ],
+    [
+      "グループチャットに投稿しても、長い間返信がありません。",
+      "無視される不安で人付き合いを避け続ける場合、どんな心理的支援が役立つ？",
+      "青少年と大人では返信がないことの受け止め方がどう違う？",
+      "人数が多いほど、誰かが先に返信するのを待ちやすい？"
+    ],
+    [
+      "チェスを習う人が何度も負けました。すぐ立ち直る人も、長く引きずる人もいます。",
+      "負けから立ち直りやすい人はほかの失敗にも強い？",
+      "失敗による自責や落ち込みが続くとき、どんな心理的支援が役立つ？",
+      "一人で対局を振り返るのと先生の指導を受けるのでは、どちらが上達する？"
+    ]
   ],
-  en: [
-    ["One phone pings. Everyone in the study group reaches for theirs.",
-      "Do students learn more when phones stay outside the classroom?",
-      "Why can reading one text make you forget what you were about to do?",
-      "Does seeing someone check their phone make you reach for yours?"],
-    ["Two new classmates strike up a conversation.",
-      "How does making friends change from primary school to university?",
-      "Do two people warm up faster if a mutual friend is there?",
-      "Is it usually the same kind of person who breaks the ice, even in a new class?"],
-    ["Lights out. Your mind is still replaying the day.",
-      "Why does trying to forget something sometimes bring it right back?",
-      "Do people who dwell on things at bedtime do it during the day, too?",
-      "When worry keeps people up night after night, what helps them sleep better?"],
-    ["The smell of a bakery takes you back to childhood.",
-      "Compare how well beginners learn to bake by watching a demonstration or practicing hands-on.",
-      "Ask people to describe how a smell brought a specific memory back.",
-      "Compare which smells bring back memories for different age groups."],
-    ["A roller coaster inches toward the top.",
-      "Would you be more willing to ride if all your friends were going?",
-      "Is physics easier to learn with a roller coaster example than a textbook alone?",
-      "What could help someone whose fear of heights keeps them from crossing a footbridge?"],
-    ["You’ve read the menu three times and still can’t decide.",
-      "Ask adventurous eaters if they also seek new experiences when traveling.",
-      "Find out how often a friend’s recommendation changes someone’s order.",
-      "Change the number of dishes on a menu and time how long it takes to order."],
-    ["The exam starts. Suddenly, a familiar answer escapes you.",
-      "Why can feeling nervous make it hard to recall what you studied?",
-      "How could we tell whether counseling has eased test anxiety?",
-      "How do students handle exam pressure differently as they grow up?"],
-    ["A month into guitar lessons, some people still practice daily.",
+  "en": [
+    [
+      "You are eating out with friends. Some order quickly, while others struggle to decide.",
+      "Do people who hesitate over menus also struggle with decisions in other settings?",
+      "Does what your friends order influence your own choice?",
+      "Does having more menu options make decisions harder?"
+    ],
+    [
+      "On the first day of class, some students make friends surprisingly quickly.",
+      "How does making friends change from childhood to adulthood?",
+      "Does having a mutual friend help people warm up to each other?",
+      "Do the same people tend to initiate conversations across different groups?"
+    ],
+    [
+      "At bedtime, some people keep replaying an unpleasant event from the day.",
+      "Why does trying to forget something sometimes make it easier to recall?",
+      "Do people who dwell on unpleasant events tend to do so across situations?",
+      "What psychological interventions help when persistent rumination disrupts sleep?"
+    ],
+    [
+      "A family is learning to bake bread. Some remember the steps immediately; others need repeated practice.",
+      "Which helps people learn more effectively: watching a demonstration or practicing hands-on?",
+      "Why are some steps easier to remember than others?",
+      "How do children and adults differ in how they remember a new procedure?"
+    ],
+    [
+      "Students are preparing a group presentation. Some are excited, while others feel very anxious.",
+      "How do peers’ support and evaluations influence willingness to present?",
+      "What kinds of practice and teacher feedback best improve presentation skills?",
+      "What psychological interventions help when fear of presenting seriously disrupts class participation?"
+    ],
+    [
+      "A phone pings during a study session. Some people struggle to return to studying after checking it.",
+      "What learning environment reduces the impact of phones on learning outcomes?",
+      "Why can an interruption make us forget what we were doing?",
+      "Does seeing others check their phones make us want to check ours?"
+    ],
+    [
+      "An exam begins. Some students are too nervous to recall what they studied.",
+      "Why does anxiety interfere with memory retrieval?",
+      "What psychological support helps reduce severe test anxiety?",
+      "How does coping with exam pressure change from childhood to adulthood?"
+    ],
+    [
+      "A month into guitar lessons, some people still practice daily while others have quit.",
       "How do children learn to plan their own practice as they grow up?",
-      "Do people who stick with the guitar also stick with other pursuits?",
-      "Do students learn faster if the teacher gives tips as they play or after they finish?"],
-    ["You post in a group chat. Hours pass without a reply.",
-      "Explore the link between distress about rejection and avoiding social contact.",
-      "Ask teens and adults how they interpret the silence.",
-      "Vary the size of a simulated group chat. Do people wait longer to reply in bigger groups?"],
-    ["You lose a chess game by a single move.",
-      "Find out if the same people bounce back quickly from different kinds of setbacks.",
-      "Work with a clinical team to compare two ways of easing lasting distress after a loss.",
-      "Ask chess students how reviewing a lost game helps them improve."]
+      "Are people who persist with guitar also persistent in other activities?",
+      "Does feedback during practice or after practice lead to better learning?"
+    ],
+    [
+      "Someone posts in a group chat and receives no reply for a long time.",
+      "What psychological support helps when fear of being ignored leads to persistent social avoidance?",
+      "How do adolescents and adults differ in interpreting the lack of a reply?",
+      "Are people more likely to wait for someone else to reply in larger groups?"
+    ],
+    [
+      "Chess learners lose several games in a row. Some bounce back quickly, while others remain upset.",
+      "Do people who recover quickly from chess losses also recover quickly from other setbacks?",
+      "What psychological interventions help when failure leads to persistent self-blame and low mood?",
+      "Does reviewing a game alone or with a teacher lead to greater improvement?"
+    ]
   ]
 };
 
@@ -185,41 +245,161 @@ export const guide = {
 // A result always has at least two supporting choices (10 answers, six fields).
 // Quote the first and last of that player's choices for the highlighted field.
 const interests = {
-  zh: [
-    ["自习环境与学习效果","消息引起的分心","别人看手机的影响"],
-    ["交友方式的变化","共同朋友的影响","谁总爱先开口"],
-    ["挥之不去的念头","反复琢磨的倾向","担忧带来的失眠"],
-    ["学做面包的方法","气味唤起的回忆","不同年龄的气味记忆"],
-    ["朋友的带动作用","用过山车教物理","恐高对生活的影响"],
-    ["爱尝鲜的性格","同伴如何影响点菜","太多选择带来的犹豫"],
-    ["考试时突然想不起答案","怎样缓解考试焦虑","不同年龄如何应对考试"],
-    ["孩子如何学会安排练习","做事的毅力","老师何时给反馈"],
-    ["害怕被拒绝的困扰","不同年龄如何理解沉默","群聊人数的影响"],
-    ["受挫后的恢复力","如何改善持续的低落","从棋局中学习"]
+  "zh": [
+    [
+      "跨情境的决策犹豫",
+      "朋友对选择的影响",
+      "选项数量与决策难度"
+    ],
+    [
+      "交友方式的发展",
+      "共同朋友的影响",
+      "主动搭话的个体差异"
+    ],
+    [
+      "记忆抑制",
+      "反复思考的个体差异",
+      "反刍与睡眠干预"
+    ],
+    [
+      "示范与实践的学习效果",
+      "操作步骤的记忆",
+      "程序学习的年龄差异"
+    ],
+    [
+      "同伴对发言意愿的影响",
+      "演讲训练与反馈",
+      "发言恐惧的干预"
+    ],
+    [
+      "学习环境与手机干扰",
+      "中断与记忆",
+      "他人对手机使用的影响"
+    ],
+    [
+      "焦虑与记忆提取",
+      "考试焦虑干预",
+      "压力应对的发展"
+    ],
+    [
+      "练习计划能力的发展",
+      "毅力的个体差异",
+      "反馈时机与学习"
+    ],
+    [
+      "社交回避的干预",
+      "理解沉默的年龄差异",
+      "群体规模与回应行为"
+    ],
+    [
+      "跨情境的挫折恢复力",
+      "持续低落的干预",
+      "复盘方式与学习效果"
+    ]
   ],
-  ja: [
-    ["自習環境と学習の成果","通知で注意がそれる仕組み","周りがスマホを見る影響"],
-    ["友達の作り方の変化","共通の友達の影響","自分から話す人の特徴"],
-    ["忘れたいのに浮かぶ記憶","考え込む傾向","心配で眠れない悩み"],
-    ["パン作りの学び方","香りが呼び起こす記憶","香りの記憶の年代差"],
-    ["友達につられる行動","身近な物理の教え方","高い所への恐怖"],
-    ["新しいものを好む性格","友達の注文の影響","選択肢の多さと迷い"],
-    ["試験中に思い出せない理由","試験不安への支援","試験への対処の変化"],
-    ["子どもの計画性の育ち","粘り強さ","助言のタイミング"],
-    ["拒絶される不安","沈黙の受け止め方の年代差","グループの人数の影響"],
-    ["失敗から立ち直る力","長引く落ち込みへの支援","対局の振り返り方"]
+  "ja": [
+    [
+      "決断の迷いやすさ",
+      "友達の影響",
+      "選択肢の多さ"
+    ],
+    [
+      "友達の作り方の発達",
+      "共通の友達の影響",
+      "積極性の個人差"
+    ],
+    [
+      "記憶の抑制",
+      "考え込みの個人差",
+      "反すうと睡眠への支援"
+    ],
+    [
+      "実演と実践の学習効果",
+      "手順の記憶",
+      "手順学習の年齢差"
+    ],
+    [
+      "仲間と発表意欲",
+      "発表練習と助言",
+      "発表への恐怖への支援"
+    ],
+    [
+      "学習環境とスマホ",
+      "中断と記憶",
+      "周囲のスマホ利用の影響"
+    ],
+    [
+      "不安と記憶の想起",
+      "試験不安への支援",
+      "ストレス対処の発達"
+    ],
+    [
+      "練習計画の発達",
+      "粘り強さの個人差",
+      "助言のタイミング"
+    ],
+    [
+      "対人回避への支援",
+      "沈黙の解釈の年齢差",
+      "集団規模と返信行動"
+    ],
+    [
+      "失敗からの立ち直り",
+      "長引く落ち込みへの支援",
+      "振り返りと学習効果"
+    ]
   ],
-  en: [
-    ["study environments","digital distractions","how others influence phone use"],
-    ["how friendships change with age","the role of mutual friends","who tends to break the ice"],
-    ["thoughts that keep coming back","a tendency to dwell on things","worry that disrupts sleep"],
-    ["ways of learning to bake","memories triggered by smells","age differences in scent memories"],
-    ["peer influence","teaching physics with a roller coaster","a fear of heights"],
-    ["a taste for novelty","friends’ influence on what we order","choice overload"],
-    ["memory lapses in exams","easing test anxiety","changes in coping as we grow"],
-    ["how children learn to plan","persistence across activities","when to give feedback"],
-    ["distress about rejection","age differences in reading silence","the impact of group size"],
-    ["bouncing back after setbacks","easing persistent low mood","learning from a lost game"]
+  "en": [
+    [
+      "indecisiveness across situations",
+      "friends’ influence on choices",
+      "choice overload"
+    ],
+    [
+      "the development of friendships",
+      "mutual friends",
+      "individual differences in sociability"
+    ],
+    [
+      "memory suppression",
+      "individual differences in rumination",
+      "support for rumination and sleep"
+    ],
+    [
+      "learning through demonstration and practice",
+      "memory for procedures",
+      "age differences in procedural learning"
+    ],
+    [
+      "peer influence on willingness to present",
+      "presentation practice and feedback",
+      "support for fear of presenting"
+    ],
+    [
+      "study environments and phone distractions",
+      "interruptions and memory",
+      "social influence on phone use"
+    ],
+    [
+      "anxiety and memory retrieval",
+      "support for test anxiety",
+      "development of coping"
+    ],
+    [
+      "development of practice planning",
+      "individual differences in persistence",
+      "feedback timing"
+    ],
+    [
+      "support for social avoidance",
+      "age differences in interpreting silence",
+      "group size and responding"
+    ],
+    [
+      "resilience across situations",
+      "support for persistent low mood",
+      "review methods and learning"
+    ]
   ]
 };
 
