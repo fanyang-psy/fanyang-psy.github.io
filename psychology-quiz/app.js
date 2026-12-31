@@ -14,6 +14,15 @@ let preference = valid(param) ? param : valid(pref) ? pref : 'auto';
 const locale = () => preference === 'auto' ? deviceLanguage([...(navigator.languages || []), navigator.language]) : preference;
 let lang = locale(), w = words[lang];
 let page = 'home', answers = [], pos = 0, winner = '', busy = false, cardVersion = 0;
+function shuffle(items) {
+  const a=[...items];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+let roundOrders=[], tieOrder=[];
 const two = n => String(n).padStart(2,'0');
 const colors = {C:'#438bf1', D:'#44b890', S:'#ff9561', P:'#ae90e6', L:'#fa7c88', E:'#f7c343'};
 const icons = {
@@ -85,13 +94,14 @@ function home() {
 function question() {
   const tie = pos===blocks.length;
   const [scene,...options] = tie ? [w.extraTitle] : scenes[lang][pos];
-  const keys = tie ? leading(answers).top : [...blocks[pos]];
+  const keys = tie ? tieOrder.filter(id=>leading(answers).top.includes(id)) : roundOrders[pos];
   const methods = methodOrder[pos];
   const index = tie?w.extra:w.step+' '+two(pos+1)+' / 10';
   const ask = tie?w.whyExtra:methods?w.study:w.q;
   const buttons = keys.map((field, i)=>{
-    const method=methods ? `<b>${w[methods[i]]}</b> ` : '';
-    const text = tie ? guide[lang][field][3] : options[i];
+    const originalIndex = tie ? -1 : blocks[pos].indexOf(field);
+    const method=methods ? `<b>${w[methods[originalIndex]]}</b> ` : '';
+    const text = tie ? guide[lang][field][3] : options[originalIndex];
     const checked = tie ? winner===field : answers[pos]===field;
     return `<button class="option${checked?' checked':''}" data-id="${field}" data-act="choose" aria-pressed="${checked}">
       <span class="letter" aria-hidden="true">${'ABCDEF'[i]}</span><span>${method}${text}</span>
@@ -293,7 +303,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
   if(!b || busy)return;
   switch(b.dataset.act){
-    case 'start': answers=[];winner='';pos=0;page='quiz';render();break;
+    case 'start': answers=[];winner='';pos=0;roundOrders=blocks.map(shuffle);tieOrder=shuffle(fields);page='quiz';render();break;
     case 'back': moveBack();break;
     case 'choose': choose(b);break;
     case 'info': info();break;
