@@ -1,5 +1,5 @@
-import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js';
-import {words} from './words.js';
+import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=2';
+import {words} from './words.js?v=2';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
@@ -29,7 +29,7 @@ const icons = {
   save:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
   share:'M5 11v10h14V11M12 15V3M7 8l5-5 5 5',
   check:'M4 12l5 5L20 6',
-  chart:'M3 5h14v3H3zM3 11h18v3H3zM3 17h10v3H3z',
+  bars:'M3 5h14v3H3zM3 11h18v3H3zM3 17h10v3H3z',
   pen:'M3 21l1-6L17 2l5 5L9 20zM14 5l5 5M4 15l5 5',
   star:'M12 2L15 8.4 22 9.5 17 14.5 18 21 12 18 5.7 21 7 14.5 2 9.5 9 8.4Z'
 };
@@ -87,7 +87,7 @@ function question() {
   const index = tie?w.extra:w.step+' '+two(pos+1)+' / 10';
   const ask = tie?w.whyExtra:methods?w.study:w.q;
   const buttons = keys.map((field, i)=>{
-    const method=methods ? `<b>${w[methods[i]]}</b>` : '';
+    const method=methods ? `<b>${w[methods[i]]}</b> ` : '';
     const text = tie ? guide[lang][field][3] : options[i];
     const checked = tie ? winner===field : answers[pos]===field;
     return `<button class="option${checked?' checked':''}" data-id="${field}" data-act="choose" aria-pressed="${checked}">
@@ -116,7 +116,7 @@ function result() {
   const rows=fields.map((id,i)=>{
     const n=counts[id], best=id===winner;
     return `<li class="stat${best?' best':''}" style="--hue:${colors[id]}">
-      <span class="label">${best?icon('star'):'<i></i>'}${guide[lang][id][0]}</span>
+      <span class="label">${best?icon('star'):'<i></i>'}${lang==='en'?guide[lang][id][0].split(' ')[0]:guide[lang][id][0]}</span>
       ${meter(n,i)}
       <span class="value"><strong>${n}</strong><span>/5</span></span>
     </li>`;
@@ -131,7 +131,7 @@ function result() {
         </div>
       </section>
       <section class="chart" aria-label="${w.chart}">
-        <div class="chart-head"><h2>${icon('chart')}${w.chart}</h2><span>${w.match}</span></div>
+        <div class="chart-head"><h2>${icon('bars')}${w.chart}</h2><span>${w.match}</span></div>
         <ul>${rows}</ul>
         <p class="tip">${top.length>1?w.bonus:w.tip}</p>
       </section>

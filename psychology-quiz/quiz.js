@@ -26,7 +26,7 @@ export function deviceLanguage(languages) {
 export const methodOrder = { 3: "EIQ", 5: "IQE", 8: "QIE", 9: "QEI" };
 export const scenes = {
   zh: [
-    ["自习时，手机响了一声，大家都摸了摸口袋。",
+    ["自习时，一声提示音，大家都去摸手机。",
       "把手机放到教室外，能让学生学得更好吗？",
       "看完一条消息，为什么会忘了刚才要做什么？",
       "看到别人拿起手机，自己也会更想看吗？"],
@@ -61,10 +61,10 @@ export const scenes = {
     ["消息发到群里，过了很久也没人回。",
       "了解害怕被拒绝的困扰和回避社交的程度有何关联。",
       "听青少年和成年人分别谈谈，他们怎样理解这阵沉默。",
-      "改变模拟群聊的人数，看大家是否更愿意先回复。"],
+      "改变模拟群聊的人数，看看人多时大家会不会等别人先回。"],
     ["一盘棋输了，只差最后一步。",
-      "比较同一个人遇到不同挫折时，是不是都能很快振作。",
-      "和专业团队比较两种支持方式对持续低落情绪的改善效果。",
+      "调查一个人在不同事情上受挫后，是否都能很快振作。",
+      "和专业团队一起比较，哪种支持更能缓解输棋后持续的低落。",
       "请学棋的人聊聊，输棋后怎样复盘最能帮助自己进步。"]
   ],
   ja: [
@@ -110,7 +110,7 @@ export const scenes = {
       "チェスを習っている人に、負けた試合をどう振り返ると上達につながるかを聞く。"]
   ],
   en: [
-    ["One phone pings during a study session. Everyone checks a pocket.",
+    ["One phone pings. Everyone in the study group reaches for theirs.",
       "Do students learn more when phones stay outside the classroom?",
       "Why can reading one text make you forget what you were about to do?",
       "Does seeing someone check their phone make you reach for yours?"],
@@ -145,10 +145,10 @@ export const scenes = {
     ["You post in a group chat. Hours pass without a reply.",
       "Explore the link between distress about rejection and avoiding social contact.",
       "Ask teens and adults how they interpret the silence.",
-      "Vary the size of a simulated chat group and see who replies first."],
+      "Vary the size of a simulated group chat. Do people wait longer to reply in bigger groups?"],
     ["You lose a chess game by a single move.",
       "Find out if the same people bounce back quickly from different kinds of setbacks.",
-      "Work with a clinical team to compare two ways of easing persistent low mood.",
+      "Work with a clinical team to compare two ways of easing lasting distress after a loss.",
       "Ask chess students how reviewing a lost game helps them improve."]
   ]
 };
@@ -173,7 +173,7 @@ export const guide = {
     E: ["教育心理学","どんな教え方、学び方が役立つ？","どうすればもっとよく学べるかに関心があります。教育心理学は、学習意欲、教え方、学習環境を研究し、成長につながるフィードバックを探ります。","発表の練習で、先生が改善点だけを伝える場合と具体的なお手本も示す場合で、上達の度合いは変わる？"]
   },
   en: {
-    C: ["Cognitive psychology","What happens inside the mind?","You like to unpack the steps in a thought. What gets our attention? How do we store and retrieve a memory? Cognitive psychologists also study language, reasoning and decision making.","When you lose your place in a talk, why can one keyword bring the rest back?"],
+    C: ["Cognitive psychology","What happens inside the mind?","You like to unpack the steps in a thought. What gets our attention? How do we store and retrieve a memory? Cognitive psychologists also study language, reasoning and decision making.","Why can a single keyword jog your memory when you lose your place in a talk?"],
     D: ["Developmental psychology","How do we change over a lifetime?","You want to follow a person’s story over time. Developmental psychologists study what changes from infancy to old age and how our surroundings and experiences shape that path.","How does coping with stage fright change from childhood to adulthood?"],
     S: ["Social psychology","How do other people shape our choices?","You see a person’s actions in the context of their relationships. Social psychology explores how other people, their expectations and the unwritten rules of groups shape what we think, feel and do.","Do people give a different talk depending on whether the audience is friends or strangers?"],
     P: ["Personality psychology","What stays the same across situations?","You notice lasting differences between people. Personality researchers compare behavior across times and settings to see how traits develop, when they show up and how they change.","Do people who enjoy giving talks also start conversations at parties full of strangers?"],
@@ -190,7 +190,7 @@ const interests = {
     ["交友方式的变化","共同朋友的影响","谁总爱先开口"],
     ["挥之不去的念头","反复琢磨的倾向","担忧带来的失眠"],
     ["学做面包的方法","气味唤起的回忆","不同年龄的气味记忆"],
-    ["朋友的带动作用","用过山车教物理","对高度的恐惧"],
+    ["朋友的带动作用","用过山车教物理","恐高对生活的影响"],
     ["爱尝鲜的性格","同伴如何影响点菜","太多选择带来的犹豫"],
     ["考试时突然想不起答案","怎样缓解考试焦虑","不同年龄如何应对考试"],
     ["孩子如何学会安排练习","做事的毅力","老师何时给反馈"],

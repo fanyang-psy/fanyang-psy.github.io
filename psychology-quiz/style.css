@@ -24,7 +24,7 @@ button,.language{-webkit-user-select:none;user-select:none}
 :focus-visible,.language:focus-within{outline:3px solid #388bfb;outline-offset:4px}
 main:focus{outline:0}
 img,svg{display:block;max-width:100%}
-.art{display:block;object-fit:contain;height:auto;mix-blend-mode:multiply;filter:brightness(1.035);pointer-events:none;-webkit-user-select:none;user-select:none}
+.art{display:block;object-fit:contain;height:auto;mix-blend-mode:multiply;filter:brightness(1.077);pointer-events:none;-webkit-user-select:none;user-select:none}
 .icon{flex:none;width:1.22em;height:1.22em;vertical-align:middle}
 .wrap{width:min(1136px,88%);margin:0 auto}
 main{flex:1;display:flex;flex-direction:column;justify-content:center}
@@ -46,7 +46,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
 .kicker{gap:.52em;letter-spacing:.02em;font-size:clamp(14px,1.15vw,16px);font-weight:750;margin-bottom:21px;align-self:end}
 .kicker i{height:4px;width:4px;border-radius:50%;background:currentColor;margin:0 6px}
 .kicker .icon{color:var(--blue);width:1.35em;height:1.35em}
-.intro h1{font-size:clamp(30px,5.22vw,67px);letter-spacing:-.025em;line-height:1.27;position:relative;isolation:isolate;white-space:nowrap;font-weight:950;-webkit-text-stroke:.015em currentColor;align-self:center}
+.intro h1{font-size:clamp(30px,5.22vw,67px);letter-spacing:-.025em;line-height:1.27;position:relative;isolation:isolate;white-space:nowrap;font-weight:800;align-self:center}
 .intro h1:lang(en){font-size:clamp(30px,4.32vw,56px);line-height:1.12;letter-spacing:-.058em;font-weight:850}
 .intro h1:lang(ja){font-size:clamp(30px,5.03vw,65px);letter-spacing:-.045em}
 em{position:relative;color:var(--blue);font-style:normal}
@@ -92,11 +92,11 @@ button:active,.primary:active{transform:translateY(2px)}
 .ask{font-weight:750;line-height:1.5;font-size:17px;color:var(--blue);gap:8px;margin:14px 0 22px}
 .choices{display:grid;gap:15px}
 .option{width:100%;min-height:76px;padding:14px 20px 14px 16px;border:1.8px solid var(--border);box-shadow:1px 3px 0 var(--ink);border-radius:16px;gap:15px;background:var(--light);
-  line-height:1.62;font-size:clamp(16px,1.32vw,18px);font-weight:550;text-wrap:pretty}
+  line-height:1.62;font-size:clamp(16px,1.32vw,18px);font-weight:500;text-wrap:pretty}
 .option:lang(en){line-height:1.4;font-weight:500}
 .option:lang(ja){font-size:clamp(15px,1.29vw,17px)}
 .letter{width:35px;height:35px;flex:none;display:grid;place-items:center;border:1.6px solid var(--ink);border-radius:48% 53% 51% 48%;background:var(--paper);font:bold 17px/1 system-ui,sans-serif}
-.option b{color:var(--blue);font-weight:850;margin-right:.55em}
+.option b{color:var(--blue);font-weight:800;margin-right:.27em}
 .option.checked{background:#ffdf80;box-shadow:0 1px 0 var(--ink);transform:translateY(2px)}
 .checked .letter{color:white;background:var(--ink)}
 .many .choices{gap:11px}
@@ -105,7 +105,7 @@ button:active,.primary:active{transform:translateY(2px)}
 .many .ask{margin-block:8px 14px}
 body[data-page=quiz] .foot{border-top:1px solid #413c3022}
 @keyframes reveal {from {opacity:.65;transform:translateY(6px)}to{opacity:1;transform:none}}
-.question,.report,.cover{animation:reveal .26s ease-out both}
+.question,.report,.cover{animation:reveal .24s ease-out backwards}
 /* Result and score illustration */
 .result{padding:clamp(30px,5vh,64px) 0 12px;max-width:1080px}
 .report{display:grid;align-items:center;grid-template-columns:43% 52%;gap:5%}
@@ -127,9 +127,9 @@ body[data-page=quiz] .foot{border-top:1px solid #413c3022}
 .chart ul{list-style:none;padding:12px 0 6px;display:grid;gap:3px}
 .stat{font-size:16px;min-height:41px;gap:16px;font-weight:700}
 .label{display:flex;align-items:center;gap:9px;flex:none;width:7.1em;line-height:1.22}
-.label:lang(en){width:9.2em;font-size:14px}
-.label:lang(ja){width:11.1em;font-size:14px}
-.label i{margin-inline:4px;width:11px;height:11px;background:var(--hue);border:1.6px solid var(--ink);border-radius:50%}
+.label:lang(en){width:10.9em;font-size:14px;white-space:nowrap}
+.label:lang(ja){width:12.25em;font-size:14px;white-space:nowrap}
+.label i{flex:none;margin-inline:4px;width:11px;height:11px;background:var(--hue);border:1.6px solid var(--ink);border-radius:50%}
 .label .star{width:19px;height:20px;fill:var(--yellow);stroke:var(--ink)}
 .best .label{font-weight:900;color:var(--blue)}
 .meter{display:block;flex:1;min-width:0;height:25px;width:1px;overflow:visible}
@@ -170,7 +170,8 @@ blockquote{margin-top:16px;border-left:4px solid #fbb739;padding:11px 15px;backg
 @media(hover:hover){
   .quiet:hover,.identity:hover,.sources a:hover{color:var(--blue)}
   .primary:hover{background:#004bbc;transform:translateY(-2px)}
-  .option:not(.checked):hover,.profiles a:hover,.secondary:hover,.language:hover,.close:hover,.tabs button[aria-pressed=false]:hover{background:#ffedb4;transform:translateY(-1px)}
+  .option:not(.checked):hover{transform:translateY(-1px);box-shadow:1px 4px 0 var(--ink)}
+  .profiles a:hover,.secondary:hover,.language:hover,.close:hover,.tabs button[aria-pressed=false]:hover{background:#ffedb4;transform:translateY(-1px)}
 }
 @media (max-width:1000px){
  .wrap{width:91%}
@@ -188,7 +189,7 @@ blockquote{margin-top:16px;border-left:4px solid #fbb739;padding:11px 15px;backg
  .report{grid-template-columns:41% 56%;gap:3%}
  .chart{padding-inline:19px}
  .stat{gap:11px}
- .label:lang(ja){width:9em}
+ .label:lang(ja){width:12.4em;font-size:12.5px}
  .ribbon{font-size:13px}
 }
 @media(max-width:760px){
@@ -206,12 +207,13 @@ blockquote{margin-top:16px;border-left:4px solid #fbb739;padding:11px 15px;backg
  .intro{grid-template-columns:100%;grid-template-rows:auto;justify-items:center;padding:0 0 clamp(26px,4.2svh,38px);text-align:center}
  .kicker{grid-row:1;margin-bottom:10px;gap:.45em;font-size:13px}
  .kicker i{margin:0 3px}
- .intro h1{grid-row:2;font-size:clamp(34px,10.45vw,55px);line-height:1.23;letter-spacing:-.035em}
+ .intro h1{grid-row:2;font-size:clamp(34px,10.45vw,55px);line-height:1.23;letter-spacing:-.02em}
  .intro h1:lang(ja){font-size:clamp(33px,10.5vw,55px)}
  .intro h1:lang(en){font-size:clamp(28px,8.85vw,48px)}
  .rays{width:.65em}
  .cover-art{grid-column:1;grid-row:3;width:min(93%,41svh,415px);max-width:100%;margin:clamp(14px,2.5svh,26px) auto clamp(9px,1.7svh,19px)}
  .intro p,.intro p:lang(en){grid-row:4;text-align:center;margin:0 0 clamp(14px,2.3svh,25px);font-size:clamp(14px,4vw,17px);line-height:1.58;max-width:22em;text-wrap:balance}
+ .intro p br{display:block}
  .intro p:lang(ja){font-size:clamp(14px,3.55vw,16px);max-width:26em}
  .cover-action{grid-row:5;width:93%;max-width:360px}
  .cover-action .primary{width:100%;min-height:54px;padding-block:11px;font-size:19px;gap:1.3em}
@@ -263,12 +265,13 @@ blockquote{margin-top:16px;border-left:4px solid #fbb739;padding:11px 15px;backg
  .chart:before{height:20px;width:80px;left:calc(50% - 40px)}
  .chart-head{padding-bottom:9px}
  .chart h2{font-size:18px}
+ .chart h2:lang(ja){font-size:16px}
  .chart-head>span,.tip{font-size:12px}
  .chart ul{gap:0;padding:8px 0 0}
  .stat{font-size:14px;min-height:35px;gap:9px}
  .label{width:6.68em;gap:5px}
- .label:lang(ja){font-size:12px;width:10.95em;letter-spacing:-.05em}
- .label:lang(en){font-size:12.5px;width:9.1em}
+ .label:lang(ja){font-size:12px;width:12em;letter-spacing:-.01em}
+ .label:lang(en){font-size:12.5px;width:10.3em}
  .label i{width:9px;height:9px}
  .label .icon{width:17px;height:17px}
  .meter{height:21px}
@@ -322,7 +325,7 @@ blockquote{margin-top:16px;border-left:4px solid #fbb739;padding:11px 15px;backg
  .chart{padding-inline:12px}
  .stat{gap:6px}
  .label:lang(ja){font-size:11px}
- .label:lang(en){font-size:12px;width:8em}
+ .label:lang(en){font-size:12px;width:10.2em}
  .result-actions{gap:10px}
  .primary.small,.secondary{padding-inline:11px;font-size:13px}
  .result-actions .quiet{font-size:12px}
