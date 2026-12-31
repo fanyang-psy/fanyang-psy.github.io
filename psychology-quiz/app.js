@@ -1,4 +1,4 @@
-import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=6';
+import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=8';
 import {words} from './words.js?v=7';
 
 const $ = (selector) => document.querySelector(selector);
@@ -104,7 +104,7 @@ function question() {
       <strong class="number">${index}</strong>
     </div>
     <div class="question">
-      <div class="scene">${art(tie?'speech':['06','02','03','04','speech','01','07','08','09','10'][pos])}</div>
+      <div class="scene">${art(tie?'speech':['06','02','03','07','speech','01','07','01','09','07'][pos])}</div>
       <div class="prompt">
         <h1>${scene}</h1>
         <p class="ask">${icon('pen')}${ask}</p>
