@@ -106,16 +106,16 @@ export async function makeCard({w,lang,fields,colors,winner,guide,summary,counts
   text(w.match,960,750,26,178,blue,700,'right');
   fields.forEach((id,j)=>{
     const y=822+j*57;
-    const left=lang==='zh'?425:521,cell=(855-left)/5;
+    const left=lang==='zh'?425:521,cell=(855-left)/10;
     if(id===winner)star(120,y);
     else rect(109,y-11,22,22,11,colors[id],3);
     text(guide[id][0],159,y,lang==='zh'?31:28,left-175,id===winner?blue:ink,id===winner?900:600);
-    for(let i=0;i<5;i++) {
+    for(let i=0;i<10;i++) {
       const x=left+i*cell;
-      rect(x,y-17,cell-8,34,7,counts[id]>i?colors[id]:'#efebe4',3);
-      if(counts[id]>i)rect(x+7,y-10,cell*.45,4,2,'#fff6dab3');
+      rect(x,y-17,cell-4,34,5,counts[id]>i?colors[id]:'#efebe4',3);
+      if(counts[id]>i)rect(x+3,y-10,cell*.45,4,2,'#fff6dab3');
     }
-    text(counts[id]+' / 5',963,y,29,88,ink,800,'right');
+    text(counts[id]+' / 10',963,y,29,88,ink,800,'right');
   });
   text(top.length>1?w.bonus:w.tip,540,1218,24,918,'#605f63',500,'center');
   w.note.forEach((line,i)=>text(line,540,1274+i*37,27,920,'#494750',500,'center'));
