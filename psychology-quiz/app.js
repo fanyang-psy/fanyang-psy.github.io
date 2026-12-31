@@ -1,5 +1,5 @@
-import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=5';
-import {words} from './words.js?v=5';
+import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=6';
+import {words} from './words.js?v=6';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
