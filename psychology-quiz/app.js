@@ -1,5 +1,5 @@
 import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=6';
-import {words} from './words.js?v=6';
+import {words} from './words.js?v=7';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
@@ -228,19 +228,30 @@ function info() {
     `<h3>${w.read}</h3><div class="sources">${out('https://www.apa.org/education-career/guide/subfields',w.introSource)}
      ${out('https://dictionary.apa.org/personality-psychology',w.personalitySource)}</div>`);
 }
+let posterFile=null;
 async function saveCard(){
+  posterFile=null;
   const version=++cardVersion;
   popup('poster',w.saveTitle,`<p>${w.loading}</p>`);
   try{
     const {makeCard}=await import('./card.js?v=3');
     const data=await makeCard({w, lang, fields, colors, winner, guide:guide[lang], summary:describe(lang,winner,answers), ...leading(answers)});
     if(!dialog.open || version!==cardVersion)return;
+    const blob=await (await fetch(data)).blob();
+    if(!dialog.open || version!==cardVersion)return;
+    posterFile=new File([blob],`psychology-${winner}-${lang}.png`,{type:'image/png'});
+    const nativeShare=!!navigator.canShare?.({files:[posterFile]});
     $('.modal-content').innerHTML=`<img class="share-img" alt="${w.saveTitle} · ${guide[lang][winner][0]}" src="${data}">
-      <a class="primary small" download="psychology-${winner}-${lang}.png" href="${data}">${icon('save')}${w.download}</a>
+      ${nativeShare?`<button class="primary small" data-act="share-card">${icon('save')}${w.album}</button>`:''}
+      <a class="${nativeShare?'secondary':'primary small'}" download="psychology-${winner}-${lang}.png" href="${data}">${icon('save')}${w.download}</a>
       <p>${w.hold}</p>`;
   }catch{
     if(dialog.open && version===cardVersion) $('.modal-content').textContent=w.error;
   }
+}
+async function shareCard(){
+  if(!posterFile)return;
+  try{await navigator.share({files:[posterFile]})}catch(e){if(e.name!=='AbortError')$('.modal-content p').textContent=w.hold;}
 }
 async function share(){
   if(navigator.share){
@@ -290,6 +301,7 @@ document.addEventListener('click',e=>{
     case 'field': showField(b.dataset.id);break;
     case 'close': dialog.close();break;
     case 'save': saveCard();break;
+    case 'share-card': shareCard();break;
     case 'share': share();break;
   }
 });
