@@ -1,5 +1,5 @@
-import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=8';
-import {words} from './words.js?v=7';
+import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=9';
+import {words} from './words.js?v=9';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
@@ -94,7 +94,7 @@ function question() {
     const text = tie ? guide[lang][field][3] : options[i];
     const checked = tie ? winner===field : answers[pos]===field;
     return `<button class="option${checked?' checked':''}" data-id="${field}" data-act="choose" aria-pressed="${checked}">
-      <span class="letter" aria-hidden="true">${'ABCDE'[i]}</span><span>${method}${text}</span>
+      <span class="letter" aria-hidden="true">${'ABCDEF'[i]}</span><span>${method}${text}</span>
     </button>`;
   }).join('');
   return `<section class="wrap quiz${tie?' tiebreak':''}${methods?' method':''}${keys.length>3?' many':''}">
@@ -121,7 +121,7 @@ function result() {
     return `<li class="stat${best?' best':''}" style="--hue:${colors[id]}">
       <span class="label">${best?icon('star'):'<i></i>'}${lang==='en'?guide[lang][id][0].split(' ')[0]:guide[lang][id][0]}</span>
       ${meter(n,i)}
-      <span class="value"><strong>${n}</strong><span>/5</span></span>
+      <span class="value"><strong>${n}</strong><span>/10</span></span>
     </li>`;
   }).join('');
   return `<div class="wrap result">
@@ -151,7 +151,7 @@ function result() {
 // Each of the five ink-outlined cells represents one actual choice.
 function meter(value,row) {
   let cells = '';
-  for(let j=0;j<5;j++) {
+  for(let j=0;j<10;j++) {
     const wobble=(row+j)%3;
     const path=`M3 ${3+wobble*.35}Q15 ${1.2+wobble*.4} 33 3 Q36 3 36 6 L35.5 17 Q35 20 32 20 L5 20.5 Q1 20 2 16 Z`;
     cells+=`<g transform="translate(${j*39} 0)" class="${j<value?'filled':'blank'}" style="--wait:${j*70+row*36}ms">
@@ -159,7 +159,7 @@ function meter(value,row) {
       ${j<value?`<path d="M6 8l4-2 11 .2M26 6l4 .5" stroke="#fff9dd" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/><path d="M17 19l7-6m-1 6 7-6m-1 6 5-5" stroke="#282434" stroke-width="1.3" opacity=".25"/>`:''}
     </g>`;
   }
-  return `<svg class="meter" viewBox="0 0 195 23" preserveAspectRatio="none" aria-hidden="true">${cells}</svg>`;
+  return `<svg class="meter" viewBox="0 0 390 23" preserveAspectRatio="none" aria-hidden="true">${cells}</svg>`;
 }
 function render(focus=true) {
   const mode = page==='home' ? home : page==='quiz' ? question : result;
@@ -234,7 +234,7 @@ async function saveCard(){
   const version=++cardVersion;
   popup('poster',w.saveTitle,`<p>${w.loading}</p>`);
   try{
-    const {makeCard}=await import('./card.js?v=3');
+    const {makeCard}=await import('./card.js?v=9');
     const data=await makeCard({w, lang, fields, colors, winner, guide:guide[lang], summary:describe(lang,winner,answers), ...leading(answers)});
     if(!dialog.open || version!==cardVersion)return;
     const blob=await (await fetch(data)).blob();
@@ -308,8 +308,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(page!=='quiz'||busy||dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.tagName==='SELECT')return;
   if(e.key==='ArrowLeft'){e.preventDefault();moveBack();return}
-  const i='abcde'.indexOf(e.key.toLowerCase());
-  const choice=i>=0?i:'12345'.indexOf(e.key);
+  const i='abcdef'.indexOf(e.key.toLowerCase());
+  const choice=i>=0?i:'123456'.indexOf(e.key);
   if(choice>=0)main.querySelectorAll('.option')[choice]?.click();
 });
 chrome();render(false);
