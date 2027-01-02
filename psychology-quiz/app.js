@@ -1,16 +1,19 @@
 import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=13';
-import {words} from './words.js?v=13';
+import {words} from './words.js?v=14';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
-const url = 'https://fanyang-psy.github.io/psychology-quiz/';
+const gameRoot = 'https://fanyang-psy.github.io/psychology-quiz/';
+const shareURL = () => gameRoot + lang + '.html';
 const labels = {zh:'中文', ja:'日本語', en:'English'};
 const get = (key) => {try {return localStorage.getItem(key)} catch {return null}};
 const key = 'psy-quiz.language';
 const param = new URLSearchParams(location.search).get('lang');
 const valid = value => Object.hasOwn(labels, value);
 const pref = get(key);
-let preference = valid(param) ? param : valid(pref) ? pref : 'auto';
+// A localized link must open in its own language, even on a returning visitor's device.
+const entryLanguage = location.pathname.match(/\/(zh|ja|en)\.html$/)?.[1];
+let preference = valid(param) ? param : entryLanguage || (valid(pref) ? pref : 'auto');
 const locale = () => preference === 'auto' ? deviceLanguage([...(navigator.languages || []), navigator.language]) : preference;
 let lang = locale(), w = words[lang];
 let page = 'home', answers = [], pos = 0, winner = '', busy = false, cardVersion = 0;
@@ -50,10 +53,35 @@ function preload(id) {
 const out = (href,text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}${icon('ext')}</a>`;
 const stroke = `<svg class="swash" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffcb45" d="M3 11Q110 -1 281 5L299 8 284 10 294 15Q164 11 17 23L22 19 0 19 10 15Z"/></svg>`;
 const rays = `<svg class="rays" aria-hidden="true" viewBox="0 0 60 52" fill="#f79a35"><path d="M7 30L2 3 9 1 12 29ZM21 34L34 3 41 7 25 37ZM32 45L55 26 59 32 35 50Z"/></svg>`;
+// X reads the static head of each language page. Keep browser sharing in sync
+// when a player changes language or follows an old ?lang= link mid-session.
+function syncSharePage() {
+  const target = new URL(lang + '.html', location.href);
+  const current = new URL(location.href);
+  current.pathname = target.pathname;
+  current.searchParams.delete('lang');
+  if (current.href !== location.href) {
+    try { history.replaceState(history.state, '', current.href); } catch {}
+  }
+  const tags = {
+    'og:url': shareURL(), 'og:locale': w.ogLocale,
+    'og:title': w.title, 'twitter:title': w.title,
+    description: w.preview, 'og:description': w.preview, 'twitter:description': w.preview,
+    'og:image:alt': w.coverAlt, 'twitter:image:alt': w.coverAlt
+  };
+  for (const [key, value] of Object.entries(tags)) {
+    const attr = key.startsWith('og:') ? 'property' : 'name';
+    const tag = document.querySelector('meta[' + attr + '="' + key + '"]');
+    if (tag) tag.content = value;
+  }
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = shareURL();
+}
 function chrome() {
   w=words[lang];
   document.documentElement.lang=w.lang;
   document.title=w.title;
+  syncSharePage();
   mast.innerHTML=`<div class="wrap nav">
     <div class="brand"><img src="assets/cat.svg" width="45" height="39" alt="">${w.brand}</div>
     <div class="controls">
@@ -264,6 +292,7 @@ async function shareCard(){
   try{await navigator.share({files:[posterFile]})}catch(e){if(e.name!=='AbortError')$('.modal-content p').textContent=w.hold;}
 }
 async function share(){
+  const url = shareURL();
   if(navigator.share){
     try{await navigator.share({title:w.title,text:w.title,url});return}
     catch(e){if(e.name==='AbortError')return}
@@ -284,7 +313,6 @@ document.addEventListener('change',event=>{
   if(event.target.id!=='language')return;
   preference=event.target.value;
   try {localStorage.setItem(key,preference)}catch{}
-  if(param)try{history.replaceState(null,'',location.pathname)}catch{}
   updateLanguage();
 });
 window.addEventListener('languagechange',()=>{
