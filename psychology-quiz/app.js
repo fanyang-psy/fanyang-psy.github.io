@@ -1,5 +1,5 @@
 import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=13';
-import {words} from './words.js?v=14';
+import {words} from './words.js?v=15';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
@@ -65,7 +65,7 @@ function syncSharePage() {
   }
   const tags = {
     'og:url': shareURL(), 'og:locale': w.ogLocale,
-    'og:title': w.title, 'twitter:title': w.title,
+    'og:title': w.title, 'twitter:title': w.shareTitle,
     description: w.preview, 'og:description': w.preview, 'twitter:description': w.preview,
     'og:image:alt': w.coverAlt, 'twitter:image:alt': w.coverAlt
   };
@@ -292,9 +292,10 @@ async function shareCard(){
   try{await navigator.share({files:[posterFile]})}catch(e){if(e.name!=='AbortError')$('.modal-content p').textContent=w.hold;}
 }
 async function share(){
-  const url = shareURL();
+  // Keep the canonical page stable while sharing a fresh URL for the compact card.
+  const url = shareURL() + '?v=16';
   if(navigator.share){
-    try{await navigator.share({title:w.title,text:w.title,url});return}
+    try{await navigator.share({title:w.title,text:w.shareTitle+'\n'+w.preview,url});return}
     catch(e){if(e.name==='AbortError')return}
   }
   try{
