@@ -4,9 +4,11 @@
 
 [开始游戏](https://fanyang-psy.github.io/psychology-quiz/) · [researchmap](https://researchmap.jp/fan.yang) · [Google Scholar](https://scholar.google.com/citations?user=OyVh94cAAAAJ)
 
-[中文](https://fanyang-psy.github.io/psychology-quiz/zh.html) · [日本語](https://fanyang-psy.github.io/psychology-quiz/ja.html) · [English](https://fanyang-psy.github.io/psychology-quiz/en.html)
+[中文](https://fanyang-psy.github.io/psychology-quiz/play-zh.html) · [日本語](https://fanyang-psy.github.io/psychology-quiz/play-ja.html) · [English](https://fanyang-psy.github.io/psychology-quiz/play-en.html)
 
-在 X 等平台分享时，请使用上面的对应语言链接。旧的 `?lang=` 链接仍可打开游戏。各语言页面直接提供静态分享标题、简介和黑猫封面，切换语言不会重置作答进度。
+在 X 等平台分享时，请使用上面的对应语言链接。旧的 `ja.html`、`en.html`、`zh.html` 和 `?lang=` 链接仍可打开游戏。每种语言的分享图中都包含游戏名和玩法简介，方便在只显示图片的客户端阅读。切换语言不会重置作答进度。
+
+如需重新生成分享图，在安装了 `@napi-rs/canvas`、Open Sans 和 Noto Sans CJK 字体的环境中运行 `node tests/build-previews.mjs`。运行 `node tests/preview.mjs` 可检查各入口的分享信息。
 
 ## 玩法与计分
 

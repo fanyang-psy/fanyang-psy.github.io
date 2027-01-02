@@ -1,10 +1,11 @@
 import {fields, blocks, leading, deviceLanguage, guide, scenes, methodOrder, describe} from './quiz.js?v=13';
-import {words} from './words.js?v=15';
+import {words} from './words.js?v=16';
 
 const $ = (selector) => document.querySelector(selector);
 const mast = $('#mast'), main = $('#main'), footer = $('#footer'), dialog = $('#dialog');
 const gameRoot = 'https://fanyang-psy.github.io/psychology-quiz/';
-const shareURL = () => gameRoot + lang + '.html';
+const sharePage = () => 'play-' + lang + '.html';
+const shareURL = () => gameRoot + sharePage();
 const labels = {zh:'中文', ja:'日本語', en:'English'};
 const get = (key) => {try {return localStorage.getItem(key)} catch {return null}};
 const key = 'psy-quiz.language';
@@ -12,7 +13,7 @@ const param = new URLSearchParams(location.search).get('lang');
 const valid = value => Object.hasOwn(labels, value);
 const pref = get(key);
 // A localized link must open in its own language, even on a returning visitor's device.
-const entryLanguage = location.pathname.match(/\/(zh|ja|en)\.html$/)?.[1];
+const entryLanguage = location.pathname.match(/\/(?:play-)?(zh|ja|en)\.html$/)?.[1];
 let preference = valid(param) ? param : entryLanguage || (valid(pref) ? pref : 'auto');
 const locale = () => preference === 'auto' ? deviceLanguage([...(navigator.languages || []), navigator.language]) : preference;
 let lang = locale(), w = words[lang];
@@ -56,14 +57,17 @@ const rays = `<svg class="rays" aria-hidden="true" viewBox="0 0 60 52" fill="#f7
 // X reads the static head of each language page. Keep browser sharing in sync
 // when a player changes language or follows an old ?lang= link mid-session.
 function syncSharePage() {
-  const target = new URL(lang + '.html', location.href);
+  const target = new URL(sharePage(), location.href);
   const current = new URL(location.href);
   current.pathname = target.pathname;
   current.searchParams.delete('lang');
+  current.searchParams.delete('v');
   if (current.href !== location.href) {
     try { history.replaceState(history.state, '', current.href); } catch {}
   }
+  const imageURL = gameRoot + 'assets/quiz-' + lang + '.jpg';
   const tags = {
+    'og:image': imageURL, 'twitter:image': imageURL,
     'og:url': shareURL(), 'og:locale': w.ogLocale,
     'og:title': w.title, 'twitter:title': w.shareTitle,
     description: w.preview, 'og:description': w.preview, 'twitter:description': w.preview,
@@ -292,8 +296,7 @@ async function shareCard(){
   try{await navigator.share({files:[posterFile]})}catch(e){if(e.name!=='AbortError')$('.modal-content p').textContent=w.hold;}
 }
 async function share(){
-  // Keep the canonical page stable while sharing a fresh URL for the compact card.
-  const url = shareURL() + '?v=16';
+  const url = shareURL();
   if(navigator.share){
     try{await navigator.share({title:w.title,text:w.shareTitle+'\n'+w.preview,url});return}
     catch(e){if(e.name==='AbortError')return}
